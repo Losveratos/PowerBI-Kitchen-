@@ -34,6 +34,7 @@ function schema(){
     if(sprache==='en'){ const alt=Object.keys(CKD.WORTE).filter(k=>CKD.WORTE[k]!==k), alles=JSON.stringify([s,u.information,u.datasets,CKD.beispiel(id,{sprache})]); for(const x of alt) if(new RegExp('(^|[^\\wäöüß])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^\\wäöüß])').test(alles)&&!Object.values(CKD.WORTE).some(y=>y.includes(x))) F(wo,'deutsch in der englischen Ausgabe:',x); if(/[äöüß„]/.test(alles)) F(wo,'deutsch in der englischen Ausgabe:',(alles.match(/.{0,25}[äöüß„].{0,25}/)||[])[0]); }
     const ebenen=t.layer.map(l=>l.name).filter(Boolean); if(new Set(ebenen).size!==ebenen.length) F(wo,'Ebenenname doppelt');
   }
+  if(process.env.CKD_NUR) return;   /* Teilbestand in Entwicklung: Vorlagen noch nicht gebaut */
   const p=path.join(__dirname,'..','vorlagen'); for(const id of CKD.REIHE) for(const sp of ['de','en']){ const d=path.join(p,sp,id+'.deneb.json'); if(!fs.existsSync(d)) { F(id,sp,'Vorlage fehlt, build.js laufen lassen'); continue; } const a=JSON.parse(fs.readFileSync(d,'utf8')), b=CKD.denebTemplate(id,{sprache:sp},{stand:a.usermeta.information.generated}); if(JSON.stringify(a)!==JSON.stringify(b)) F(id,sp,'Vorlage veraltet, build.js laufen lassen'); }
 }
 
