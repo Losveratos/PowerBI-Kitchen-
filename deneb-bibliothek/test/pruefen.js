@@ -5,12 +5,13 @@
    node deneb-bibliothek/test/pruefen.js raender    Randfälle in fünf Größen
    node deneb-bibliothek/test/pruefen.js flaechen   null Pixel, extrem schmal, extrem flach, UHD
    node deneb-bibliothek/test/pruefen.js zahlen     Beschriftungen unabhängig nachgerechnet
-   node deneb-bibliothek/test/pruefen.js schema     Aufbau der Deneb-Vorlagen
+   node deneb-bibliothek/test/pruefen.js schema     Aufbau der Deneb-Vorlagen, englische Fassung ohne deutsche Reste
+   node deneb-bibliothek/test/pruefen.js regeln     Fachregeln: Auswahl, Restzeile, GuV in kleinen Kacheln, Datum, gleitende Summe
    Zusatz: --typ saeulen,balken   --bilder ORDNER                                                          */
 const fs=require('fs'), path=require('path'), {execSync}=require('child_process'), CKD=require('../src/alle.js');
 const V=path.join(__dirname,'..','..','assets','js','vendor'), lies=f=>fs.readFileSync(path.join(V,f),'utf8');
 const arg=n=>{ const i=process.argv.indexOf('--'+n); return i<0?undefined:process.argv[i+1]; };
-const teil=['formate','raender','flaechen','zahlen','schema'].filter(t=>process.argv.includes(t)), soll=t=>!teil.length||teil.includes(t);
+const teil=['regeln','formate','raender','flaechen','zahlen','schema'].filter(t=>process.argv.includes(t)), soll=t=>!teil.length||teil.includes(t);
 const ids=arg('typ')?arg('typ').split(','):CKD.REIHE, bilder=arg('bilder'); if(bilder) fs.mkdirSync(bilder,{recursive:true});
 const fehler=[], hinweise=[]; let geprueft=0; const F=(...a)=>fehler.push(a.join(' '));
 
@@ -30,6 +31,7 @@ function schema(){
     for(const f of u.datasets.dataset){ if(!/^__[a-zA-Z0-9_]+\.\d+__$/.test(f.key)||f.key.length>30) F(wo,'key',f.key); if(!['column','measure','parameter','any'].includes(f.kind)||!['bool','text','numeric','dateTime','other'].includes(f.type)) F(wo,'Feldart',f.name); if(f.description.length>300||f.name.length>150) F(wo,'Feldtext'); if(!s.includes(f.key)) F(wo,'Platzhalter ungenutzt',f.name); if(namen.has(f.name)) F(wo,'Feldname doppelt',f.name); namen.add(f.name);
       if(new RegExp('datum\\[\\\\"'+f.name.replace(/[^\w ]/g,'.')+'\\\\"\\]').test(s)) F(wo,'Feldname fest verdrahtet',f.name); }
     if(/https?:\/\//.test(s.replace(/https:\/\/vega\.github\.io\/schema[^"]*/,'').replace(/https?:\/\/datenwg[^"]*/g,''))) F(wo,'fremde Adresse');
+    if(sprache==='en'){ const alt=Object.keys(CKD.WORTE).filter(k=>CKD.WORTE[k]!==k), alles=JSON.stringify([s,u.information,u.datasets,CKD.beispiel(id,{sprache})]); for(const x of alt) if(new RegExp('(^|[^\\wäöüß])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^\\wäöüß])').test(alles)&&!Object.values(CKD.WORTE).some(y=>y.includes(x))) F(wo,'deutsch in der englischen Ausgabe:',x); if(/[äöüß„]/.test(alles)) F(wo,'deutsch in der englischen Ausgabe:',(alles.match(/.{0,25}[äöüß„].{0,25}/)||[])[0]); }
     const ebenen=t.layer.map(l=>l.name).filter(Boolean); if(new Set(ebenen).size!==ebenen.length) F(wo,'Ebenenname doppelt');
   }
   const p=path.join(__dirname,'..','vorlagen'); for(const id of CKD.REIHE) for(const sp of ['de','en']){ const d=path.join(p,sp,id+'.deneb.json'); if(!fs.existsSync(d)) { F(id,sp,'Vorlage fehlt, build.js laufen lassen'); continue; } const a=JSON.parse(fs.readFileSync(d,'utf8')), b=CKD.denebTemplate(id,{sprache:sp},{stand:a.usermeta.information.generated}); if(JSON.stringify(a)!==JSON.stringify(b)) F(id,sp,'Vorlage veraltet, build.js laufen lassen'); }
@@ -57,10 +59,10 @@ function alsDeneb(id,o){ const t=CKD.denebTemplate(id,o); let s=JSON.stringify(t
 const abstand=(a,b)=>{ const x=JSON.parse(a).flat(), y=JSON.parse(b).flat(), n=x.filter(z=>!y.includes(z)), m=y.filter(z=>!x.includes(z)); return `${n.length}/${m.length} von ${y.length}, z. B. ${n.slice(0,3).join(' | ')} statt ${m.slice(0,3).join(' | ')}`; };
 async function formate(b){
   const GR=[[240,130],[640,360],[1280,720]];
-  await parallel(b,ids,async(p,id)=>{ const o=demo(id), d=alsDeneb(id,o), vl=CKD.vegaLite(id,o), vg=JSON.parse(JSON.stringify(CKD.vega(id,o,libs.vegaLite))), htm=CKD.html(id,o,libs), hp=await p.context().newPage(), hm=[]; hp.on('console',x=>hm.push(x.text())); hp.on('pageerror',x=>hm.push(String(x)));
+  await parallel(b,ids,async(p,id)=>{ const o=demo(id), d=alsDeneb(id,o), vl=CKD.vegaLite(id,o), vg=JSON.parse(JSON.stringify(CKD.vega(id,o,libs.vegaLite))), htm=CKD.html(id,o,libs), hp=await p.context().newPage(), hm=[]; await hp.addInitScript({content:messen}); hp.on('console',x=>hm.push(x.text())); hp.on('pageerror',x=>hm.push(String(x)));
     for(const [W,H] of GR){ geprueft+=4; const e={}; e.deneb=await p.evaluate(([s,W,H,r])=>zeichne(s,W,H,r,{vl:true}),[d.sp,W,H,d.rows]); e.vegalite=await p.evaluate(([s,W,H])=>zeichne(s,W,H,null,{vl:true,ast:true}),[vl,W,H]); e.vega=await p.evaluate(([s,W,H])=>zeichne(s,W,H,null,{}),[vg,W,H]);
-      await hp.setViewportSize({width:W,height:H}); if(W===GR[0][0]){ await hp.route('http://ck.test/*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:htm})); await hp.goto('http://ck.test/'+id+'.html'); } await hp.waitForTimeout(180); await hp.addScriptTag({content:messen}).catch(()=>{});
-      e.html=await hp.evaluate(([k,W,H])=>{ if(!window.messen) (0,Function)(k)(); return messen(document.querySelector('#ck svg'),W,H); },[messen,W,H]).catch(x=>({err:String(x).slice(0,200)})); e.html.meld=hm.filter(x=>!/Content Security|Refused/.test(x));
+      await hp.setViewportSize({width:W,height:H}); if(W===GR[0][0]){ await hp.route('http://ck.test/*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:htm})); await hp.goto('http://ck.test/'+id+'.html'); } await hp.waitForTimeout(180);
+      e.html=await hp.evaluate(([W,H])=>messen(document.querySelector('#ck svg'),W,H),[W,H]).catch(x=>({err:String(x).slice(0,200)})); e.html.meld=hm.slice();
       for(const k in e){ const r=e[k], wo=`${id} ${k} ${W}×${H}:`; if(r.err) { F(wo,r.err); continue; } if(r.meld.length) F(wo,'Meldung',r.meld[0].slice(0,160)); if(r.nan) F(wo,'NaN im Bild'); if(!r.T.length&&H>200) F(wo,'kein Text'); if(k==='vega'&&(r.cut.length||r.ov.length)) F(wo,'Text',r.cut.concat(r.ov).slice(0,4).join(' | ')); if(r.sig!==e.vega.sig) F(wo,'Bild weicht von Vega ab:',abstand(r.sig,e.vega.sig)); }
       if(bilder){ await p.locator('#c').screenshot({path:path.join(bilder,`${id}_${W}x${H}.png`)}); } }
     await hp.close(); });
@@ -121,7 +123,52 @@ async function zahlen(b){
       else if(JSON.stringify(nach(k))!==JSON.stringify(erw[k])) F(id,k+':',nach(k).join(' '),'statt',erw[k].join(' ')); } });
 }
 
+/* --- Fachregeln, je Fall eine unabhängige Erwartung --- */
+async function regeln(b){
+  const M=['Jan','Feb','Mrz','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'], L=[], nimm=(name,id,o,rows,W,H,ok)=>L.push({name,id,o,rows,W,H,ok});
+  const T=(e,n)=>e.T.filter(t=>t.n.replace(/_\d+$/,'')===n).sort((a,b)=>Math.round(a.t-b.t)||a.l-b.l).map(t=>t.s), I=(e,n)=>e.I.filter(t=>t.n.replace(/_\d+$/,'')===n), hat=(e,s)=>e.T.some(t=>t.s===s), zahl=s=>+s.replace(/\./g,'').replace(',','.').replace('−','-');
+  /* Auswahl: Summe bleibt kräftig, abgewählte Zeile blass; Klickflächen ohne Zeilenkennung */
+  const kat=[['A',900,800],['B',500,600],['C',300,280],['D',200,210]].map(([Kategorie,AC,PL],i)=>({Kategorie,AC,PL,PY:PL-10,__selected__:i===1?'on':'off',__row__:i}));
+  nimm('Summe nicht blass','tabelle',{},kat,640,360,e=>{ const z=Object.fromEntries(I(e,'zeilen').map(x=>[x.t,x.o])); return z.Summe===1&&z.B===1&&z.A===0.3; });
+  nimm('Summe ohne Zeilenkennung','tabelle',{},kat,640,360,e=>{ const a=I(e,'auswahl'); return a.length===1&&!('__row__' in a[0].d)&&!('Kategorie' in a[0].d); });
+  const gr=kat.map((x,i)=>Object.assign({},x,{Gruppe:i<2?'G1':'G2',__selected__:i<2?'on':'off'}));
+  nimm('Gruppe wählt ihre Zeilen','tabelle-gruppen',{},gr,640,360,e=>{ const a=I(e,'auswahl').map(x=>x.d.Gruppe), z=Object.fromEntries(I(e,'zeilen').map(x=>[x.t,x.o])); return a.filter(Boolean).sort().join()==='G1,G2'&&a.length===3&&z.G1===1&&z.G2===0.3&&z.Summe===1; });
+  nimm('KPI nie blass','kpi',{},kat.map(x=>Object.assign({},x,{__selected__:'off'})),400,240,e=>I(e,'wert').every(x=>x.o===1&&!('__row__' in x.d))&&hat(e,'1.900'));
+  nimm('Brücke: Start und Ende kräftig','bruecke',{},kat,640,360,e=>{ const z=Object.fromEntries(I(e,'zeilen').map(x=>[x.t,x.o])); return z.PL===1&&z.AC===1&&z.A===0.3; });
+  /* gleitende Summe */
+  const mon=n=>Array.from({length:n},(_,i)=>({Periode:'P'+i,AC:100+i,FC:null,PY:90+i}));
+  nimm('Z mit 6 Monaten ohne gleitende Linie','z-diagramm',{},mon(6),900,500,e=>!I(e,'gleitend').length&&!hat(e,'12 M gleitend')&&hat(e,'615'));
+  nimm('Z mit 15 Monaten: Summe der letzten zwölf','z-diagramm',{},mon(15),900,500,e=>hat(e,String(Array.from({length:12},(_,i)=>103+i).reduce((a,x)=>a+x,0)).replace(/(\d)(\d{3})$/,'$1.$2'))&&hat(e,'kumuliert 1.605'));
+  nimm('Z: Referenz bleibt PY','z-diagramm',{referenz:'PL'},mon(12),900,500,e=>hat(e,'12 M gleitend'));
+  /* Datum */
+  const dat=l=>l.map((d,i)=>({Periode:{datum:d},AC:10+i,FC:null,PY:9+i}));
+  nimm('Datum: Monate deutsch','saeulen',{},dat(['2026-04-01','2026-05-01','2026-06-01']),640,360,e=>T(e,'perioden').join()==='Apr 26,Mai 26,Jun 26');
+  nimm('Datum: Monatsende','saeulen',{},dat(['2026-04-30','2026-05-31','2026-06-30']),640,360,e=>T(e,'perioden').join()==='Apr 26,Mai 26,Jun 26');
+  nimm('Datum: Jahre','saeulen',{},dat(['2024-01-01','2025-01-01','2026-01-01']),640,360,e=>T(e,'perioden').join()==='2024,2025,2026');
+  nimm('Datum: Tage','saeulen',{},dat(['2026-05-04','2026-05-05','2026-05-06']),640,360,e=>T(e,'perioden').join()==='04.05.,05.05.,06.05.');
+  nimm('Datum: Matrix trennt Tage','heatmap',{},['2026-05-04','2026-05-05'].flatMap(d=>['x','y'].map((s,i)=>({Periode:{datum:d},Serie:s,AC:5+i}))),640,360,e=>T(e,'spalten').join()==='04.05.,05.05.');
+  /* Wasserfall: gerechneter Endbestand ist Forecast */
+  nimm('Endbestand als Forecast','wasserfall',{},[['=A',100,null],['Jan',10,null],['Feb',null,5],['=E',null,null]].map(([Periode,AC,FC])=>({Periode,AC,FC})),640,360,e=>I(e,'bestand_fc').length>0&&I(e,'bestand').length===1&&hat(e,'115'));
+  nimm('Endbestand als Ist','wasserfall',{},[['=A',100,null],['Jan',10,null],['=E',null,null]].map(([Periode,AC,FC])=>({Periode,AC,FC})),640,360,e=>!I(e,'bestand_fc').length&&I(e,'bestand').length===2&&hat(e,'110'));
+  /* Restzeile: die kleinsten Beträge, auch wenn sie nicht am Ende stehen */
+  const v40=Array.from({length:40},(_,i)=>({Kategorie:'P'+i,AC:100+(i*37)%40*10,PY:90})), gross=v40.slice().sort((a,b)=>b.AC-a.AC);
+  nimm('Restzeile fasst die kleinsten zusammen','balken',{},v40,640,360,e=>{ const z=T(e,'zeilen'), n=z.length-1; return z[n]===`Übrige (${40-n})`&&n>5&&gross.slice(0,n).every(x=>z.includes(x.Kategorie))&&T(e,'werte').map(zahl).reduce((a,x)=>a+x,0)===v40.reduce((a,x)=>a+x.AC,0); });
+  nimm('Restzeile vor der Summe','tabelle',{},v40.map(x=>({...x,PL:x.PY})),900,360,e=>{ const z=T(e,'zeilen'); return z[z.length-1]==='Summe'&&/^Übrige/.test(z[z.length-2]); });
+  nimm('Sortierung nach Abweichung: ohne Referenz ans Ende','balken',{sortierung:'abweichung'},[['A',10,null],['B',10,9],['C',10,3]].map(([Kategorie,AC,PY])=>({Kategorie,AC,PY})),640,360,e=>T(e,'zeilen').join()==='C,B,A');
+  /* GuV */
+  const guv=[['Umsatz',1000],['Material',-400],['=Rohertrag',null],['Personal',-200],['Miete',-30],['Reise',-20],['Porto',-10],['=EBITDA',null],['AfA',-50],['=EBIT',null]].map(([Kategorie,AC])=>({Kategorie,AC,PL:AC}));
+  nimm('GuV klein: Ergebnis bleibt und stimmt','guv-wasserfall',{},guv,240,130,e=>{ const z=T(e,'zeilen'), w=T(e,'werte'); return z.includes('EBIT')&&z.includes('EBITDA')&&w[z.indexOf('EBIT')]==='290'&&w[z.indexOf('EBITDA')]==='340'; });
+  nimm('GuV mittel: Posten je Abschnitt zusammengefasst','guv-wasserfall',{},guv,640,120,e=>{ const z=T(e,'zeilen'), w=T(e,'werte'), r=z.filter(x=>/^Übrige/.test(x)); return z[0]==='Umsatz'&&r.length>0&&z.every((x,i)=>!/^Übrige/.test(x)||['Rohertrag','EBITDA','EBIT'].includes(z[i+1]))&&w[z.indexOf('EBIT')]==='290'&&w.map(zahl).filter((x,i)=>!['Rohertrag','EBITDA','EBIT'].includes(z[i])).reduce((a,x)=>a+x,0)===290; });
+  /* Projektplan, Einheit, Quoten */
+  nimm('Fortschritt 1 von 100 ist nicht fertig','projektplan',{stichtag:'2026-06-01'},[[1,'a'],[80,'b']].map(([Fortschritt,Vorgang])=>({Phase:'P',Vorgang,Beginn:'2026-05-01T00:00',Ende:'2026-07-01T00:00',Fortschritt})),640,360,e=>{ const f=I(e,'fertig').map(x=>x.w); return f.length===2&&f[0]<f[1]/50; });
+  nimm('Feste Einheit ist gekennzeichnet','balken',{einheit:1e6},[{Kategorie:'A',AC:5e6,PY:4e6}],640,360,e=>/ M$/.test(T(e,'werte')[0]));
+  nimm('Quote in Prozentpunkten','kpi-status',{},[['Marge in Prozent',11.2,11.6],['Neukunden',110,100]].map(([Kennzahl,AC,PL])=>({Kennzahl,AC,PL})),640,360,e=>T(e,'prozent').join()==='−0,4 pp,+10,0%'&&I(e,'abw_prozent').length===1);
+  await parallel(b,L.filter(x=>ids.includes(x.id)),async(p,{name,id,o,rows,W,H,ok})=>{ geprueft++;
+    const e=await p.evaluate(async([s,W,H,r])=>{ r=r.map(z=>{ z=Object.assign({},z); for(const k in z) if(z[k]&&z[k].datum) z[k]=new Date(z[k].datum+'T00:00'); return z; }); const e=await zeichne(s,W,H,r,{}); if(e.err) return e; e.I=[]; const geh=(m)=>(m.items||[]).forEach(i=>{ if(i.items) i.items.forEach(geh); else if(m.name) e.I.push({n:m.name.replace(/_marks$/,''),t:i.text===undefined?null:String(i.text),o:i.opacity===undefined?1:i.opacity,w:i.width||0,d:Object.fromEntries(Object.keys(i.datum||{}).filter(k=>!/^_[a-z]/.test(k)).map(k=>[k,i.datum[k]]))}); }); geh(window.v.scenegraph().root); return e; },[CKD.vega(id,Object.assign({nachkomma:id==='kpi-status'?-1:0},o),libs.vegaLite,false),W,H,rows]);
+    if(e.err) return F('Regel „'+name+'“:',e.err); let g=false; e.T.forEach(t=>t.s=t.s.replace(/-/g,'−')); try{ g=ok(e); }catch(x){ F('Regel „'+name+'“:',x); return; } if(!g) F('Regel „'+name+'“ verletzt:',e.T.map(t=>t.s).slice(0,40).join(' | ')); });
+}
+
 (async()=>{ const t0=Date.now(); if(soll('schema')) schema();
-  if(['formate','raender','flaechen','zahlen'].some(soll)){ const b=await playwright().chromium.launch(); if(soll('zahlen')) await zahlen(b); if(soll('formate')) await formate(b); if(soll('raender')) await raender(b); if(soll('flaechen')) await flaechen(b); await b.close(); }
+  if(['regeln','formate','raender','flaechen','zahlen'].some(soll)){ const b=await playwright().chromium.launch(); if(soll('regeln')) await regeln(b); if(soll('zahlen')) await zahlen(b); if(soll('formate')) await formate(b); if(soll('raender')) await raender(b); if(soll('flaechen')) await flaechen(b); await b.close(); }
   if(process.argv.includes('--alle-hinweise')) hinweise.forEach(x=>console.log('  Hinweis',x)); fehler.forEach(x=>console.log('  FEHLER',x));
   console.log(`${teil.join(', ')||'alles'}: ${geprueft} Prüfungen, ${fehler.length} Fehler, ${hinweise.length} Hinweise, ${((Date.now()-t0)/1000).toFixed(0)} s`); process.exit(fehler.length?1:0); })();

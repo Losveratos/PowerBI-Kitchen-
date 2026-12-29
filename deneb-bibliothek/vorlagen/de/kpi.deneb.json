@@ -47,6 +47,10 @@
    "value": 0
   },
   {
+   "name": "ckEinheitZeigen",
+   "value": true
+  },
+  {
    "name": "ckSchriftfaktor",
    "value": 1
   },
@@ -80,6 +84,10 @@
  },
  "transform": [
   {
+   "calculate": "datum.__selected__ === 'off' ? 1 : 0",
+   "as": "_off"
+  },
+  {
    "calculate": "isValid(datum[\"__dataset.0__\"]) && datum[\"__dataset.0__\"] !== '' && isFinite(toNumber(datum[\"__dataset.0__\"])) ? toNumber(datum[\"__dataset.0__\"]) : null",
    "as": "_v"
   },
@@ -92,7 +100,7 @@
    "as": "_r2"
   },
   {
-   "joinaggregate": [
+   "aggregate": [
     {
      "op": "sum",
      "field": "_v",
@@ -122,42 +130,26 @@
      "op": "valid",
      "field": "_r2",
      "as": "_cr2"
-    }
-   ]
-  },
-  {
-   "calculate": "isValid(datum._sv) ? datum._sv : 0",
-   "as": "_sv_v2"
-  },
-  {
-   "calculate": "isValid(datum._sr) ? datum._sr : 0",
-   "as": "_sr_v2"
-  },
-  {
-   "calculate": "isValid(datum._sr2) ? datum._sr2 : 0",
-   "as": "_sr2_v2"
-  },
-  {
-   "window": [
+    },
     {
-     "op": "row_number",
-     "as": "_i"
+     "op": "count",
+     "as": "_cz"
     }
    ]
   },
   {
-   "filter": "datum._i === 1"
+   "filter": "datum._cz > 0"
   },
   {
-   "calculate": "datum._cv > 0 ? datum._sv_v2 : null",
+   "calculate": "datum._cv > 0 ? datum._sv : null",
    "as": "_v_v2"
   },
   {
-   "calculate": "datum._cr > 0 ? datum._sr_v2 : null",
+   "calculate": "datum._cr > 0 ? datum._sr : null",
    "as": "_r_v2"
   },
   {
-   "calculate": "datum._cr2 > 0 ? datum._sr2_v2 : null",
+   "calculate": "datum._cr2 > 0 ? datum._sr2 : null",
    "as": "_r2_v2"
   },
   {
@@ -197,7 +189,7 @@
    "as": "_div"
   },
   {
-   "calculate": "ckEinheit > 0 || datum._div === 1 ? '' : datum._div === 1e3 ? \" T\" : datum._div === 1e6 ? \" M\" : \" Mrd\"",
+   "calculate": "!ckEinheitZeigen || datum._div === 1 ? '' : datum._div === 1e3 ? \" T\" : datum._div === 1e6 ? \" M\" : datum._div === 1e9 ? \" Mrd\" : ' ×'+datum._div",
    "as": "_suf"
   },
   {
@@ -344,7 +336,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -384,7 +376,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -506,7 +498,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -553,7 +545,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -593,7 +585,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -680,7 +672,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -727,7 +719,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1

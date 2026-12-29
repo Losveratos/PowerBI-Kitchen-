@@ -22,6 +22,7 @@ if(!ziel){
   new Function('module','exports','require',lies('vega-lite-6.4.3.min.js'))(m,m.exports,()=>w.exports);
   const libs={vega:lies('vega-6.4.0.min.js'),interpreter:lies(int),vegaLite:m.exports}, o={}; for(const k of ['sprache','referenz','palette']) if(arg(k)) o[k]=arg(k);
   for(const id of ids){ const p=path.resolve(ziel,id), op=Object.assign({},CKD.TYPEN[id].demo,o); if(o.referenz&&!CKD.TYPEN[id].vorgabe.referenz) delete op.referenz;
-    schreib(p+'.deneb.json',JSON.stringify(CKD.denebTemplate(id,op,{stand:STAND}),null,1)); schreib(p+'.vl.json',JSON.stringify(CKD.vegaLite(id,op),null,1)); schreib(p+'.vg.json',JSON.stringify(CKD.vega(id,op,libs.vegaLite),null,1)); schreib(p+'.html',CKD.html(id,op,libs)); }
+    const od=Object.assign({},op); for(const k in CKD.TYPEN[id].demo||{}) delete od[k];   /* Beispielvorgaben gehören nicht in die Deneb-Vorlage */
+    schreib(p+'.deneb.json',JSON.stringify(CKD.denebTemplate(id,od,{stand:STAND}),null,1)); schreib(p+'.vl.json',JSON.stringify(CKD.vegaLite(id,op),null,1)); schreib(p+'.vg.json',JSON.stringify(CKD.vega(id,op,libs.vegaLite),null,1)); schreib(p+'.html',CKD.html(id,op,libs)); }
   console.log(ids.length+' Typen als Deneb, Vega-Lite, Vega und HTML nach '+path.resolve(ziel));
 }

@@ -47,6 +47,10 @@
    "value": 0
   },
   {
+   "name": "ckEinheitZeigen",
+   "value": true
+  },
+  {
    "name": "ckSchriftfaktor",
    "value": 1
   },
@@ -80,7 +84,67 @@
  },
  "transform": [
   {
-   "calculate": "isDate(datum[\"__dataset.0__\"]) ? timeFormat(datum[\"__dataset.0__\"], '%b %y') : isValid(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : ''",
+   "calculate": "datum.__selected__ === 'off' ? 1 : 0",
+   "as": "_off"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.0__\"]) ? null : date(datum[\"__dataset.0__\"]) !== 1 ? 0 : month(datum[\"__dataset.0__\"]) === 0 ? 2 : 1",
+   "as": "_dan"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.0__\"]) ? null : date(time(datum[\"__dataset.0__\"])+86400000) !== 1 ? 0 : month(datum[\"__dataset.0__\"]) === 11 ? 2 : 1",
+   "as": "_den"
+  },
+  {
+   "calculate": "isDate(datum[\"__dataset.0__\"]) ? year(datum[\"__dataset.0__\"]) : null",
+   "as": "_dja"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "min",
+     "field": "_dan",
+     "as": "_dan_v2"
+    },
+    {
+     "op": "min",
+     "field": "_den",
+     "as": "_den_v2"
+    },
+    {
+     "op": "min",
+     "field": "_dja",
+     "as": "_dj1"
+    },
+    {
+     "op": "max",
+     "field": "_dja",
+     "as": "_dj2"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._dan_v2) ? datum._dan_v2 : 0",
+   "as": "_dan_v3"
+  },
+  {
+   "calculate": "isValid(datum._den_v2) ? datum._den_v2 : 0",
+   "as": "_den_v3"
+  },
+  {
+   "calculate": "isValid(datum._dj1) ? datum._dj1 : 0",
+   "as": "_dj1_v2"
+  },
+  {
+   "calculate": "isValid(datum._dj2) ? datum._dj2 : 0",
+   "as": "_dj2_v2"
+  },
+  {
+   "calculate": "max(datum._dan_v3, datum._den_v3)",
+   "as": "_dan_v4"
+  },
+  {
+   "calculate": "!isValid(datum[\"__dataset.0__\"]) ? '' : !isDate(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : datum._dan_v4 === 2 && datum._dj1_v2 < datum._dj2_v2 ? toString(year(datum[\"__dataset.0__\"])) : datum._dan_v4 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.0__\"])]+' '+timeFormat(datum[\"__dataset.0__\"], '%y') : timeFormat(datum[\"__dataset.0__\"], '%d.%m.')+(datum._dj1_v2 < datum._dj2_v2 ? timeFormat(datum[\"__dataset.0__\"], '%y') : '')",
    "as": "_k"
   },
   {
@@ -186,7 +250,7 @@
    "as": "_div"
   },
   {
-   "calculate": "ckEinheit > 0 || datum._div === 1 ? '' : datum._div === 1e3 ? \" T\" : datum._div === 1e6 ? \" M\" : \" Mrd\"",
+   "calculate": "!ckEinheitZeigen || datum._div === 1 ? '' : datum._div === 1e3 ? \" T\" : datum._div === 1e6 ? \" M\" : datum._div === 1e9 ? \" Mrd\" : ' ×'+datum._div",
    "as": "_suf"
   },
   {
@@ -558,7 +622,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -629,7 +693,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -700,7 +764,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -745,7 +809,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -793,7 +857,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -840,7 +904,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1

@@ -1,6 +1,6 @@
 {
  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
- "description": "ChartKitchen für Deneb · Z chart · Notation angelehnt an IBCS (unabhängig, nicht zertifiziert) · datenwgknowledgekitchen.com",
+ "description": "ChartKitchen for Deneb · Z chart · Notation inspired by IBCS (independent, not certified) · datenwgknowledgekitchen.com",
  "width": "container",
  "height": "container",
  "padding": 0,
@@ -47,6 +47,10 @@
    "value": 0
   },
   {
+   "name": "ckEinheitZeigen",
+   "value": true
+  },
+  {
    "name": "ckSchriftfaktor",
    "value": 1
   },
@@ -80,7 +84,67 @@
  },
  "transform": [
   {
-   "calculate": "isDate(datum[\"__dataset.0__\"]) ? timeFormat(datum[\"__dataset.0__\"], '%b %y') : isValid(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : ''",
+   "calculate": "datum.__selected__ === 'off' ? 1 : 0",
+   "as": "_off"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.0__\"]) ? null : date(datum[\"__dataset.0__\"]) !== 1 ? 0 : month(datum[\"__dataset.0__\"]) === 0 ? 2 : 1",
+   "as": "_dan"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.0__\"]) ? null : date(time(datum[\"__dataset.0__\"])+86400000) !== 1 ? 0 : month(datum[\"__dataset.0__\"]) === 11 ? 2 : 1",
+   "as": "_den"
+  },
+  {
+   "calculate": "isDate(datum[\"__dataset.0__\"]) ? year(datum[\"__dataset.0__\"]) : null",
+   "as": "_dja"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "min",
+     "field": "_dan",
+     "as": "_dan_v2"
+    },
+    {
+     "op": "min",
+     "field": "_den",
+     "as": "_den_v2"
+    },
+    {
+     "op": "min",
+     "field": "_dja",
+     "as": "_dj1"
+    },
+    {
+     "op": "max",
+     "field": "_dja",
+     "as": "_dj2"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._dan_v2) ? datum._dan_v2 : 0",
+   "as": "_dan_v3"
+  },
+  {
+   "calculate": "isValid(datum._den_v2) ? datum._den_v2 : 0",
+   "as": "_den_v3"
+  },
+  {
+   "calculate": "isValid(datum._dj1) ? datum._dj1 : 0",
+   "as": "_dj1_v2"
+  },
+  {
+   "calculate": "isValid(datum._dj2) ? datum._dj2 : 0",
+   "as": "_dj2_v2"
+  },
+  {
+   "calculate": "max(datum._dan_v3, datum._den_v3)",
+   "as": "_dan_v4"
+  },
+  {
+   "calculate": "!isValid(datum[\"__dataset.0__\"]) ? '' : !isDate(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : datum._dan_v4 === 2 && datum._dj1_v2 < datum._dj2_v2 ? toString(year(datum[\"__dataset.0__\"])) : datum._dan_v4 > 0 ? split(\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\", ',')[month(datum[\"__dataset.0__\"])]+' '+timeFormat(datum[\"__dataset.0__\"], '%y') : timeFormat(datum[\"__dataset.0__\"], '%d ')+split(\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\", ',')[month(datum[\"__dataset.0__\"])]+(datum._dj1_v2 < datum._dj2_v2 ? ' '+timeFormat(datum[\"__dataset.0__\"], '%y') : '')",
    "as": "_k"
   },
   {
@@ -145,6 +209,11 @@
      "op": "sum",
      "field": "_r0",
      "as": "_rg"
+    },
+    {
+     "op": "valid",
+     "field": "_r",
+     "as": "_cr"
     }
    ]
   },
@@ -176,8 +245,30 @@
    ]
   },
   {
-   "calculate": "datum._rg_v2-datum._kr+datum._ku",
+   "window": [
+    {
+     "op": "sum",
+     "as": "_j12",
+     "field": "_v0"
+    }
+   ],
+   "sort": [
+    {
+     "field": "_i"
+    }
+   ],
+   "frame": [
+    -11,
+    0
+   ]
+  },
+  {
+   "calculate": "datum._i >= 12 ? datum._j12 : datum._n === 12 && datum._cr === 12 ? datum._rg_v2-datum._kr+datum._ku : null",
    "as": "_gl"
+  },
+  {
+   "calculate": "isValid(datum._gl) ? datum._gl : datum._ku",
+   "as": "_gg"
   },
   {
    "calculate": "max(datum._v0, datum._ku, datum._gl)",
@@ -235,7 +326,7 @@
    "as": "_div"
   },
   {
-   "calculate": "ckEinheit > 0 || datum._div === 1 ? '' : datum._div === 1e3 ? \"k\" : datum._div === 1e6 ? \"M\" : \"B\"",
+   "calculate": "!ckEinheitZeigen || datum._div === 1 ? '' : datum._div === 1e3 ? \"k\" : datum._div === 1e6 ? \"M\" : datum._div === 1e9 ? \"B\" : ' ×'+datum._div",
    "as": "_suf"
   },
   {
@@ -247,7 +338,7 @@
    "as": "_ddez"
   },
   {
-   "calculate": "(max(length((isValid(datum._gl) ? format((datum._gl)/datum._div, ',.'+datum._dez+'f')+datum._suf : '')), length((isValid(datum._ku) ? format((datum._ku)/datum._div, ',.'+datum._dez+'f')+datum._suf : '')))+1)*ckF*0.57",
+   "calculate": "(max(length((isValid(datum._gg) ? format((datum._gg)/datum._div, ',.'+datum._dez+'f')+datum._suf : '')), length((isValid(datum._ku) ? format((datum._ku)/datum._div, ',.'+datum._dez+'f')+datum._suf : '')))+1)*ckF*0.57",
    "as": "_rl"
   },
   {
@@ -264,7 +355,7 @@
    "as": "_rm_v2"
   },
   {
-   "calculate": "width > ckF*32 ? max(datum._rm_v2, 11*ckF*0.55)+ckF*0.6 : datum._rm_v2+ckF*0.9",
+   "calculate": "width > ckF*32 ? max(datum._rm_v2, 11*ckF*0.55, (datum._n > 12 ? 11+length((isValid(datum._ku) ? format((datum._ku)/datum._div, ',.'+datum._dez+'f')+datum._suf : '')) : 0)*ckF*0.55)+ckF*0.6 : datum._rm_v2+ckF*0.9",
    "as": "_rb"
   },
   {
@@ -337,8 +428,12 @@
    "as": "_y0"
   },
   {
-   "calculate": "(datum._gl-datum._v0)*datum._u",
+   "calculate": "(datum._gg-datum._v0)*datum._u",
    "as": "_ab"
+  },
+  {
+   "calculate": "abs(datum._gg-datum._ku)*datum._u > 1",
+   "as": "_gt"
   },
   {
    "calculate": "datum._ab >= ckF*2.4 || datum._ab <= -ckF*2.4",
@@ -349,7 +444,7 @@
    "as": "_bn"
   },
   {
-   "calculate": "width > ckF*32 && datum._y0-datum._gl*datum._u+ckF*1.7 <= datum._U && (datum._ab >= ckF*3.5 || datum._ab <= 0)",
+   "calculate": "width > ckF*32 && datum._y0-datum._ku*datum._u+ckF*1.7 <= datum._U && ((datum._ku-datum._v0)*datum._u >= ckF*3.5 || datum._ku <= datum._v0) && (!datum._gt || (datum._gg-datum._ku)*datum._u >= -ckF*0.2 || (datum._ku-datum._gg)*datum._u >= ckF*3.6)",
    "as": "_bk"
   },
   {
@@ -373,7 +468,7 @@
   {
    "transform": [
     {
-     "filter": "!datum._fc && isValid(datum._v)"
+     "filter": "!datum._fc && isValid(datum._v) && isValid(datum._gl)"
     }
    ],
    "mark": {
@@ -424,7 +519,7 @@
      ]
     },
     {
-     "filter": "datum._i >= datum._lm && isValid(datum._v)"
+     "filter": "datum._i >= datum._lm && isValid(datum._v) && isValid(datum._gl)"
     }
    ],
    "mark": {
@@ -466,7 +561,7 @@
   {
    "transform": [
     {
-     "filter": "isValid(datum._v) && datum._sl > ckF"
+     "filter": "isValid(datum._v) && isValid(datum._gl) && datum._sl > ckF"
     }
    ],
    "mark": {
@@ -491,7 +586,9 @@
      }
     },
     "shape": {
-     "value": "circle"
+     "value": {
+      "expr": "datum._fc ? \"M-1,0A1,1,0,1,1,1,0A1,1,0,1,1,-1,0ZM-0.71,0.71L0.71,-0.71M-0.22,0.97L0.97,-0.22M-0.97,0.22L0.22,-0.97\" : \"circle\""
+     }
     },
     "fill": {
      "value": {
@@ -502,13 +599,15 @@
      "value": "#2F75B5"
     },
     "strokeWidth": {
-     "value": 1.2
+     "value": {
+      "expr": "datum._fc ? 0.8 : 1.2"
+     }
     },
     "tooltip": [
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Periode"
+      "title": "Period"
      },
      {
       "field": "_tt1",
@@ -528,7 +627,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -563,12 +662,12 @@
     },
     "y": {
      "value": {
-      "expr": "datum._y0-(datum._gl)*datum._u"
+      "expr": "datum._y0-(datum._gg)*datum._u"
      }
     },
     "text": {
      "value": {
-      "expr": "(isValid(datum._gl) ? format((datum._gl)/datum._div, ',.'+datum._dez+'f')+datum._suf : '')"
+      "expr": "(isValid(datum._gg) ? format((datum._gg)/datum._div, ',.'+datum._dez+'f')+datum._suf : '')"
      }
     },
     "fill": {
@@ -576,7 +675,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -587,7 +686,7 @@
   {
    "transform": [
     {
-     "filter": "datum._i === datum._n && width > ckF*32"
+     "filter": "datum._i === datum._n && width > ckF*32 && isValid(datum._gl)"
     }
    ],
    "mark": {
@@ -621,7 +720,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -632,7 +731,7 @@
   {
    "transform": [
     {
-     "filter": "!datum._fc && isValid(datum._v)"
+     "filter": "!datum._fc && isValid(datum._v) && isValid(datum._ku)"
     }
    ],
    "mark": {
@@ -683,7 +782,7 @@
      ]
     },
     {
-     "filter": "datum._i >= datum._lm && isValid(datum._v)"
+     "filter": "datum._i >= datum._lm && isValid(datum._v) && isValid(datum._ku)"
     }
    ],
    "mark": {
@@ -725,7 +824,7 @@
   {
    "transform": [
     {
-     "filter": "isValid(datum._v) && datum._sl > ckF"
+     "filter": "isValid(datum._v) && isValid(datum._ku) && datum._sl > ckF"
     }
    ],
    "mark": {
@@ -750,7 +849,9 @@
      }
     },
     "shape": {
-     "value": "circle"
+     "value": {
+      "expr": "datum._fc ? \"M-1,0A1,1,0,1,1,1,0A1,1,0,1,1,-1,0ZM-0.71,0.71L0.71,-0.71M-0.22,0.97L0.97,-0.22M-0.97,0.22L0.22,-0.97\" : \"circle\""
+     }
     },
     "fill": {
      "value": {
@@ -761,13 +862,15 @@
      "value": "#404040"
     },
     "strokeWidth": {
-     "value": 1.2
+     "value": {
+      "expr": "datum._fc ? 0.8 : 1.2"
+     }
     },
     "tooltip": [
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Periode"
+      "title": "Period"
      },
      {
       "field": "_tt1",
@@ -787,7 +890,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -826,7 +929,7 @@
     },
     "text": {
      "value": {
-      "expr": "\"cumulative\""
+      "expr": "\"cumulative\"+(datum._gt ? ' '+(isValid(datum._ku) ? format((datum._ku)/datum._div, ',.'+datum._dez+'f')+datum._suf : '') : '')"
      }
     },
     "fill": {
@@ -834,7 +937,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -845,7 +948,7 @@
   {
    "transform": [
     {
-     "filter": "!datum._fc && isValid(datum._v)"
+     "filter": "!datum._fc && isValid(datum._v) && isValid(datum._v0)"
     }
    ],
    "mark": {
@@ -896,7 +999,7 @@
      ]
     },
     {
-     "filter": "datum._i >= datum._lm && isValid(datum._v)"
+     "filter": "datum._i >= datum._lm && isValid(datum._v) && isValid(datum._v0)"
     }
    ],
    "mark": {
@@ -938,7 +1041,7 @@
   {
    "transform": [
     {
-     "filter": "isValid(datum._v) && datum._sl > ckF"
+     "filter": "isValid(datum._v) && isValid(datum._v0) && datum._sl > ckF"
     }
    ],
    "mark": {
@@ -963,7 +1066,9 @@
      }
     },
     "shape": {
-     "value": "circle"
+     "value": {
+      "expr": "datum._fc ? \"M-1,0A1,1,0,1,1,1,0A1,1,0,1,1,-1,0ZM-0.71,0.71L0.71,-0.71M-0.22,0.97L0.97,-0.22M-0.97,0.22L0.22,-0.97\" : \"circle\""
+     }
     },
     "fill": {
      "value": {
@@ -974,13 +1079,15 @@
      "value": "#7F7F7F"
     },
     "strokeWidth": {
-     "value": 1.2
+     "value": {
+      "expr": "datum._fc ? 0.8 : 1.2"
+     }
     },
     "tooltip": [
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Periode"
+      "title": "Period"
      },
      {
       "field": "_tt1",
@@ -1000,7 +1107,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -1047,7 +1154,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -1092,7 +1199,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -1182,7 +1289,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off === 1",
       "value": 0.3
      },
      "value": 1
@@ -1407,7 +1514,7 @@
   },
   "information": {
    "name": "ChartKitchen · Z chart",
-   "description": "Monthly value, cumulative value and rolling twelve months on one scale. Needs the previous year by month.",
+   "description": "Monthly value, cumulative value and rolling twelve months on one scale. The rolling line needs twelve months with previous year or more than twelve months of actuals.",
    "author": "Daten-WG Knowledge Kitchen",
    "uuid": "3ec1c1aa-bb55-426d-ad11-357c7a04ac94",
    "generated": "2026-12-29T00:00:00.000Z",
@@ -1417,29 +1524,29 @@
    "dataset": [
     {
      "key": "__dataset.0__",
-     "name": "Periode",
-     "description": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual.",
+     "name": "Period",
+     "description": "Time axis, e.g. month. The sort order comes from the visual.",
      "kind": "column",
      "type": "text"
     },
     {
      "key": "__dataset.1__",
      "name": "AC",
-     "description": "Ist. In Forecast-Perioden leer.",
+     "description": "Actual. Empty in forecast periods.",
      "kind": "measure",
      "type": "numeric"
     },
     {
      "key": "__dataset.2__",
      "name": "FC",
-     "description": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen.",
+     "description": "Forecast. Shown where AC is empty. No forecast? Assign AC again.",
      "kind": "measure",
      "type": "numeric"
     },
     {
      "key": "__dataset.3__",
      "name": "PY",
-     "description": "Vorjahr als Referenz.",
+     "description": "Previous year as reference.",
      "kind": "measure",
      "type": "numeric"
     }

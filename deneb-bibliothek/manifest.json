@@ -792,8 +792,8 @@
     "en": "Z chart"
    },
    "info": {
-    "de": "Monatswert, kumulierter Wert und gleitende zwölf Monate auf einer Skala. Braucht das Vorjahr je Monat.",
-    "en": "Monthly value, cumulative value and rolling twelve months on one scale. Needs the previous year by month."
+    "de": "Monatswert, kumulierter Wert und gleitende zwölf Monate auf einer Skala. Die gleitende Linie braucht zwölf Monate mit Vorjahr oder mehr als zwölf Monate Ist.",
+    "en": "Monthly value, cumulative value and rolling twelve months on one scale. The rolling line needs twelve months with previous year or more than twelve months of actuals."
    },
    "felder": [
     {
@@ -1110,8 +1110,8 @@
     "en": "Sparkline table"
    },
    "info": {
-    "de": "Verlauf je Zeile, dazu Summe und Abweichung. Jede Zeile hat ihre eigene Skala.",
-    "en": "Trend per row with total and variance. Every row has its own scale."
+    "de": "Verlauf je Zeile auf gemeinsamer Skala, dazu Summe und Abweichung. ckGleicheSkala = false gibt jeder Zeile ihre eigene.",
+    "en": "Trend per row on one shared scale with total and variance. ckGleicheSkala = false gives every row its own."
    },
    "felder": [
     {

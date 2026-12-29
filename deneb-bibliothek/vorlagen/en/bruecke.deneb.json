@@ -1,6 +1,6 @@
 {
  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
- "description": "ChartKitchen für Deneb · Variance bridge · Notation angelehnt an IBCS (unabhängig, nicht zertifiziert) · datenwgknowledgekitchen.com",
+ "description": "ChartKitchen for Deneb · Variance bridge · Notation inspired by IBCS (independent, not certified) · datenwgknowledgekitchen.com",
  "width": "container",
  "height": "container",
  "padding": 0,
@@ -45,6 +45,10 @@
   {
    "name": "ckEinheit",
    "value": 0
+  },
+  {
+   "name": "ckEinheitZeigen",
+   "value": true
   },
   {
    "name": "ckSchriftfaktor",
@@ -100,7 +104,67 @@
  },
  "transform": [
   {
-   "calculate": "isDate(datum[\"__dataset.0__\"]) ? timeFormat(datum[\"__dataset.0__\"], '%b %y') : isValid(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : ''",
+   "calculate": "datum.__selected__ === 'off' ? 1 : 0",
+   "as": "_off"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.0__\"]) ? null : date(datum[\"__dataset.0__\"]) !== 1 ? 0 : month(datum[\"__dataset.0__\"]) === 0 ? 2 : 1",
+   "as": "_dan"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.0__\"]) ? null : date(time(datum[\"__dataset.0__\"])+86400000) !== 1 ? 0 : month(datum[\"__dataset.0__\"]) === 11 ? 2 : 1",
+   "as": "_den"
+  },
+  {
+   "calculate": "isDate(datum[\"__dataset.0__\"]) ? year(datum[\"__dataset.0__\"]) : null",
+   "as": "_dja"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "min",
+     "field": "_dan",
+     "as": "_dan_v2"
+    },
+    {
+     "op": "min",
+     "field": "_den",
+     "as": "_den_v2"
+    },
+    {
+     "op": "min",
+     "field": "_dja",
+     "as": "_dj1"
+    },
+    {
+     "op": "max",
+     "field": "_dja",
+     "as": "_dj2"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._dan_v2) ? datum._dan_v2 : 0",
+   "as": "_dan_v3"
+  },
+  {
+   "calculate": "isValid(datum._den_v2) ? datum._den_v2 : 0",
+   "as": "_den_v3"
+  },
+  {
+   "calculate": "isValid(datum._dj1) ? datum._dj1 : 0",
+   "as": "_dj1_v2"
+  },
+  {
+   "calculate": "isValid(datum._dj2) ? datum._dj2 : 0",
+   "as": "_dj2_v2"
+  },
+  {
+   "calculate": "max(datum._dan_v3, datum._den_v3)",
+   "as": "_dan_v4"
+  },
+  {
+   "calculate": "!isValid(datum[\"__dataset.0__\"]) ? '' : !isDate(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : datum._dan_v4 === 2 && datum._dj1_v2 < datum._dj2_v2 ? toString(year(datum[\"__dataset.0__\"])) : datum._dan_v4 > 0 ? split(\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\", ',')[month(datum[\"__dataset.0__\"])]+' '+timeFormat(datum[\"__dataset.0__\"], '%y') : timeFormat(datum[\"__dataset.0__\"], '%d ')+split(\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\", ',')[month(datum[\"__dataset.0__\"])]+(datum._dj1_v2 < datum._dj2_v2 ? ' '+timeFormat(datum[\"__dataset.0__\"], '%y') : '')",
    "as": "_k"
   },
   {
@@ -144,7 +208,7 @@
    ]
   },
   {
-   "calculate": "ckSortierung === 'absteigend' ? -datum._v : ckSortierung === 'aufsteigend' ? datum._v : ckSortierung === 'abweichung' ? -abs(datum._v-datum._r) : datum._q",
+   "calculate": "ckSortierung === 'absteigend' ? -datum._v : ckSortierung === 'aufsteigend' ? datum._v : ckSortierung === 'abweichung' ? (isValid(datum._v) && isValid(datum._r) ? -abs((isValid(datum._v) ? datum._v : 0)-(isValid(datum._r) ? datum._r : 0)) : 1e300) : datum._q",
    "as": "_s0"
   },
   {
@@ -219,6 +283,10 @@
    "as": "_fc_v2"
   },
   {
+   "calculate": "datum._e === 1 ? datum._off : 0",
+   "as": "_off_v2"
+  },
+  {
    "calculate": "datum._e === 0 ? \"PL\" : datum._e === 2 ? \"AC\" : datum._k_v2",
    "as": "_k_v3"
   },
@@ -235,7 +303,7 @@
    "as": "_H"
   },
   {
-   "calculate": "max(2, floor(datum._H/(ckF*1.22)))",
+   "calculate": "max(3, floor(datum._H/(ckF*1.22)))",
    "as": "_m"
   },
   {
@@ -266,7 +334,71 @@
    ]
   },
   {
-   "calculate": "datum._n <= datum._m ? datum._i : datum._e === 2 ? datum._m : min(datum._i, datum._m-1)",
+   "calculate": "datum._e === 1 ? 1 : 0",
+   "as": "_zb"
+  },
+  {
+   "calculate": "-abs((isValid(datum._v_v2) ? datum._v_v2 : 0)-(isValid(datum._r_v2) ? datum._r_v2 : 0))",
+   "as": "_rg"
+  },
+  {
+   "window": [
+    {
+     "op": "row_number",
+     "as": "_wr"
+    }
+   ],
+   "sort": [
+    {
+     "field": "_zb",
+     "order": "descending"
+    },
+    {
+     "field": "_rg"
+    },
+    {
+     "field": "_i"
+    }
+   ]
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "sum",
+     "field": "_zb",
+     "as": "_nz"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._nz) ? datum._nz : 0",
+   "as": "_nz_v2"
+  },
+  {
+   "calculate": "datum._n > datum._m && datum._zb === 1 && datum._wr > datum._m-(datum._n-datum._nz_v2)-1 ? 1 : 0",
+   "as": "_weg"
+  },
+  {
+   "window": [
+    {
+     "op": "row_number",
+     "as": "_j"
+    }
+   ],
+   "groupby": [
+    "_weg"
+   ],
+   "sort": [
+    {
+     "field": "_weg"
+    },
+    {
+     "field": "_i"
+    }
+   ]
+  },
+  {
+   "calculate": "datum._n <= datum._m ? datum._i : datum._weg === 1 ? datum._m-1 : datum._j >= datum._m-1 ? datum._j+1 : datum._j",
    "as": "_z"
   },
   {
@@ -294,6 +426,11 @@
      "op": "max",
      "field": "_su",
      "as": "_zs"
+    },
+    {
+     "op": "min",
+     "field": "_off_v2",
+     "as": "_zoff"
     }
    ],
    "groupby": [
@@ -315,6 +452,10 @@
   {
    "calculate": "isValid(datum._zs) ? datum._zs : 0",
    "as": "_zs_v2"
+  },
+  {
+   "calculate": "isValid(datum._zoff) ? datum._zoff : 0",
+   "as": "_zoff_v2"
   },
   {
    "window": [
@@ -347,6 +488,14 @@
    "as": "_rs"
   },
   {
+   "calculate": "datum._z",
+   "as": "_i_v2"
+  },
+  {
+   "calculate": "min(datum._n, datum._m)",
+   "as": "_n_v2"
+  },
+  {
    "calculate": "datum._rest ? (datum._rs ? datum._zv_v2 : null) : datum._v_v2",
    "as": "_v_v3"
   },
@@ -371,12 +520,16 @@
    "as": "_su_v2"
   },
   {
-   "calculate": "datum._z",
-   "as": "_i_v2"
+   "calculate": "datum._rest ? datum._zoff_v2 : datum._off_v2",
+   "as": "_off_v3"
   },
   {
-   "calculate": "min(datum._n, datum._m)",
-   "as": "_n_v2"
+   "calculate": "datum._rest || datum._e !== 1",
+   "as": "_ber"
+  },
+  {
+   "calculate": "datum._i_v2",
+   "as": "_q_v2"
   },
   {
    "calculate": "datum._su_v2 || datum._e === 2 || datum._e === 0",
@@ -684,7 +837,7 @@
    "as": "_div"
   },
   {
-   "calculate": "ckEinheit > 0 || datum._div === 1 ? '' : datum._div === 1e3 ? \"k\" : datum._div === 1e6 ? \"M\" : \"B\"",
+   "calculate": "!ckEinheitZeigen || datum._div === 1 ? '' : datum._div === 1e3 ? \"k\" : datum._div === 1e6 ? \"M\" : datum._div === 1e9 ? \"B\" : ' ×'+datum._div",
    "as": "_suf"
   },
   {
@@ -955,7 +1108,7 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v3 === 1",
       "value": 0.3
      },
      "value": 1
@@ -1093,7 +1246,7 @@
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Kategorie"
+      "title": "Category"
      },
      {
       "field": "_tt1",
@@ -1118,7 +1271,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v3 === 1",
       "value": 0.3
      },
      "value": 1
@@ -1164,7 +1317,7 @@
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Kategorie"
+      "title": "Category"
      },
      {
       "field": "_tt1",
@@ -1189,7 +1342,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v3 === 1",
       "value": 0.3
      },
      "value": 1
@@ -1237,7 +1390,7 @@
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Kategorie"
+      "title": "Category"
      },
      {
       "field": "_tt1",
@@ -1262,7 +1415,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v3 === 1",
       "value": 0.3
      },
      "value": 1
@@ -1310,7 +1463,7 @@
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Kategorie"
+      "title": "Category"
      },
      {
       "field": "_tt1",
@@ -1335,7 +1488,7 @@
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v3 === 1",
       "value": 0.3
      },
      "value": 1
@@ -1513,13 +1666,112 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v3 === 1",
       "value": 0.3
      },
      "value": 1
     }
    },
    "name": "werte"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._ber"
+    },
+    {
+     "calculate": "0",
+     "as": "_cx"
+    },
+    {
+     "calculate": "width",
+     "as": "_cx2"
+    },
+    {
+     "calculate": "datum._y-datum._rh/2",
+     "as": "_cy"
+    },
+    {
+     "calculate": "datum._y+datum._rh/2",
+     "as": "_cy2"
+    },
+    {
+     "aggregate": [
+      {
+       "op": "count",
+       "as": "_cz"
+      }
+     ],
+     "groupby": [
+      "_cx",
+      "_cx2",
+      "_cy",
+      "_cy2",
+      "_tt0",
+      "_tt1",
+      "_tt2",
+      "_tt3",
+      "_tt4"
+     ]
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._cx"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._cx2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._cy"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._cy2"
+     }
+    },
+    "fill": {
+     "value": "transparent"
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Category"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "AC"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "PL"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "ΔPL"
+     },
+     {
+      "field": "_tt4",
+      "type": "nominal",
+      "title": "ΔPL %"
+     }
+    ]
+   },
+   "name": "auswahl"
   },
   {
    "data": {
@@ -1748,22 +2000,22 @@
    "dataset": [
     {
      "key": "__dataset.0__",
-     "name": "Kategorie",
-     "description": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe.",
+     "name": "Category",
+     "description": "Row, e.g. product group. A name starting with “=” marks a total row.",
      "kind": "column",
      "type": "text"
     },
     {
      "key": "__dataset.1__",
      "name": "AC",
-     "description": "Ist.",
+     "description": "Actual.",
      "kind": "measure",
      "type": "numeric"
     },
     {
      "key": "__dataset.2__",
      "name": "PL",
-     "description": "Plan als Referenz.",
+     "description": "Plan as reference.",
      "kind": "measure",
      "type": "numeric"
     }

@@ -48,7 +48,7 @@ CKD.html=function(id,opt,libs,daten){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- ${en?'No network access, no eval: everything is inside this file.':'Kein Netzabruf, kein eval: alles steckt in dieser Datei.'} -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>${attr(titel)}</title>
 <style>
 html,body{height:100%;margin:0;background:${o.hintergrund?'#fff':'transparent'};font-family:Arial,Helvetica,sans-serif}

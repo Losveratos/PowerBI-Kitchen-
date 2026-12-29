@@ -78,7 +78,8 @@ function zeitchart(c,o,b){
     c.calc(z,`datum.${z} || datum._i === datum._j1 || (datum._i === datum._j2 && (datum._qx*datum._qn < 0 || abs(datum._j1-datum._j2) > ${abst(m)}))`);
   }
   c.tipp([['Periode','datum._k','text'],['AC/FC','datum._v']].concat(ref?[[ref,'datum._r'],['Δ'+ref,'datum._d','delta'],['Δ'+ref+' %','datum._p','prozent']]:[], ref2?[[ref2,'datum._r2']]:[]));
-  c.legende=b.basis==='ohne'?['AC'].concat(c.hat('fc')?['FC']:[]).slice(0,0):['AC'].concat(c.hat('fc')?['FC']:[], ref?[b.basis==='integriert'?['linie',ref,ref==='PY'?F.vorjahr:F.ist]:b.basis==='saeule'?ref:['linie',ref,ref==='PY'?F.vorjahr:F.ist]]:[], ref2?[['dreieck',ref2,ref2==='PY'?F.vorjahr:F.grund]]:[]);
+  const linRef=[ref==='PY'?'linie':b.basis==='integriert'?'linie':'fein',ref,ref==='PY'?F.vorjahr:F.ist];
+  c.legende=(b.basis==='linie'?[['linie','AC',F.ist]].concat(c.hat('fc')?[['strich','FC',F.ist]]:[]):['AC'].concat(c.hat('fc')?['FC']:[])).concat(b.basis==='ohne'?[]:ref?[b.basis==='saeule'?ref:linRef]:[], ref2&&b.basis.startsWith('saeule')?[['dreieck',ref2,ref2==='PY'?F.vorjahr:F.grund]]:[]);
   const eins={auswahl:false,tip:false,wenn:'datum._i === 1'}, xl='datum._L', xr='width-ckP';
 
   /* --- Δ%-Ebene: Nadeln --- */
@@ -86,7 +87,7 @@ function zeitchart(c,o,b){
     const y=`datum._yr-datum._pk*datum._ur`, w='datum._zr && isValid(datum._p)', far=c.urteil('datum._p');
     c.linie({name:'abw_prozent', wenn:w, x:'datum._x', y:'datum._yr', y2:y, farbe:far, dicke:E('clamp(datum._sl*0.09, 1.5, 4)'), tip:undefined});
     c.achse(ref,{...eins, wenn:'datum._zr && datum._i === 1', x:xl, x2:xr, y:'datum._yr'});
-    c.punkt({wenn:w+' && abs(datum._p) <= ckKappung', x:'datum._x', y, form:'square', groesse:E('pow(clamp(datum._sl*0.2, 3, ckF*0.62), 2)'), fuell:E(`datum._fc ? ${lit(F.grund)} : ${lit(F.ist)}`)});
+    c.kopf({wenn:w+' && abs(datum._p) <= ckKappung', x:'datum._x', y, form:'square', groesse:E('pow(clamp(datum._sl*0.2, 3, ckF*0.62), 2)')});
     c.punkt({wenn:w+' && abs(datum._p) > ckKappung', x:'datum._x', y, form:E(`datum._p > 0 ? 'triangle-up' : 'triangle-down'`), groesse:E('pow(clamp(datum._sl*0.3, 4, ckF*0.8), 2)'), fuell:far, strich:far});
     c.schrift({wenn:'datum._zr && datum._pz && isValid(datum._v)', x:'clamp(datum._x, datum._tpl*ckF*0.28+1, max(datum._tpl*ckF*0.28+1, width-1-datum._tpl*ckF*0.28))', y:`(${y}) + (isValid(datum._p) && datum._p < 0 ? 1 : -1)*ckF*0.95`, text:'datum._tp', farbe:E(`isValid(datum._p) ? ${lit(F.text)} : ${lit(F.leise)}`)});
     if(mitBasis||b.abs) c.schrift({...eins, wenn:'datum._zr && datum._i === 1', align:'left', x:'ckP', y:'datum._yr', text:lit('Δ'+ref+' %'), farbe:F.leise, breite:'ckF*3.2'});
@@ -127,7 +128,7 @@ function zeitchart(c,o,b){
       /* Forecast schließt am letzten Ist an */
       c.zug({name:'linie_forecast', vor:[{joinaggregate:[{op:'max',field:'_li',as:'_lm'}]}], wenn:'isValid(datum._v) && datum._i >= datum._lm', x:'datum._x', y, muster:[5,3], dicke:E('max(1.8, ckF*0.22)')});
       c.ebenen[c.ebenen.length-1].transform.unshift({calculate:'isValid(datum._ist) ? datum._i : 0', as:'_li'});
-      c.punkt({wenn:'isValid(datum._v) && datum._sl > ckF', x:'datum._x', y, groesse:E(pun), fuell:E(`datum._fc ? ${lit(F.grund)} : ${lit(F.ist)}`)});
+      c.kopf({wenn:'isValid(datum._v) && datum._sl > ckF', x:'datum._x', y, groesse:E(pun)});
     } else {
       c.zug({name:'linie_referenz', wenn:`isValid(datum.${f})`, x:'datum._x', y, farbe:sz==='PY'?F.vorjahr:F.ist, dicke:E(sz==='PY'?'max(1.6, ckF*0.18)':'1.2'), muster:sz==='PY'?undefined:[2,2]});
       c.punkt({wenn:`isValid(datum.${f}) && datum._sl > ckF`, x:'datum._x', y, groesse:E(pun+'*0.7'), fuell:sz==='PY'?F.vorjahr:F.grund, strich:sz==='PY'?F.vorjahr:F.ist});
@@ -147,7 +148,7 @@ CKD.zeitchart=zeitchart;
 
 const info=(de,en)=>({de,en});
 const T=(was,f)=>({de:['DataKitchen Inc.',was[0],f],en:['DataKitchen Inc.',was[1],f]});
-const mit=(o)=>'AC und FC'+(o.referenz?', '+o.referenz:'')+(o.referenz2?', '+o.referenz2:'');
+const mit=(o)=>(o.sprache==='en'?'AC and FC':'AC und FC')+(o.referenz?', '+o.referenz:'')+(o.referenz2?', '+o.referenz2:'');
 const def=(id,de,en,b,inf,vorgabe,abw)=>CKD.typ(id,{gruppe:'zeit', name:{de,en}, info:inf, felder:zeitFelder, beispiel:zeitDaten, vorgabe,
   titel:T(['Umsatz in Mio. EUR','Net sales in EUR m'], o=>'2026 '+(b.basis==='ohne'?abw.map(a=>a.replace('R',o.referenz)).join(', '):mit(o)+(abw?', '+abw.map(a=>a.replace('R',o.referenz)).join(', '):''))), bau:(c,o)=>zeitchart(c,o,b)});
 def('saeulen','Säulen','Columns',{basis:'saeule'},info('Ist und Forecast gegen eine Referenz über die Zeit.','Actual and forecast against a reference over time.'),{referenz:'PY'});

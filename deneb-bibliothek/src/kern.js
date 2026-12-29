@@ -25,16 +25,37 @@ const PALETTEN = {
 };
 const TEXTE = {
   de:{ rest:'Übrige', na:'n.a.', leer:'Keine Daten für diese Auswahl', summe:'Summe', und:'und', zoom:'Skala ×',
-       klein:'Kachel zu klein', mittel:'Ø', kum:'kumuliert', gleit:'12 M gleitend', monat:'Monat' },
+       klein:'Kachel zu klein', mittel:'Ø', kum:'kumuliert', gleit:'12 M gleitend', monat:'Monat', monate:'Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez', jeZeile:'Skala je Zeile' },
   en:{ rest:'Others', na:'n/a', leer:'No data for this selection', summe:'Total', und:'and', zoom:'Scale ×',
-       klein:'Tile too small', mittel:'⌀', kum:'cumulative', gleit:'12M rolling', monat:'Month' },
+       klein:'Tile too small', mittel:'⌀', kum:'cumulative', gleit:'12M rolling', monat:'Month', monate:'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec', jeZeile:'own scale per row' },
 };
+/* Feldnamen, Feldbeschreibungen, Quickinfo-Titel und Beispielwerte auf Englisch. test/pruefen.js meldet Lücken. */
+const WORTE={
+  'Periode':'Period','Kategorie':'Category','Gruppe':'Group','Serie':'Series','Untergrenze':'Lower bound','Obergrenze':'Upper bound','Kennzahl':'KPI','X-Wert':'X value','Y-Wert':'Y value','Größe':'Size','Datensatz':'Record','Wert':'Value','Phase':'Phase','Vorgang':'Task','Beginn':'Start','Ende':'End','Fortschritt':'Progress','Links':'Left','Rechts':'Right',
+  'Veränderung/Bestand':'Movement/balance','Stand':'Balance','Summe':'Total','Anteil':'Share','Fertig':'Done','Knoten':'Node','Median':'Median','Unteres Quartil':'Lower quartile','Oberes Quartil':'Upper quartile','Anzahl':'Count',
+  'Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual.':'Time axis, e.g. month. The sort order comes from the visual.','Ist. In Forecast-Perioden leer.':'Actual. Empty in forecast periods.','Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen.':'Forecast. Shown where AC is empty. No forecast? Assign AC again.',
+  'Vorjahr als Referenz.':'Previous year as reference.','Plan als Referenz.':'Plan as reference.','Budget als Referenz.':'Budget as reference.','Forecast als Referenz.':'Forecast as reference.',
+  'Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe.':'Row, e.g. product group. A name starting with “=” marks a total row.','Übergeordnete Ebene, z. B. Region.':'Parent level, e.g. region.','Ist.':'Actual.',
+  'Schritt oder Monat. „=“ am Anfang macht daraus einen Bestand.':'Step or month. A leading “=” turns it into a balance.','Unteres Ende der Spanne.':'Lower end of the range.','Oberes Ende der Spanne.':'Upper end of the range.',
+  'Kategorie, z. B. Monat oder Quartal.':'Category, e.g. month or quarter.','Zweite Dimension, z. B. Produktgruppe.':'Second dimension, e.g. product group.','Name samt Einheit, z. B. „Lieferzeit in Tagen“.':'Name with unit, e.g. “Delivery time in days”.',
+  'Kennzahl waagrecht.':'Measure on the horizontal axis.','Kennzahl senkrecht.':'Measure on the vertical axis.','Fläche der Blase.':'Area of the bubble.','Schlüssel je Einzelwert, damit Power BI nicht zusammenfasst.':'Key per record so that Power BI does not aggregate.','Einzelwert, z. B. Lieferzeit.':'Single value, e.g. delivery time.',
+  'Phase oder Teilprojekt.':'Phase or workstream.','Name des Vorgangs. Beginn = Ende macht einen Meilenstein.':'Name of the task. Start = end makes a milestone.','Startdatum.':'Start date.','Enddatum.':'End date.','0 bis 1 oder 0 bis 100.':'0 to 1 or 0 to 100.','Kennzahl links, z. B. Umsatz Inland.':'Measure on the left, e.g. domestic sales.','Kennzahl rechts, z. B. Umsatz Ausland.':'Measure on the right, e.g. sales abroad.',
+  'Mrz':'Mar','Mai':'May','Okt':'Oct','Dez':'Dec','Bestand':'Opening',
+  'Messer & Bretter':'Knives & boards','Töpfe':'Pots','Pfannen':'Pans','Kleingeräte':'Small appliances','Backformen':'Baking tins','Textilien':'Textiles','Bücher':'Books','Kurse':'Courses',
+  'Umsatz':'Net sales','Materialaufwand':'Cost of materials','Rohertrag':'Gross profit','Personal':'Personnel','Marketing':'Marketing','Miete & Logistik':'Rent & logistics','Sonstiges':'Other','Abschreibungen':'Depreciation',
+  'Umsatz in Mio. EUR':'Net sales in EUR m','EBIT in Mio. EUR':'EBIT in EUR m','Marge in Prozent':'Margin in percent','Neukunden':'New customers','Reklamationen':'Complaints','Lieferzeit in Tagen':'Delivery time in days','Bestellungen':'Orders',
+  'Köln':'Cologne','München':'Munich','Vorbereitung':'Preparation','Umsetzung':'Build','Einführung':'Rollout','Auftrag klären':'Clarify scope','Daten sichten':'Review data','Freigabe Konzept':'Concept approval','Modell bauen':'Build model','Berichte bauen':'Build reports','Schnittstelle ERP':'ERP interface','Schulung':'Training','Pilotbetrieb':'Pilot',
+};
+/* Übersetzt ein Wort; ein „=“ am Anfang (Summenzeile) bleibt stehen */
+const wort=(s,sprache)=>{ if(sprache!=='en'||typeof s!=='string') return s; const g=s[0]==='=', x=g?s.slice(1):s; return (g?'=':'')+(WORTE[x]||x); };
 const TYPEN = {};
 const REIHE = [];
 function typ(id, def){ def.id=id; TYPEN[id]=def; if(!REIHE.includes(id)) REIHE.push(id); }
 
 /* Ausdruck-Literale sicher schreiben */
 const lit = s => JSON.stringify(String(s));
+/* Schraffierte Pinköpfe und Linienpunkte für Forecast; hohl bleibt dem Plan vorbehalten */
+const FCQ='M-1,-1H1V1H-1ZM-1,0L0,-1M-1,1L1,-1M0,1L1,0', FCK='M-1,0A1,1,0,1,1,1,0A1,1,0,1,1,-1,0ZM-0.71,0.71L0.71,-0.71M-0.22,0.97L0.97,-0.22M-0.97,0.22L0.22,-0.97';
 const V = e => ({value:{expr:String(e)}});
 const isExpr = v => v && typeof v==='object' && 'e' in v;
 const wert = v => isExpr(v) ? {value:{expr:v.e}} : {value:v};
@@ -65,8 +86,13 @@ class Kontext{
   roh(t){ this.tf.push(t); return this; }
   /* Quellfeld lesen. NUR hier tauchen die Feldnamen des Modells auf. */
   feld(rolle){ return 'datum['+lit(this.o.felder[rolle])+']'; }
-  text(as, rolle){ const f=this.feld(rolle);
-    return this.calc(as, `isDate(${f}) ? timeFormat(${f}, '%b %y') : isValid(${f}) ? toString(${f}) : ''`); }
+  /* Datumsspalten: Jahr, Monat oder Tag, je nachdem, worin sich die Werte unterscheiden. Monatsnamen kommen aus TEXTE,
+     weil Vega sie sonst in der Sprache des Hosts schreibt. */
+  text(as, rolle, roh){ const f=this.feld(rolle); if(roh) return this.calc(as, `isValid(${f}) ? toString(${f}) : ''`);
+    this.calc('_dan',`!isDate(${f}) ? null : date(${f}) !== 1 ? 0 : month(${f}) === 0 ? 2 : 1`).calc('_den',`!isDate(${f}) ? null : date(time(${f})+86400000) !== 1 ? 0 : month(${f}) === 11 ? 2 : 1`).calc('_dja',`isDate(${f}) ? year(${f}) : null`);
+    this.agg([['min','_dan','_dan'],['min','_den','_den'],['min','_dja','_dj1'],['max','_dja','_dj2']]).calc('_dan','max(datum._dan, datum._den)');
+    const mon=`split(${lit(this.t.monate)}, ',')[month(${f})]`, jj=`timeFormat(${f}, '%y')`, tag=this.o.sprache==='en'?`timeFormat(${f}, '%d ')+${mon}+(datum._dj1 < datum._dj2 ? ' '+${jj} : '')`:`timeFormat(${f}, '%d.%m.')+(datum._dj1 < datum._dj2 ? ${jj} : '')`;
+    return this.calc(as, `!isValid(${f}) ? '' : !isDate(${f}) ? toString(${f}) : datum._dan === 2 && datum._dj1 < datum._dj2 ? toString(year(${f})) : datum._dan > 0 ? ${mon}+' '+${jj} : ${tag}`); }
   zahl(as, rolle){ const f=this.feld(rolle); return this.calc(as, `isValid(${f}) && ${f} !== '' && isFinite(toNumber(${f})) ? toNumber(${f}) : null`); }
   hat(rolle){ return !!this.o.felder[rolle]; }
 
@@ -85,7 +111,7 @@ class Kontext{
      _brch (1, wenn irgendein Wert Nachkommastellen hat). */
   zahlenformat(){
     this.calc('_div', `ckEinheit > 0 ? ckEinheit : datum._amax >= 1e10 ? 1e9 : datum._amax >= 1e7 ? 1e6 : datum._amax >= 1e4 ? 1e3 : 1`);
-    this.calc('_suf', `ckEinheit > 0 || datum._div === 1 ? '' : datum._div === 1e3 ? ${lit(this.o.sprache==='en'?'k':' T')} : datum._div === 1e6 ? ${lit(this.o.sprache==='en'?'M':' M')} : ${lit(this.o.sprache==='en'?'B':' Mrd')}`);
+    this.calc('_suf', `!ckEinheitZeigen || datum._div === 1 ? '' : datum._div === 1e3 ? ${lit(this.o.sprache==='en'?'k':' T')} : datum._div === 1e6 ? ${lit(this.o.sprache==='en'?'M':' M')} : datum._div === 1e9 ? ${lit(this.o.sprache==='en'?'B':' Mrd')} : ' ×'+datum._div`);
     this.calc('_dez', `ckNachkomma >= 0 ? ckNachkomma : datum._div === 1 && !datum._brch ? 0 : datum._amax/datum._div < 0.1 ? 3 : datum._amax/datum._div < 1 ? 2 : datum._amax/datum._div < 100 ? 1 : 0`);
     this.calc('_ddez', `ckNachkomma >= 0 ? ckNachkomma : datum._dez > 0 ? datum._dez : datum._div === 1 && !datum._brch ? 0 : datum._dmaxa/datum._div < 10 ? 1 : 0`);
     return this;
@@ -99,7 +125,7 @@ class Kontext{
   /* Quickinfo: [Titel, Ausdruck] je Zeile, Zahlen ungekürzt */
   tipp(liste){ liste.forEach(([titel,ausdruck,art],i)=>{ const n='_tt'+i;
       this.calc(n, art==='text'?ausdruck:`isValid(${ausdruck}) ? ${this.fmt(ausdruck, art==='delta'?"'+,.2~f'":art==='prozent'?"'+,.1f'":"',.2~f'")}${art==='prozent'?"+' %'":''} : ''`);
-      this.tipFelder.push({field:n, type:'nominal', title:titel}); }); return this; }
+      this.tipFelder.push({field:n, type:'nominal', title:wort(titel,this.o.sprache)}); }); return this; }
 
   /* -- Zeichen -- alle Koordinaten sind Ausdrücke in Pixeln -- */
   _basis(o, mark, enc){
@@ -112,7 +138,7 @@ class Kontext{
     else if(mark.type!=='text' || o.tip===false) mark.tooltip=null;
     if(o.auswahl!==false && !o.daten && ['rect','point','line','text','rule'].includes(mark.type)){
       const op=o.deck===undefined?1:o.deck;
-      enc.opacity={condition:{test:"datum.__selected__ === 'off'", value:0.3}, value: isExpr(op)?{expr:op.e}:op};
+      enc.opacity={condition:{test:(o.aus||'datum._off')+' === 1', value:0.3}, value: isExpr(op)?{expr:op.e}:op};
     } else if(o.deck!==undefined) enc.opacity=wert(o.deck);
     l.encoding=enc;
     if(o.name){ let n=o.name, i=2; while(this.ebenen.some(e=>e.name===n)) n=o.name+'_'+(i++); l.name=n; }
@@ -123,6 +149,15 @@ class Kontext{
     const enc={x:V(o.x), x2:V(o.x2), y:V(o.y), y2:V(o.y2), fill:wert(o.fuell===undefined?this.farben.ist:o.fuell)};
     if(o.strich){ enc.stroke=wert(o.strich); enc.strokeWidth=wert(o.dicke===undefined?1.2:o.dicke); }
     return this._basis(o, m, enc);
+  }
+  /* Unsichtbare Fläche über gerechneten Teilen (Summe, Gruppe, Übrige, Zeilenköpfe). Deneb sucht beim Klick erst die
+     Zeilennummer __row__; ein gerechneter Teil trüge die einer beliebigen Quellzeile. Diese Fläche trägt keine. Mit o.rolle
+     bleibt nur das Quellfeld stehen, dann wählt Deneb alle Zeilen mit diesem Wert. Ohne o.rolle hebt der Klick die Auswahl auf. */
+  decke(o){
+    const p=['x','x2','y','y2'], vor=(o.vor||[]).concat({filter:String(o.wenn)}, p.map(q=>({calculate:String(o[q]),as:'_c'+q}))), by=p.map(q=>'_c'+q).concat(o.tip===false?[]:this.tipFelder.map(t=>t.field));
+    if(o.rolle){ vor.push({calculate:this.feld(o.rolle),as:'_croh'}); by.push('_croh'); }
+    vor.push({aggregate:[{op:'count',as:'_cz'}],groupby:by}); if(o.rolle) vor.push({calculate:'datum._croh',as:this.o.felder[o.rolle]});
+    return this.flaeche({name:'auswahl', vor, auswahl:false, tip:o.tip, fuell:'transparent', x:'datum._cx', x2:'datum._cx2', y:'datum._cy', y2:'datum._cy2'});
   }
   linie(o){ /* einzelne Strecke je Datenzeile */
     const m={type:'rule', strokeCap:o.kappe||'butt'}; if(o.muster) m.strokeDash=o.muster;
@@ -143,6 +178,9 @@ class Kontext{
     return this._basis(o, m, {x:V(o.x), y:V(o.y), size:wert(o.groesse===undefined?E('ckF*ckF*0.45'):o.groesse), shape:wert(o.form||'circle'),
       fill:wert(o.fuell===undefined?this.farben.ist:o.fuell), stroke:wert(o.strich===undefined?this.farben.ist:o.strich), strokeWidth:wert(o.dicke===undefined?1.2:o.dicke)});
   }
+  /* Pinkopf 'square' oder Linienpunkt 'circle' in Szenario-Notation: Ist gefüllt, Forecast schraffiert */
+  kopf(o){ const f=o.farbe||this.farben.ist, fc=this.hat('fc'), form=o.form||'circle';
+    return this.punkt(Object.assign({},o,{form:fc?E(`datum._fc ? ${lit(form==='square'?FCQ:FCK)} : ${lit(form)}`):form, fuell:fc?E(`datum._fc ? ${lit(this.farben.grund)} : ${lit(f)}`):f, strich:f, dicke:fc?E('datum._fc ? 0.8 : 1.2'):1.2})); }
   schrift(o){
     const m={type:'text', align:'center', baseline:'middle', fontSize:{expr:o.groesse||'ckF'}};
     ['align','baseline'].forEach(k=>{ if(o[k]!==undefined) m[k]=isExpr(o[k])?{expr:o[k].e}:o[k]; });
@@ -199,7 +237,7 @@ function eindeutig(transform, ebenen){
     if(t.groupby) t.groupby=t.groupby.map(alt);
     if(t.sort) t.sort.forEach(x=>{ x.field=alt(x.field); });
     if(t.flatten) t.flatten=t.flatten.map(alt);
-    (t.joinaggregate||t.window||[]).forEach(x=>{ if(x.field) x.field=alt(x.field); x.as=aus(x.as); });
+    (t.joinaggregate||t.window||t.aggregate||[]).forEach(x=>{ if(x.field) x.field=alt(x.field); x.as=aus(x.as); });
     if(Array.isArray(t.as)) t.as=t.as.map(aus); else if(t.as) t.as=aus(t.as);
     neu.forEach(([n,v,k])=>{ karte[n]=v; zaehler[n]=k; }); return t; });
   const karte={}, zaehler={}, tf=lauf(transform, karte, zaehler);
@@ -213,14 +251,14 @@ function eindeutig(transform, ebenen){
    Spec zusammensetzen
    --------------------------------------------------------------------- */
 function optionen(def, opt){
-  const o=Object.assign({sprache:'de', referenz:'PY', referenz2:null, palette:'standard', hoeherIstBesser:true, botschaft:'', nachkomma:-1, einheit:0, titelZeigen:true, hintergrund:true}, def.vorgabe||{}, opt||{});
+  const o=Object.assign({sprache:'de', referenz:'PY', referenz2:null, palette:'standard', hoeherIstBesser:true, botschaft:'', nachkomma:-1, einheit:0, titelZeigen:true, hintergrund:true}, def.vorgabe||{}, opt||{}, def.fest||{});
   const t=(def.titel && (def.titel[o.sprache]||def.titel.de))||['','',''];
   ['titel1','titel2','titel3'].forEach((k,i)=>{ if(o[k]===undefined) o[k]=typeof t[i]==='function'?t[i](o):t[i]; });
   o.felder=Object.assign({}, felder(def,o).reduce((a,f)=>(a[f.rolle]=f.name,a),{}), o.felder||{});
   return o;
 }
 /* Feldliste eines Typs: [{rolle,name,typ,art,info}] */
-function felder(def, o){ return (typeof def.felder==='function'?def.felder(o):def.felder); }
+function felder(def, o){ return (typeof def.felder==='function'?def.felder(o):def.felder).map(f=>Object.assign({},f,{name:wort(f.name,o.sprache),info:wort(f.info,o.sprache)})); }
 
 function spec(id, opt){
   const def=TYPEN[id]; if(!def) throw new Error('Unbekannter Typ '+id);
@@ -230,7 +268,7 @@ function spec(id, opt){
   c.param('ckBotschaft', o.botschaft||'');
   c.param('ckHoeherIstBesser', !!o.hoeherIstBesser);
   c.param('ckGut', F.gut); c.param('ckSchlecht', F.schlecht);
-  c.param('ckNachkomma', o.nachkomma); c.param('ckEinheit', o.einheit);
+  c.param('ckNachkomma', o.nachkomma); c.param('ckEinheit', o.einheit); c.param('ckEinheitZeigen', o.einheitZeigen!==false);
   c.param('ckSchriftfaktor', o.schriftfaktor||1);
   /* Abgeleitete Maße */
   c.param('ckF', E('clamp(sqrt(width*height)/44, 9, 17)*ckSchriftfaktor'));
@@ -239,6 +277,7 @@ function spec(id, opt){
   c.param('ckTitelZeilen', E('ckTitelStufe === 0 ? 0 : ckTitelStufe === 1 ? (ckTitel2 !== "" || ckTitel1 !== "" ? 1 : 0) : (ckTitel1 !== "" ? 1 : 0) + (ckTitel2 !== "" ? 1 : 0) + (ckTitel3 !== "" ? 1 : 0)'));
   c.param('ckBotschaftH', E('ckBotschaft !== "" && ckTitelStufe === 3 ? ckF*1.75 : 0'));
   c.param('ckO', E('ckP + ckBotschaftH + ckTitelZeilen*ckF*1.32 + (ckTitelZeilen > 0 ? ckF*0.55 : 0)'));   /* Oberkante Inhalt */
+  c.calc('_off',"datum.__selected__ === 'off' ? 1 : 0");   /* von Deneb: Zeile ist abgewählt */
   def.bau(c, o);
   const kopf={values:[{}]}, fest={daten:kopf, tip:false, align:'left', baseline:'top', x:'ckP', breite:'width-2*ckP'};
   c.schrift(Object.assign({name:'botschaft', text:'ckBotschaftH > 0 ? ckBotschaft : ""', y:'ckP', groesse:'ckF*1.25', fett:true},fest));
@@ -253,7 +292,7 @@ function spec(id, opt){
     c.param('ckLegendeSichtbar', E(`ckLegende && ckTitelStufe === 3 && width-2*ckP > ckF*(${off.toFixed(2)}+0.56*length(ckTitel3))`));
     teile.forEach(t=>{ const b={daten:kopf, tip:false, auswahl:false, wenn:'ckLegendeSichtbar', name:'legende'}, x=`width-ckP-ckF*${t.xs.toFixed(2)}`;
       const g={x, x2:`${x}+ckF`, y:`${yL}-ckF*0.36`, y2:`${yL}+ckF*0.36`};
-      if(t.art==='linie'||t.art==='strich') c.linie(Object.assign({},b,{x, x2:`${x}+ckF`, y:yL, farbe:t.farbe, dicke:E('max(1.8, ckF*0.22)'), muster:t.art==='strich'?[3,2]:undefined}));
+      if(t.art==='linie'||t.art==='strich'||t.art==='fein') c.linie(Object.assign({},b,{x, x2:`${x}+ckF`, y:yL, farbe:t.farbe, dicke:t.art==='fein'?1.2:E('max(1.8, ckF*0.22)'), muster:t.art==='strich'?[3,2]:t.art==='fein'?[2,2]:undefined}));
       else if(t.art==='dreieck') c.punkt(Object.assign({},b,{x:`${x}+ckF*0.5`, y:yL, form:'triangle-left', groesse:E('ckF*ckF*0.4'), fuell:t.farbe, strich:t.farbe==='#FFFFFF'?F.ist:t.farbe}));
       else if(t.art==='punkt') c.punkt(Object.assign({},b,{x:`${x}+ckF*0.5`, y:yL, groesse:E('ckF*ckF*0.5'), fuell:t.farbe||F.ist, strich:t.farbe==='#FFFFFF'?F.ist:t.farbe}));
       else if(t.art==='farbe') c.flaeche(Object.assign({},b,g,{fuell:t.farbe}));
@@ -266,7 +305,7 @@ function spec(id, opt){
   const fertig=eindeutig(c.tf, c.ebenen);
   const s={
     $schema:'https://vega.github.io/schema/vega-lite/v6.json',
-    description:`ChartKitchen für Deneb · ${def.name[o.sprache]||def.name.de} · Notation angelehnt an IBCS (unabhängig, nicht zertifiziert) · datenwgknowledgekitchen.com`,
+    description:o.sprache==='en'?`ChartKitchen for Deneb · ${def.name.en} · Notation inspired by IBCS (independent, not certified) · datenwgknowledgekitchen.com`:`ChartKitchen für Deneb · ${def.name.de} · Notation angelehnt an IBCS (unabhängig, nicht zertifiziert) · datenwgknowledgekitchen.com`,
     width:'container', height:'container', padding:0, autosize:{type:'fit', contains:'padding'},
     background:o.hintergrund?F.grund:'transparent',
     config:{ view:{stroke:null, cursor:'default'}, font:'Arial, Helvetica, sans-serif', text:{font:'Arial, Helvetica, sans-serif'} },
@@ -295,8 +334,8 @@ function denebTemplate(id, opt, extra){
   }});
 }
 function beispiel(id, opt){ const def=TYPEN[id], o=optionen(def,opt); const roh=typeof def.beispiel==='function'?def.beispiel(o):def.beispiel; const fl=felder(def,o);
-  return roh.map(z=>{ const q={}; fl.forEach(f=>{ q[f.name]= z[f.rolle]===undefined?null:z[f.rolle]; }); return q; }); }
+  return roh.map(z=>{ const q={}; fl.forEach(f=>{ q[f.name]= z[f.rolle]===undefined?null:wort(z[f.rolle],o.sprache); }); return q; }); }
 
-const CKD={typ, TYPEN, REIHE, FARBEN, PALETTEN, TEXTE, spec, denebTemplate, beispiel, felder:(id,opt)=>felder(TYPEN[id],optionen(TYPEN[id],opt)), optionen:(id,opt)=>optionen(TYPEN[id],opt), E, V, lit, ACHSBREITE, Kontext};
+const CKD={typ, TYPEN, REIHE, FARBEN, PALETTEN, TEXTE, WORTE, wort, spec, denebTemplate, beispiel, felder:(id,opt)=>felder(TYPEN[id],optionen(TYPEN[id],opt)), optionen:(id,opt)=>optionen(TYPEN[id],opt), E, V, lit, ACHSBREITE, Kontext};
 root.CKD=CKD; if(typeof module!=='undefined' && module.exports) module.exports=CKD;
 })(typeof globalThis!=='undefined'?globalThis:this);

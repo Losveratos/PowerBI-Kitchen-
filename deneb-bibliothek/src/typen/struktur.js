@@ -17,19 +17,29 @@ function roh(c,o){
   if(o.referenz2) c.zahl('_r2','ref2'); else c.calc('_r2','null');
 }
 
-/* Zeilenraster. Zeilen, die nicht passen, werden zu „Übrige (n)“ zusammengefasst.
+/* Laufende Summe der GuV: „=“-Zeilen setzen neu auf, fehlende Zwischensummen werden gerechnet */
+function laufend(c,f){
+  c.calc('_mv',`datum._su || !isValid(datum.${f}) ? 0 : datum.${f}`).calc('_s1',`datum._su && isValid(datum.${f}) ? 1 : 0`);
+  c.fenster([['sum','_mv','_lv'],['sum','_s1','_blk']],{sort:[{field:'_q'}],frame:[null,0]});
+  c.calc('_ab',`datum._s1 ? datum.${f}-datum._lv : 0`).agg([['sum','_ab','_ver']],['_blk']).calc(f,`datum._su && !isValid(datum.${f}) ? datum._lv+datum._ver : datum.${f}`);
+}
+/* Zeilenraster. Was nicht passt, wird zusammengefasst: die kleinsten Beträge zu „Übrige (n)“.
    b.gruppe  Gruppenzeilen mit Zwischensumme, b.summe Summenzeile, b.bruecke Start- und Endzeile,
-   b.rest    'summe' | 'hinweis' */
+   b.bloecke GuV: Summenzeilen bleiben, die kleinen Posten je Abschnitt werden zusammengefasst,
+   b.rest    'summe' | 'hinweis' (nur „+ n“, wenn Zeilen verschiedene Einheiten haben)
+   Ergebnis: _i,_n,_y,_rh,_bh,_k,_fett, _ber = gerechnete Zeile ohne eigene Quellzeile */
 function zeilen(c,o,b){
   roh(c,o);
   c.fenster([['row_number',null,'_q']]); c.agg([['count',null,'_cnt']]);
+  if(b.bloecke){ laufend(c,'_v'); if(o.referenz) laufend(c,'_r'); }
+  const diff='abs((isValid(datum._v) ? datum._v : 0)-(isValid(datum._r) ? datum._r : 0))';
   if(b.sortierbar){ c.param('ckSortierung', o.sortierung||b.sort||'daten');  /* daten | absteigend | aufsteigend | abweichung */
-    c.calc('_s0',`ckSortierung === 'absteigend' ? -datum._v : ckSortierung === 'aufsteigend' ? datum._v : ckSortierung === 'abweichung' ? -abs(datum._v-datum._r) : datum._q`);
+    c.calc('_s0',`ckSortierung === 'absteigend' ? -datum._v : ckSortierung === 'aufsteigend' ? datum._v : ckSortierung === 'abweichung' ? (isValid(datum._v) && isValid(datum._r) ? -${diff} : 1e300) : datum._q`);
   } else c.calc('_s0','datum._q');
-  c.param('ckRestzeile', b.rest!=='hinweis');   /* true = Übrige als Summe, false = nur Hinweis auf weitere Zeilen */
+  if(!b.bloecke) c.param('ckRestzeile', b.rest!=='hinweis');   /* true = Übrige als Summe, false = nur Hinweis auf weitere Zeilen */
   if(b.summe) c.param('ckSumme', o.summe!==false);
   const summen=[['_v','_v'],['_r','_r'],['_r2','_r2']];
-  if(b.gruppe){ c.agg([['min','_q','_gq']].concat(summen.map(([f])=>['sum',f,'_g'+f])),['_g']); }
+  if(b.gruppe){ c.agg([['min','_q','_gq'],['min','_off','_goff']].concat(summen.map(([f])=>['sum',f,'_g'+f])),['_g']); }
   if(b.gruppe||b.summe||b.bruecke){
     c.calc('_v1','datum._su ? null : datum._v').calc('_r1','datum._su ? null : datum._r').calc('_r21','datum._su ? null : datum._r2');
     c.agg([['sum','_v1','_tv'],['sum','_r1','_tr'],['sum','_r21','_tr2']]);
@@ -37,25 +47,45 @@ function zeilen(c,o,b){
     c.calc('_em',`${erste} ? (${letzte} ? [0,1,2] : [0,1]) : ${letzte} ? [1,2] : [1]`).roh({flatten:['_em'],as:['_e']});
     const w=(f,g,t)=>`datum._e === 0 ? ${b.gruppe?g:t} : datum._e === 2 ? ${t} : datum.${f}`;
     c.calc('_v',w('_v','datum._g_v','datum._tv')).calc('_r',o.referenz?w('_r','datum._g_r','datum._tr'):'null').calc('_r2',o.referenz2?w('_r2','datum._g_r2','datum._tr2'):'null');
-    c.calc('_fc','datum._fc && datum._e === 1');
+    c.calc('_fc','datum._fc && datum._e === 1').calc('_off',`datum._e === 1 ? datum._off : ${b.gruppe?'datum._e === 0 ? datum._goff : ':''}0`);
     c.calc('_k',`datum._e === 0 ? ${b.gruppe?'datum._g':lit(o.referenz)} : datum._e === 2 ? ${b.bruecke?lit('AC'):lit(c.t.summe)} : datum._k`);
     c.calc('_o1',`datum._e === 2 ? 1e12 : ${b.gruppe?'datum._gq':'datum._e === 0 ? -1e12 : 0'}`);
   } else c.calc('_e','1').calc('_o1','0');
-  c.calc('_kopfH', b.kopf?'(height > ckF*11 ? ckF*1.7 : 0)':'0').calc('_H','height-ckP-ckO-datum._kopfH').calc('_m','max(2, floor(datum._H/(ckF*1.22)))');
+  c.calc('_kopfH', b.kopf?'(height > ckF*11 ? ckF*1.7 : 0)':'0').calc('_H','height-ckP-ckO-datum._kopfH').calc('_m',`max(${b.bruecke?3:2}, floor(datum._H/(ckF*1.22)))`);
   const ordne=()=>{ c.fenster([['row_number',null,'_i']],{sort:[{field:'_o1'},{field:'_e'},{field:'_s0'}]}); c.agg([['count',null,'_n']]); };
   ordne();
-  if(b.gruppe){ c.filter('datum._n <= datum._m || datum._e !== 1'); ordne(); }   /* zu eng: nur die Gruppen zeigen */
-  const fest=b.bruecke?'1':b.summe?'(ckSumme ? 1 : 0)':'0';
-  c.calc('_z',`datum._n <= datum._m ? datum._i : datum._e === 2 ? datum._m : min(datum._i, datum._m-${fest})`);
-  c.agg([['count',null,'_zc'],['sum','_v','_zv'],['sum','_r','_zr'],['sum','_r2','_zr2'],['max','_su','_zs']],['_z']).fenster([['row_number',null,'_ze']],{groupby:['_z'],sort:[{field:'_i'}]}).filter('datum._ze === 1');
-  c.calc('_rest','datum._zc > 1').calc('_rs','ckRestzeile && !datum._zs');
+  if(b.bloecke){
+    c.calc('_sz','datum._su ? 1 : 0').calc('_dt','1-datum._sz').calc('_bg','-abs(datum._v)').fenster([['sum','_sz','_bl']],{sort:[{field:'_i'}],frame:[null,0]}).calc('_bl','datum._bl-datum._sz');
+    c.agg([['sum','_sz','_ns']]).agg([['sum','_dt','_bd']],['_bl']).fenster([['row_number',null,'_dr']],{groupby:['_sz'],sort:[{field:'_bg'},{field:'_i'}]}).fenster([['row_number',null,'_d1']],{groupby:['_bl','_sz'],sort:[{field:'_i'}]}).calc('_e1','datum._dt === 1 && datum._d1 === 1 ? 1 : 0').agg([['sum','_e1','_nb']]);
+    /* Die größten Posten der ganzen GuV bleiben einzeln, der Rest je Abschnitt braucht eine Zeile */
+    c.calc('_kz','datum._m-datum._ns-datum._nb').filter('datum._n <= datum._m || datum._su || datum._kz >= 0');   /* sehr eng: nur Summenzeilen */
+    c.calc('_w0','datum._n > datum._m && !datum._su && datum._dr > datum._kz ? 1 : 0').agg([['sum','_w0','_wb']],['_bl']).calc('_weg','datum._w0 === 1 && datum._wb > 1 ? 1 : 0');
+    c.agg([['count',null,'_zc'],['sum','_v','_zv'],['sum','_r','_zr'],['sum','_r2','_zr2'],['min','_off','_zoff']],['_bl','_sz','_weg']).fenster([['row_number',null,'_ze']],{groupby:['_bl','_weg'],sort:[{field:'_i'}]}).filter('datum._weg === 0 || datum._ze === 1');
+    const neu=()=>c.fenster([['row_number',null,'_i']],{sort:[{field:'_bl'},{field:'_sz'},{field:'_weg'},{field:'_q'}]}).agg([['count',null,'_n']]);
+    neu(); c.filter('datum._n-datum._i < datum._m'); neu();
+    c.calc('_rest','datum._weg === 1').calc('_rs','true');
+  } else {
+    if(b.gruppe){ c.filter('datum._n <= datum._m || datum._e !== 1'); ordne(); }   /* zu eng: nur die Gruppen zeigen */
+    const fest=b.bruecke?'1':b.summe?'(ckSumme ? 1 : 0)':'0';
+    c.calc('_zb',`datum._e === ${b.gruppe?0:1} ? 1 : 0`).calc('_rg',b.rest==='hinweis'?'datum._i':b.bruecke?`-${diff}`:`${b.sortierbar?`ckSortierung === 'abweichung' ? -${diff} : `:''}-max(abs(datum._v), abs(datum._r))`);
+    c.fenster([['row_number',null,'_wr']],{sort:[{field:'_zb',order:'descending'},{field:'_rg'},{field:'_i'}]}).agg([['sum','_zb','_nz']]).calc('_weg','datum._n > datum._m && datum._zb === 1 && datum._wr > datum._m-(datum._n-datum._nz)-1 ? 1 : 0').fenster([['row_number',null,'_j']],{groupby:['_weg'],sort:[{field:'_i'}]});
+    c.calc('_z',`datum._n <= datum._m ? datum._i : datum._weg === 1 ? datum._m-${fest} : datum._j >= datum._m-${fest} ? datum._j+1 : datum._j`);
+    c.agg([['count',null,'_zc'],['sum','_v','_zv'],['sum','_r','_zr'],['sum','_r2','_zr2'],['max','_su','_zs'],['min','_off','_zoff']],['_z']).fenster([['row_number',null,'_ze']],{groupby:['_z'],sort:[{field:'_i'}]}).filter('datum._ze === 1');
+    c.calc('_rest','datum._zc > 1').calc('_rs','ckRestzeile && !datum._zs').calc('_i','datum._z').calc('_n','min(datum._n, datum._m)');
+  }
   for(const [f] of summen) c.calc(f,`datum._rest ? (datum._rs ? ${f==='_r'&&!o.referenz||f==='_r2'&&!o.referenz2?'null':'datum._z'+f.slice(1)} : null) : datum.${f}`);
   c.calc('_k',`datum._rest ? (datum._rs ? ${lit(c.t.rest)}+' ('+datum._zc+')' : '+ '+datum._zc) : datum._k`).calc('_fc','datum._fc && !datum._rest').calc('_su','datum._su && !datum._rest');
-  c.calc('_i','datum._z').calc('_n','min(datum._n, datum._m)');
+  c.calc('_off','datum._rest ? datum._zoff : datum._off').calc('_ber','datum._rest || datum._e !== 1').calc('_q','datum._i');
   c.calc('_fett',`datum._su || datum._e === 2${b.gruppe||b.bruecke?' || datum._e === 0':''}`);
   c.calc('_rh','min(datum._H/datum._n, ckF*6.5)').calc('_y','ckO+datum._kopfH+(datum._i-0.5)*datum._rh').calc('_bh','datum._rh*0.66');
   c.calc('_kl',`length(datum._k)*(datum._fett ? 1.08 : 1)${b.gruppe?'+(datum._e === 1 ? 1.8 : 0)':''}`);
   abw(c);
+}
+/* Klicks auf gerechnete Zeilen: Gruppen wählen ihre Zeilen, Summen und Übrige heben die Auswahl auf */
+function klick(c,b){
+  const f={x:'0',x2:'width',y:'datum._y-datum._rh/2',y2:'datum._y+datum._rh/2'};
+  if(b&&b.gruppe) c.decke({...f,wenn:'datum._e === 0 && !datum._rest',rolle:'g'});
+  c.decke({...f,wenn:b&&b.gruppe?'datum._ber && (datum._e !== 0 || datum._rest)':'datum._ber'});
 }
 
 /* Spalten neben der Zeile: Basis | Δ | Δ%. Basis und Δ teilen sich eine Skala. */
@@ -113,14 +143,14 @@ function flaechen(c,o,b){
     const far=c.urteil('datum._p'), x2='datum._xp+datum._pk*datum._ur', w='datum._zp && isValid(datum._p)';
     c.linie({name:'abw_prozent', wenn:w, x:'datum._xp', x2, y:'datum._y', farbe:far, dicke:E('clamp(datum._rh*0.1, 1.5, 4)')});
     c.achse(ref,{...eins, senkrecht:true, wenn:'datum._zp && datum._i === 1', x:'datum._xp', y:oben, y2:unten});
-    c.punkt({wenn:w+' && abs(datum._p) <= ckKappung', x:x2, y:'datum._y', form:'square', groesse:E('pow(clamp(datum._rh*0.26, 3, ckF*0.62), 2)'), fuell:c.hat('fc')?E(`datum._fc ? ${lit(F.grund)} : ${lit(F.ist)}`):F.ist});
+    c.kopf({wenn:w+' && abs(datum._p) <= ckKappung', x:x2, y:'datum._y', form:'square', groesse:E('pow(clamp(datum._rh*0.26, 3, ckF*0.62), 2)')});
     c.punkt({wenn:w+' && abs(datum._p) > ckKappung', x:x2, y:'datum._y', form:E("datum._p > 0 ? 'triangle-right' : 'triangle-left'"), groesse:E('pow(clamp(datum._rh*0.4, 4, ckF*0.8), 2)'), fuell:far, strich:far});
     c.schrift({wenn:'datum._zp', align:E("isValid(datum._p) && datum._p < 0 ? 'right' : 'left'"), x:`${x2}+(isValid(datum._p) && datum._p < 0 ? -1 : 1)*ckF*0.65`, y:'datum._y', text:'datum._tp', fett:E("datum._fett ? 'bold' : 'normal'"), farbe:E(`isValid(datum._p) ? ${lit(F.text)} : ${lit(F.leise)}`)});
     if(b.kopf) c.schrift({...eins, wenn:'datum._zp && datum._i === 1 && datum._kopfH > 0', x:'datum._xp', y:kopfY, text:lit('Δ'+ref+' %'), farbe:F.leise});
   }
   return {eins, oben, unten, kopfY, X:v=>`datum._x0+(${v})*datum._u`};
 }
-CKD.struktur={roh, zeilen, flaechen, F_KAT, F_GRP, F_AC, strukturFelder, gruppenFelder};
+CKD.struktur={roh, zeilen, klick, laufend, flaechen, F_KAT, F_GRP, F_AC, strukturFelder, gruppenFelder};
 
 /* --- Balken, Bullet, Punkte, Zahlen --- */
 function balkenchart(c,o,b){
@@ -135,7 +165,7 @@ function balkenchart(c,o,b){
       c.schrift({...eins, wenn:`datum._i === 1 && datum._kopfH > 0 && ${w}`, align:'right', x:x+'-ckF*0.2', y:kopfY+'-ckF*0.2', text:lit(sz), farbe:F.leise});
       c.szenario(sz,{...eins, name:'kopfnotation', wenn:`datum._i === 1 && datum._kopfH > 0 && ${w}`, x:x+'-datum._bw1+ckF*0.7', x2:x+'-ckF*0.2', y:kopfY+'+ckF*0.45', y2:kopfY+'+ckF*0.75'});
     });
-    c.legende=[]; return;
+    c.legende=[]; klick(c,b); return;
   }
   const yb={y:'datum._y-datum._bh/2', y2:'datum._y+datum._bh/2'};
   if(b.basis==='balken'){
@@ -150,7 +180,7 @@ function balkenchart(c,o,b){
     c.szenario('AC',{name:'ist', wenn:'isValid(datum._v)', x:X('0'), x2:X('datum._v'), y:'datum._y-datum._bh*0.27', y2:'datum._y+datum._bh*0.27'});
     c.linie({name:'ziel', wenn:'isValid(datum._r)', x:X('datum._r'), y:'datum._y-datum._bh*0.62', y2:'datum._y+datum._bh*0.62', farbe:F.grund, dicke:E('max(5, ckF*0.6)')});
     c.linie({name:'ziel_marke', wenn:'isValid(datum._r)', x:X('datum._r'), y:'datum._y-datum._bh*0.62', y2:'datum._y+datum._bh*0.62', farbe:c.urteil('datum._d'), dicke:E('max(2.5, ckF*0.3)')});
-    c.legende=['AC',ref2].filter(Boolean).concat([['linie',ref+' (Ziel)',F.neutral]]);
+    c.legende=['AC',ref2].filter(Boolean).concat([['linie','Δ'+ref+' +',F.gut],['linie','Δ'+ref+' −',F.schlecht]]);
   }
   if(b.basis==='punkte'){
     const gr='pow(clamp(datum._rh*0.45, 5, ckF*0.95), 2)';
@@ -163,18 +193,14 @@ function balkenchart(c,o,b){
   c.linie({...eins, name:'nulllinie', wenn:'datum._i === 1', x:X('0'), y:oben, y2:unten, dicke:E('max(1, ckF*0.12)')});
   const rechts=b.basis==='balken'?'max(datum._v, isValid(datum._r) ? datum._r : datum._v)':'datum._hi', links=b.basis==='balken'?'min(datum._v, isValid(datum._r) ? datum._r : datum._v)':'datum._lo';
   c.schrift({name:'werte', wenn:'datum._lz && isValid(datum._v)', align:E("datum._v < 0 ? 'right' : 'left'"), x:`datum._v < 0 ? ${X(links)}-ckF*0.4 : ${X(rechts)}+ckF*${b.basis==='punkte'?0.8:0.4}`, y:'datum._y', text:'datum._tw', fett});
+  klick(c,b);
 }
 
 /* --- Wasserfall in Zeilen (GuV): laufende Summe, „=“-Zeilen setzen auf Null auf --- */
 function wasserfall(c,o,b){
   const ref=o.referenz, F=c.farben;
-  zeilen(c,o,Object.assign({rest:'hinweis'},b));
-  const s={sort:[{field:'_i'}], frame:[null,0]};
-  c.calc('_mv','datum._su || !isValid(datum._v) ? 0 : datum._v').calc('_mr','datum._su || !isValid(datum._r) ? 0 : datum._r').calc('_s1','datum._su && isValid(datum._v) ? 1 : 0').calc('_s2','datum._su && isValid(datum._r) ? 1 : 0');
-  c.fenster([['sum','_mv','_lv'],['sum','_mr','_lr'],['sum','_s1','_blk'],['sum','_s2','_blr']],s);
-  /* Nur gelieferte Summen setzen die laufende Summe neu auf, fehlende werden gerechnet */
-  c.calc('_ab','datum._s1 ? datum._v-datum._lv : 0').agg([['sum','_ab','_ver']],['_blk']).calc('_v','datum._su && !isValid(datum._v) ? datum._lv+datum._ver : datum._v');
-  if(ref) c.calc('_abr','datum._s2 ? datum._r-datum._lr : 0').agg([['sum','_abr','_verr']],['_blr']).calc('_r','datum._su && !isValid(datum._r) ? datum._lr+datum._verr : datum._r');
+  zeilen(c,o,Object.assign({bloecke:true},b));
+  if(ref) laufend(c,'_r'); laufend(c,'_v');   /* noch einmal, weil jetzt Zeilen zusammengefasst sein können */
   c.calc('_bis','datum._su ? datum._v : datum._lv+datum._ver').calc('_von','datum._su ? 0 : datum._bis-datum._mv');
   abw(c);
   c.calc('_vr','datum._von+(isValid(datum._r) ? datum._r : 0)');
@@ -185,6 +211,7 @@ function wasserfall(c,o,b){
   if(b.integriert) c.flaeche({name:'abweichung', wenn:'isValid(datum._d) && datum._d !== 0', x:X('datum._vr'), x2:X('datum._bis'), y:'datum._y-datum._bh*0.25', y2:'datum._y+datum._bh*0.25', fuell:c.urteil('datum._d'), strich:F.grund, dicke:0.8});
   c.linie({...eins, name:'nulllinie', wenn:'datum._i === 1', x:X('0'), y:oben, y2:unten, dicke:E('max(1, ckF*0.12)')});
   c.schrift({name:'werte', wenn:'datum._lz && isValid(datum._v)', align:'left', x:X('datum._hi')+'+ckF*0.4', y:'datum._y', text:'datum._tw', fett:E("datum._fett ? 'bold' : 'normal'")});
+  klick(c,b);
   c.legende=b.integriert?['AC',['farbe','Δ'+ref+' +',F.gut],['farbe','Δ'+ref+' −',F.schlecht]]:['AC'];
 }
 
@@ -212,6 +239,7 @@ function bruecke(c,o,b){
   c.linie({...eins, name:'nulllinie', wenn:'datum._i === 1 && !datum._lu', x:X('0'), y:oben, y2:unten, dicke:E('max(1, ckF*0.12)')});
   c.achse(ref,{...eins, name:'referenzachse', wenn:'datum._i === 1 && datum._lu', senkrecht:true, x:X('0'), y:oben, y2:unten});
   c.schrift({name:'werte', wenn:'datum._lz', align:E("datum._li ? 'right' : 'left'"), x:`datum._li ? ${X('min(datum._pv, datum._pb)')}-ckF*0.4 : ${X('max(datum._pv, datum._pb)')}+ckF*0.4`, y:'datum._y', text:'datum._tb', fett:E("datum._fett ? 'bold' : 'normal'")});
+  klick(c,b);
 }
 
 /* --- Pareto: Balken absteigend, daneben kumulierter Anteil --- */
@@ -224,7 +252,7 @@ function pareto(c,o,b){
   c.calc('_kl','datum._kl');
   /* rechte Fläche: 40 % der Breite, per Δ%-Platz reserviert */
   const {eins,oben,unten,X}=flaechen(c,Object.assign({},o,{referenz:null,referenz2:null}),Object.assign({},b,{abs:false,rel:false}));
-  c.calc('_xL','datum._X0+datum._W*0.56').calc('_u','max(0, datum._W*0.56-datum._bw1-ckF)/max(1e-9, datum._mx)').calc('_xR','width-ckP-ckF*2.6').calc('_xk','datum._xL+(datum._xR-datum._xL)*datum._kp/100');
+  c.calc('_xL','datum._X0+datum._W*0.56').calc('_u','max(0, datum._W*0.56-datum._bw1-ckF)/max(1e-9, datum._mx)').calc('_xR','width-ckP-ckF*3').calc('_xk','datum._xL+(datum._xR-datum._xL)*datum._kp/100');
   c.flaeche({name:'ist', wenn:'isValid(datum._v)', x:X('0'), x2:X('datum._hi'), y:'datum._y-datum._bh/2', y2:'datum._y+datum._bh/2', fuell:E(`datum._a ? ${lit(F.ist)} : ${lit(F.vorjahr)}`)});
   c.schrift({name:'werte', wenn:'isValid(datum._v) && datum._W*0.56 > datum._bw1+ckF', align:'left', x:X('datum._hi')+'+ckF*0.4', y:'datum._y', text:'datum._tw'});
   c.linie({...eins, name:'nulllinie', wenn:'datum._i === 1', x:X('0'), y:oben, y2:unten});
@@ -233,15 +261,16 @@ function pareto(c,o,b){
   c.linie({...eins, name:'schwelle', wenn:'datum._i === 1', x:'datum._xL+(datum._xR-datum._xL)*ckSchwelle/100', y:oben, y2:unten, farbe:F.neutral, muster:[4,3]});
   c.zug({name:'kumuliert', x:'datum._xk', y:'datum._y', dicke:E('max(1.5, ckF*0.18)')}); c.ebenen[c.ebenen.length-1].encoding.order={field:'_i',type:'quantitative'};
   c.punkt({x:'datum._xk', y:'datum._y', groesse:E('pow(clamp(datum._rh*0.3, 3, ckF*0.55), 2)')});
-  c.schrift({name:'anteil', align:E("datum._kp > 60 ? 'right' : 'left'"), x:"datum._xk+(datum._kp > 60 ? -1 : 1)*ckF*0.6", y:'datum._y', text:"format(datum._kp, '.0f')+'%'"});
+  c.schrift({name:'anteil', align:'right', x:'width-ckP', y:'datum._y', text:"format(datum._kp, '.0f')+'%'"});
   c.schrift({...eins, name:'kopf', wenn:'datum._i === 1 && datum._kopfH > 0', align:'left', x:'datum._x0', y:'ckO+ckF*0.75', text:lit('AC'), farbe:F.leise});
   c.schrift({...eins, name:'kopf', wenn:'datum._i === 1 && datum._kopfH > 0', align:'left', x:'datum._xL', y:'ckO+ckF*0.75', text:lit(o.sprache==='en'?'Cumulative share':'Anteil kumuliert'), farbe:F.leise});
+  klick(c,b);
 }
 
 /* --- Tornado: zwei Kennzahlen links und rechts der Mitte, gleiche Skala --- */
 function tornado(c,o,b){
   const F=c.farben, oo=Object.assign({},o,{referenz2:null});
-  c.param('ckLinks', o.links||'Inland'); c.param('ckRechts', o.rechts||'Ausland');
+  c.param('ckLinks', o.links||(o.sprache==='en'?'Domestic':'Inland')); c.param('ckRechts', o.rechts||(o.sprache==='en'?'Abroad':'Ausland'));
   zeilen(c,oo,b);
   c.calc('_hi','max(0, datum._v)+max(0, datum._r)').calc('_lo','0').calc('_hiw','max(datum._v, datum._r)');
   const {eins,oben,unten}=flaechen(c,oo,Object.assign({},b,{abs:false,rel:false}));
@@ -254,6 +283,7 @@ function tornado(c,o,b){
   c.schrift({name:'wert_rechts', wenn:'datum._lz && isValid(datum._r)', align:'left', x:'datum._xm+max(0, datum._r)*datum._u+ckF*0.4', y:'datum._y', text:'datum._tr'});
   c.schrift({...eins, name:'kopf', wenn:'datum._i === 1 && datum._kopfH > 0', align:'right', x:'datum._xm-ckF*0.4', y:'ckO+ckF*0.75', breite:'datum._xm-ckF*0.4-ckP', text:'ckLinks', farbe:F.leise});
   c.schrift({...eins, name:'kopf', wenn:'datum._i === 1 && datum._kopfH > 0', align:'left', x:'datum._xm+ckF*0.4', y:'ckO+ckF*0.75', breite:'width-datum._xm-ckF*0.6', text:'ckRechts', farbe:F.leise});
+  klick(c,b);
 }
 
 /* Beispieldaten */
@@ -277,8 +307,8 @@ def('tornado','Tornado','Tornado',['Zwei Kennzahlen links und rechts einer Mitte
   felder:()=>[F_KAT,{rolle:'ac',name:'Links',typ:'numeric',art:'measure',info:'Kennzahl links, z. B. Umsatz Inland.'},{rolle:'ref',name:'Rechts',typ:'numeric',art:'measure',info:'Kennzahl rechts, z. B. Umsatz Ausland.'}], beispiel:()=>KAT.map(([k,ac,pl])=>({k,ac:Math.round(ac*0.58),ref:Math.round(ac*0.42)})), titel:T(U[0],U[1],o=>o.sprache==='en'?'2026 AC, domestic and abroad':'2026 AC, Inland und Ausland')});
 def('pareto','Pareto','Pareto',['Absteigend sortiert, daneben der kumulierte Anteil mit 80-%-Schwelle.','Sorted descending, with the cumulative share and the 80% threshold.'],pareto,{kopf:true,kopfBasis:'',sortierbar:true,sort:'absteigend',rest:'summe'},{vorgabe:{referenz:null}});
 def('guv-wasserfall','GuV-Wasserfall','P&L waterfall',['Rechenschema von oben nach unten. Kosten negativ liefern, Summenzeilen mit „=“ beginnen.','Calculation scheme from top to bottom. Deliver costs as negatives, start total rows with “=”.'],wasserfall,{},{vorgabe:{referenz:null}, beispiel:guvDaten, titel:T('Gewinn- und Verlustrechnung in Mio. EUR','Income statement in EUR m',wann({}))});
-def('guv-varianz','GuV-Wasserfall mit Δ und Δ%','P&L waterfall with Δ and Δ%',['GuV als Wasserfall, daneben Δ in gleicher Skala und Δ% als Nadeln.','P&L waterfall with Δ on the same scale and Δ% as pins.'],wasserfall,{abs:true,rel:true,kopf:true,kopfBasis:'AC'},{vorgabe:{referenz:'PL'}, beispiel:guvDaten, titel:T('Gewinn- und Verlustrechnung in Mio. EUR','Income statement in EUR m',wann({abs:true,rel:true}))});
-def('guv-integriert','GuV-Wasserfall, Δ integriert','P&L waterfall, integrated Δ',['Die Abweichung zum Plan sitzt direkt im Wasserfallbalken.','The variance to plan sits right inside the waterfall bar.'],wasserfall,{integriert:true},{vorgabe:{referenz:'PL'}, beispiel:guvDaten, titel:T('Gewinn- und Verlustrechnung in Mio. EUR','Income statement in EUR m',wann({abs:true}))});
+def('guv-varianz','GuV-Wasserfall mit Δ und Δ%','P&L waterfall with Δ and Δ%',['GuV als Wasserfall, daneben Δ in gleicher Skala und Δ% als Nadeln.','P&L waterfall with Δ on the same scale and Δ% as pins.'],wasserfall,{abs:true,rel:true,kopf:true,kopfBasis:'AC'},{vorgabe:{referenz:'PL'}, beispiel:guvDaten, titel:T('Gewinn- und Verlustrechnung in Mio. EUR','Income statement in EUR m',o=>`2026 AC, Δ${o.referenz}, Δ${o.referenz} %`)});
+def('guv-integriert','GuV-Wasserfall, Δ integriert','P&L waterfall, integrated Δ',['Die Abweichung zum Plan sitzt direkt im Wasserfallbalken.','The variance to plan sits right inside the waterfall bar.'],wasserfall,{integriert:true},{vorgabe:{referenz:'PL'}, beispiel:guvDaten, titel:T('Gewinn- und Verlustrechnung in Mio. EUR','Income statement in EUR m',o=>`2026 AC, Δ${o.referenz}`)});
 def('bruecke','Abweichungsbrücke','Variance bridge',['Von der Referenz zum Ist, je Kategorie ein Schritt.','From the reference to the actual, one step per category.'],bruecke,{bruecke:true,sortierbar:true},{vorgabe:{referenz:'PL'}, titel:T(U[0],U[1],o=>'2026 '+o.referenz+' → AC')});
 def('tabelle','Tabelle mit Δ-Balken','Table with Δ bars',['Zahlen je Szenario, Δ als Balken, Δ% als Nadeln, Summenzeile.','Numbers per scenario, Δ as bars, Δ% as pins, total row.'],balkenchart,{basis:'zahlen',abs:true,rel:true,kopf:true,summe:true,sortierbar:true,rest:'summe',fettzahl:true},{vorgabe:{referenz:'PL',referenz2:'PY'}});
 def('tabelle-gruppen','Tabelle mit Gruppen','Grouped table',['Zwei Ebenen mit Zwischensummen. Reicht die Höhe nicht, bleiben die Gruppen stehen.','Two levels with subtotals. If height runs out, the groups remain.'],balkenchart,{basis:'zahlen',abs:true,rel:true,kopf:true,summe:true,gruppe:true,rest:'summe',fettzahl:true},{vorgabe:{referenz:'PL'}, felder:gruppenFelder, beispiel:hierDaten});

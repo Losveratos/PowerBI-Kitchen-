@@ -1,6 +1,6 @@
 {
  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
- "description": "ChartKitchen für Deneb · Project plan (Gantt) · Notation angelehnt an IBCS (unabhängig, nicht zertifiziert) · datenwgknowledgekitchen.com",
+ "description": "ChartKitchen for Deneb · Project plan (Gantt) · Notation inspired by IBCS (independent, not certified) · datenwgknowledgekitchen.com",
  "width": "container",
  "height": "container",
  "padding": 0,
@@ -20,7 +20,7 @@
   },
   {
    "name": "ckTitel3",
-   "value": "2026, status 2026-07-06"
+   "value": "2026"
   },
   {
    "name": "ckBotschaft",
@@ -45,6 +45,10 @@
   {
    "name": "ckEinheit",
    "value": 0
+  },
+  {
+   "name": "ckEinheitZeigen",
+   "value": true
   },
   {
    "name": "ckSchriftfaktor",
@@ -84,7 +88,7 @@
   },
   {
    "name": "ckLegendeSichtbar",
-   "expr": "ckLegende && ckTitelStufe === 3 && width-2*ckP > ckF*(15.15+0.56*length(ckTitel3))"
+   "expr": "ckLegende && ckTitelStufe === 3 && width-2*ckP > ckF*(18.75+0.56*length(ckTitel3))"
   }
  ],
  "data": {
@@ -92,11 +96,127 @@
  },
  "transform": [
   {
-   "calculate": "isDate(datum[\"__dataset.1__\"]) ? timeFormat(datum[\"__dataset.1__\"], '%b %y') : isValid(datum[\"__dataset.1__\"]) ? toString(datum[\"__dataset.1__\"]) : ''",
+   "calculate": "datum.__selected__ === 'off' ? 1 : 0",
+   "as": "_off"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.1__\"]) ? null : date(datum[\"__dataset.1__\"]) !== 1 ? 0 : month(datum[\"__dataset.1__\"]) === 0 ? 2 : 1",
+   "as": "_dan"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.1__\"]) ? null : date(time(datum[\"__dataset.1__\"])+86400000) !== 1 ? 0 : month(datum[\"__dataset.1__\"]) === 11 ? 2 : 1",
+   "as": "_den"
+  },
+  {
+   "calculate": "isDate(datum[\"__dataset.1__\"]) ? year(datum[\"__dataset.1__\"]) : null",
+   "as": "_dja"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "min",
+     "field": "_dan",
+     "as": "_dan_v2"
+    },
+    {
+     "op": "min",
+     "field": "_den",
+     "as": "_den_v2"
+    },
+    {
+     "op": "min",
+     "field": "_dja",
+     "as": "_dj1"
+    },
+    {
+     "op": "max",
+     "field": "_dja",
+     "as": "_dj2"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._dan_v2) ? datum._dan_v2 : 0",
+   "as": "_dan_v3"
+  },
+  {
+   "calculate": "isValid(datum._den_v2) ? datum._den_v2 : 0",
+   "as": "_den_v3"
+  },
+  {
+   "calculate": "isValid(datum._dj1) ? datum._dj1 : 0",
+   "as": "_dj1_v2"
+  },
+  {
+   "calculate": "isValid(datum._dj2) ? datum._dj2 : 0",
+   "as": "_dj2_v2"
+  },
+  {
+   "calculate": "max(datum._dan_v3, datum._den_v3)",
+   "as": "_dan_v4"
+  },
+  {
+   "calculate": "!isValid(datum[\"__dataset.1__\"]) ? '' : !isDate(datum[\"__dataset.1__\"]) ? toString(datum[\"__dataset.1__\"]) : datum._dan_v4 === 2 && datum._dj1_v2 < datum._dj2_v2 ? toString(year(datum[\"__dataset.1__\"])) : datum._dan_v4 > 0 ? split(\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\", ',')[month(datum[\"__dataset.1__\"])]+' '+timeFormat(datum[\"__dataset.1__\"], '%y') : timeFormat(datum[\"__dataset.1__\"], '%d ')+split(\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\", ',')[month(datum[\"__dataset.1__\"])]+(datum._dj1_v2 < datum._dj2_v2 ? ' '+timeFormat(datum[\"__dataset.1__\"], '%y') : '')",
    "as": "_k"
   },
   {
-   "calculate": "isDate(datum[\"__dataset.0__\"]) ? timeFormat(datum[\"__dataset.0__\"], '%b %y') : isValid(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : ''",
+   "calculate": "!isDate(datum[\"__dataset.0__\"]) ? null : date(datum[\"__dataset.0__\"]) !== 1 ? 0 : month(datum[\"__dataset.0__\"]) === 0 ? 2 : 1",
+   "as": "_dan_v5"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.0__\"]) ? null : date(time(datum[\"__dataset.0__\"])+86400000) !== 1 ? 0 : month(datum[\"__dataset.0__\"]) === 11 ? 2 : 1",
+   "as": "_den_v4"
+  },
+  {
+   "calculate": "isDate(datum[\"__dataset.0__\"]) ? year(datum[\"__dataset.0__\"]) : null",
+   "as": "_dja_v2"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "min",
+     "field": "_dan_v5",
+     "as": "_dan_v6"
+    },
+    {
+     "op": "min",
+     "field": "_den_v4",
+     "as": "_den_v5"
+    },
+    {
+     "op": "min",
+     "field": "_dja_v2",
+     "as": "_dj1_v3"
+    },
+    {
+     "op": "max",
+     "field": "_dja_v2",
+     "as": "_dj2_v3"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._dan_v6) ? datum._dan_v6 : 0",
+   "as": "_dan_v7"
+  },
+  {
+   "calculate": "isValid(datum._den_v5) ? datum._den_v5 : 0",
+   "as": "_den_v6"
+  },
+  {
+   "calculate": "isValid(datum._dj1_v3) ? datum._dj1_v3 : 0",
+   "as": "_dj1_v4"
+  },
+  {
+   "calculate": "isValid(datum._dj2_v3) ? datum._dj2_v3 : 0",
+   "as": "_dj2_v4"
+  },
+  {
+   "calculate": "max(datum._dan_v7, datum._den_v6)",
+   "as": "_dan_v8"
+  },
+  {
+   "calculate": "!isValid(datum[\"__dataset.0__\"]) ? '' : !isDate(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : datum._dan_v8 === 2 && datum._dj1_v4 < datum._dj2_v4 ? toString(year(datum[\"__dataset.0__\"])) : datum._dan_v8 > 0 ? split(\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\", ',')[month(datum[\"__dataset.0__\"])]+' '+timeFormat(datum[\"__dataset.0__\"], '%y') : timeFormat(datum[\"__dataset.0__\"], '%d ')+split(\"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\", ',')[month(datum[\"__dataset.0__\"])]+(datum._dj1_v4 < datum._dj2_v4 ? ' '+timeFormat(datum[\"__dataset.0__\"], '%y') : '')",
    "as": "_g"
   },
   {
@@ -115,7 +235,20 @@
    "filter": "isValid(datum._a) && isValid(datum._b)"
   },
   {
-   "calculate": "isValid(datum._f) ? clamp(datum._f > 1.0001 ? datum._f/100 : datum._f, 0, 1) : 0",
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_f",
+     "as": "_fx"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._fx) ? datum._fx : 0",
+   "as": "_fx_v2"
+  },
+  {
+   "calculate": "isValid(datum._f) ? clamp(datum._fx_v2 > 1.0001 ? datum._f/100 : datum._f, 0, 1) : 0",
    "as": "_f_v2"
   },
   {
@@ -146,6 +279,11 @@
      "op": "max",
      "field": "_b",
      "as": "_gb"
+    },
+    {
+     "op": "min",
+     "field": "_off",
+     "as": "_goff"
     }
    ],
    "groupby": [
@@ -165,6 +303,10 @@
    "as": "_gb_v2"
   },
   {
+   "calculate": "isValid(datum._goff) ? datum._goff : 0",
+   "as": "_goff_v2"
+  },
+  {
    "calculate": "datum._q === datum._gq_v2 ? [0,1] : [1]",
    "as": "_em"
   },
@@ -175,6 +317,10 @@
    "as": [
     "_e"
    ]
+  },
+  {
+   "calculate": "datum._e === 0 ? datum._goff_v2 : datum._off",
+   "as": "_off_v2"
   },
   {
    "window": [
@@ -518,27 +664,27 @@
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Vorgang"
+      "title": "Task"
      },
      {
       "field": "_tt1",
       "type": "nominal",
-      "title": "Beginn"
+      "title": "Start"
      },
      {
       "field": "_tt2",
       "type": "nominal",
-      "title": "Ende"
+      "title": "End"
      },
      {
       "field": "_tt3",
       "type": "nominal",
-      "title": "Fertig"
+      "title": "Done"
      }
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v2 === 1",
       "value": 0.3
      },
      "value": 1
@@ -592,27 +738,27 @@
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Vorgang"
+      "title": "Task"
      },
      {
       "field": "_tt1",
       "type": "nominal",
-      "title": "Beginn"
+      "title": "Start"
      },
      {
       "field": "_tt2",
       "type": "nominal",
-      "title": "Ende"
+      "title": "End"
      },
      {
       "field": "_tt3",
       "type": "nominal",
-      "title": "Fertig"
+      "title": "Done"
      }
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v2 === 1",
       "value": 0.3
      },
      "value": 1
@@ -658,27 +804,27 @@
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Vorgang"
+      "title": "Task"
      },
      {
       "field": "_tt1",
       "type": "nominal",
-      "title": "Beginn"
+      "title": "Start"
      },
      {
       "field": "_tt2",
       "type": "nominal",
-      "title": "Ende"
+      "title": "End"
      },
      {
       "field": "_tt3",
       "type": "nominal",
-      "title": "Fertig"
+      "title": "Done"
      }
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v2 === 1",
       "value": 0.3
      },
      "value": 1
@@ -733,27 +879,27 @@
      {
       "field": "_tt0",
       "type": "nominal",
-      "title": "Vorgang"
+      "title": "Task"
      },
      {
       "field": "_tt1",
       "type": "nominal",
-      "title": "Beginn"
+      "title": "Start"
      },
      {
       "field": "_tt2",
       "type": "nominal",
-      "title": "Ende"
+      "title": "End"
      },
      {
       "field": "_tt3",
       "type": "nominal",
-      "title": "Fertig"
+      "title": "Done"
      }
     ],
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v2 === 1",
       "value": 0.3
      },
      "value": 1
@@ -843,13 +989,115 @@
     },
     "opacity": {
      "condition": {
-      "test": "datum.__selected__ === 'off'",
+      "test": "datum._off_v2 === 1",
       "value": 0.3
      },
      "value": 1
     }
    },
    "name": "zeilen"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._e === 0"
+    },
+    {
+     "calculate": "0",
+     "as": "_cx"
+    },
+    {
+     "calculate": "width",
+     "as": "_cx2"
+    },
+    {
+     "calculate": "datum._y-datum._rh/2",
+     "as": "_cy"
+    },
+    {
+     "calculate": "datum._y+datum._rh/2",
+     "as": "_cy2"
+    },
+    {
+     "calculate": "datum[\"__dataset.0__\"]",
+     "as": "_croh"
+    },
+    {
+     "aggregate": [
+      {
+       "op": "count",
+       "as": "_cz"
+      }
+     ],
+     "groupby": [
+      "_cx",
+      "_cx2",
+      "_cy",
+      "_cy2",
+      "_tt0",
+      "_tt1",
+      "_tt2",
+      "_tt3",
+      "_croh"
+     ]
+    },
+    {
+     "calculate": "datum._croh",
+     "as": "__dataset.0__"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._cx"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._cx2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._cy"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._cy2"
+     }
+    },
+    "fill": {
+     "value": "transparent"
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Task"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "Start"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "End"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "Done"
+     }
+    ]
+   },
+   "name": "auswahl"
   },
   {
    "data": {
@@ -1037,12 +1285,12 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "width-ckP-ckF*4.55"
+      "expr": "width-ckP-ckF*8.15"
      }
     },
     "x2": {
      "value": {
-      "expr": "width-ckP-ckF*4.55+ckF"
+      "expr": "width-ckP-ckF*8.15+ckF"
      }
     },
     "y": {
@@ -1090,7 +1338,7 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "width-ckP-ckF*3.20"
+      "expr": "width-ckP-ckF*6.80"
      }
     },
     "y": {
@@ -1100,7 +1348,7 @@
     },
     "text": {
      "value": {
-      "expr": "\"Today\""
+      "expr": "\"Status date\""
      }
     },
     "fill": {
@@ -1128,12 +1376,12 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "width-ckP-ckF*9.40"
+      "expr": "width-ckP-ckF*13.00"
      }
     },
     "x2": {
      "value": {
-      "expr": "width-ckP-ckF*9.40+ckF"
+      "expr": "width-ckP-ckF*13.00+ckF"
      }
     },
     "y": {
@@ -1184,7 +1432,7 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "width-ckP-ckF*8.05"
+      "expr": "width-ckP-ckF*11.65"
      }
     },
     "y": {
@@ -1222,12 +1470,12 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "width-ckP-ckF*14.25"
+      "expr": "width-ckP-ckF*17.85"
      }
     },
     "x2": {
      "value": {
-      "expr": "width-ckP-ckF*14.25+ckF"
+      "expr": "width-ckP-ckF*17.85+ckF"
      }
     },
     "y": {
@@ -1270,7 +1518,7 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "width-ckP-ckF*12.90"
+      "expr": "width-ckP-ckF*16.50"
      }
     },
     "y": {
@@ -1351,35 +1599,35 @@
     {
      "key": "__dataset.0__",
      "name": "Phase",
-     "description": "Phase oder Teilprojekt.",
+     "description": "Phase or workstream.",
      "kind": "column",
      "type": "text"
     },
     {
      "key": "__dataset.1__",
-     "name": "Vorgang",
-     "description": "Name des Vorgangs. Beginn = Ende macht einen Meilenstein.",
+     "name": "Task",
+     "description": "Name of the task. Start = end makes a milestone.",
      "kind": "column",
      "type": "text"
     },
     {
      "key": "__dataset.2__",
-     "name": "Beginn",
-     "description": "Startdatum.",
+     "name": "Start",
+     "description": "Start date.",
      "kind": "column",
      "type": "dateTime"
     },
     {
      "key": "__dataset.3__",
-     "name": "Ende",
-     "description": "Enddatum.",
+     "name": "End",
+     "description": "End date.",
      "kind": "column",
      "type": "dateTime"
     },
     {
      "key": "__dataset.4__",
-     "name": "Fortschritt",
-     "description": "0 bis 1 oder 0 bis 100.",
+     "name": "Progress",
+     "description": "0 to 1 or 0 to 100.",
      "kind": "any",
      "type": "numeric"
     }
