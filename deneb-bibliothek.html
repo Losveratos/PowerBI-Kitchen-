@@ -48,15 +48,22 @@ button.haupt:hover{background:var(--accent-d);border-color:var(--accent-d)}
 .txt p{font-size:14.5px;margin:0}
 .felder{font:12px/1.5 var(--mono);color:var(--muted)}
 .kn{margin-top:auto;display:grid;gap:8px}.kn .neben{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.kn .neben button{padding:7px 4px;font-size:13px}
-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink2)}
-dialog[open]{display:grid;grid-template-rows:auto 1fr}
+/* Seite dahinter sperren: ihre Scrollleiste läge sonst über der Leiste der Einstellungen */
+html:has(dialog[open]){overflow:hidden}
+dialog{width:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink2)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 .dkopf{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card)}
 .dkoerper{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
 .buehne{padding:18px 20px;overflow:auto;background:var(--soft);min-width:0}
 .groessen{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center;font-size:13px;color:var(--muted)}
 #gross{background:#fff;border:1px solid var(--line2);width:900px;height:506px;max-width:100%;resize:both;overflow:hidden;min-width:120px;min-height:70px;position:relative}
-.seite{overflow:auto;padding:18px 20px;border-left:1px solid var(--line);background:var(--card);display:grid;gap:14px;align-content:start}
+.seite{overflow-y:scroll;overscroll-behavior:contain;min-height:0;padding:18px 20px;border-left:1px solid var(--line);background:var(--card);display:grid;gap:14px;align-content:start}
 .seite label.z{display:grid;gap:4px;font-size:13.5px;color:var(--muted)}.seite label.z>*{width:100%}
+:is(.seite,.buehne,dialog)::-webkit-scrollbar{width:14px;height:14px}
+:is(.seite,.buehne,dialog)::-webkit-scrollbar-track{background:var(--soft)}
+:is(.seite,.buehne,dialog)::-webkit-scrollbar-thumb{background:#7C7A70;border:3px solid var(--soft);border-radius:8px;min-height:44px}
+:is(.seite,.buehne,dialog)::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+@supports not selector(::-webkit-scrollbar){.seite,.buehne,dialog{scrollbar-color:#7C7A70 var(--soft)}}
 .paar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 textarea{font:12.5px/1.45 var(--mono);min-height:150px;resize:vertical;white-space:pre;overflow:auto}
 #meldung{font-size:13.5px;min-height:1.4em;margin:0}#meldung.fehler{color:#B02A20}
@@ -66,7 +73,7 @@ textarea{font:12.5px/1.45 var(--mono);min-height:150px;resize:vertical;white-spa
 table.pl{border-collapse:collapse;width:100%;font-size:14.5px}table.pl :is(th,td){text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .tabrahmen{overflow-x:auto}code{font:.88em var(--mono);background:var(--soft);padding:1px 4px}
 [data-l]{display:none}html[lang=de] [data-l=de],html[lang=en] [data-l=en]{display:revert}
-@media(max-width:900px){dialog[open]{display:block;overflow:auto}.dkoerper{display:block}.seite{border-left:0;border-top:1px solid var(--line)}.dkopf{position:sticky;top:0;z-index:3}.leiste{position:static}}
+@media(max-width:900px){dialog[open]{display:block;overflow-y:scroll}.dkoerper{display:block}.seite{overflow:visible;border-left:0;border-top:1px solid var(--line)}.dkopf{position:sticky;top:0;z-index:3}.leiste{position:static}}
 </style>
 <!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"https://datenwgknowledgekitchen.com/deneb-bibliothek.html","name":"ChartKitchen für Deneb · 62 Business-Charts für Deneb, Vega-Lite, Vega und HTML","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"62 Business-Charts als fertige Deneb-2-Templates, dazu Vega-Lite, reines Vega und eigenständige HTML-Dateien. Sie passen sich jeder Kachelgröße an, eigene Daten lassen sich direkt einfügen.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/tool-deneb-bibliothek.webp","applicationCategory":"BusinessApplication","operatingSystem":"Webbrowser","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
 </head>
@@ -219,7 +226,7 @@ function lies(text,fl){ const z=text.replace(/\r/g,'').split('\n').filter(l=>l.t
   const rows=z.slice(1).map(l=>{ const c=l.split(tr), r={}; fl.forEach(f=>{ const x=c[kopf.indexOf(f.name)]??''; if(f.typ==='numeric'){ const n=zahl(x); if(n===undefined) falsch.push(x.trim()); r[f.name]=n??null; } else r[f.name]=f.typ==='dateTime'?datum(x):x.trim(); }); return r; }); if(falsch.length) throw new Error(t('zahl')+falsch.slice(0,4).join(', ')); return rows; }
 let lauf=0; async function neu(){ const id=offen, nr=++lauf, o=dlgOpt(), m=$('#meldung'); try{ daten=lies($('#daten').value,CKD.felder(id,o)); m.className=''; m.textContent=daten.length+' '+t('zeilen'); }catch(e){ m.className='fehler'; m.textContent=e.message; return; }
   const alt=grossAnsicht; grossAnsicht=null; if(alt) alt.finalize(); const ort=$('#gross'); ort.textContent=''; const v=await zeichne(ort,id,o,daten); if(nr!==lauf){ v.finalize(); return; } grossAnsicht=v; }
-function oeffne(id){ offen=id; const o=CKD.optionen(id,optionen(id)), f=form.elements; $('#dtitel').textContent=CKD.TYPEN[id].name[sp]; for(const k of ['titel1','titel2','titel3']) f[k].value=o[k]; f.botschaft.value=''; f.hoeherIstBesser.value='1'; f.einheit.value='0'; f.nachkomma.value='-1'; f.referenz.value=o.referenz||'PY'; f.referenz.closest('label').hidden=!refWahl(id); $('#daten').value=tsv(CKD.beispiel(id,optionen(id))); $('#dlg').showModal(); neu(); history.replaceState(null,'','#'+id); }
+function oeffne(id){ offen=id; const o=CKD.optionen(id,optionen(id)), f=form.elements; $('#dtitel').textContent=CKD.TYPEN[id].name[sp]; for(const k of ['titel1','titel2','titel3']) f[k].value=o[k]; f.botschaft.value=''; f.hoeherIstBesser.value='1'; f.einheit.value='0'; f.nachkomma.value='-1'; f.referenz.value=o.referenz||'PY'; f.referenz.closest('label').hidden=!refWahl(id); $('#daten').value=tsv(CKD.beispiel(id,optionen(id))); $('#dlg').showModal(); $('#dlg').scrollTop=form.scrollTop=0; neu(); history.replaceState(null,'','#'+id); }
 $('#dlg').addEventListener('close',()=>{ lauf++; if(grossAnsicht) grossAnsicht.finalize(); grossAnsicht=null; $('#gross').textContent=''; const a=offen; offen=null; history.replaceState(null,'',location.pathname+location.search); document.querySelector(`[data-id="${a}"]`)?.focus(); });
 $('#zu').addEventListener('click',()=>$('#dlg').close()); let warte; form.addEventListener('input',()=>{ clearTimeout(warte); warte=setTimeout(neu,250); });
 form.elements.referenz.addEventListener('change',()=>{ const o=dlgOpt(); for(const k of ['titel1','titel2','titel3']) delete o[k]; form.elements.titel3.value=CKD.optionen(offen,o).titel3; $('#daten').value=tsv(CKD.beispiel(offen,o)); });
