@@ -1,0 +1,2618 @@
+{
+ "name": "ChartKitchen für Deneb",
+ "deneb": "2.x (Template metaVersion 2)",
+ "vegaLite": "6.4.3",
+ "vega": "6.4.0",
+ "typen": [
+  {
+   "id": "saeulen",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Säulen",
+    "en": "Columns"
+   },
+   "info": {
+    "de": "Ist und Forecast gegen eine Referenz über die Zeit.",
+    "en": "Actual and forecast against a reference over time."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/saeulen.deneb.json",
+    "en": "vorlagen/en/saeulen.deneb.json"
+   }
+  },
+  {
+   "id": "saeulen-varianz",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Säulen mit Δ und Δ%",
+    "en": "Columns with Δ and Δ%"
+   },
+   "info": {
+    "de": "Drei Ebenen: Δ% als Nadeln, Δ als Säulen in gleicher Skala, darunter Ist und Plan. In flachen Kacheln fallen die oberen Ebenen weg.",
+    "en": "Three tiers: Δ% pins, Δ columns on the same scale, actual and plan below. Upper tiers drop out in flat tiles."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/saeulen-varianz.deneb.json",
+    "en": "vorlagen/en/saeulen-varianz.deneb.json"
+   }
+  },
+  {
+   "id": "saeulen-linie",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Säulen und Linie",
+    "en": "Columns and line"
+   },
+   "info": {
+    "de": "Ist als Säule, Referenz als Linie, eine gemeinsame Skala.",
+    "en": "Actual as columns, reference as a line, one shared scale."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/saeulen-linie.deneb.json",
+    "en": "vorlagen/en/saeulen-linie.deneb.json"
+   }
+  },
+  {
+   "id": "saeulen-integriert",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Säulen, Δ integriert",
+    "en": "Columns, integrated Δ"
+   },
+   "info": {
+    "de": "Die Abweichung zur Referenz sitzt farbig in der Säule.",
+    "en": "The variance to the reference sits inside the column in colour."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/saeulen-integriert.deneb.json",
+    "en": "vorlagen/en/saeulen-integriert.deneb.json"
+   }
+  },
+  {
+   "id": "linie",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Linie",
+    "en": "Line"
+   },
+   "info": {
+    "de": "Verlauf mit Referenzlinie, für viele Perioden geeignet.",
+    "en": "Trend with reference line, suited to many periods."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/linie.deneb.json",
+    "en": "vorlagen/en/linie.deneb.json"
+   }
+  },
+  {
+   "id": "delta-absolut",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Δ absolut",
+    "en": "Δ absolute"
+   },
+   "info": {
+    "de": "Nur die absolute Abweichung zur Referenz.",
+    "en": "Only the absolute variance to the reference."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/delta-absolut.deneb.json",
+    "en": "vorlagen/en/delta-absolut.deneb.json"
+   }
+  },
+  {
+   "id": "delta-prozent",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Δ in Prozent",
+    "en": "Δ in percent"
+   },
+   "info": {
+    "de": "Nur die relative Abweichung, Ausreißer werden gekappt und markiert.",
+    "en": "Only the relative variance, outliers are capped and marked."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/delta-prozent.deneb.json",
+    "en": "vorlagen/en/delta-prozent.deneb.json"
+   }
+  },
+  {
+   "id": "balken",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Balken",
+    "en": "Bars"
+   },
+   "info": {
+    "de": "Ist gegen Referenz je Kategorie. Was nicht passt, wird zu Übrige summiert.",
+    "en": "Actual against a reference by category. What does not fit is summed up as Others."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/balken.deneb.json",
+    "en": "vorlagen/en/balken.deneb.json"
+   }
+  },
+  {
+   "id": "balken-varianz",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Balken mit Δ und Δ%",
+    "en": "Bars with Δ and Δ%"
+   },
+   "info": {
+    "de": "Ist und Plan, daneben Δ in gleicher Skala und Δ% als Nadeln.",
+    "en": "Actual and plan, with Δ on the same scale and Δ% as pins."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/balken-varianz.deneb.json",
+    "en": "vorlagen/en/balken-varianz.deneb.json"
+   }
+  },
+  {
+   "id": "bullet",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Bullet",
+    "en": "Bullet"
+   },
+   "info": {
+    "de": "Ist als Balken, Ziel als Marke, Vorjahr als Hintergrund.",
+    "en": "Actual as a bar, target as a marker, previous year as background."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/bullet.deneb.json",
+    "en": "vorlagen/en/bullet.deneb.json"
+   }
+  },
+  {
+   "id": "punkte",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Punktvergleich",
+    "en": "Dot plot"
+   },
+   "info": {
+    "de": "Zwei Szenarien als Punkte, dazwischen die Abweichung.",
+    "en": "Two scenarios as dots with the variance in between."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/punkte.deneb.json",
+    "en": "vorlagen/en/punkte.deneb.json"
+   }
+  },
+  {
+   "id": "tornado",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Tornado",
+    "en": "Tornado"
+   },
+   "info": {
+    "de": "Zwei Kennzahlen links und rechts einer Mittelachse, gleiche Skala.",
+    "en": "Two measures left and right of a centre axis, same scale."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "Links",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl links, z. B. Umsatz Inland."
+    },
+    {
+     "name": "Rechts",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl rechts, z. B. Umsatz Ausland."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/tornado.deneb.json",
+    "en": "vorlagen/en/tornado.deneb.json"
+   }
+  },
+  {
+   "id": "pareto",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Pareto",
+    "en": "Pareto"
+   },
+   "info": {
+    "de": "Absteigend sortiert, daneben der kumulierte Anteil mit 80-%-Schwelle.",
+    "en": "Sorted descending, with the cumulative share and the 80% threshold."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/pareto.deneb.json",
+    "en": "vorlagen/en/pareto.deneb.json"
+   }
+  },
+  {
+   "id": "guv-wasserfall",
+   "gruppe": "struktur",
+   "name": {
+    "de": "GuV-Wasserfall",
+    "en": "P&L waterfall"
+   },
+   "info": {
+    "de": "Rechenschema von oben nach unten. Kosten negativ liefern, Summenzeilen mit „=“ beginnen.",
+    "en": "Calculation scheme from top to bottom. Deliver costs as negatives, start total rows with “=”."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/guv-wasserfall.deneb.json",
+    "en": "vorlagen/en/guv-wasserfall.deneb.json"
+   }
+  },
+  {
+   "id": "guv-varianz",
+   "gruppe": "struktur",
+   "name": {
+    "de": "GuV-Wasserfall mit Δ und Δ%",
+    "en": "P&L waterfall with Δ and Δ%"
+   },
+   "info": {
+    "de": "GuV als Wasserfall, daneben Δ in gleicher Skala und Δ% als Nadeln.",
+    "en": "P&L waterfall with Δ on the same scale and Δ% as pins."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/guv-varianz.deneb.json",
+    "en": "vorlagen/en/guv-varianz.deneb.json"
+   }
+  },
+  {
+   "id": "guv-integriert",
+   "gruppe": "struktur",
+   "name": {
+    "de": "GuV-Wasserfall, Δ integriert",
+    "en": "P&L waterfall, integrated Δ"
+   },
+   "info": {
+    "de": "Die Abweichung zum Plan sitzt direkt im Wasserfallbalken.",
+    "en": "The variance to plan sits right inside the waterfall bar."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/guv-integriert.deneb.json",
+    "en": "vorlagen/en/guv-integriert.deneb.json"
+   }
+  },
+  {
+   "id": "bruecke",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Abweichungsbrücke",
+    "en": "Variance bridge"
+   },
+   "info": {
+    "de": "Von der Referenz zum Ist, je Kategorie ein Schritt.",
+    "en": "From the reference to the actual, one step per category."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/bruecke.deneb.json",
+    "en": "vorlagen/en/bruecke.deneb.json"
+   }
+  },
+  {
+   "id": "tabelle",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Tabelle mit Δ-Balken",
+    "en": "Table with Δ bars"
+   },
+   "info": {
+    "de": "Zahlen je Szenario, Δ als Balken, Δ% als Nadeln, Summenzeile.",
+    "en": "Numbers per scenario, Δ as bars, Δ% as pins, total row."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/tabelle.deneb.json",
+    "en": "vorlagen/en/tabelle.deneb.json"
+   }
+  },
+  {
+   "id": "tabelle-gruppen",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Tabelle mit Gruppen",
+    "en": "Grouped table"
+   },
+   "info": {
+    "de": "Zwei Ebenen mit Zwischensummen. Reicht die Höhe nicht, bleiben die Gruppen stehen.",
+    "en": "Two levels with subtotals. If height runs out, the groups remain."
+   },
+   "felder": [
+    {
+     "name": "Gruppe",
+     "typ": "text",
+     "art": "column",
+     "info": "Übergeordnete Ebene, z. B. Region."
+    },
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/tabelle-gruppen.deneb.json",
+    "en": "vorlagen/en/tabelle-gruppen.deneb.json"
+   }
+  },
+  {
+   "id": "wasserfall",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Wasserfall über die Zeit",
+    "en": "Waterfall over time"
+   },
+   "info": {
+    "de": "Bestand, Veränderungen, Endbestand. Namen mit „=“ am Anfang sind Bestände, leere Werte werden gerechnet.",
+    "en": "Opening balance, movements, closing balance. Names starting with “=” are balances, empty ones are calculated."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Schritt oder Monat. „=“ am Anfang macht daraus einen Bestand, ohne Wert wird er gerechnet. Power BI liefert Zeilen ohne jeden Wert nur mit „Elemente ohne Daten anzeigen“."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/wasserfall.deneb.json",
+    "en": "vorlagen/en/wasserfall.deneb.json"
+   }
+  },
+  {
+   "id": "z-diagramm",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Z-Diagramm",
+    "en": "Z chart"
+   },
+   "info": {
+    "de": "Monatswert, kumulierter Wert und gleitende zwölf Monate auf einer Skala. Die gleitende Linie braucht zwölf Monate mit Vorjahr oder mehr als zwölf Monate Ist.",
+    "en": "Monthly value, cumulative value and rolling twelve months on one scale. The rolling line needs twelve months with previous year or more than twelve months of actuals."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/z-diagramm.deneb.json",
+    "en": "vorlagen/en/z-diagramm.deneb.json"
+   }
+  },
+  {
+   "id": "faecher",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Forecast mit Bandbreite",
+    "en": "Forecast with range"
+   },
+   "info": {
+    "de": "Ist, Forecast und eine Spanne aus Unter- und Obergrenze.",
+    "en": "Actual, forecast and a range from lower to upper bound."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "Untergrenze",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Unteres Ende der Spanne."
+    },
+    {
+     "name": "Obergrenze",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Oberes Ende der Spanne."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/faecher.deneb.json",
+    "en": "vorlagen/en/faecher.deneb.json"
+   }
+  },
+  {
+   "id": "slope",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Vorher-Nachher",
+    "en": "Slope chart"
+   },
+   "info": {
+    "de": "Referenz links, Ist rechts, je Kategorie eine Linie. Beschriftungen weichen einander aus.",
+    "en": "Reference left, actual right, one line per category. Labels avoid each other."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/slope.deneb.json",
+    "en": "vorlagen/en/slope.deneb.json"
+   }
+  },
+  {
+   "id": "stapel-saeulen",
+   "gruppe": "serien",
+   "name": {
+    "de": "Gestapelte Säulen",
+    "en": "Stacked columns"
+   },
+   "info": {
+    "de": "Zusammensetzung über die Zeit. Ab acht Serien wird der Rest zu Übrige.",
+    "en": "Composition over time. From eight series on, the rest becomes Others."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Kategorie, z. B. Monat oder Quartal."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zweite Dimension, z. B. Produktgruppe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/stapel-saeulen.deneb.json",
+    "en": "vorlagen/en/stapel-saeulen.deneb.json"
+   }
+  },
+  {
+   "id": "stapel-balken",
+   "gruppe": "serien",
+   "name": {
+    "de": "Gestapelte Balken",
+    "en": "Stacked bars"
+   },
+   "info": {
+    "de": "Zusammensetzung je Kategorie, auf Wunsch als Anteil (ckAnteil).",
+    "en": "Composition by category, optionally as shares (ckAnteil)."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Kategorie, z. B. Monat oder Quartal."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zweite Dimension, z. B. Produktgruppe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/stapel-balken.deneb.json",
+    "en": "vorlagen/en/stapel-balken.deneb.json"
+   }
+  },
+  {
+   "id": "marimekko",
+   "gruppe": "serien",
+   "name": {
+    "de": "Marimekko",
+    "en": "Marimekko"
+   },
+   "info": {
+    "de": "Breite = Größe der Kategorie, Höhe = Anteil der Serie.",
+    "en": "Width = size of the category, height = share of the series."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Kategorie, z. B. Monat oder Quartal."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zweite Dimension, z. B. Produktgruppe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/marimekko.deneb.json",
+    "en": "vorlagen/en/marimekko.deneb.json"
+   }
+  },
+  {
+   "id": "heatmap",
+   "gruppe": "serien",
+   "name": {
+    "de": "Heatmap",
+    "en": "Heatmap"
+   },
+   "info": {
+    "de": "Werte als Farbtiefe. Mit negativen Werten zweifarbig um Null.",
+    "en": "Values as colour depth. Diverging around zero when negatives exist."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Kategorie, z. B. Monat oder Quartal."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zweite Dimension, z. B. Produktgruppe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/heatmap.deneb.json",
+    "en": "vorlagen/en/heatmap.deneb.json"
+   }
+  },
+  {
+   "id": "vielfache",
+   "gruppe": "serien",
+   "name": {
+    "de": "Kleine Vielfache",
+    "en": "Small multiples"
+   },
+   "info": {
+    "de": "Ein Feld je Serie, alle mit derselben Skala.",
+    "en": "One panel per series, all on the same scale."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Kategorie, z. B. Monat oder Quartal."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zweite Dimension, z. B. Produktgruppe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/vielfache.deneb.json",
+    "en": "vorlagen/en/vielfache.deneb.json"
+   }
+  },
+  {
+   "id": "sparktabelle",
+   "gruppe": "serien",
+   "name": {
+    "de": "Sparktabelle",
+    "en": "Sparkline table"
+   },
+   "info": {
+    "de": "Verlauf je Zeile auf gemeinsamer Skala, dazu Summe und Abweichung. ckGleicheSkala = false gibt jeder Zeile ihre eigene.",
+    "en": "Trend per row on one shared scale with total and variance. ckGleicheSkala = false gives every row its own."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Kategorie, z. B. Monat oder Quartal."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zweite Dimension, z. B. Produktgruppe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/sparktabelle.deneb.json",
+    "en": "vorlagen/en/sparktabelle.deneb.json"
+   }
+  },
+  {
+   "id": "kpi",
+   "gruppe": "kpi",
+   "name": {
+    "de": "KPI-Karte",
+    "en": "KPI card"
+   },
+   "info": {
+    "de": "Große Zahl mit Abweichung zu Plan und Vorjahr. Ordnet sich je nach Kachelform unter- oder nebeneinander.",
+    "en": "Large number with variance to plan and previous year. Stacks or sits side by side depending on the tile."
+   },
+   "felder": [
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/kpi.deneb.json",
+    "en": "vorlagen/en/kpi.deneb.json"
+   }
+  },
+  {
+   "id": "kpi-vergleich",
+   "gruppe": "kpi",
+   "name": {
+    "de": "KPI mit Vergleichsbalken",
+    "en": "KPI with comparison bars"
+   },
+   "info": {
+    "de": "Ist, Plan und Vorjahr als Balken auf einer Skala, daneben die Abweichungen.",
+    "en": "Actual, plan and previous year as bars on one scale with their variances."
+   },
+   "felder": [
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/kpi-vergleich.deneb.json",
+    "en": "vorlagen/en/kpi-vergleich.deneb.json"
+   }
+  },
+  {
+   "id": "kpi-verlauf",
+   "gruppe": "kpi",
+   "name": {
+    "de": "KPI mit Verlauf",
+    "en": "KPI with trend"
+   },
+   "info": {
+    "de": "Letzter Istwert groß, darunter der Verlauf mit Referenzmarken. Auf Wunsch kumuliert (ckKumuliert).",
+    "en": "Latest actual in large type, trend with reference marks below. Optionally cumulative (ckKumuliert)."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/kpi-verlauf.deneb.json",
+    "en": "vorlagen/en/kpi-verlauf.deneb.json"
+   }
+  },
+  {
+   "id": "kpi-status",
+   "gruppe": "kpi",
+   "name": {
+    "de": "KPI-Statusliste",
+    "en": "KPI status list"
+   },
+   "info": {
+    "de": "Kennzahlen mit eigener Einheit je Zeile, vergleichbar über Δ%. Form und Farbe zeigen die Lage, kein Ampelpunkt.",
+    "en": "KPIs with their own unit per row, comparable by Δ%. Shape and colour show the status, no traffic lights."
+   },
+   "felder": [
+    {
+     "name": "Kennzahl",
+     "typ": "text",
+     "art": "column",
+     "info": "Name samt Einheit, z. B. „Lieferzeit in Tagen“."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/kpi-status.deneb.json",
+    "en": "vorlagen/en/kpi-status.deneb.json"
+   }
+  },
+  {
+   "id": "streu",
+   "gruppe": "weitere",
+   "name": {
+    "de": "Streudiagramm mit Blasen",
+    "en": "Scatter with bubbles"
+   },
+   "info": {
+    "de": "Zwei Kennzahlen gegeneinander, Größe als dritte. Mittelwerte gestrichelt, Namen nur wo Platz ist.",
+    "en": "Two measures against each other, size as the third. Averages dashed, names only where they fit."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "X-Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl waagrecht."
+    },
+    {
+     "name": "Y-Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl senkrecht."
+    },
+    {
+     "name": "Größe",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Fläche der Blase."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/streu.deneb.json",
+    "en": "vorlagen/en/streu.deneb.json"
+   }
+  },
+  {
+   "id": "boxplot",
+   "gruppe": "weitere",
+   "name": {
+    "de": "Boxplot",
+    "en": "Box plot"
+   },
+   "info": {
+    "de": "Verteilung je Kategorie: Median, Quartile, Spanne bis 1,5 IQR, Ausreißer. Braucht einzelne Datensätze.",
+    "en": "Distribution by category: median, quartiles, whiskers up to 1.5 IQR, outliers. Needs individual records."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "Datensatz",
+     "typ": "text",
+     "art": "column",
+     "info": "Schlüssel je Einzelwert, damit Power BI nicht zusammenfasst."
+    },
+    {
+     "name": "Wert",
+     "typ": "numeric",
+     "art": "any",
+     "info": "Einzelwert, z. B. Lieferzeit."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/boxplot.deneb.json",
+    "en": "vorlagen/en/boxplot.deneb.json"
+   }
+  },
+  {
+   "id": "projektplan",
+   "gruppe": "weitere",
+   "name": {
+    "de": "Projektplan (Gantt)",
+    "en": "Project plan (Gantt)"
+   },
+   "info": {
+    "de": "Phasen, Vorgänge, Meilensteine und Fortschritt mit Stichtag. Überfällige Vorgänge sind rot umrandet.",
+    "en": "Phases, tasks, milestones and progress with a status date. Overdue tasks have a red outline."
+   },
+   "felder": [
+    {
+     "name": "Phase",
+     "typ": "text",
+     "art": "column",
+     "info": "Phase oder Teilprojekt."
+    },
+    {
+     "name": "Vorgang",
+     "typ": "text",
+     "art": "column",
+     "info": "Name des Vorgangs. Beginn = Ende macht einen Meilenstein."
+    },
+    {
+     "name": "Beginn",
+     "typ": "dateTime",
+     "art": "column",
+     "info": "Startdatum."
+    },
+    {
+     "name": "Ende",
+     "typ": "dateTime",
+     "art": "column",
+     "info": "Enddatum."
+    },
+    {
+     "name": "Fortschritt",
+     "typ": "numeric",
+     "art": "any",
+     "info": "0 bis 1 oder 0 bis 100."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/projektplan.deneb.json",
+    "en": "vorlagen/en/projektplan.deneb.json"
+   }
+  },
+  {
+   "id": "kennzahlenbaum",
+   "gruppe": "weitere",
+   "name": {
+    "de": "Kennzahlenbaum",
+    "en": "KPI tree"
+   },
+   "info": {
+    "de": "Gesamt, Gruppen und Kategorien als Baum mit Abweichung. Reicht der Platz nicht, entfällt die unterste Ebene.",
+    "en": "Total, groups and categories as a tree with variances. The lowest level drops out when space runs short."
+   },
+   "felder": [
+    {
+     "name": "Gruppe",
+     "typ": "text",
+     "art": "column",
+     "info": "Übergeordnete Ebene, z. B. Region."
+    },
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Produktgruppe. Beginnt der Name mit „=“, gilt die Zeile als Summe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/kennzahlenbaum.deneb.json",
+    "en": "vorlagen/en/kennzahlenbaum.deneb.json"
+   }
+  },
+  {
+   "id": "stapel-szenario",
+   "gruppe": "serien",
+   "name": {
+    "de": "Gestapelte Säulen mit Szenarien",
+    "en": "Stacked columns with scenarios"
+   },
+   "info": {
+    "de": "Zusammensetzung über Ist, Forecast und Plan. Klammern zeigen Differenzen, ckAnteil macht 100-Prozent-Säulen.",
+    "en": "Composition across actual, forecast and plan. Brackets show differences, ckAnteil turns columns into 100 percent."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Serie im Stapel, z. B. Produktgruppe. Reihenfolge aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan. Wird gezeigt, wo AC und FC leer sind."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/stapel-szenario.deneb.json",
+    "en": "vorlagen/en/stapel-szenario.deneb.json"
+   }
+  },
+  {
+   "id": "stapel-aufriss",
+   "gruppe": "serien",
+   "name": {
+    "de": "Gestapelte Säulen mit Zusatzsäulen",
+    "en": "Stacked columns with breakdowns"
+   },
+   "info": {
+    "de": "Entwicklung nach einer Gliederung, rechts dieselbe Summe nach weiteren Gliederungen auf gleicher Skala.",
+    "en": "Development by one breakdown, on the right the same total by further breakdowns on the same scale."
+   },
+   "felder": [
+    {
+     "name": "Sicht",
+     "typ": "text",
+     "art": "column",
+     "info": "Gliederung, z. B. nach Produktgruppe. Die erste Sicht steht links über die Zeit, weitere als Zusatzsäulen rechts."
+    },
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Serie im Stapel, z. B. Produktgruppe. Reihenfolge aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan. Wird gezeigt, wo AC und FC leer sind."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/stapel-aufriss.deneb.json",
+    "en": "vorlagen/en/stapel-aufriss.deneb.json"
+   }
+  },
+  {
+   "id": "stapelbalken-gruppen",
+   "gruppe": "serien",
+   "name": {
+    "de": "Gestapelte Balken mit Zwischensummen",
+    "en": "Stacked bars with subtotals"
+   },
+   "info": {
+    "de": "Sortierte Zeilen je Gruppe, Restzeilen kursiv, Zwischensummen als Zahlen mit Anteil an der Gesamtsumme.",
+    "en": "Sorted rows per group, remainder rows in italics, subtotals as numbers with their share of the total."
+   },
+   "felder": [
+    {
+     "name": "Gruppe",
+     "typ": "text",
+     "art": "column",
+     "info": "Übergeordnete Ebene mit Zwischensumme, z. B. Region. Leer: keine Zwischensumme."
+    },
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Land. Beginnt der Name mit dem ganzen Wort Rest, Übrige, Sonstige oder Andere, gilt er als Restzeile."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Segment im Balken, z. B. Vertriebskanal."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/stapelbalken-gruppen.deneb.json",
+    "en": "vorlagen/en/stapelbalken-gruppen.deneb.json"
+   }
+  },
+  {
+   "id": "stapelbalken-anteil",
+   "gruppe": "serien",
+   "name": {
+    "de": "Anteilsbalken mit Gesamtwerten",
+    "en": "Share bars with totals"
+   },
+   "info": {
+    "de": "100-Prozent-Balken je Zeile, rechts die Gesamtwerte als eigene Balken. ckSortierung: summe, serie oder daten.",
+    "en": "100 percent bars per row with totals as separate bars on the right. ckSortierung: summe, serie or daten."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Land. Beginnt der Name mit dem ganzen Wort Rest, Übrige, Sonstige oder Andere, gilt er als Restzeile."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Segment im Balken, z. B. Vertriebskanal."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/stapelbalken-anteil.deneb.json",
+    "en": "vorlagen/en/stapelbalken-anteil.deneb.json"
+   }
+  },
+  {
+   "id": "marimekko-waagrecht",
+   "gruppe": "serien",
+   "name": {
+    "de": "Marimekko waagrecht",
+    "en": "Horizontal Marimekko"
+   },
+   "info": {
+    "de": "Höhe der Zeile = Summe, Breite = Anteil der Serie. Rechts Summe und Anteil. Zu dünne Zeilen werden zu Übrige. Negative Werte zählen in der Summe (*), bekommen aber keine Fläche.",
+    "en": "Row height = total, width = share of the series. Total and share on the right. Very thin rows become Others. Negative values count in the total (*) but get no area."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Land. Beginnt der Name mit dem ganzen Wort Rest, Übrige, Sonstige oder Andere, gilt er als Restzeile."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Segment im Balken, z. B. Vertriebskanal."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/marimekko-waagrecht.deneb.json",
+    "en": "vorlagen/en/marimekko-waagrecht.deneb.json"
+   }
+  },
+  {
+   "id": "stapel-flaechen",
+   "gruppe": "serien",
+   "name": {
+    "de": "Gestapelte Flächen",
+    "en": "Stacked areas"
+   },
+   "info": {
+    "de": "Zusammensetzung über viele Perioden mit Summenlinie. Forecast schraffiert. Negative Werte zählen in der Summe (*), bekommen aber keine Fläche.",
+    "en": "Composition over many periods with a total line. Forecast is hatched. Negative values count in the total (*) but get no area."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Serie im Stapel, z. B. Produktgruppe. Reihenfolge aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/stapel-flaechen.deneb.json",
+    "en": "vorlagen/en/stapel-flaechen.deneb.json"
+   }
+  },
+  {
+   "id": "saeulen-jahr",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Säulen mit Δ, Δ% und Jahr",
+    "en": "Columns with Δ, Δ% and full year"
+   },
+   "info": {
+    "de": "Drei Ebenen über die Monate, rechts das Jahr aus Ist und Forecast mit eigener Skala. Das blaue Band zeigt in beiden Feldern denselben Wert.",
+    "en": "Three tiers by month, on the right the full year from actual and forecast on its own scale. The blue band marks the same value in both panels."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/saeulen-jahr.deneb.json",
+    "en": "vorlagen/en/saeulen-jahr.deneb.json"
+   }
+  },
+  {
+   "id": "saeulen-bruecke",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Säulen mit Überleitung zum Jahr",
+    "en": "Columns with bridge to full year"
+   },
+   "info": {
+    "de": "Von der Referenz über die Abweichung jedes Monats zum Jahr aus Ist und Forecast. Alles auf einer Skala. Sind die Abweichungen dafür zu klein, wird die Überleitung vergrößert, der Faktor steht dabei und die Summen sind sichtbar unterbrochen.",
+    "en": "From the reference through the variance of each month to the full year of actual and forecast. One scale throughout. If variances are too small for it, the bridge is enlarged, the factor is stated and the totals show a visible break."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/saeulen-bruecke.deneb.json",
+    "en": "vorlagen/en/saeulen-bruecke.deneb.json"
+   }
+  },
+  {
+   "id": "saeulen-kumuliert",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Säulen mit kumulierten Linien",
+    "en": "Columns with cumulative lines"
+   },
+   "info": {
+    "de": "Monatswerte als Säulen, darüber Ist, Forecast und Plan kumuliert und die gleitenden zwölf Monate (R12) auf einer Skala. Rechts der Abstand heute und am Jahresende. Verglichen werden nur Perioden, die beide Seiten haben, der Rest der Referenz ist gestrichelt.",
+    "en": "Monthly columns with cumulative actual, forecast and plan and the rolling twelve months (R12) on one scale. On the right the gap today and at year end. Only periods with both sides are compared, the rest of the reference is dashed."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr für die gleitenden zwölf Monate. Sonst PL noch einmal zuordnen."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/saeulen-kumuliert.deneb.json",
+    "en": "vorlagen/en/saeulen-kumuliert.deneb.json"
+   }
+  },
+  {
+   "id": "bestand-fluss",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Bestand mit Zugang und Abgang",
+    "en": "Balance with inflow and outflow"
+   },
+   "info": {
+    "de": "Bestand als Linie, Zugang über und Abgang unter der Nulllinie, oben die Veränderung. Alles auf einer Skala, Szenario je Periode.",
+    "en": "Balance as a line, inflow above and outflow below the zero line, net change on top. One scale throughout, scenario per period."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Tag, Woche oder Monat."
+    },
+    {
+     "name": "Block",
+     "typ": "text",
+     "art": "column",
+     "info": "Obere Ebene der Zeitachse, z. B. Jahr oder Woche."
+    },
+    {
+     "name": "Szenario",
+     "typ": "text",
+     "art": "column",
+     "info": "AC, FC oder PL je Periode, auch ausgeschrieben."
+    },
+    {
+     "name": "Zugang",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Zugang der Periode, z. B. Einzahlungen."
+    },
+    {
+     "name": "Abgang",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Abgang der Periode als positive Zahl."
+    },
+    {
+     "name": "Endbestand",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Bestand am Ende der Periode. Leere Werte werden aus Zugang und Abgang gerechnet."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/bestand-fluss.deneb.json",
+    "en": "vorlagen/en/bestand-fluss.deneb.json"
+   }
+  },
+  {
+   "id": "index-linien",
+   "gruppe": "zeit",
+   "name": {
+    "de": "Indexlinien",
+    "en": "Index lines"
+   },
+   "info": {
+    "de": "Jede Linie beginnt bei 100, damit sich verschieden große Reihen vergleichen lassen. Wichtige Linien sind hervorgehoben, am Ende steht der Abstand zur Basis. Reihen, deren erster Wert nicht positiv ist, werden nur gezählt.",
+    "en": "Every line starts at 100 so that series of different size can be compared. Key lines are highlighted, the gap to the base is shown at the end. Lines whose first value is not positive are only counted."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Tag, Woche oder Monat."
+    },
+    {
+     "name": "Block",
+     "typ": "text",
+     "art": "column",
+     "info": "Obere Ebene der Zeitachse, z. B. Monat. Sonst Periode noch einmal zuordnen."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Linie, z. B. Produktgruppe."
+    },
+    {
+     "name": "Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kurs, Preis oder Menge. Wird auf den ersten Wert = 100 umgerechnet."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/index-linien.deneb.json",
+    "en": "vorlagen/en/index-linien.deneb.json"
+   }
+  },
+  {
+   "id": "vielfache-mittel",
+   "gruppe": "serien",
+   "name": {
+    "de": "Kleine Vielfache mit Durchschnitt",
+    "en": "Small multiples with average"
+   },
+   "info": {
+    "de": "Alle Kacheln auf einer Skala, dazu der Durchschnitt und bei Platzmangel der Rest. Ein Ausreißer bekommt eine größere Kachel. ckAnsicht zeigt wert, absolut (ΔØ) oder prozent (ΔØ %).",
+    "en": "All tiles on one scale plus the average and, when space runs out, the rest. An outlier gets a larger tile. ckAnsicht shows wert (value), absolut (Δ⌀) or prozent (Δ⌀ %)."
+   },
+   "felder": [
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitachse, z. B. Tag, Woche oder Monat."
+    },
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Kachel, z. B. Standort. „=“ am Anfang macht daraus den Durchschnitt."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist. In Forecast-Perioden leer."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan. Wird gezeigt, wo AC leer ist. Kein Plan? AC noch einmal zuordnen."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/vielfache-mittel.deneb.json",
+    "en": "vorlagen/en/vielfache-mittel.deneb.json"
+   }
+  },
+  {
+   "id": "balken-rest",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Balken mit Rest und Summe",
+    "en": "Bars with remainder and total"
+   },
+   "info": {
+    "de": "Ist vor Referenz, Δ und Δ%, Trennlinien, Restzeile unten und Summenzeile. Sortierbar nach Wert, Δ oder Δ%.",
+    "en": "Actual in front of the reference, Δ and Δ%, separator lines, remainder at the bottom and a total row. Sort by value, Δ or Δ%."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Filiale. „=“ am Anfang liefert die Summe. Namen, die mit dem Wort Rest, Übrige, Sonstige, Andere oder Other(s) beginnen, bleiben unten; der Parameter ckRest nennt die Restzeile sonst genau. ckHervor: Namen getrennt mit „|“."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/balken-rest.deneb.json",
+    "en": "vorlagen/en/balken-rest.deneb.json"
+   }
+  },
+  {
+   "id": "bruecke-balken",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Balken mit Abweichungsbrücke",
+    "en": "Bars with variance bridge"
+   },
+   "info": {
+    "de": "Von der Summe der Referenz über die Schritte je Zeile zur Summe Ist, daneben Ist gegen Referenz und Δ%. Alles auf einer Skala.",
+    "en": "From the reference total through one step per row to the actual total, with actual against reference and Δ%. Everything on one scale."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Filiale. „=“ am Anfang liefert die Summe. Namen, die mit dem Wort Rest, Übrige, Sonstige, Andere oder Other(s) beginnen, bleiben unten; der Parameter ckRest nennt die Restzeile sonst genau. ckHervor: Namen getrennt mit „|“."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/bruecke-balken.deneb.json",
+    "en": "vorlagen/en/bruecke-balken.deneb.json"
+   }
+  },
+  {
+   "id": "guv-kaskaden",
+   "gruppe": "struktur",
+   "name": {
+    "de": "GuV mit zwei Kaskaden",
+    "en": "P&L with two waterfalls"
+   },
+   "info": {
+    "de": "Referenz und Ist (oder Plan) als Kaskaden nebeneinander, Δ in gleicher Skala, Δ% als Nadeln. Aufwand mit „-“ am Namen.",
+    "en": "Reference and actual (or plan) as waterfalls side by side, Δ on the same scale, Δ% as pins. Expenses with “-” in front of the name."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "„+“ Ertrag, „-“ Aufwand (alle Beträge positiv oder alle negativ), „=“ Ergebnis, „%“ Marge als Anteil (0,12 für 12 %). Leere Summen und Margen werden gerechnet, Power BI liefert Zeilen ohne jeden Wert aber nur mit „Elemente ohne Daten anzeigen“. Ohne Zeichen: Bestandteil der nächsten „+“- oder „-“-Zeile, ganz oben und größer als diese: Ertrag. ckHervor: Namen ohne Zeichen, getrennt mit „|“."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist, bei „=“-Zeilen leer oder geliefert."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/guv-kaskaden.deneb.json",
+    "en": "vorlagen/en/guv-kaskaden.deneb.json"
+   }
+  },
+  {
+   "id": "guv-ausblick",
+   "gruppe": "struktur",
+   "name": {
+    "de": "GuV-Ausblick auf das Jahr",
+    "en": "P&L full-year outlook"
+   },
+   "info": {
+    "de": "Bisheriges Ist und Forecast für den Rest gestapelt in einer Kaskade, daneben das Vorjahr, Δ und Δ%.",
+    "en": "Year to date and forecast for the rest stacked in one waterfall, next to the previous year, Δ and Δ%."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "„+“ Ertrag, „-“ Aufwand (alle Beträge positiv oder alle negativ), „=“ Ergebnis, „%“ Marge als Anteil (0,12 für 12 %). Leere Summen und Margen werden gerechnet, Power BI liefert Zeilen ohne jeden Wert aber nur mit „Elemente ohne Daten anzeigen“. Ohne Zeichen: Bestandteil der nächsten „+“- oder „-“-Zeile, ganz oben und größer als diese: Ertrag. ckHervor: Namen ohne Zeichen, getrennt mit „|“."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist des bisherigen Jahres (YTD), nicht das ganze Jahr. Zeilen ohne FC gelten als reines Ist."
+    },
+    {
+     "name": "FC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Forecast für den Rest des Jahres, wird auf AC gestapelt."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/guv-ausblick.deneb.json",
+    "en": "vorlagen/en/guv-ausblick.deneb.json"
+   }
+  },
+  {
+   "id": "rechenbaum",
+   "gruppe": "weitere",
+   "name": {
+    "de": "Rechenbaum über die Jahre",
+    "en": "Driver tree over the years"
+   },
+   "info": {
+    "de": "Je Kennzahl eine Karte mit Zeitreihe, verbunden durch Rechenzeichen, z. B. Rendite = Marge × Umschlag. Gleiche Einheit, gleiche Skala.",
+    "en": "One card with a time series per measure, connected by operators, e.g. return = margin × turnover. Same unit, same scale."
+   },
+   "felder": [
+    {
+     "name": "Kennzahl",
+     "typ": "text",
+     "art": "column",
+     "info": "Name der Kennzahl."
+    },
+    {
+     "name": "Übergeordnet",
+     "typ": "text",
+     "art": "column",
+     "info": "Kennzahl, in deren Berechnung diese eingeht. Zwei mit „;“ trennen. Leer = Wurzel."
+    },
+    {
+     "name": "Rechenzeichen",
+     "typ": "text",
+     "art": "column",
+     "info": "Wie die Kennzahl aus ihren Bestandteilen entsteht: ×, :, + oder −."
+    },
+    {
+     "name": "Einheit",
+     "typ": "text",
+     "art": "column",
+     "info": "Einheit, z. B. % oder Mio. EUR. Gleiche Einheit heißt gleiche Skala."
+    },
+    {
+     "name": "Periode",
+     "typ": "text",
+     "art": "column",
+     "info": "Periode, z. B. Jahr."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist, in Planperioden leer."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan für künftige Perioden."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/rechenbaum.deneb.json",
+    "en": "vorlagen/en/rechenbaum.deneb.json"
+   }
+  },
+  {
+   "id": "portfolio-blasen",
+   "gruppe": "weitere",
+   "name": {
+    "de": "Portfolio mit Blasen",
+    "en": "Portfolio bubbles"
+   },
+   "info": {
+    "de": "Einheiten nach zwei Kennzahlen, Größe als Fläche mit Wert, Farbe nach Gruppe. Heißt die Gruppe AC, PY, PL oder FC, gilt deren Notation, und eine Linie führt von PY (sonst PL oder BU) zu AC (sonst FC).",
+    "en": "Units by two measures, size as area with its value, colour by group. Groups named AC, PY, PL or FC use that notation and a line runs from PY (else PL or BU) to AC (else FC)."
+   },
+   "felder": [
+    {
+     "name": "Einheit",
+     "typ": "text",
+     "art": "column",
+     "info": "Name der Blase, z. B. Geschäftseinheit."
+    },
+    {
+     "name": "Gruppe oder Szenario",
+     "typ": "text",
+     "art": "column",
+     "info": "Farbe. AC, PY, PL, BU und FC erscheinen in Szenario-Notation."
+    },
+    {
+     "name": "X-Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl waagrecht."
+    },
+    {
+     "name": "Y-Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl senkrecht."
+    },
+    {
+     "name": "Größe",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Fläche der Blase."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/portfolio-blasen.deneb.json",
+    "en": "vorlagen/en/portfolio-blasen.deneb.json"
+   }
+  },
+  {
+   "id": "blasen-raster",
+   "gruppe": "weitere",
+   "name": {
+    "de": "Marktfelder mit Kreissegment",
+    "en": "Market matrix with segments"
+   },
+   "info": {
+    "de": "Je Feld ein Blasendiagramm auf gemeinsamen Achsen. Der Kreis zeigt das Ganze, das Segment den eigenen Teil, der Umriss die Gesamtblase des Felds.",
+    "en": "One bubble chart per panel on shared axes. The circle is the whole, the segment your part, the outline the total of the panel."
+   },
+   "felder": [
+    {
+     "name": "Feld",
+     "typ": "text",
+     "art": "column",
+     "info": "Je Wert ein eigenes Feld, z. B. Land."
+    },
+    {
+     "name": "Einheit",
+     "typ": "text",
+     "art": "column",
+     "info": "Name der Blase, z. B. Geschäftseinheit."
+    },
+    {
+     "name": "X-Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl waagrecht."
+    },
+    {
+     "name": "Y-Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl senkrecht."
+    },
+    {
+     "name": "Größe",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Fläche der Blase."
+    },
+    {
+     "name": "Teil",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Teil der Größe, in derselben Einheit, z. B. eigener Umsatz am Marktvolumen. Wird zum Kreissegment."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/blasen-raster.deneb.json",
+    "en": "vorlagen/en/blasen-raster.deneb.json"
+   }
+  },
+  {
+   "id": "punktwolke-felder",
+   "gruppe": "weitere",
+   "name": {
+    "de": "Punktwolke in Feldern",
+    "en": "Dense scatter in panels"
+   },
+   "info": {
+    "de": "Hunderte Einzelwerte je Feld, z. B. Artikel nach Abweichung zu Vorjahr und Plan. Achsenkreuz bei null, Namen nur für die größten oder für eine Auswahl.",
+    "en": "Hundreds of items per panel, e.g. products by variance to previous year and plan. Axes cross at zero, names only for the largest or for a selection."
+   },
+   "felder": [
+    {
+     "name": "Feld",
+     "typ": "text",
+     "art": "column",
+     "info": "Je Wert ein eigenes Feld, z. B. Land."
+    },
+    {
+     "name": "Einheit",
+     "typ": "text",
+     "art": "column",
+     "info": "Name der Blase, z. B. Geschäftseinheit."
+    },
+    {
+     "name": "Gruppe oder Szenario",
+     "typ": "text",
+     "art": "column",
+     "info": "Farbe. AC, PY, PL, BU und FC erscheinen in Szenario-Notation."
+    },
+    {
+     "name": "X-Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl waagrecht."
+    },
+    {
+     "name": "Y-Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl senkrecht."
+    },
+    {
+     "name": "Größe",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Fläche der Blase."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/punktwolke-felder.deneb.json",
+    "en": "vorlagen/en/punktwolke-felder.deneb.json"
+   }
+  },
+  {
+   "id": "zeitpfad",
+   "gruppe": "weitere",
+   "name": {
+    "de": "Zeitpfad mit Quotenstrahlen",
+    "en": "Time path with ratio rays"
+   },
+   "info": {
+    "de": "Zwei Kennzahlen je Zeitpunkt, verbunden zum Pfad je Serie. Strahlen durch den Nullpunkt zeigen gleiche Quoten, Pfeile auf Wunsch die Veränderung eines Pfads.",
+    "en": "Two measures per point in time, joined to one path per series. Rays through the origin mark equal ratios, arrows show the change of one path on request."
+   },
+   "felder": [
+    {
+     "name": "Serie",
+     "typ": "text",
+     "art": "column",
+     "info": "Ein Pfad je Wert, z. B. Region."
+    },
+    {
+     "name": "Jahr",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeitpunkt, z. B. Jahr. Die Reihenfolge der Zeilen bestimmt den Pfad."
+    },
+    {
+     "name": "X-Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl waagrecht."
+    },
+    {
+     "name": "Y-Wert",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Kennzahl senkrecht."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/zeitpfad.deneb.json",
+    "en": "vorlagen/en/zeitpfad.deneb.json"
+   }
+  },
+  {
+   "id": "zweiblock-zahlen",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Zweiblock-Tabelle",
+    "en": "Two-block table"
+   },
+   "info": {
+    "de": "Monat links, kumuliert rechts, Zeilennamen in der Mitte. Zahlen je Szenario mit Δ und Δ%, Zwischensummen, Rot ab einstellbarer Schwelle.",
+    "en": "Month on the left, year to date on the right, row names in the middle. Numbers per scenario with Δ and Δ%, subtotals, red beyond an adjustable threshold."
+   },
+   "felder": [
+    {
+     "name": "Gruppe",
+     "typ": "text",
+     "art": "column",
+     "info": "Übergeordnete Ebene, z. B. Region."
+    },
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Land oder Produktgruppe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    },
+    {
+     "name": "AC kum",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Derselbe Wert kumuliert seit Jahresbeginn."
+    },
+    {
+     "name": "PL kum",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Derselbe Wert kumuliert seit Jahresbeginn."
+    },
+    {
+     "name": "PY kum",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Derselbe Wert kumuliert seit Jahresbeginn."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/zweiblock-zahlen.deneb.json",
+    "en": "vorlagen/en/zweiblock-zahlen.deneb.json"
+   }
+  },
+  {
+   "id": "zweiblock-varianz",
+   "gruppe": "struktur",
+   "name": {
+    "de": "Zweiblock-Tabelle mit Δ-Balken",
+    "en": "Two-block table with Δ bars"
+   },
+   "info": {
+    "de": "Monat links, kumuliert rechts, Zeilennamen in der Mitte. Δ als Balken und Δ% als Nadeln, in beiden Blöcken auf derselben Skala.",
+    "en": "Month on the left, year to date on the right, row names in the middle. Δ as bars and Δ% as pins, on the same scale in both blocks."
+   },
+   "felder": [
+    {
+     "name": "Gruppe",
+     "typ": "text",
+     "art": "column",
+     "info": "Übergeordnete Ebene, z. B. Region."
+    },
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile, z. B. Land oder Produktgruppe."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "AC kum",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Derselbe Wert kumuliert seit Jahresbeginn."
+    },
+    {
+     "name": "PL kum",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Derselbe Wert kumuliert seit Jahresbeginn."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/zweiblock-varianz.deneb.json",
+    "en": "vorlagen/en/zweiblock-varianz.deneb.json"
+   }
+  },
+  {
+   "id": "guv-tabelle",
+   "gruppe": "struktur",
+   "name": {
+    "de": "GuV-Tabelle",
+    "en": "P&L table"
+   },
+   "info": {
+    "de": "GuV als Zahlentabelle mit Rechenzeichen, mehreren Szenarien, Δ und Δ%. Leere Summen und Margen werden gerechnet.",
+    "en": "P&L as a table of numbers with calculation signs, several scenarios, Δ and Δ%. Empty totals and margins are calculated."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge als Anteil (0,40 für 40 %). Leere Summen und Margen werden gerechnet, Power BI liefert Zeilen ohne jeden Wert aber nur mit „Elemente ohne Daten anzeigen“. Ohne Zeichen zählt jede Zeile als Ertrag und Δ steht als Balken."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    },
+    {
+     "name": "PY",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Vorjahr als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/guv-tabelle.deneb.json",
+    "en": "vorlagen/en/guv-tabelle.deneb.json"
+   }
+  },
+  {
+   "id": "guv-tabelle-wasserfall",
+   "gruppe": "struktur",
+   "name": {
+    "de": "GuV-Tabelle mit Δ-Wasserfall",
+    "en": "P&L table with Δ waterfall"
+   },
+   "info": {
+    "de": "Zahlen je Szenario, daneben Δ als Wasserfall oder als Balken und Δ% als Nadeln. Mehrkosten laufen nach links und sind rot.",
+    "en": "Numbers per scenario, with Δ as a waterfall or as bars and Δ% as pins. Higher costs run to the left and are red."
+   },
+   "felder": [
+    {
+     "name": "Kategorie",
+     "typ": "text",
+     "art": "column",
+     "info": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge als Anteil (0,40 für 40 %). Leere Summen und Margen werden gerechnet, Power BI liefert Zeilen ohne jeden Wert aber nur mit „Elemente ohne Daten anzeigen“. Ohne Zeichen zählt jede Zeile als Ertrag und Δ steht als Balken."
+    },
+    {
+     "name": "AC",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Ist."
+    },
+    {
+     "name": "PL",
+     "typ": "numeric",
+     "art": "measure",
+     "info": "Plan als Referenz."
+    }
+   ],
+   "deneb": {
+    "de": "vorlagen/de/guv-tabelle-wasserfall.deneb.json",
+    "en": "vorlagen/en/guv-tabelle-wasserfall.deneb.json"
+   }
+  }
+ ]
+}

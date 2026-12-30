@@ -72,7 +72,9 @@ Der Button `✓ IBCS-Check` prüft deine Konfiguration gegen die wichtigsten IBC
 2. **Vega / Vega-Lite** — zum Ausprobieren im Vega-Editor.
 3. **PNG / SVG / HTML** — für Folien, Doku, Web (SVG = gestochen scharf).
 
-> **Warum Deneb?** Mit Deneb bringst du **beliebige** Charts nach Power BI — pixelgenau, voll IBCS-konform, datengetrieben — ganz ohne ein Custom-Visual zu programmieren. Genau das Spec-Schreiben nimmt dir dieser Builder ab: ein Klick, Felder zuordnen, fertig. Das ist der eigentliche Hebel.
+Sie wollen nichts zusammenklicken? In der [Deneb-Bibliothek](../deneb-bibliothek.html) liegen fertige Charts als Deneb-Vorlage, Vega-Lite, Vega und HTML.
+
+> **Warum Deneb?** Mit Deneb bringst du **beliebige** Charts nach Power BI — pixelgenau, in IBCS-orientierter Notation, datengetrieben — ganz ohne ein Custom-Visual zu programmieren. Genau das Spec-Schreiben nimmt dir dieser Builder ab: ein Klick, Felder zuordnen, fertig. Das ist der eigentliche Hebel.
 
 > **Zwei Stolpersteine, die Zeit sparen:**
 >
