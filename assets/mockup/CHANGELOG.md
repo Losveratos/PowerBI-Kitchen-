@@ -3,7 +3,7 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
-## Unveröffentlicht
+## v0.17.0 (31.12.2026)
 
 - **Deneb-Kacheln aus „ChartKitchen für Deneb“.** Deneb lässt sich für alle 42 Kachelarten wählen, für die die
   Bibliothek eine Vorlage hat. Die Kachel zeigt das echte Chart statt der Skizze, auch im Arbeitsbereich, im Vollbild und

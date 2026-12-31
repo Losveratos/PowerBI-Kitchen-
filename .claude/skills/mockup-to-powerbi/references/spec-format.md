@@ -45,7 +45,7 @@ aufgebaute Arbeitsform. Schlüssel, die nur die Arbeitsform von `upgrade()` trä
 | Raster je Seite (`pages[].pixelExact`, `pages[].pixelFree`) | `acceptance.json` → `pages[].tolerance`: 0 für exakte Seiten, 1 für freie; `mockup_verify.py` nutzt sie, solange `--tolerance` nicht gesetzt ist |
 
 
-## Deneb-Kacheln aus „ChartKitchen für Deneb“ (nächstes Release)
+## Deneb-Kacheln aus „ChartKitchen für Deneb“ (ab Kitchen 0.17.0)
 
 Alle Kachelarten, für die es eine Vorlage gibt (`MK_DENEB.MAP` in `assets/mockup/deneb.js`), lassen sich in
 MockupKitchen mit der Engine `deneb` anlegen. Der Export liefert dann zwei Dinge:
