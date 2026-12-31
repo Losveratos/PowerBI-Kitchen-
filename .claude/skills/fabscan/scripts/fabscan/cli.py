@@ -131,6 +131,7 @@ def cmd_scan(argv) -> int:
         print(f"Herkunft: {err}", file=sys.stderr)
         return 2
     her = herkunft.pruefen(apps, cat, a.klarnamen)
+    herkunft.pseudonymize(apps, a.klarnamen)
     for n in cat.notes:
         print(f"Hinweis {n}", file=sys.stderr)
     settings = _severity(apps, cfg.severity, app_sev)
@@ -252,7 +253,7 @@ def _apply_ausnahmen(apps, path: str, *folders: str) -> dict:
     except (OSError, ValueError) as err:
         raise ValueError(f"Ausnahmen-Datei {path} nicht lesbar: {err}") from None
     info = ausnahmen.apply(apps, rules)
-    info.update({"datei": path, "warnungen": warns})
+    info.update({"datei": config.short_path(path, *folders), "warnungen": warns})
     for w in warns:
         print(f"Hinweis Ausnahmen: {w}", file=sys.stderr)
     return info
@@ -363,6 +364,7 @@ def cmd_fetch(argv, fetcher=None) -> int:
     log_apps = tenant.scan_tenant(models, querylog.clients(entries, include_reports=a.include_reports), a.klarnamen)
     cat = _catalog(a, f.tenant_id(), online=None if a.herkunft_offline else f)
     her = herkunft.pruefen(log_apps, cat, a.klarnamen)
+    herkunft.pseudonymize(log_apps, a.klarnamen)
     f.notes += [n for n in cat.notes if n not in f.notes]
     settings = _severity(log_apps, cfg.severity)
     scope = "Tenant" if f.mode == "admin" else "Workspaces"

@@ -28,7 +28,8 @@ def scan_client(c: Client, models: list[Model], klarnamen: bool = False) -> AppR
                 "dropped": c.dropped}
     b = Binding(con)
     for i, (text, n) in enumerate(c.texts.most_common(), 1):
-        q = dax.parse(text, f"Abfrage {i} · {n}× ausgeführt")
+        # Originaltext mit Zeilenumbrüchen: auf einer Zeile verschluckte ein führender //-Kommentar die ganze Abfrage
+        q = dax.parse(c.samples.get(text, text), f"Abfrage {i} · {n}× ausgeführt")
         q.connector = con.name
         b.queries.append(q)
     b.model = _find_model(models, c)
@@ -38,7 +39,7 @@ def scan_client(c: Client, models: list[Model], klarnamen: bool = False) -> AppR
     if sp_users:
         # Ein Service Principal ist für Automatisierung oft Vorgabe. Zum Befund wird er erst auf einem Modell mit
         # Zeilensicherheit: Er lässt sich keiner Rolle zuordnen und liest, wenn überhaupt, ungefiltert.
-        rls = b.model is not None and bool(b.model.roles)
+        rls = b.model is not None and bool(b.model.rls_roles())
         part = "" if auth == "application" else " (teilweise)"
         if rls:
             app.add("security", "warn", "SEC-AUTH", "Service Principal fragt ein Modell mit Zeilensicherheit ab" + part,
@@ -73,7 +74,7 @@ def model_rows(models: list[Model], apps: list[AppResult]) -> list[dict]:
                 if b.model is m:
                     used |= {x.lower() for x in b.measures_used}
         rows.append({"model": m.name, "workspace": getattr(m, "workspace", ""), "tables": len(m.tables),
-                     "measures": m.measure_count, "rls": None if getattr(m, "roles_unknown", False) else len(m.roles),
+                     "measures": m.measure_count, "rls": None if getattr(m, "roles_unknown", False) else len(m.rls_roles()),
                      "clients": [a.name for a in users],
                      "used": len(used), "error": getattr(m, "schema_error", ""), "herkunft": herkunft.short(m)})
     rows.sort(key=lambda r: (-len(r["clients"]), r["workspace"], r["model"]))
