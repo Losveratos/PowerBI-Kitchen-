@@ -56,6 +56,8 @@ stages.push(node('claude-app-cmd', 'tests/mockup/claude-app-cmd.test.js', QUIET 
 for (const f of fs.readdirSync(path.join(REPO, 'assets', 'mockup')).filter(f => f.endsWith('-test.js')).sort()) {
   stages.push(node(f.replace(/-test\.js$/, ''), 'assets/mockup/' + f));
 }
+stages.push(node('deneb-node 1', 'tests/mockup/deneb-node.test.js', ['--part', '1']));
+stages.push(node('deneb-node 2', 'tests/mockup/deneb-node.test.js', ['--part', '2']));
 const skillRun = '.claude/skills/mockup-to-powerbi/tests/run_tests.py';
 const skillFast = CI && /["']--fast["']/.test(fs.readFileSync(path.join(REPO, skillRun), 'utf8'));
 stages.push({ name: 'skill' + (skillFast ? ' --fast' : ''), group: 'python', cmd: PY, args: [skillRun].concat(skillFast ? ['--fast'] : []), timeout: 900 });
@@ -67,6 +69,7 @@ if (FULL) {
 }
 const q = QUIET ? ['--quiet'] : [];
 stages.push({ name: 'smoke', group: 'browser', cmd: process.execPath, args: ['tests/mockup/smoke.test.js'].concat(q), timeout: 600 });
+stages.push({ name: 'deneb', group: 'browser', cmd: process.execPath, args: ['tests/mockup/deneb.test.js'].concat(q), timeout: 300 });
 stages.push({ name: 'e2e-pbir', group: 'browser', cmd: process.execPath, args: ['tests/mockup/e2e-pbir.test.js'].concat(q, CI ? ['--no-pbir'] : []), timeout: 900 });
 stages.push({ name: 'tmdl-import', group: 'browser', cmd: process.execPath, args: ['tests/mockup/tmdl-import.test.js'].concat(q), timeout: 300 });
 stages.push({ name: 'dwg-bridge', group: 'browser', cmd: process.execPath, args: ['tests/mockup/dwg-bridge.test.js'].concat(q), timeout: 300 });

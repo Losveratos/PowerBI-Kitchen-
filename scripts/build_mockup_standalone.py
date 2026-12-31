@@ -157,11 +157,32 @@ def csp_with_hashes(html: str) -> tuple[str, int]:
     return CSP_RX.sub(lambda m: '<meta http-equiv="Content-Security-Policy" content="%s">' % policy, html, count=1), len(hashes)
 
 
+def deneb_library(html: str) -> tuple[str, int]:
+    """Vorschau der Deneb-Kacheln: deneb.js lädt Vega und die Vorlagen sonst erst bei Bedarf nach. In der
+    eigenständigen Datei geht das nicht, deshalb stehen alle Dateien aus seiner Liste FILES davor."""
+    text = (ROOT / "assets/mockup/deneb.js").read_text(encoding="utf-8")
+    block = re.search(r"const FILES = \[(.*?)\]", text, re.S)
+    files = re.findall(r"'([^']+\.js)'", block.group(1)) if block else []
+    if len(files) < 4:
+        raise SystemExit("Liste FILES in assets/mockup/deneb.js nicht gefunden, Bau abgebrochen")
+    tags = []
+    for rel in files:
+        js = (ROOT / rel).read_text(encoding="utf-8")
+        if "</script" in js.lower():
+            raise SystemExit(f"{rel} enthält '</script>' und kann nicht inline eingebettet werden")
+        tags.append(f"<script>/* {rel} */\n{js}\n</script>")
+    html, n = re.subn(r'(?=<script src="assets/mockup/deneb\.js)', lambda m: "\n".join(tags) + "\n", html, count=1)
+    if n != 1:
+        raise SystemExit("Skripttag von deneb.js nicht gefunden, Bau abgebrochen")
+    return html, len(files)
+
+
 def main() -> None:
     html = SRC.read_text(encoding="utf-8")
     html, fonts = embed_fonts(html)
     html = standalone_head(html)
     html = absolute_links(html)
+    html, lib = deneb_library(html)
 
     missing = []
 
@@ -196,6 +217,7 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(out, encoding="utf-8")
     print(f"{n - len(missing)} Skripte eingebettet -> {OUT} ({OUT.stat().st_size // 1024} KB)")
+    print(f"Deneb-Bibliothek eingebettet: {lib} Dateien")
     print("Schriften eingebettet: " + ("; ".join(fonts) if fonts else "keine"))
     print(f"Content Security Policy: {hashed} Skripte per sha256 erlaubt, sonst keins")
     for rel in missing:

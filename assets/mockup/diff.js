@@ -132,7 +132,7 @@
           id: 'mk_' + leaf.id, page: p.name, pageId: p.id, kind: v.kind, engine: v.engine || '', title: v.title || '',
           fields: flatRoles(v.roles), analysis: normAnalysis(v.analysis, false), priority: v.priority || '', status: v.status || 'open',
           notes: v.notes || '', openQuestion: !!v.openQuestion, interaction: normInteraction(v.interaction),
-          link: target, linkName: target ? pageName[target] : '', content: v.content || '', ck: ckOf(v),
+          link: target, linkName: target ? pageName[target] : '', content: v.content || '', ck: ckOf(v), dn: v.engine === 'deneb' ? v.denebProps || null : null,
           pos: r ? (rects ? { x: r.x, y: r.y, w: r.w, h: r.h, unit: 'px' } : pct(r)) : null, samples: samplesOf(v.samples), anc: anc
         });
       });
@@ -177,7 +177,7 @@
           id: v.id, page: p.name, pageId: p.id || p.name, kind: v.kind, engine: v.engine || '', title: ownTitle(v),
           fields: flatRoles(v.roles), analysis: normAnalysis(v.analysis, true), priority: w.priority || v.priority || '', status: w.status || v.status || 'open',
           notes: v.notes || w.notes || '', openQuestion: !!(w.openQuestion || v.openQuestion), interaction: normInteraction(v.interaction),
-          link: lk.id, linkName: lk.name, content: v.content || '', ck: v.chartKitchenProps || null,
+          link: lk.id, linkName: lk.name, content: v.content || '', ck: v.chartKitchenProps || null, dn: (v.deneb && v.deneb.settings) || null,
           pos: (r.x != null) ? { x: r.x, y: r.y, w: r.w, h: r.h, unit: 'px' } : null, samples: samplesOf(v.samples), anc: ancOf[v.stableId]
         });
       });
@@ -235,6 +235,9 @@
       cmp('content', o.content, it.content); cmp('samples', o.samples, it.samples);
       var ck = {}; Object.keys(o.ck || {}).concat(Object.keys(it.ck || {})).forEach(function (k) { ck[k] = true; });
       Object.keys(ck).forEach(function (k) { cmp('ck.' + k, (o.ck || {})[k], (it.ck || {})[k]); });
+      // Deneb-Einstellungen (denebProps bzw. deneb.settings in der Spec): nur bewusst gewählte Werte
+      var dn = {}; Object.keys(o.dn || {}).concat(Object.keys(it.dn || {})).forEach(function (k) { dn[k] = true; });
+      Object.keys(dn).forEach(function (k) { cmp('dn.' + k, (o.dn || {})[k], (it.dn || {})[k]); });
       // Position nur bei gleicher Quelle und Einheit (px aus app.js oder Anteile in %), sonst wäre jede Kachel „verschoben"
       if (older.source === newer.source && o.pos && it.pos && o.pos.unit === it.pos.unit) cmp('position', o.pos, it.pos);
       if (det.length) res.changed.push({ item: it, before: o, details: det });
@@ -340,6 +343,7 @@
     if (ctx.section === 'design') return DESIGN_FMT[what] ? DESIGN_FMT[what](t, v, ctx) : fmt(v);
     if (what.indexOf('an.') === 0) return anValue(t, what.slice(3), v);
     if (what.indexOf('role.') === 0) return fmt(v);
+    if (what.indexOf('dn.') === 0) return tr(t, 'dn.opt.' + what.slice(3) + '.' + v, null, fmt(v));
     if (what.indexOf('ck.') === 0) return tr(t, 'ck.opt.' + what.slice(3) + '.' + v, null, fmt(v));
     switch (what) {
       case 'kind': return kindName(t, v);
@@ -361,6 +365,7 @@
   function detLabel(t, what, kind) {
     if (what.indexOf('an.') === 0) return label(t, 'analysis') + ' · ' + tr(t, 'lbl.' + what.slice(3), null, what.slice(3));
     if (what.indexOf('role.') === 0) return label(t, 'fields') + ' · ' + roleName(t, kind, what.slice(5));
+    if (what.indexOf('dn.') === 0) return 'Deneb · ' + tr(t, 'dn.lbl.' + what.slice(3), null, what.slice(3));
     if (what.indexOf('ck.') === 0) return label(t, 'ck') + ' · ' + tr(t, 'ck.lbl.' + what.slice(3), null, what.slice(3));
     return label(t, what);
   }

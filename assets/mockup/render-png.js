@@ -161,10 +161,10 @@
   }
 
   // Skizze aus MK_SKETCH in ein positioniertes verschachteltes <svg> ueberfuehren
-  function sketchAt(kind, x, y, w, h, sopt, prefix) {
+  function sketchAt(kind, x, y, w, h, sopt, prefix, ready) {
     if (!root.MK_SKETCH || !(w > 0) || !(h > 0)) return '';
     var s;
-    try { s = (sopt && sopt.small && root.MK_SKETCH.small ? root.MK_SKETCH.small : root.MK_SKETCH)(kind, w, h, sopt); } catch (e) { s = ''; }
+    if (ready) s = ready; else try { s = (sopt && sopt.small && root.MK_SKETCH.small ? root.MK_SKETCH.small : root.MK_SKETCH)(kind, w, h, sopt); } catch (e) { s = ''; }
     if (typeof s !== 'string' || s.indexOf('<svg') !== 0) return '';
     var open = /^<svg\b[^>]*>/.exec(s);
     if (!open) return '';
@@ -520,7 +520,7 @@
     // Chips wie auf dem Bildschirm; o.chips steuert nur das Zeichnen. Mit o.chipSpace (Vergleichsbild) bleibt die Fußzeile
     // als Fläche stehen, damit die Skizze genau so groß ist wie im Tool (gleiche Beschriftungsschwellen).
     var chips = [];
-    (def.roles || []).forEach(function (role) {
+    (mk().chipRoles ? mk().chipRoles(v) : def.roles || []).forEach(function (role) {
       // Status live wie im Tool (Review B2, B3): fehlt im Modell = rot, passt nicht zum Szenario = gelb
       var mm = mk().refMismatch ? mk().refMismatch(v) : null;
       ((v.roles || {})[role.key] || []).forEach(function (fl, fi) {
@@ -533,12 +533,13 @@
     if (link) chips.push({ t: '↗ ' + link.name, kind: 'link' });
     var hasNote = !!(o.notes && v.notes);
     var hasBadge = o.badges && !tiny;
-    var headH = (v.title || v.sub) ? (tiny ? 18 : 24) * k : 0;
+    var inChart = !!(mk().headInChart && mk().headInChart(v));   // Deneb: Titel steht im Chart
+    var headH = !inChart && (v.title || v.sub) ? (tiny ? 18 : 24) * k : 0;
     var footH = (chips.length && !tiny && (o.chips || o.chipSpace)) ? 18 * k : 0;
     if (!o.chips) chips = [];
     // Kernaussage als Botschaftszeile unter dem Kopf, Masse wie im Tool (tileHtml: msgH)
     var ty0 = (mk().typo ? mk().typo() : { scale: 1, title: 12, sub: 9.5, chart: 9 });
-    var msg = String((v.analysis || {}).message || '').replace(/^\s+|\s+$/g, '');
+    var msg = inChart ? '' : String((v.analysis || {}).message || '').replace(/^\s+|\s+$/g, '');
     var mfs = ty0.sub * ty0.scale * ((v.typo && v.typo.scale) || 1) * k;
     var msgH = msg && !tiny ? Math.round(mfs * 1.4 + 2 * k) : 0;
 
@@ -611,7 +612,9 @@
         }
       }
     } catch (e) { /* Analyse optional */ }
-    out += sketchAt(def.sketch || v.kind, bx, by, bw, bh, sopt, P);
+    // Deneb: das gezeichnete Chart (liegt es noch nicht vor, die Skizze; settle() wartet darauf und zeichnet die Seite neu)
+    var dn = root.MK_DENEB && root.MK_DENEB.active(v) && mk().tileSvg ? mk().tileSvg(v, leaf.node.id, bw, bh, { slot: 'png', force: true }) : '';
+    out += sketchAt(def.sketch || v.kind, bx, by, bw, bh, sopt, P, dn);
     // Lage je Kachel für tiles.json (Vergleich Kitchen gegen Desktop, mockup-live/CONTRACT.md)
     if (ctx.layout) ctx.layout[leaf.node.id] = { rect: { x: r.x, y: r.y, w: r.w, h: r.h }, body: { x: nm(bx), y: nm(by), w: nm(bw), h: nm(bh) }, headH: nm(headH), footH: nm(footH) };
 
@@ -688,12 +691,18 @@
     });
   }
 
+  // Deneb-Kacheln zeichnet Vega asynchron: Seite aufbauen, offene Charts abwarten, dann mit den fertigen Bildern neu aufbauen
+  function settle(pageId, opts, w, h) {
+    var r = build(pageId, opts, w, h), D = root.MK_DENEB;
+    if (!D || !D.pending()) return Promise.resolve(r);
+    return D.flush().then(function () { return build(pageId, opts, w, h); });
+  }
+
   function pagePng(pageId, opts) {
     var o = norm(opts);
     var M = mk(), S = M.state;
     var w = Math.round(S.canvas.w * o.scale), h = Math.round(S.canvas.h * o.scale);
-    var r = build(pageId, opts, w, h);
-    return svgToPng(r.svg, w, h);
+    return settle(pageId, opts, w, h).then(function (r) { return svgToPng(r.svg, w, h); });
   }
 
   /* Seite als PNG plus Lage der Kacheln (für den Bildvergleich beim Deploy, live.js → mockup/kitchen/<seq>/).
@@ -703,9 +712,10 @@
     var o = norm(opts);
     var M = mk(), S = M.state;
     var w = Math.round(S.canvas.w * o.scale), h = Math.round(S.canvas.h * o.scale);
-    var r = build(pageId, opts, w, h);
-    return svgToPng(r.svg, w, h).then(function (blob) {
-      return { blob: blob, w: w, h: h, page: r.page, tiles: r.layout, zones: r.zones };
+    return settle(pageId, opts, w, h).then(function (r) {
+      return svgToPng(r.svg, w, h).then(function (blob) {
+        return { blob: blob, w: w, h: h, page: r.page, tiles: r.layout, zones: r.zones };
+      });
     });
   }
 

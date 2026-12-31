@@ -44,6 +44,25 @@ aufgebaute Arbeitsform. Schlüssel, die nur die Arbeitsform von `upgrade()` trä
 | Gespeicherte Filter (`zones.chips.views`, `app.shell.savedFilters`) | wie seit 30.11.2026: je Filter ein Lesezeichen mit Datenzustand, mit sichtbarer Chip-Zeile zusätzlich `chrome_chip_<i>` |
 | Raster je Seite (`pages[].pixelExact`, `pages[].pixelFree`) | `acceptance.json` → `pages[].tolerance`: 0 für exakte Seiten, 1 für freie; `mockup_verify.py` nutzt sie, solange `--tolerance` nicht gesetzt ist |
 
+
+## Deneb-Kacheln aus „ChartKitchen für Deneb“ (nächstes Release)
+
+Alle Kachelarten, für die es eine Vorlage gibt (`MK_DENEB.MAP` in `assets/mockup/deneb.js`), lassen sich in
+MockupKitchen mit der Engine `deneb` anlegen. Der Export liefert dann zwei Dinge:
+
+| Neu | Wo |
+|---|---|
+| `visuals[].deneb` | Typ der Bibliothek, Felder mit Anzeigenamen, Zuordnung `slots`, vorgeschaltete Schritte `adapters`, aufgelöste `options`, `sort` und die bewusst gewählten `settings`. `unused` nennt gebundene Felder, die die Vorlage nicht zeigt. `complete: false` und `missing` nennen fehlende Pflichtrollen. Fehlt bei Kacheln ohne Vorlage. Zählt zum specHash |
+| `deneb-visuals.json` | Datei neben `mockup-spec.json`: `{specHash, template, visuals[]}`, je Kachel `id`, `page`, `type`, `visualType` (GUID), `provider`, `version`, `selection`, `fields`, `sort`, `spec` (Vega-Lite) und `config` |
+
+- Der Konverter nimmt `deneb-visuals.json` nur mit gleichem `specHash`. Fehlt sie oder passt sie nicht, erzeugt er sie
+  aus dem Block `deneb` neu (`node assets/mockup/deneb.js mockup-spec.json <Ordner>`). Geht auch das nicht, bleibt die
+  Kachel ein Slot wie bisher.
+- Der Anzeigename im Visual (`fields[].name`) muss dem Feldnamen in der Spezifikation entsprechen. Wer ein Feld in
+  Power BI umbenennt, ordnet es im Deneb-Editor neu zu.
+- Small Multiples und Feldparameter kennt Deneb nicht, die Spec trägt dazu `DENEB_NOTE`. Top N wird ein Filter am Visual.
+- Abwärtskompatibel: ohne Deneb-Vorlage fehlt der Schlüssel, der specHash bleibt gleich.
+
 ## Versionen
 
 `meta.specVersion` sagt, welche Form vorliegt:
@@ -276,7 +295,7 @@ sich aus der Spec allein nachrechnen.
   pages: [{ name, question, role (nur wenn nicht nav),
             viewGroup, viewLabel, views (ab v4),
             visuals: [{ id, kind, engine, title, content, rect, roles, analysis, link,
-                        chartKitchenProps, customVisualProps, visualTemplate,
+                        chartKitchenProps, customVisualProps, visualTemplate, deneb,
                         switchLabel, switchIndex, alternatives (ab v4) }] }],
   fields, newFields, links }
 ```
@@ -778,7 +797,7 @@ Achsenbindung zieht man im Slot nach (To-do `FIELDPARAM_SLOT`).
 |---|---|---|
 | `native` | Standard-Power-BI-Visual | `pbir add visual "<Seite>.Page" --from-json <Seitenslug>/pbir-visuals.json` |
 | `ck` | ChartKitchen byDatenWG (Custom Visual) | Referenz-Instanz replizieren; ohne Instanz Platzhalter |
-| `deneb` | Deneb/Vega | Skill `deploy-to-powerbi`, `pbir visuals deneb` |
+| `deneb` | Deneb/Vega | Mit Block `deneb` und `deneb-visuals.json` fertig: `deneb_insert.py` setzt das Visual ein (Abschnitt „Deneb-Kacheln“). Sonst Slot: Skill `deploy-to-powerbi`, `pbir visuals deneb` |
 | `custom` | anderes Custom Visual aus dem Repository (ab 0.4) | fertige `visual.json` aus `<Seitenslug>/custom-visuals/` über einen Platzhalter kopieren — siehe unten |
 
 `buildPbir` im Tool exportiert **nur** `engine == "native"` plus die Slicer. Das
@@ -1663,6 +1682,35 @@ Präfix `x-`. Bei einem neuen Feld in 4.x: zuerst Schema, dann diese Tabelle neu
 | `pages[].visuals[].visualTemplate.visual` | "chartkitchen" \| "pnl" | ja | ja |
 | `pages[].visuals[].visualTemplate.version` | string |  | ja |
 | `pages[].visuals[].visualTemplate.objects` | object | ja | ja |
+| `pages[].visuals[].deneb` | object |  | ja |
+| `pages[].visuals[].deneb.type` | string | ja | ja |
+| `pages[].visuals[].deneb.template` | string |  | ja |
+| `pages[].visuals[].deneb.complete` | boolean | ja | ja |
+| `pages[].visuals[].deneb.missing[]` | string |  | ja |
+| `pages[].visuals[].deneb.fields[]` | object | ja | ja |
+| `pages[].visuals[].deneb.fields[].name` | string | ja | ja |
+| `pages[].visuals[].deneb.fields[].ref` | string | ja | ja |
+| `pages[].visuals[].deneb.fields[].kind` | "column" \| "measure" \| "fieldParameter" |  | ja |
+| `pages[].visuals[].deneb.fields[].role` | string |  | ja |
+| `pages[].visuals[].deneb.fields[].missing` | boolean |  | ja |
+| `pages[].visuals[].deneb.slots` | object |  | ja |
+| `pages[].visuals[].deneb.adapters[]` | object |  | ja |
+| `pages[].visuals[].deneb.adapters[].type` | "forecastFlag" \| "rowType" \| "stockFlow" | ja | ja |
+| `pages[].visuals[].deneb.adapters[].flag` | string |  | ja |
+| `pages[].visuals[].deneb.adapters[].value` | string |  | ja |
+| `pages[].visuals[].deneb.adapters[].ac` | string |  | ja |
+| `pages[].visuals[].deneb.adapters[].fc` | string |  | ja |
+| `pages[].visuals[].deneb.adapters[].key` | string |  | ja |
+| `pages[].visuals[].deneb.adapters[].kind` | string |  | ja |
+| `pages[].visuals[].deneb.adapters[].out` | string |  | ja |
+| `pages[].visuals[].deneb.adapters[].percent` | boolean |  | ja |
+| `pages[].visuals[].deneb.options` | object | ja | ja |
+| `pages[].visuals[].deneb.sort[]` | object |  | ja |
+| `pages[].visuals[].deneb.sort[].field` | string | ja | ja |
+| `pages[].visuals[].deneb.sort[].dir` | "asc" \| "desc" | ja | ja |
+| `pages[].visuals[].deneb.unused[]` | string |  | ja |
+| `pages[].visuals[].deneb.settings` | object |  | ja |
+| `pages[].visuals[].deneb.selection` | boolean |  | ja |
 | `pages[].visuals[].native` | object/null |  |  |
 | `pages[].visuals[].native.type` | string |  |  |
 | `pages[].visuals[].native.buckets` | object |  |  |

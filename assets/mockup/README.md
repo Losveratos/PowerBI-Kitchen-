@@ -101,6 +101,13 @@ gewählte Kachel. Doppelklick auf ein Feld öffnet den Kennzahlen-Steckbrief. Fe
 legt man sie mit „+ Kennzahl / Dimension“ an (bei Dimensionen fragt das Tool nach der Tabelle); sie geht als To-do in
 den Export. Taste N öffnet Notiz, Priorität, Status, offene Frage und Verhalten der Kachel.
 
+**Deneb.** Mit der Engine Deneb zeigt die Kachel das echte Chart aus der Bibliothek „ChartKitchen für Deneb“
+(`deneb-bibliothek/`), gezeichnet mit Beispieldaten und den Namen der gebundenen Felder. Unter „Darstellung“ lassen sich
+Titel, Referenz, Farben und Einheit einstellen. Der Export enthält `deneb-visuals.json` mit der fertigen
+Vega-Lite-Spezifikation je Kachel; der Skill `mockup-to-powerbi` setzt sie als Deneb-Visual in den Bericht. Small
+Multiples und Feldparameter gibt es mit Deneb nicht, die dwg cli baut Deneb-Kacheln noch nicht in Fabric Apps ein.
+Zuordnung der Kachelarten zu den Vorlagen: `MAP` in `deneb.js`.
+
 **Modell.** Eines der acht Demo-Modelle laden oder einen TMDL-Ordner (`*.SemanticModel/definition`) auf die
 Ablagefläche links ziehen. Gelesen werden Namen, Typen, Beschreibungen, Formate, Anzeigeordner und DAX. Im Modell
 ausgeblendete Felder zeigt der Schalter „ausgeblendete Felder zeigen“, die Suche findet sie immer.

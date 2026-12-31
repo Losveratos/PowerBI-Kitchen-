@@ -216,12 +216,12 @@
   function openFocus(leafId) {
     const leaf = MK.leaves(curPage().layout).find(l => l.id === leafId); const v = leaf && leaf.visual; if (!v || !window.MK_SKETCH) return;
     const def = CAT.byId[v.kind] || {}; const z = MK.zones().content; const k = MK.ui();
-    const w = Math.round(z.w * 0.86), h = Math.round(z.h * 0.82), pad = Math.round(18 * k), head = Math.round((v.sub ? 58 : 40) * k);
-    const opts = MK.sketchOpts(v, leafId); let svg = '';
-    try { svg = window.MK_SKETCH(def.sketch || v.kind, w - 2 * pad, h - head - pad, opts) || ''; } catch (e) { svg = ''; }
+    const w = Math.round(z.w * 0.86), h = Math.round(z.h * 0.82), pad = Math.round(18 * k), inChart = MK.headInChart(v), head = inChart ? pad : Math.round((v.sub ? 58 : 40) * k);
+    let svg = '';
+    try { svg = window.MK_DENEB && window.MK_DENEB.active(v) ? MK.tileSvg(v, leafId, w - 2 * pad, h - head - pad, { slot: 'fo' }) : window.MK_SKETCH(def.sketch || v.kind, w - 2 * pad, h - head - pad, MK.sketchOpts(v, leafId)) || ''; } catch (e) { svg = ''; }
     closeFocus(true);
     focusEl = document.createElement('div'); focusEl.className = 'st-focus';
-    focusEl.innerHTML = `<div class="card" style="position:relative;width:${w}px;height:${h}px"><button type="button" class="x" data-stfx title="${esc(t('stage.focusClose'))}" aria-label="${esc(t('stage.focusClose'))}">✕</button><h4>${esc(v.title || def.label || '')}</h4>${v.sub ? `<p>${esc(v.sub)}</p>` : ''}<div style="flex:1;min-height:0">${svg}</div></div>`;
+    focusEl.innerHTML = `<div class="card" style="position:relative;width:${w}px;height:${h}px"><button type="button" class="x" data-stfx title="${esc(t('stage.focusClose'))}" aria-label="${esc(t('stage.focusClose'))}">✕</button>${inChart ? '' : `<h4>${esc(v.title || def.label || '')}</h4>${v.sub ? `<p>${esc(v.sub)}</p>` : ''}`}<div style="flex:1;min-height:0">${svg}</div></div>`;
     focusEl.addEventListener('click', e => { e.stopPropagation(); if (!e.target.closest('.card') || e.target.closest('[data-stfx]')) closeFocus(); });
     ST.focus = leafId; pageEl.appendChild(focusEl); soon(() => focusEl && focusEl.classList.add('open'));
   }

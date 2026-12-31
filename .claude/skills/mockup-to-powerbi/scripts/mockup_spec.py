@@ -1034,7 +1034,7 @@ def _hash_core_v3(spec: dict) -> dict:
                               **({"role": p["role"]} if p.get("role") and p.get("role") != "nav" else {}), **(
             {"visuals": [_pick(v, ("id", "kind", "engine", "title", "content", "rect",
                                    "roles", "analysis", "link", "chartKitchenProps",
-                                   "customVisualProps", "visualTemplate"))
+                                   "customVisualProps", "visualTemplate", "deneb"))
                          for v in (p.get("visuals") or [])]}
             if isinstance(p, dict) and "visuals" in p else {}))
             for p in (spec.get("pages") or []) if isinstance(p, dict)]

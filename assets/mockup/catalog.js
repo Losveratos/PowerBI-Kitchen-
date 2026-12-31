@@ -57,6 +57,17 @@
     // ab ChartKitchen 1.57: Teil der Blase (Rolle bubbleShare)
     share:       role('share',       'share',      'measure', false, 1),
   };
+  // Rollen, die nur die Umsetzung mit Deneb kennt (Felder der Bibliothek „ChartKitchen für Deneb"); rolesFor() hängt sie bei engine deneb an
+  const DENEB_ROLES = {
+    fan: [role('lower', 'dnLower', 'measure', false, 1), role('upper', 'dnUpper', 'measure', false, 1)],
+    zchart: [RX(R.ref, { max: 1 })],
+    boxplot: [role('record', 'dnRecord', 'column', false, 1)],
+    bubshare: [role('panel', 'dnPanel', 'column', false, 1)],
+    pnltree: [role('parent', 'dnParent', 'column', true, 1), role('operator', 'dnOperator', 'column', false, 1), role('unitName', 'dnUnit', 'column', false, 1)],
+    pnlmega: [role('acYtd', 'dnAcYtd', 'measure', false, 1), role('refYtd', 'dnRefYtd', 'measure', false, 1)],
+    gantt: [role('progress', 'dnProgress', 'any', false, 1)],
+    waterfall: [R.rowType], wfint: [R.rowType], wfkombi: [R.rowType],
+  };
 
   // Rollen einer konkreten Kachel: Katalogrollen plus Darstellungsvarianten.
   // Small Multiples → Zusatzrolle „Small Multiples nach"; Feldparameter → die Achsenrolle nimmt mehrere Felder (die Optionen des Parameters).
@@ -65,7 +76,8 @@
   const hasCategory = def => !!(def && def.roles && def.roles.some(r => r.key === 'category' && r.kind === 'column'));
   const variantsFor = def => !!(def && hasCategory(def) && !NO_VARIANTS.includes(def.id));
   function rolesFor(def, v) {
-    const base = (def && def.roles) || []; const a = (v && v.analysis) || {};
+    let base = (def && def.roles) || []; const a = (v && v.analysis) || {};
+    if (def && v && v.engine === 'deneb' && DENEB_ROLES[def.id]) base = base.concat(DENEB_ROLES[def.id]);
     if (!variantsFor(def) || (!a.smallMultiples && !a.fieldParam)) return base;
     const out = base.map(r => (a.fieldParam && r.key === 'category' && r.kind === 'column') ? RX(r, { max: Math.max(r.max, 8) }) : r);
     if (a.smallMultiples && !out.some(r => r.key === 'multiples')) out.push(R_MULT);
@@ -287,6 +299,8 @@
       // note ist ein Getter: statt zuzuweisen nur merken, worauf der Hinweis hinausläuft
       if (!HAS('viz.' + k.id + '.note')) k.noModeAs = k.engines[0] === 'deneb' ? 'deneb' : 'native';
     }
+    // Deneb: für jede Kachelart, die eine Vorlage in der Bibliothek hat (Zuordnung in deneb.js)
+    if (window.MK_DENEB && window.MK_DENEB.supports(k.id) && !k.engines.includes('deneb')) k.engines = k.engines.concat('deneb');
     // Ziele: Power-BI-Bericht (pbi) und Skizze (wire) immer; Fabric App (app) nur, was die dwg cli aus einer Spec erzeugt:
     // ChartKitchen-Modus oder P&L Statement byDatenWG
     const app = !!k.ckMode || !!(k.customVisual && k.customVisual.name === 'pnlByDatenWG');
