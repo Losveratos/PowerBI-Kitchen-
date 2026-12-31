@@ -1,6 +1,6 @@
 /* MockupKitchen · App-Kern v0.2: Zustand (mehrere Seiten), Container-Layout, Rendering, Interaktion, Datenmodell (TMDL/Demo) */
 // Einzige Quelle der Tool-Version: Kopfzeile, meta.version der Spec, AGENT-BRIEF und WORKSHOP-DOKU lesen diesen Wert.
-window.MK_VERSION = '0.16.0';
+window.MK_VERSION = '0.17.0';
 (function () {
   'use strict';
   const CAT = window.MK_CATALOG;
@@ -260,6 +260,7 @@ window.MK_VERSION = '0.16.0';
     fixKey(v, 'samples', x => { if (!isObj(x)) return undefined; ['cats', 'values', 'ref'].forEach(k => fixKey(x, k, strOf)); return x; });
     ['interaction', 'pbir', 'visualTemplate'].forEach(k => fixKey(v, k, x => (isObj(x) ? x : undefined)));
     fixKey(v, 'ckProps', x => { if (!isObj(x)) return undefined; Object.keys(x).forEach(k => { if (typeof x[k] !== 'string') delete x[k]; }); return x; });
+    fixKey(v, 'denebProps', x => (window.MK_DENEB ? window.MK_DENEB.healProps(x) : (isObj(x) ? x : undefined)));
     healDflt(v);
     if (depth) { delete v.alts; delete v.altIx; }
     else if (hasOwn(v, 'alts')) {
@@ -550,7 +551,7 @@ window.MK_VERSION = '0.16.0';
   const AUTO_BASIS = ['PL', 'BU', 'PY'];
   function effScen(v) {
     const def = (v && CAT.byId[v.kind]) || null;
-    const out = { roleKey: null, source: null, main: 'AC', refs: [], fc: false, scenarios: ['AC'], basis: null, basisSource: null, basisRequested: null, declared: [], placeholders: [] };
+    const out = { roleKey: null, source: null, main: 'AC', refs: [], fc: false, scenarios: ['AC'], basis: null, basisSource: null, basisRequested: null, declared: [], placeholders: [], refFields: [] };
     if (!v || !def || def.plain) return out;
     const roles = v.roles || {}; const a = v.analysis || {}; const key = refRoleOf(def, v); out.roleKey = key;
     const declList = String(v.scenario || 'AC/PL').toUpperCase().split(/[^A-Z]+/).filter(x => ['AC', 'PY', 'PL', 'BU', 'FC'].includes(x));
@@ -566,6 +567,7 @@ window.MK_VERSION = '0.16.0';
         bound.forEach((f, i) => {
           let c = codes[i];
           if (!c) c = key === 'goal' ? (want || (/PY/i.test(f.name) ? 'PY' : 'PL')) : (free.shift() || 'PL');
+          out.refFields.push({ code: c, field: f });
           if (c === 'FC' && key === 'ref') { fcRef = true; return; }
           if (!out.refs.includes(c)) out.refs.push(c);
         });
@@ -616,6 +618,28 @@ window.MK_VERSION = '0.16.0';
     if (an.smallMultiples && numericField((r.multiples || [])[0])) o.multiplesLabels = ['1', '2', '3', '4', '5', '6'];
     return Object.assign(o, ckSketchOpt(v), samplesOpt(v), extra || {});
   }
+  /* Deneb-Kacheln (deneb.js): Angaben für Block und Vorschau an einer Stelle. chartPx = Schriftgröße, die die Skizze an dieser Stelle hätte;
+     die Bibliothek rechnet ihre Schrift aus der Fläche (Wurzel aus b × h / 44, 9 bis 17 px), der Faktor hebt sie bei Bedarf darauf an. */
+  function denebCtx(v, w, h, scale) {
+    const def = CAT.byId[v.kind]; const an = analysisOf(v), e = effScen(v), ty = typo();
+    const px = ty.chart * ty.scale * tileScale(v) * (scale || ui()), base = clamp(Math.sqrt(Math.max(1, w * h)) / 44, 9, 17);
+    return {
+      scen: { roleKey: e.roleKey, refs: e.refs, fc: e.fc, basis: e.basis, refFields: e.refFields },
+      analysis: { polarity: an.polarity, displayUnits: an.displayUnits, decimals: an.decimals, unit: an.unit, sort: an.sort, topN: an.topN, message: an.message },
+      samples: samplesOf(v), lang: S.lang, palette: S.design.palette || 'teal', dark: tileInk(S.design).dark, fontFactor: clamp(px / base, 1, 1.5),
+      roleKeys: def ? CAT.rolesFor(def, v).map(r => r.key) : [],
+    };
+  }
+  // Bild einer Kachel: bei Deneb das Chart der Bibliothek (kommt nach, bis dahin die Skizze), sonst die Skizze. o: { scale, force, opts }
+  function tileSvg(v, nodeId, w, h, o) {
+    if (!window.MK_SKETCH) return ''; o = o || {};
+    const def = CAT.byId[v.kind] || {}; const an = analysisOf(v); const fn = an.smallMultiples && window.MK_SKETCH.small ? window.MK_SKETCH.small : window.MK_SKETCH;
+    const sketch = () => fn(def.sketch || v.kind, w, h, sketchOpts(v, nodeId, o.opts)) || '';
+    if (window.MK_DENEB && window.MK_DENEB.active(v)) return window.MK_DENEB.svg(v, denebCtx(v, w, h, o.scale), w, h, (o.slot || 't') + ':' + nodeId, sketch, o.force) || '';
+    return sketch();
+  }
+  // Titel im Chart (Deneb-Einstellung): die Kachel zeigt dann keinen eigenen Kopf und keine Botschaftszeile
+  const headInChart = v => !!(v && window.MK_DENEB && window.MK_DENEB.titleInChart(v));
   // Gestrichelte Chips „PL ?" für Bezüge, die das Szenario vorsieht, aber nicht gebunden sind (Platzhalter bzw. nur AC gezeigt)
   function placeholderChips(v) {
     const e = effScen(v); if (!e.placeholders.length) return [];
@@ -624,8 +648,8 @@ window.MK_VERSION = '0.16.0';
   // Kachelgeometrie wie auf dem Bildschirm (tileHtml, render-png.js, Export): Kopf, Fuß, Fläche der Skizze
   function tileGeom(v, rect, hasChips) {
     const k = ui(); const pad = Math.round(S.spacing.pad * k); const tiny = rect.h < 70 * k || rect.w < 110 * k;
-    const headH = v && (v.title || v.sub) ? (tiny ? 18 : 24) * k : 0; const footH = hasChips && !tiny ? 18 * k : 0;
-    const msg = String(((v && v.analysis) || {}).message || '').trim();
+    const inChart = headInChart(v); const headH = v && !inChart && (v.title || v.sub) ? (tiny ? 18 : 24) * k : 0; const footH = hasChips && !tiny ? 18 * k : 0;
+    const msg = inChart ? '' : String(((v && v.analysis) || {}).message || '').trim();
     const msgFs = typo().sub * typo().scale * (v ? tileScale(v) : 1) * k, msgH = msg && !tiny ? Math.round(msgFs * 1.4 + 2 * k) : 0;
     return { k, pad, tiny, headH, footH, msg, msgH, bw: Math.max(20, rect.w - 2 * pad - 4), bh: Math.max(12, rect.h - headH - msgH - footH - pad - 6) };
   }
@@ -1547,7 +1571,7 @@ window.MK_VERSION = '0.16.0';
   function renderFocusSoon() { if (pointerDown) renderPending = true; else renderKeepFocus(); }
   // Wurde mit dem Klick ein anderes Feld im Kachel-Panel fokussiert, steht der Cursor nach dem Neuzeichnen wieder dort.
   // Dasselbe für Auswahllisten und Häkchen, die per Tastatur geändert wurden: sonst fiele der Fokus nach jeder Änderung auf <body>.
-  const KEEP_ATTR = ['vk', 'an', 'vkb', 'ank', 'engine', 'ckp'];
+  const KEEP_ATTR = ['vk', 'an', 'vkb', 'ank', 'engine', 'ckp', 'dnp'];
   function renderKeepFocus() {
     const a = document.activeElement; const inIns = a && a.closest && a.closest('#insEl') && a.dataset;
     const attr = inIns ? KEEP_ATTR.find(x => a.dataset[x] != null) : null;
@@ -1571,8 +1595,7 @@ window.MK_VERSION = '0.16.0';
     // Geometrie und Skizzen-Optionen zentral (tileGeom, sketchOpts): PNG-Export und Export-Analyse rechnen genauso.
     // Kernaussage (analysis.message) steht als Botschaftszeile unter dem Kopf (Review R7), tileGeom zieht sie von der Skizze ab.
     const gm = tileGeom(v, rect, !!chips); const headH = gm.headH, footH = gm.footH, bw = gm.bw, bh = gm.bh, msg = gm.msg, msgH = gm.msgH;
-    const an = analysisOf(v);
-    const svg = window.MK_SKETCH ? (an.smallMultiples && window.MK_SKETCH.small ? window.MK_SKETCH.small : window.MK_SKETCH)(def.sketch || v.kind, bw, bh, sketchOpts(v, node.id)) : '';
+    const svg = tileSvg(v, node.id, bw, bh);
     // Notiz: Symbol in der Badge-Zeile, das Popup als eigenes Element der Seite rechtsbündig unter dem Kachelkopf (B47).
     // In .badges schrumpfte es auf deren Breite (ca. 33 px) und wurde vom overflow:hidden der Kachel abgeschnitten.
     const noteTxt = v.notes ? v.notes : (v.openQuestion ? t('canvas.openQuestionEmpty') : '');
@@ -1599,9 +1622,11 @@ window.MK_VERSION = '0.16.0';
   }
   const notePopFor = ico => pageEl.querySelector(`.note-pop[data-note-for="${CSS.escape(ico.dataset.note || '')}"]`);
   // Chips der Kachelfußzeile: gebundene Felder, dazu gestrichelt „PL ?" für vorgesehene, aber ungebundene Bezüge (effScen)
+  // Zusatzrollen von Deneb (Bandgrenzen, Oberposition …) gehören dort dazu
+  const chipRoles = v => { const def = CAT.byId[v.kind]; return !def ? [] : v.engine === 'deneb' ? CAT.rolesFor(def, v) : def.roles; };
   function chipList(v) {
     const out = []; const mm = refMismatch(v);
-    (CAT.byId[v.kind] ? CAT.byId[v.kind].roles : []).forEach(r => ((v.roles || {})[r.key] || []).forEach((f, i) => { const c = chipState(f, mm && mm.roleKey === r.key && mm.idx === i ? mm : null, v); out.push({ t: f.name, cls: c.cls, tip: r.label + c.tip }); }));
+    chipRoles(v).forEach(r => ((v.roles || {})[r.key] || []).forEach((f, i) => { const c = chipState(f, mm && mm.roleKey === r.key && mm.idx === i ? mm : null, v); out.push({ t: f.name, cls: c.cls, tip: r.label + c.tip }); }));
     placeholderChips(v).forEach(p => out.push({ t: p.t, cls: ' ph', tip: p.tip }));
     return out;
   }
@@ -1884,6 +1909,33 @@ window.MK_VERSION = '0.16.0';
 
   // ------------------------------------------------------------------ Inspector · Element
   const insEl = $('#insEl');
+  /* Deneb-Einstellungen (deneb.js OPTS): Titel, Farben, Legende, Einheit am Wert, Hintergrund. Bezug, Einheit und Polarität stehen wie
+     bei allen Kacheln unter Analyse. attr = data-Attribut der Felder (Kachel-Panel dnp, Arbeitsbereich studn). */
+  function denebFields(v, attr) {
+    const DN = window.MK_DENEB; if (!DN || !DN.active(v)) return '';
+    const sel = o => `<div class="field"><label title="${esc(t('dn.tip.' + o.key))}">${esc(t('dn.lbl.' + o.key))}</label><select class="ctl" data-${attr}="${o.key}" title="${esc(t('dn.tip.' + o.key))}">${o.values.map(x => `<option value="${x}"${DN.optOf(v, o.key) === x ? ' selected' : ''}>${esc(t('dn.opt.' + o.key + '.' + x))}</option>`).join('')}</select></div>`;
+    const who = DN.titleInChart(v) ? `<div class="field"><label title="${esc(t('dn.tip.title1'))}">${esc(t('dn.lbl.title1'))}</label><input class="ctl" data-${attr}="title1" title="${esc(t('dn.tip.title1'))}" value="${esc((v.denebProps || {}).title1 || '')}" placeholder="${esc(t('dn.ph.title1'))}"></div>` : '';
+    return DN.optsFor(v).map(o => sel(o) + (o.key === 'titleMode' ? who : '')).join('');
+  }
+  // Was das Chart nicht zeigt: gebundene Felder ohne Platz in der Vorlage, dazu Varianten, die es in Deneb nicht gibt
+  function denebNotes(v, w, h, lang) {
+    const t = (k, x) => (lang ? I18N.tl(lang, k, x) : I18N.t(k, x));
+    const DN = window.MK_DENEB; if (!DN || !DN.active(v)) return [];
+    const b = DN.planOf(v, denebCtx(v, w || 600, h || 300)); const out = []; const a = v.analysis || {};
+    if (b.unused.length) out.push(t('dn.unused', { f: b.unused.map(r => r.slice(r.indexOf('.') + 1)).join(', ') }));
+    if (a.smallMultiples) out.push(t('dn.noSmall')); if (a.fieldParam) out.push(t('dn.noFieldParam')); if (a.topN) out.push(t('dn.topN', { n: a.topN }));
+    if (b.type === 'rechenbaum' && b.slots.ref) out.push(t('dn.futureRef', { f: b.slots.ref })); // Referenz nur in Perioden ohne Ist
+    return out;
+  }
+  function setDeneb(v, key, val) {
+    const DN = window.MK_DENEB; const o = DN.opts.find(x => x.key === key); const p = Object.assign({}, v.denebProps || {});
+    if (val === '' || (o && val === o.def)) delete p[key]; else p[key] = val;
+    const h = DN.healProps(p); if (h) v.denebProps = h; else delete v.denebProps;
+  }
+  function denebBox(v, rect) {
+    const f = denebFields(v, 'dnp'); if (!f) return ''; const n = Object.keys(v.denebProps || {}).length;
+    return grp('dnopts', t('dn.sec'), `<p class="hint" style="margin:0 0 8px">${esc(t('dn.hint'))}</p>${f}${denebNotes(v, rect.w, rect.h).map(x => `<p class="hint" style="margin:0 0 8px">${esc(x)}</p>`).join('')}`, true, n ? t('grp.set', { n }) : '');
+  }
   function renderInspector() {
     const f = sel ? findNode(sel) : null;
     if (!f) { insEl.innerHTML = `<p class="hint">${esc(t('hint.pickTile'))}</p><div class="section"><h3>${esc(t('sec.quickstart'))}</h3><ol class="list-dense hint">${[1, 2, 3, 4, 5, 6].map(i => `<li>${esc(t('quickstart.s' + i))}</li>`).join('')}</ol></div>`; return; }
@@ -1923,6 +1975,7 @@ window.MK_VERSION = '0.16.0';
       <div>${ckOpts.map(o => { const labels = {}; o.values.forEach(x => { labels[x] = o.def === x ? t('ck.dflt', { v: t('ck.opt.' + o.key + '.' + x) }) : t('ck.opt.' + o.key + '.' + x); }); return `<div class="field"><label title="${esc(t('ck.tip.' + o.key))}">${esc(t('ck.lbl.' + o.key))}</label><select class="ctl" data-ckp="${o.key}" title="${esc(t('ck.tip.' + o.key))}">${opt(o.values, CAT.ckValue(v, o.key), labels)}</select></div>`; }).join('')}</div>
       ${ckOpts.some(o => o.role && !(v.roles[o.role] || []).length) ? `<p class="hint" style="margin:0 0 8px">${esc(t('ck.trendHint'))}</p>` : ''}
     `, true, ckSet ? t('grp.set', { n: ckSet }) : '') : '';
+    const dnBox = denebBox(v, rect);
     const analysis = hasMeasure ? grp('analysis', t('sec.analysis'), `
       <div class="grid2">
         <div class="field"><label title="${esc(t('tip.an.polarity'))}">${esc(t('lbl.polarity'))}</label><select class="ctl" data-an="polarity" title="${esc(t('tip.an.polarity'))}">${opt(['', 'higher', 'lower'], a.polarity || '', { '': t('opt.polarity.auto', { v: t('opt.polarity.' + an.polarity) }), higher: t('opt.polarity.higher'), lower: t('opt.polarity.lower') })}</select></div>
@@ -1953,6 +2006,7 @@ window.MK_VERSION = '0.16.0';
       ${mismatchHtml(v, mm)}
       ${variants}
       ${ckBox}
+      ${dnBox}
       <div class="section"><h3 title="${esc(t('tip.rolesSec'))}">${esc(t('sec.roles'))} <span class="k" style="font-weight:400;text-transform:none;letter-spacing:0">${esc(t('sec.rolesHint'))}</span></h3>${roles || `<p class="hint">${esc(t('hint.noRoles'))}</p>`}</div>
       ${analysis}
       ${grp('workshop', t('sec.workshop'), `
@@ -2049,6 +2103,7 @@ window.MK_VERSION = '0.16.0';
       if (!Object.keys(p).length) delete v.ckProps;
       commit({ keep: true });
     }));
+    $$('[data-dnp]', insEl).forEach(x => x.addEventListener('change', () => { setDeneb(n.visual, x.dataset.dnp, x.value); commit({ keep: true }); }));
     // Analyse-Block: leer = nicht entschieden (Schlüssel wird entfernt), sonst Wert speichern
     const setAn = (key, val) => { const a = n.visual.analysis = n.visual.analysis || {}; if (val === '' || val === null || val === undefined) delete a[key]; else a[key] = val; };
     $$('[data-an]', insEl).forEach(x => {
@@ -2945,7 +3000,7 @@ window.MK_VERSION = '0.16.0';
     get state() { return S; }, set state(v) { applyState(v); },
     page, visuals, leaves, zones, computeAll, lattice, ui, ckSketchOpt, toast, findNode, insertEdge, mergeGutter, fmtOf, FORMAT_WISH, rebuildGrid, splitLeaf, removeLeaf, gridCheck, samplesOf, samplesOpt, catalog: CAT, persist, pageBg: PAGE_BG, pageBgOf, isDark, analysisOf, navPosOf, navNames, roleOf, PAGE_ROLES, typo, tileScale, a11yFindings, primaryMeasure, fieldInfo, seedOf, anti: ANTI,
     fieldStatus, refMismatch, sketchScenario, basisOfName, syncFieldFlags,
-    effScen, sketchOpts, sketchInfo, tileGeom, placeholderChips, hasChips: hasChipsOf,
+    effScen, sketchOpts, tileSvg, denebCtx, denebFields, denebNotes, setDeneb, headInChart, chipRoles, sketchInfo, tileGeom, placeholderChips, hasChips: hasChipsOf,
     // Zielmodus, gespeicherte Filter und Bühne (appmode.js, stage.js)
     TARGETS, pixelDefault, ask, applyTemplate, commit, render, gotoPage, burgerOn, chipsOn, togglePresent, fitZoom, showTab, uid,
     // Einrichten-Modus, Typauswahl und Ansichten einer Seite (ab 0.8.0)

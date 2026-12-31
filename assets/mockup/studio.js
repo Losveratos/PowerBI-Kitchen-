@@ -43,7 +43,7 @@
     'st.cap.scQuad': 'Quadranten am Mittelwert oder Median', 'st.cap.scBubble': 'Blasengröße aus einer dritten Kennzahl', 'st.cap.scPath': 'Zeitpfad je Einheit und Abspielen über die Perioden', 'st.cap.scColor': 'Färbung nach Status oder Gruppe, Trendlinie',
     'st.cap.sf': 'Bestand als Linie oder Fläche, Zu- und Abflüsse als Säulen, Netto-Ebene', 'st.cap.pnlRows': 'Kontenhierarchie mit Summen-, Formel- und Margenzeilen',
     'st.cap.pnlCols': 'Spaltensätze und Vorlagen (AC, PY, PL, FC mit Abweichungen)', 'st.cap.pnlViews': 'Ansichten: Tabelle, Balken, Wasserfall, Werttreiberbaum, Sankey', 'st.cap.pnlSpark': 'Sparklines und Monatsblöcke über ein Periodenfeld', 'st.cap.pnlComment': 'Kommentare als Fußnoten, nur Ausnahmen zeigen',
-    'st.cap.gantt': 'Vorgänge mit Start und Ende, Phasen als Gruppen', 'st.cap.native': 'Natives Power-BI-Visual: Formatierung über das Theme und den Formatbereich', 'st.cap.deneb': 'Freie Vega-Lite-Spezifikation, wird beim Bau ausgearbeitet',
+    'st.cap.gantt': 'Vorgänge mit Start und Ende, Phasen als Gruppen', 'st.cap.native': 'Natives Power-BI-Visual: Formatierung über das Theme und den Formatbereich', 'st.cap.deneb': 'Freie Vega-Lite-Spezifikation, wird beim Bau ausgearbeitet', 'st.cap.denebLib': 'Fertige Vorlage aus „ChartKitchen für Deneb“: der Export enthält die Vega-Lite-Spezifikation mit deinen Feldern',
   });
   Object.assign(I.dict.en, {
     'st.h': 'Set up visual', 'st.type': 'Change type', 'st.done': 'Done', 'st.auto': 'Suggest fields', 'st.alt': '+ Alternative', 'st.altDrop': 'Remove alternative',
@@ -69,7 +69,7 @@
     'st.cap.scQuad': 'Quadrants at mean or median', 'st.cap.scBubble': 'Bubble size from a third measure', 'st.cap.scPath': 'Time path per unit and play across periods', 'st.cap.scColor': 'Colour by status or group, trend line',
     'st.cap.sf': 'Stock as line or area, inflows and outflows as columns, net layer', 'st.cap.pnlRows': 'Account hierarchy with subtotal, formula and margin rows',
     'st.cap.pnlCols': 'Column sets and templates (AC, PY, PL, FC with variances)', 'st.cap.pnlViews': 'Views: table, bars, waterfall, value driver tree, Sankey', 'st.cap.pnlSpark': 'Sparklines and monthly blocks via a period field', 'st.cap.pnlComment': 'Comments as footnotes, show exceptions only',
-    'st.cap.gantt': 'Tasks with start and end, phases as groups', 'st.cap.native': 'Native Power BI visual: formatting via the theme and the format pane', 'st.cap.deneb': 'Free Vega-Lite specification, worked out during the build',
+    'st.cap.gantt': 'Tasks with start and end, phases as groups', 'st.cap.native': 'Native Power BI visual: formatting via the theme and the format pane', 'st.cap.deneb': 'Free Vega-Lite specification, worked out during the build', 'st.cap.denebLib': 'Ready template from “ChartKitchen for Deneb”: the export contains the Vega-Lite specification with your fields',
   });
   // Möglichkeiten je ChartKitchen-Modus bzw. Custom Visual. Ob eine Möglichkeit „hier einstellbar" ist, entscheidet capWhere()
   // an der Kachel selbst (gibt es die Rolle, den Schalter, die Option?), damit das Etikett nie mehr verspricht als der Dialog kann.
@@ -90,7 +90,7 @@
     pnl: ['pnlRows', 'scen', 'delta'],
     pnlByDatenWG: ['pnlRows', 'pnlCols', 'pnlViews', 'pnlSpark', 'pnlComment'],
     dataKitchenGantt: ['gantt'],
-    native: ['native'], deneb: ['deneb'],
+    native: ['native'], deneb: ['deneb'], denebLib: ['denebLib'],
   };
   // 'here' = im Arbeitsbereich einstellbar, 'type' = über „Typ ändern", 'visual' = erst im Bericht
   function capWhere(key, c) {
@@ -204,17 +204,15 @@
     if (after) after(); if (msg) flash = msg; render();
   }
   const setAn = (v, key, val) => { const a = v.analysis = v.analysis || {}; if (val === '' || val == null || val === false) delete a[key]; else a[key] = val; };
-  const capKey = (v, def) => (v.engine === 'ck' && def.ckMode) ? def.ckMode : (v.engine === 'custom' && def.customVisual ? def.customVisual.name : (v.engine === 'deneb' ? 'deneb' : 'native'));
+  const capKey = (v, def) => (v.engine === 'ck' && def.ckMode) ? def.ckMode : (v.engine === 'custom' && def.customVisual ? def.customVisual.name : (v.engine === 'deneb' ? (window.MK_DENEB && window.MK_DENEB.active(v) ? 'denebLib' : 'deneb') : 'native'));
 
   // ------------------------------------------------------------------ Zeichnen
   function previewSvg(leaf) {
-    const v = leaf.visual, def = defOf(v), box = $('.stu-pv .box', dlg);
+    const v = leaf.visual, box = $('.stu-pv .box', dlg);
     const w = Math.max(320, Math.min(1500, (box && box.clientWidth) || 760)), h = Math.max(220, Math.min(900, (box && box.clientHeight) || 380));
     const sc = Math.max(1.25, Math.min(2.4, w / 480));
     try {
-      const an = MK.analysisOf(v); const opts = MK.sketchOpts(v, leaf.id, { scale: sc, fontScale: sc });
-      const fn = an.smallMultiples && window.MK_SKETCH.small ? window.MK_SKETCH.small : window.MK_SKETCH;
-      return fn(def.sketch || v.kind, w, h, opts) || '';
+      return MK.tileSvg(v, leaf.id, w, h, { slot: 'st', scale: sc, opts: { scale: sc, fontScale: sc } });
     } catch (e) { return ''; }
   }
   function render() {
@@ -247,9 +245,11 @@
     const caps = (CAPS[capKey(v, def)] || []).map(k => { const w = capWhere(k, capCtx); return `<li><span class="tg ${w}">${esc(t(WH[w]))}</span><span>${esc(t('st.cap.' + k))}</span></li>`; }).join('');
     const engLbl = (CAT.engineLabel[v.engine] || v.engine) + (v.engine === 'ck' && def.ckMode ? ' · ' + def.ckMode : (v.engine === 'custom' && def.customVisual ? ' · ' + def.customVisual.name : ''));
     const notApp = S().target === 'app' && window.MK_APPMODE && MK_APPMODE.fitsApp && !MK_APPMODE.fitsApp(def);
+    // Titel im Chart (Deneb): der Kopf über der Vorschau entfällt
+    const inChart = MK.headInChart(v) ? ' hidden' : '';
     const mid = `<div class="stu-col mid stu-mid">
       <div class="stu-ttl"><input class="ctl" data-stf="title" data-stutext="title" value="${esc(v.title || '')}" placeholder="${esc(t('st.title'))}"><input class="ctl" data-stf="sub" data-stutext="sub" value="${esc(v.sub || '')}" placeholder="${esc(t('st.sub'))}"></div>
-      <div class="stu-pv"><div class="pt" id="stuPt">${esc(v.title || def.label)}</div>${`<div class="ps" id="stuPs">${esc(v.sub || '')}</div>`}<div class="pm" id="stuPm">${esc(a.message || '')}</div><div class="box" id="stuBox"></div></div>
+      <div class="stu-pv"><div class="pt" id="stuPt"${inChart}>${esc(v.title || def.label)}</div>${`<div class="ps" id="stuPs"${inChart}>${esc(v.sub || '')}</div>`}<div class="pm" id="stuPm"${inChart}>${esc(a.message || '')}</div><div class="box" id="stuBox"></div></div>
       <div class="stu-card"><h3>${esc(t('st.can'))}</h3><ul class="stu-can">${caps}</ul><p class="stu-hint" style="margin:8px 0 0">${esc(t('st.engine'))}: ${esc(engLbl)}${def.note ? ' · ' + esc(def.note) : ''}</p>${notApp ? `<p class="bm-warn" style="margin-top:6px">⚠ ${esc(t('st.notApp'))}</p>` : ''}</div></div>`;
     // rechts: Rollen
     const sg = r => (window.MK_APPMODE && MK_APPMODE.suggestFor ? MK_APPMODE.suggestFor(v, r, all) : []);
@@ -277,6 +277,8 @@
       ${hasTime ? `<label class="tog"><input type="checkbox" data-stuan="cumulative" ${a.cumulative ? 'checked' : ''}> ${esc(t('st.cum'))}</label>` : ''}
       ${CAT.variantsFor(def) ? `<label class="tog"><input type="checkbox" data-stuan="smallMultiples" ${a.smallMultiples ? 'checked' : ''}> ${esc(t('st.sm'))}</label>` : ''}
       ${ckOpts.map(o => `<label class="f" title="${esc(I.has('ck.tip.' + o.key) ? t('ck.tip.' + o.key) : '')}">${esc(I.has('ck.lbl.' + o.key) ? t('ck.lbl.' + o.key) : o.key)}<select class="ctl" data-stuck="${esc(o.key)}">${o.values.map(x => `<option value="${esc(x)}" ${CAT.ckValue(v, o.key) === x ? 'selected' : ''}>${esc(I.has('ck.opt.' + o.key + '.' + x) ? t('ck.opt.' + o.key + '.' + x) : x)}</option>`).join('')}</select></label>`).join('')}
+      ${MK.denebFields(v, 'studn')}
+      ${MK.denebNotes(v).map(x => `<p class="stu-hint">${esc(x)}</p>`).join('')}
       <label class="f">${esc(t('st.message'))}<input class="ctl" data-stf="message" data-stutext="message" value="${esc(a.message || '')}"></label>
     </div>`;
     const right = `<div class="stu-col right"><h3>${esc(t('st.roles'))}</h3><p class="stu-hint">${esc(t('st.rolesHint'))}</p>${roleHtml}<h3>${esc(t('st.look'))}</h3>${set}</div>`;
@@ -338,6 +340,7 @@
     if (x.dataset.stuset === 'topN') return change(v => setAn(v, 'topN', x.value ? +x.value : ''));
     if (x.dataset.studk) return change(v => { const k = $$('[data-studk]', dlg).filter(c => c.checked).map(c => c.dataset.studk); setAn(v, 'deltaKind', k.length === 2 ? '' : k); });
     if (x.dataset.stuan) return change(v => setAn(v, x.dataset.stuan, x.checked));
+    if (x.dataset.studn) return change(v => MK.setDeneb(v, x.dataset.studn, x.value));
     if (x.dataset.stuck) return change(v => { const o = CAT.ckOptsFor(v.kind).find(z => z.key === x.dataset.stuck); if (!o) return; const p = v.ckProps = v.ckProps || {}; if (x.value === o.def) delete p[o.key]; else p[o.key] = x.value; if (!Object.keys(p).length) delete v.ckProps; });
   });
   // Ziehen: Feld auf eine Rolle

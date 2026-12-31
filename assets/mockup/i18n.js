@@ -175,13 +175,13 @@
       engine: {
         ck: 'ChartKitchen: Custom Visual von DatenWG mit an IBCS angelehnter Notation; braucht das Custom Visual in Power BI',
         native: 'Nativ: Standard-Visual von Power BI, ohne zusätzliche Installation',
-        deneb: 'Deneb: frei gestaltetes Vega-Lite-Diagramm im Deneb-Visual; braucht das Deneb-Visual in Power BI',
+        deneb: 'Deneb: Vorlage aus „ChartKitchen für Deneb“, wird mit den Feldern der Kachel exportiert; braucht das Deneb-Visual in Power BI',
         custom: 'Custom: weiteres Custom Visual von DatenWG (z. B. Gantt oder GuV), wird fertig konfiguriert eingespielt',
       },
       badge: {
         ck: 'CK: wird mit ChartKitchen umgesetzt, dem Custom Visual von DatenWG (an IBCS angelehnte Notation)',
         pbi: 'PBI: wird mit einem Standard-Visual von Power BI umgesetzt',
-        deneb: 'Deneb: wird als Vega-Lite-Diagramm im Deneb-Visual umgesetzt',
+        deneb: 'Deneb: Vorlage aus „ChartKitchen für Deneb“ im Deneb-Visual',
         cv: 'CV: wird mit einem Custom Visual von DatenWG umgesetzt (z. B. Gantt oder GuV)',
         must: 'M = Must: Priorität unverzichtbar',
         should: 'S = Should: Priorität wichtig',
@@ -210,6 +210,16 @@
         text: 'Text: fester Text oder eine Kennzahl, die als Text erscheint',
         geo: 'Geo-Feld: Spalte mit Ländern, Regionen oder Orten für die Karte',
         rowType: 'Zeilentyp: Spalte, die jede Zeile als Summe, Formel oder Position kennzeichnet (GuV)',
+        dnLower: 'Untere Grenze: Kennzahl für den unteren Rand des Forecast-Bands (nur mit Deneb)',
+        dnUpper: 'Obere Grenze: Kennzahl für den oberen Rand des Forecast-Bands (nur mit Deneb)',
+        dnRecord: 'Datensatz: Spalte, die jeden Einzelwert eindeutig macht (Auftrag, Beleg); sonst fasst Power BI die Werte zusammen (nur mit Deneb)',
+        dnPanel: 'Feld im Raster: Spalte, die die Blasen auf mehrere Felder verteilt, etwa Region (nur mit Deneb)',
+        dnParent: 'Oberposition: Spalte mit dem Namen der Zeile, in die diese Zeile eingeht; leer bei der Spitze (nur mit Deneb)',
+        dnOperator: 'Rechenzeichen: Spalte mit +, −, × oder ÷ (nur mit Deneb)',
+        dnUnit: 'Einheit: Spalte mit der Einheit der Zeile, etwa mEUR oder % (nur mit Deneb)',
+        dnAcYtd: 'Ist im zweiten Block, etwa aufgelaufen seit Jahresbeginn (nur mit Deneb)',
+        dnRefYtd: 'Bezug im zweiten Block, passend zum zweiten Ist (nur mit Deneb)',
+        dnProgress: 'Fortschritt: Kennzahl oder Spalte von 0 bis 1 (nur mit Deneb)',
         fcM: 'FC: Kennzahl mit dem Forecast, der neben Ist und Plan gezeigt wird',
         multiples: 'Small Multiples nach: Spalte, nach der die Kachel in kleine Diagramme aufgeteilt wird',
         facet: 'Facette: Spalte, die für jeden Wert ein eigenes Mini-Diagramm in der Kachel erzeugt',
@@ -222,6 +232,25 @@
       },
     },
 
+    // Deneb-Kacheln (deneb.js): Einstellungen je Kachel, Vorlagen aus der Bibliothek „ChartKitchen für Deneb"
+    dn: {
+      sec: 'Deneb-Einstellungen', hint: 'Die Vorschau zeigt das Chart, das in Power BI ankommt, mit Beispielwerten. Bezug, Einheit, Nachkommastellen und Polarität stehen unter „Analyse“.',
+      unused: 'Nicht im Chart enthalten: {f}', futureRef: '{f} erscheint nur in Perioden ohne Ist-Wert, also in der Vorschau auf kommende Jahre.', noSmall: 'Small Multiples gibt es in Deneb nicht. Dafür eignet sich der Typ „Small Multiples“ oder die Umsetzung mit ChartKitchen.',
+      noFieldParam: 'Ein Feldparameter ändert die Feldnamen, das Chart findet seine Felder dann nicht mehr. Mit Deneb bitte ein festes Feld binden.',
+      topN: 'Top {n}: wird im Bericht ein Filter am Visual; das Chart zeigt alle Zeilen, die es bekommt.',
+      lbl: { titleMode: 'Titel', title1: 'Titelzeile 1 (Berichtseinheit)', palette: 'Farben', legend: 'Legende', unitSuffix: 'Einheit am Wert (K, M)', background: 'Hintergrund' },
+      ph: { title1: 'z. B. Gruppe, Region Europa' },
+      tip: {
+        titleMode: 'In der Kachel: Kopfzeile wie bei allen Visuals. Im Chart: dreizeiliger Titel in der Spezifikation (Einheit, Kennzahl, Zeitraum), die Kachel zeigt dann keinen eigenen Kopf',
+        title1: 'Erste Zeile des Titels: für wen oder was die Zahlen gelten. Zeile 2 ist der Titel der Kachel mit Einheit, Zeile 3 der Untertitel',
+        palette: 'Farben für gute und schlechte Abweichungen; automatisch folgt der Palette im Reiter Design', legend: 'Legende unter dem Titel', unitSuffix: 'Kürzel K oder M hinter gerundeten Werten',
+        background: 'Automatisch: durchsichtig, bei dunkler Kachel weiß, damit die Beschriftung lesbar bleibt',
+      },
+      opt: {
+        titleMode: { tile: 'in der Kachel', chart: 'im Chart, dreizeilig' }, palette: { auto: 'automatisch (Design)', standard: 'Kitchen (Blaugrün und Rot)', klassisch: 'klassisch (Grün und Rot)', barrierearm: 'barrierearm (Blau und Orange)' },
+        legend: { on: 'zeigen', off: 'ausblenden' }, unitSuffix: { on: 'zeigen', off: 'ausblenden' }, background: { auto: 'automatisch', white: 'weiß', transparent: 'durchsichtig' },
+      },
+    },
     // ChartKitchen-Optionen je Kachel (ab ChartKitchen 1.47): Property-Namen aus dem Objekt chart des Visuals
     ck: {
       sec: 'ChartKitchen-Optionen', hint: 'Format-Einstellungen des Visuals (Objekt chart); sie wandern als chartKitchenProps in die Spec.',
@@ -448,7 +477,7 @@
         '<p><b>Δ-Basis</b>: der Vergleichswert, gegen den die Abweichung gerechnet wird (PL, PY, BU oder FC). „auto“ folgt der gebundenen Referenz. <b>Δ-Art</b>: absolut, in Prozent oder beides.</p>',
         '<p><b>Polarität</b>: ob ein höherer Wert gut ist (Umsatz) oder schlecht (Kosten). Davon hängt ab, welche Abweichung als positiv eingefärbt wird.</p>',
         '<p><b>Skalengruppe</b>: Kacheln mit demselben Gruppennamen teilen sich dieselbe Achsenskala. <b>Kernaussage</b>: der Satz, den die Kachel vermitteln soll, z. B. „Umsatz 8 % über Plan“.</p>',
-        '<p><b>Engine</b> (Umsetzung): womit die Kachel gebaut wird. <b>ChartKitchen</b> ist das Custom Visual von DatenWG mit an IBCS angelehnter Notation, <b>Nativ</b> ein Standard-Visual von Power BI, <b>Deneb</b> ein Vega-Lite-Diagramm im Deneb-Visual, <b>Custom</b> ein weiteres Custom Visual von DatenWG, etwa Gantt oder P&amp;L Statement.</p>',
+        '<p><b>Engine</b> (Umsetzung): womit die Kachel gebaut wird. <b>ChartKitchen</b> ist das Custom Visual von DatenWG mit an IBCS angelehnter Notation, <b>Nativ</b> ein Standard-Visual von Power BI, <b>Deneb</b> eine Vorlage aus „ChartKitchen für Deneb“: Die Kachel zeigt das echte Chart, der Export liefert die fertige Vega-Lite-Spezifikation (<span class="mono">deneb-visuals.json</span>), <b>Custom</b> ein weiteres Custom Visual von DatenWG, etwa Gantt oder P&amp;L Statement.</p>',
         '<p><b>Badges</b> auf der Kachel: <b>CK</b> ChartKitchen, <b>PBI</b> Power-BI-Standardvisual, <b>Deneb</b> Deneb-Visual, <b>CV</b> Custom Visual von DatenWG. <b>M</b>, <b>S</b> und <b>C</b> geben die Priorität nach MoSCoW an (Must, Should, Could). ✎ ist eine Notiz, <b>?</b> eine offene Frage, ein roter Punkt eine leere Pflichtrolle oder ein Feld, das im Modell fehlt, ein farbiger Punkt der Workshop-Status.</p>',
         '<p><b>Spec</b>: <span class="mono">mockup-spec.json</span> hält Seiten, Kacheln, Felder und Analyse-Angaben maschinenlesbar fest (specVersion 4). Zusammen mit Agent-Brief und Workshop-Doku ist sie die Übergabe an den Bau.</p>',
         '<p><b>PBIP</b>: ein Power-BI-Projekt als Ordner statt als einzelne .pbix-Datei. Darin liegen der Bericht (<span class="mono">.Report</span>, im PBIR-Format) und das Datenmodell (<span class="mono">.SemanticModel</span>).</p>',
@@ -577,6 +606,8 @@
       xValue: 'X-Achse', yAc: 'Y-Achse · AC', bubble: 'Blasengröße',
       share: 'Blasenanteil (Teil der Blase)', period: 'Periode (Monat / Jahr)', unit: 'Einheit (ein Pfad je Mitglied)',
       flowKind: 'Flussart und Bestand (Reihe)', rowTypeSf: 'Zeilentyp (stock / inflow / outflow)', rowTypeBs: 'Zeilentyp (stock / opening)',
+      dnLower: 'Untere Grenze', dnUpper: 'Obere Grenze', dnRecord: 'Datensatz (Einzelwert)', dnPanel: 'Feld im Raster', dnParent: 'Oberposition', dnOperator: 'Rechenzeichen',
+      dnUnit: 'Einheit je Zeile', dnAcYtd: 'Ist, zweiter Block (YTD)', dnRefYtd: 'Bezug, zweiter Block (YTD)', dnProgress: 'Fortschritt',
     },
 
     group: {
@@ -746,7 +777,7 @@
         r5: '- Text-Kacheln mit `content` als Shape mit Text bauen (Textbox per CLI bleibt leer).',
         r6: '- Analyse-Angaben je Kachel umsetzen: Polarität (invert), Δ-Basis, Sortierung, Top-N, Einheit/Dezimalen, Granularität; `auto`-Werte sind Vorschläge, keine Entscheidungen.',
         r7: '- ChartKitchen-Visuals nur über eine vorhandene Referenz-Instanz replizieren, nie visual.json raten. Fehlt die Instanz: Platzhalter und Hinweis.',
-        r8: '- Native Visuals je Seite mit `pbir add visual "<Report>.Report/<Seite>.Page" --from-json pbir-visuals.<Seite>.json` anlegen. Dort stehen nur native Visuals mit vollständigen Pflichtrollen und die Slicer. ChartKitchen-, Custom- und Deneb-Visuals sowie Text- und Button-Kacheln fehlen bewusst, eine leere Datei `[]` ist also kein Fehler. Nativen Ersatz für ChartKitchen-Kacheln erzeugt der Konverter mit `--ck-fallback`.',
+        r8: '- Native Visuals je Seite mit `pbir add visual "<Report>.Report/<Seite>.Page" --from-json pbir-visuals.<Seite>.json` anlegen. Dort stehen nur native Visuals mit vollständigen Pflichtrollen und die Slicer. ChartKitchen-, Custom- und Deneb-Visuals sowie Text- und Button-Kacheln fehlen bewusst, eine leere Datei `[]` ist also kein Fehler. Deneb-Visuals stehen fertig in `deneb-visuals.json`; `deneb_insert.py` aus dem Skill setzt sie in die Seite ein. Nativen Ersatz für ChartKitchen-Kacheln erzeugt der Konverter mit `--ck-fallback`.',
         r9: '- Neue Felder zuerst im Semantikmodell anlegen (`te`), dann `te validate --errors-only`, erst danach binden. Umbenennungswünsche (Alias) nur nach Freigabe umsetzen.',
         r10: '- Farben/Schrift kommen aus dem Theme; dieser Brief regelt Struktur, Bindung und Design-Entscheidungen.',
         rApp1: '- Bau mit `dwg mockup import --in mockup-spec.json --out specs/<name>.json --model "<Modell>.SemanticModel"`. Was dwg nicht abbilden kann, steht als Hinweis in der Ausgabe: jeden Hinweis lesen und klären, nichts still übergehen.',
@@ -822,6 +853,7 @@
       issue: {
         roleEmptyShort: 'Pflichtrolle „{r}" ist leer', roleEmpty: 'Pflichtrolle „{r}" leer',
         antiShort: 'Ungünstiger Diagrammtyp', anti: '{label}: {note}', antiFallback: 'ungünstiger Diagrammtyp',
+        denebApp: '„{t}": Deneb gibt es nur in Power BI. Für die Fabric App bitte ChartKitchen wählen.', denebNeedShort: 'Deneb braucht noch: {f}', denebNeed: '„{t}": Das Deneb-Chart braucht noch {f}. Ohne diese Angabe bleibt die Kachel im Bericht ein Platzhalter.', denebNote: '„{t}" (Deneb): {x}',
         ckNoModeShort: 'ChartKitchen hat keinen Modus für diesen Typ', ckNoMode: 'ChartKitchen kann „{label}" nicht; Engine auf nativ oder Deneb stellen',
         noNativeShort: 'Kein natives Power-BI-Visual für diesen Typ', noNative: 'Kein natives Visual für „{label}"',
         textEmpty: '„{t}" hat keinen Text; Kachel käme leer im Bericht an',
@@ -860,7 +892,7 @@
         pbirPage: 'Seite „{p}": {nat} von {all} Visual(s) nativ in {file}{sl}.{skip}', pbirSlicers: ', dazu {n} Slicer', pbirSkip: ' Nicht darin: {list}.',
         pbirCk: '{n} ChartKitchen', pbirText: '{n} Text/Button (baut der Skill als Shape)', pbirIncomplete: '{n} nativ mit leerer Pflichtrolle', pbirOther: '{n} Custom Visual oder Deneb',
         pbirMissing: '{n} nativ mit Feld, das im Modell fehlt', pbirNoNative: '{n} ohne natives Gegenstück', pbirSlicerMissing: '{n} Slicer mit Feld, das im Modell fehlt',
-        pbirEmpty: 'Eine leere pbir-visuals-Datei ([]) ist so vorgesehen: ChartKitchen-, Custom- und Deneb-Visuals baut der Skill aus mockup-spec.json, Text- und Button-Kacheln als Shape mit Text. Nativer Ersatz: an der Kachel die Engine „Nativ" wählen oder den Skill mockup-to-powerbi mit --ck-fallback aufrufen.',
+        pbirEmpty: 'Eine leere pbir-visuals-Datei ([]) ist so vorgesehen: ChartKitchen- und Custom Visuals baut der Skill aus mockup-spec.json, Deneb-Visuals aus deneb-visuals.json, Text- und Button-Kacheln als Shape mit Text. Nativer Ersatz: an der Kachel die Engine „Nativ" wählen oder den Skill mockup-to-powerbi mit --ck-fallback aufrufen.',
       },
 
       hint: {
@@ -869,6 +901,7 @@
         docs: 'Workshop-Protokoll: Berichtskopf, Entscheidungen, Seiten, Steckbriefe, offene Punkte. Der Skill macht daraus auch eine PowerPoint.',
         pbir: 'Seite „{p}": {nat} von {all} Visual(s) nativ mit vollständigen Pflichtrollen, dazu {s} Slicer.{empty} Verwenden: pbir add visual "Report.Report/{p}.Page" --from-json {file}',
         pbirEmpty: ' Die Datei bleibt leer ([]), das ist so vorgesehen (siehe Hinweis oben).',
+        deneb: 'Fertige Vega-Lite-Spezifikation je Deneb-Kachel mit deinen Feldern. Der Skill mockup-to-powerbi setzt sie in den Bericht ein. Die Datei gehört neben mockup-spec.json.',
         prompt: 'In Claude Code einfügen, nachdem die Dateien im PBIP-Ordner liegen.',
         jsonApp: 'Spec v{sv} für dwg mockup import: Seiten mit Kacheln (Brüche im Pixelraster), Felder, gespeicherte Filter und Vorgaben für die App-Shell (Block app).',
         docsApp: 'Workshop-Protokoll: Berichtskopf, Entscheidungen, Seiten, Steckbriefe, offene Punkte.',
@@ -1268,13 +1301,13 @@
       engine: {
         ck: 'ChartKitchen: custom visual by DatenWG with notation inspired by IBCS; needs the custom visual in Power BI',
         native: 'Native: standard Power BI visual, no extra installation',
-        deneb: 'Deneb: freely designed Vega-Lite chart in the Deneb visual; needs the Deneb visual in Power BI',
+        deneb: 'Deneb: template from “ChartKitchen for Deneb”, exported with the fields of the tile; needs the Deneb visual in Power BI',
         custom: 'Custom: another custom visual by DatenWG (e.g. Gantt or P&L), delivered ready configured',
       },
       badge: {
         ck: 'CK: built with ChartKitchen, the custom visual by DatenWG (notation inspired by IBCS)',
         pbi: 'PBI: built with a standard Power BI visual',
-        deneb: 'Deneb: built as a Vega-Lite chart in the Deneb visual',
+        deneb: 'Deneb: template from “ChartKitchen for Deneb” in the Deneb visual',
         cv: 'CV: built with a custom visual by DatenWG (e.g. Gantt or P&L)',
         must: 'M = Must: indispensable priority',
         should: 'S = Should: important priority',
@@ -1303,6 +1336,16 @@
         text: 'Text: fixed text or a measure shown as text',
         geo: 'Geo field: column with countries, regions or places for the map',
         rowType: 'Row type: column that marks each row as subtotal, formula or item (P&L)',
+        dnLower: 'Lower bound: measure for the lower edge of the forecast band (Deneb only)',
+        dnUpper: 'Upper bound: measure for the upper edge of the forecast band (Deneb only)',
+        dnRecord: 'Record: column that makes each single value unique (order, document); otherwise Power BI aggregates the values (Deneb only)',
+        dnPanel: 'Panel: column that spreads the bubbles over several panels, for example region (Deneb only)',
+        dnParent: 'Parent: column with the name of the row this row feeds into; empty for the top row (Deneb only)',
+        dnOperator: 'Operator: column with +, −, × or ÷ (Deneb only)',
+        dnUnit: 'Unit: column with the unit of the row, for example mEUR or % (Deneb only)',
+        dnAcYtd: 'Actual in the second block, for example year to date (Deneb only)',
+        dnRefYtd: 'Reference in the second block, matching the second actual (Deneb only)',
+        dnProgress: 'Progress: measure or column from 0 to 1 (Deneb only)',
         fcM: 'FC: measure with the forecast shown next to actual and plan',
         multiples: 'Small multiples by: column the tile is split into small charts by',
         facet: 'Facet: column that creates one mini chart per value inside the tile',
@@ -1315,6 +1358,25 @@
       },
     },
 
+    // Deneb tiles (deneb.js): settings per tile, templates from the library "ChartKitchen for Deneb"
+    dn: {
+      sec: 'Deneb settings', hint: 'The preview shows the chart that arrives in Power BI, with sample values. Reference, unit, decimals and polarity are under "Analysis".',
+      unused: 'Not part of the chart: {f}', futureRef: '{f} only appears in periods without an actual value, i.e. in the outlook on coming years.', noSmall: 'Deneb has no small multiples. Use the type "Small multiples" or build the tile with ChartKitchen.',
+      noFieldParam: 'A field parameter changes the field names, so the chart no longer finds its fields. With Deneb please bind a fixed field.',
+      topN: 'Top {n}: becomes a filter on the visual in the report; the chart shows every row it receives.',
+      lbl: { titleMode: 'Title', title1: 'Title line 1 (reporting unit)', palette: 'Colours', legend: 'Legend', unitSuffix: 'Unit at the value (K, M)', background: 'Background' },
+      ph: { title1: 'e.g. Group, region Europe' },
+      tip: {
+        titleMode: 'In the tile: header as with all visuals. In the chart: three-line title in the specification (unit, measure, period), the tile then shows no header of its own',
+        title1: 'First line of the title: whom or what the figures refer to. Line 2 is the tile title with its unit, line 3 the subtitle',
+        palette: 'Colours for good and bad variances; automatic follows the palette in the Design tab', legend: 'Legend below the title', unitSuffix: 'Suffix K or M behind rounded values',
+        background: 'Automatic: transparent, white on dark tiles so that the labels stay readable',
+      },
+      opt: {
+        titleMode: { tile: 'in the tile', chart: 'in the chart, three lines' }, palette: { auto: 'automatic (design)', standard: 'Kitchen (teal and red)', klassisch: 'classic (green and red)', barrierearm: 'colour-blind safe (blue and orange)' },
+        legend: { on: 'show', off: 'hide' }, unitSuffix: { on: 'show', off: 'hide' }, background: { auto: 'automatic', white: 'white', transparent: 'transparent' },
+      },
+    },
     // ChartKitchen options per tile (ChartKitchen 1.47 and later): property names from the visual's chart object
     ck: {
       sec: 'ChartKitchen options', hint: 'Format settings of the visual (chart object); they go into the spec as chartKitchenProps.',
@@ -1538,7 +1600,7 @@
         '<p><b>Δ base</b>: the comparison value the variance is calculated against (PL, PY, BU or FC). “auto” follows the bound reference. <b>Δ type</b>: absolute, percent or both.</p>',
         '<p><b>Polarity</b>: whether a higher value is good (revenue) or bad (cost). It decides which variance is colored as positive.</p>',
         '<p><b>Scale group</b>: tiles with the same group name share the same axis scale. <b>Key message</b>: the sentence the tile should convey, e.g. “Revenue 8 % above plan”.</p>',
-        '<p><b>Engine</b> (implementation): what builds the tile. <b>ChartKitchen</b> is the DatenWG custom visual with a notation that draws on IBCS, <b>Native</b> a standard Power BI visual, <b>Deneb</b> a Vega-Lite chart in the Deneb visual, <b>Custom</b> another DatenWG custom visual such as Gantt or P&amp;L Statement.</p>',
+        '<p><b>Engine</b> (implementation): what builds the tile. <b>ChartKitchen</b> is the DatenWG custom visual with a notation that draws on IBCS, <b>Native</b> a standard Power BI visual, <b>Deneb</b> a template from “ChartKitchen for Deneb”: the tile shows the real chart, the export contains the finished Vega-Lite spec (<span class="mono">deneb-visuals.json</span>), <b>Custom</b> another DatenWG custom visual such as Gantt or P&amp;L Statement.</p>',
         '<p><b>Badges</b> on the tile: <b>CK</b> ChartKitchen, <b>PBI</b> standard Power BI visual, <b>Deneb</b> Deneb visual, <b>CV</b> DatenWG custom visual. <b>M</b>, <b>S</b> and <b>C</b> give the MoSCoW priority (must, should, could). ✎ is a note, <b>?</b> an open question, a red dot an empty required role or a field missing from the model, a colored dot the workshop status.</p>',
         '<p><b>Spec</b>: <span class="mono">mockup-spec.json</span> records pages, tiles, fields and analysis settings in machine-readable form (specVersion 4). Together with the agent brief and the workshop doc it is the hand-over to the build.</p>',
         '<p><b>PBIP</b>: a Power BI project as a folder instead of a single .pbix file. It holds the report (<span class="mono">.Report</span>, in PBIR format) and the data model (<span class="mono">.SemanticModel</span>).</p>',
@@ -1666,6 +1728,8 @@
       xValue: 'X axis', yAc: 'Y axis · AC', bubble: 'Bubble size',
       share: 'Bubble share (part of the bubble)', period: 'Period (month / year)', unit: 'Unit (one path per member)',
       flowKind: 'Flow kind and stock (series)', rowTypeSf: 'Row type (stock / inflow / outflow)', rowTypeBs: 'Row type (stock / opening)',
+      dnLower: 'Lower bound', dnUpper: 'Upper bound', dnRecord: 'Record (single value)', dnPanel: 'Panel', dnParent: 'Parent row', dnOperator: 'Operator',
+      dnUnit: 'Unit per row', dnAcYtd: 'Actual, second block (YTD)', dnRefYtd: 'Reference, second block (YTD)', dnProgress: 'Progress',
     },
 
     group: {
@@ -1834,7 +1898,7 @@
         r5: '- Build text tiles that have `content` as a shape with text (a textbox created via CLI stays empty).',
         r6: '- Implement the analysis settings per tile: polarity (invert), Δ base, sorting, top N, unit/decimals, grain; `auto` values are proposals, not decisions.',
         r7: '- Replicate ChartKitchen visuals only from an existing reference instance, never guess visual.json. If the instance is missing: placeholder plus a note.',
-        r8: '- Create native visuals per page with `pbir add visual "<Report>.Report/<Page>.Page" --from-json pbir-visuals.<Page>.json`. That file only holds native visuals with complete required roles plus the slicers. ChartKitchen, custom and Deneb visuals as well as text and button tiles are left out on purpose, so an empty file `[]` is not an error. The converter creates native substitutes for ChartKitchen tiles with `--ck-fallback`.',
+        r8: '- Create native visuals per page with `pbir add visual "<Report>.Report/<Page>.Page" --from-json pbir-visuals.<Page>.json`. That file only holds native visuals with complete required roles plus the slicers. ChartKitchen, custom and Deneb visuals as well as text and button tiles are left out on purpose, so an empty file `[]` is not an error. Deneb visuals are ready in `deneb-visuals.json`; `deneb_insert.py` from the skill puts them on the page. The converter creates native substitutes for ChartKitchen tiles with `--ck-fallback`.',
         r9: '- Create new fields in the semantic model first (`te`), then `te validate --errors-only`, and only bind them afterwards. Implement rename requests (alias) only after approval.',
         r10: '- Colours and fonts come from the theme; this brief governs structure, binding and design decisions.',
         rApp1: '- Build with `dwg mockup import --in mockup-spec.json --out specs/<name>.json --model "<Model>.SemanticModel"`. Whatever dwg cannot map is listed as a note in its output: read and resolve every note, skip nothing silently.',
@@ -1910,6 +1974,7 @@
       issue: {
         roleEmptyShort: 'Required role “{r}” is empty', roleEmpty: 'Required role “{r}” empty',
         antiShort: 'Unfavourable chart type', anti: '{label}: {note}', antiFallback: 'unfavourable chart type',
+        denebApp: '“{t}”: Deneb exists in Power BI only. For the Fabric app please choose ChartKitchen.', denebNeedShort: 'Deneb still needs: {f}', denebNeed: '“{t}”: the Deneb chart still needs {f}. Without it the tile stays a placeholder in the report.', denebNote: '“{t}” (Deneb): {x}',
         ckNoModeShort: 'ChartKitchen has no mode for this type', ckNoMode: 'ChartKitchen cannot do “{label}”; switch the engine to native or Deneb',
         noNativeShort: 'No native Power BI visual for this type', noNative: 'No native visual for “{label}”',
         textEmpty: '“{t}” has no text; the tile would arrive empty in the report',
@@ -1948,7 +2013,7 @@
         pbirPage: 'Page “{p}”: {nat} of {all} visual(s) native in {file}{sl}.{skip}', pbirSlicers: ', plus {n} slicer(s)', pbirSkip: ' Not included: {list}.',
         pbirCk: '{n} ChartKitchen', pbirText: '{n} text/button (the skill builds them as shapes)', pbirIncomplete: '{n} native with an empty required role', pbirOther: '{n} custom visual or Deneb',
         pbirMissing: '{n} native with a field missing from the model', pbirNoNative: '{n} without a native counterpart', pbirSlicerMissing: '{n} slicer(s) with a field missing from the model',
-        pbirEmpty: 'An empty pbir-visuals file ([]) is expected: the skill builds ChartKitchen, custom and Deneb visuals from mockup-spec.json and text and button tiles as shapes with text. For a native substitute, choose the engine “Native” on the tile or run the mockup-to-powerbi skill with --ck-fallback.',
+        pbirEmpty: 'An empty pbir-visuals file ([]) is expected: the skill builds ChartKitchen and custom visuals from mockup-spec.json, Deneb visuals from deneb-visuals.json, and text and button tiles as shapes with text. For a native substitute, choose the engine “Native” on the tile or run the mockup-to-powerbi skill with --ck-fallback.',
       },
 
       hint: {
@@ -1960,6 +2025,7 @@
         prompt: 'Paste into Claude Code once the files are in the PBIP folder.',
         jsonApp: 'Spec v{sv} for dwg mockup import: pages with tiles (fractions on the pixel grid), fields, saved filters and requirements for the app shell (block app).',
         docsApp: 'Workshop minutes: report header, decisions, pages, fact sheets, open items.',
+        deneb: 'Ready Vega-Lite specification per Deneb tile with your fields. The mockup-to-powerbi skill puts it into the report. Keep the file next to mockup-spec.json.',
         promptApp: 'Paste into Claude Code (dwg cli folder or with the dwg skill) once mockup-spec.json is there.',
       },
       where: { emptyTile: 'empty tile', views: 'Saved filters', report: 'Report header', tip: 'Go there' },

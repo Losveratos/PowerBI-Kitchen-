@@ -1644,6 +1644,183 @@
             "^x-": {}
           }
         },
+        "deneb": {
+          "description": "Kachel mit Engine deneb aus der Vorlagenbibliothek „ChartKitchen für Deneb“: Typ, Felder und Einstellungen. Die fertige Vega-Lite-Spezifikation steht in deneb-visuals.json (gleicher specHash) und laesst sich aus diesem Block neu erzeugen. Fehlt bei Typen ohne Vorlage. Zaehlt zum specHash.",
+          "type": "object",
+          "required": [
+            "type",
+            "complete",
+            "fields",
+            "options"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Typ der Bibliothek, z. B. saeulen-varianz"
+            },
+            "template": {
+              "type": "string"
+            },
+            "complete": {
+              "type": "boolean",
+              "description": "true: alle Pflichtfelder gebunden, deneb-visuals.json enthaelt die Spezifikation"
+            },
+            "missing": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "ref"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Anzeigename im Visual, gleich dem Feldnamen in der Spezifikation"
+                  },
+                  "ref": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "column",
+                      "measure",
+                      "fieldParameter"
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "missing": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^x-": {}
+                }
+              }
+            },
+            "slots": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "adapters": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "forecastFlag",
+                      "rowType",
+                      "stockFlow"
+                    ]
+                  },
+                  "flag": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "ac": {
+                    "type": "string"
+                  },
+                  "fc": {
+                    "type": "string"
+                  },
+                  "key": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "out": {
+                    "type": "string"
+                  },
+                  "percent": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^x-": {}
+                }
+              }
+            },
+            "options": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "sort": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "field",
+                  "dir"
+                ],
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "dir": {
+                    "enum": [
+                      "asc",
+                      "desc"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^x-": {}
+                }
+              }
+            },
+            "unused": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "settings": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "selection": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
+          }
+        },
         "native": {
           "$ref": "#/$defs/native"
         },

@@ -3,8 +3,18 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
-## Unveröffentlicht
+## v0.17.0 (31.12.2026)
 
+- **Deneb-Kacheln aus „ChartKitchen für Deneb“.** Deneb lässt sich für alle 42 Kachelarten wählen, für die die
+  Bibliothek eine Vorlage hat. Die Kachel zeigt das echte Chart statt der Skizze, auch im Arbeitsbereich, im Vollbild und
+  im Seitenbild. Einstellbar sind Titel, Referenz, Farben und Einheit (`denebProps`). Neu in der Spec: `visuals[].deneb`
+  (optional, zählt zum specHash; ohne Deneb-Vorlage bleibt der Hash gleich) und im Export die Datei `deneb-visuals.json`.
+  Der Skill `mockup-to-powerbi` macht daraus fertige Visuals und setzt sie mit `scripts/deneb_insert.py` in den Bericht.
+  Fehlen Pflichtfelder, nennt der Export sie (`DENEB_INCOMPLETE`), die Kachel bleibt dann ein Platzhalter. Noch nicht
+  dabei: Fabric Apps über dwg und der Live-Deploy, dort bleibt Deneb ein Platzhalter. Tests: `tests/mockup/deneb.test.js`,
+  `tests/mockup/deneb-node.test.js`.
+- **Deneb-Bibliothek, Kennzahlenbaum:** ohne Gruppenfeld keine leere Zwischenebene mehr, Gesamt führt direkt zu den
+  Kategorien.
 - **Claude-App: Workspace oder Projekt binden (Abnahme 22.12.2026).** Einmal einen Fabric-Workspace oder einen
   Projektordner binden, die App merkt es sich (`mkapp.bind`): Kopfleiste mit Namen und ⟳, „Bestehendes Projekt“ führt
   direkt zu Berichten und Fabric Apps der Bindung. Vor dem ersten Workspace ein Check über `dwg fabric status --json`

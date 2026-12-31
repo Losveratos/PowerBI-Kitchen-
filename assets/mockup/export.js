@@ -204,7 +204,7 @@
         // title = sichtbarer Kachelkopf, '' wenn die Kachel keinen zeigt (AUDIT-DEPLOY4: sonst schreibt der Runner einen Titel, den das
         // Kitchen nie zeigte). Der Kopf erscheint mit eigenem Titel oder Untertitel; ohne eigenen Titel steht dann das Katalog-Label dort.
         // displayName = Name für Meldungen, Brief und Auswahlbereich (eigener Titel, sonst Katalog-Label), label = Katalog-Label.
-        const roles = {}; const vw = []; const id = 'mk_' + l.node.id; const titleShown = !!(v.title || v.sub); const title = v.title || def.label;
+        const roles = {}; const vw = []; const id = 'mk_' + l.node.id; const inChart = !!(MK.headInChart && MK.headInChart(v)); const titleShown = !!(v.title || v.sub) && !inChart; const title = v.title || def.label;
         CAT.rolesFor(def, v).forEach(r => { const list = v.roles[r.key] || []; if (list.length) roles[r.key] = list.map(fieldOut); if (r.req && !list.length) { vw.push(T('exp.issue.roleEmptyShort', { r: r.label })); issue(v.engine === 'native' ? 'error' : 'warn', 'ROLE_EMPTY', T('exp.issue.roleEmpty', { r: r.label }), p.name, id); } });
         if (MK.anti[v.kind]) { vw.push(def.note || T('exp.issue.antiShort')); issue('warn', 'ANTI_PATTERN', T('exp.issue.anti', { label: def.label, note: def.note || T('exp.issue.antiFallback') }), p.name, id); }
         if (v.engine === 'ck' && !def.ckMode) { vw.push(T('exp.issue.ckNoModeShort')); issue('error', 'CK_NO_MODE', T('exp.issue.ckNoMode', { label: def.label }), p.name, id); }
@@ -241,11 +241,19 @@
         // in customVisualProps (Template, templateApplied und alle Schalter), damit das Visual beim ersten Öffnen nichts nachschreibt
         const vt = window.MK_VTPL ? window.MK_VTPL.exportOf(v) : null;
         if (vt && vt.flat) cvProps = Object.assign({}, cvProps || {}, vt.flat);
+        // Deneb-Kachel mit Vorlage (deneb.js): Block mit Typ, Feldern, Optionen; die fertige Spezifikation steht in deneb-visuals.json
+        let dn = null;
+        if (window.MK_DENEB && window.MK_DENEB.active(v) && target0 === 'app') issue('info', 'DENEB_NOT_IN_APP', T('exp.issue.denebApp', { t: title }), p.name, id);
+        else if (window.MK_DENEB && window.MK_DENEB.active(v)) {
+          const g = MK.tileGeom(v, l.rect, false); dn = window.MK_DENEB.planOf(v, MK.denebCtx(v, g.bw, g.bh));
+          if (dn.missing.length) { const need = dn.missing.map(k => (CAT.rolesFor(def, v).find(r => r.key === k) || {}).label || k).join(', '); vw.push(T('exp.issue.denebNeedShort', { f: need })); issue('warn', 'DENEB_INCOMPLETE', T('exp.issue.denebNeed', { t: title, f: need }), p.name, id); }
+          MK.denebNotes(v, g.bw, g.bh, L).forEach(x => { vw.push(x); issue('info', 'DENEB_NOTE', T('exp.issue.denebNote', { t: title, x }), p.name, id); });
+        }
         return {
           id, stableId: l.node.id, slug: slug(title), page: p.name, kind: v.kind, label: def.label, engine: v.engine,
-          chartKitchenType: v.engine === 'ck' ? def.ck : null, chartKitchenMode: v.engine === 'ck' ? def.ckMode : null, ...(ckProps ? { chartKitchenProps: ckProps } : {}), ...(cvProps ? { customVisualProps: cvProps } : {}), ...(vt ? { visualTemplate: vt.visualTemplate } : {}), native,
+          chartKitchenType: v.engine === 'ck' ? def.ck : null, chartKitchenMode: v.engine === 'ck' ? def.ckMode : null, ...(ckProps ? { chartKitchenProps: ckProps } : {}), ...(cvProps ? { customVisualProps: cvProps } : {}), ...(vt ? { visualTemplate: vt.visualTemplate } : {}), ...(dn ? { deneb: dn } : {}), native,
           customVisual: cvBuckets ? { name: def.customVisual.name, guid: def.customVisual.guid, buckets: cvBuckets } : null,
-          title: titleShown ? title : '', titleShown, displayName: title, subtitle: v.sub || '', content: v.content || '', scenario: def.roles.some(r => r.key === 'ref') ? v.scenario : null,
+          title: titleShown ? title : '', titleShown, displayName: title, subtitle: inChart ? '' : v.sub || '', content: v.content || '', scenario: def.roles.some(r => r.key === 'ref') ? v.scenario : null,
           // deltaBasis = wirksame Basis (gegen die die Skizze rechnet, null ohne gezeigten Bezug); gewählt, aber nicht gezeigt: deltaBasisRequested
           analysis: { polarity: hasMeasure ? an.polarity : null, polarityAuto: hasMeasure ? an.polarityAuto : false, deltaBasis: hasRef ? an.deltaBasis : null, deltaBasisAuto: hasRef ? an.deltaBasisAuto : false, deltaBasisSource: hasRef ? (an.deltaBasisSource || null) : null, deltaBasisRequested: hasRef ? (an.deltaBasisRequested || null) : null, deltaKind: hasRef ? an.deltaKind : [], unit: an.unit || null, displayUnits: an.displayUnits === 'auto' ? null : an.displayUnits, decimals: an.decimals, sort: an.sort, topN: an.topN, timeGrain: an.timeGrain, cumulative: an.cumulative, scaleGroup: an.scaleGroup || null, message: an.message || null, columnFormats: an.columnFormats && an.columnFormats.length ? an.columnFormats : undefined,
             smallMultiples: an.smallMultiples ? { field: (v.roles.multiples || [])[0] ? fieldRef(v.roles.multiples[0]) : null } : null,
@@ -368,7 +376,7 @@
     // so lässt sich der Hash aus der Spec allein nachrechnen.
     const core = JSON.parse(JSON.stringify({ canvas: { width: spec.canvas.width, height: spec.canvas.height }, design: spec.design, zones: spec.zones,
       // specVersion 4: Ansichten (viewGroup, viewLabel, views) und Visual-Wechsel (switchLabel, switchIndex, alternatives) zählen mit
-      pages: spec.pages.map(p => Object.assign(p.role && p.role !== 'nav' ? { role: p.role } : {}, { name: p.name, question: p.question, viewGroup: p.viewGroup, viewLabel: p.viewLabel, views: p.views, visuals: p.visuals.map(v => ({ id: v.id, kind: v.kind, engine: v.engine, title: v.title, content: v.content, rect: v.rect, roles: v.roles, analysis: v.analysis, link: v.link, chartKitchenProps: v.chartKitchenProps, customVisualProps: v.customVisualProps, visualTemplate: v.visualTemplate, switchLabel: v.switchLabel, switchIndex: v.switchIndex, alternatives: v.alternatives })) })),
+      pages: spec.pages.map(p => Object.assign(p.role && p.role !== 'nav' ? { role: p.role } : {}, { name: p.name, question: p.question, viewGroup: p.viewGroup, viewLabel: p.viewLabel, views: p.views, visuals: p.visuals.map(v => ({ id: v.id, kind: v.kind, engine: v.engine, title: v.title, content: v.content, rect: v.rect, roles: v.roles, analysis: v.analysis, link: v.link, chartKitchenProps: v.chartKitchenProps, customVisualProps: v.customVisualProps, visualTemplate: v.visualTemplate, deneb: v.deneb, switchLabel: v.switchLabel, switchIndex: v.switchIndex, alternatives: v.alternatives })) })),
       fields: spec.fields.map(noDoc), newFields: spec.newFields.map(noDoc), links: spec.links }));
     spec.meta.specHash = fnv(canon(core));
     return spec;
@@ -700,10 +708,18 @@
   // Dateiname je Seite; mit Spec eindeutig über alle Seiten (Review E7: zwei Seiten mit gleichem Slug überschrieben sich beim
   // Schreiben in den Projektordner). Ohne Spec der bisherige Name (ältere Aufrufer).
   const pbirName = (p, sp) => (sp && pbirFileNames(sp.pages, slug)[p.id]) || `pbir-visuals.${slug(p.name)}.json`;
+  /* deneb-visuals.json: fertige Vega-Lite-Spezifikation je Deneb-Kachel. Leer, wenn es keine gibt, das Ziel eine Fabric App ist oder die
+     Bibliothek (noch) nicht geladen ist: vorher MK_EXPORT.ready(sp) abwarten; der Skill kann die Datei sonst selbst aus der Spec erzeugen. */
+  function denebText(sp) {
+    const DN = window.MK_DENEB; if (!DN || sp.meta.target === 'app' || !DN.hasSpecs(sp) || !DN.ready()) return '';
+    return JSON.stringify(DN.fileOf(sp));
+  }
+  const ready = sp => (window.MK_DENEB && sp.meta.target !== 'app' && window.MK_DENEB.hasSpecs(sp) ? window.MK_DENEB.load() : Promise.resolve(true));
   // Alle Textdateien des Exports mit eindeutigen Namen (ZIP und Schreiben in den Ordner, z. B. die Claude-App): [[Name, Text], …]
   function textFiles(sp) {
     const files = [['mockup-spec.json', JSON.stringify(sp, null, 2)], ['AGENT-BRIEF.md', buildBrief(sp)], ['WORKSHOP-DOKU.md', buildDocs(sp)], ['claude-prompt.txt', buildPrompt(sp)]];
     if (sp.meta.target !== 'app') sp.pages.forEach(p => files.push([pbirName(p, sp), JSON.stringify(buildPbir(sp, p.id), null, 2)]));
+    const dn = denebText(sp); if (dn) files.push(['deneb-visuals.json', dn]);
     return files;
   }
 
@@ -748,9 +764,9 @@
   // Ab 1.0 nach Ziel (M3): beim Ziel Fabric App fehlt der Reiter pbir-visuals, Kopf, Prompt und Hinweise nennen dwg mockup import.
   let cur = 'prompt', spec = null;
   const isApp = () => !!spec && spec.meta.target === 'app';
-  const tabKeys = () => isApp() ? ['json', 'brief', 'docs', 'prompt'] : ['json', 'brief', 'docs', 'pbir', 'prompt'];
-  const texts = () => ({ json: JSON.stringify(spec, null, 2), brief: buildBrief(spec), docs: buildDocs(spec), pbir: isApp() ? '' : JSON.stringify(buildPbir(spec, MK.page().id), null, 2), prompt: buildPrompt(spec) });
-  const fileNames = () => ({ json: 'mockup-spec.json', brief: 'AGENT-BRIEF.md', docs: 'WORKSHOP-DOKU.md', pbir: pbirName(MK.page(), spec), prompt: 'claude-prompt.txt' });
+  const tabKeys = () => isApp() ? ['json', 'brief', 'docs', 'prompt'] : ['json', 'brief', 'docs', 'pbir'].concat(window.MK_DENEB && window.MK_DENEB.hasSpecs(spec) ? ['deneb'] : [], ['prompt']);
+  const texts = () => ({ json: JSON.stringify(spec, null, 2), brief: buildBrief(spec), docs: buildDocs(spec), pbir: isApp() ? '' : JSON.stringify(buildPbir(spec, MK.page().id), null, 2), deneb: denebText(spec), prompt: buildPrompt(spec) });
+  const fileNames = () => ({ json: 'mockup-spec.json', brief: 'AGENT-BRIEF.md', docs: 'WORKSHOP-DOKU.md', pbir: pbirName(MK.page(), spec), deneb: 'deneb-visuals.json', prompt: 'claude-prompt.txt' });
   const zipName = () => slug(spec.meta.name) + (isApp() ? '-fabric-app' : '-power-bi') + '-export.zip';
   // Was steht je Seite in pbir-visuals.<Seite>.json und was nicht (und warum)?
   // Gezählt wird, was buildPbir tatsächlich schreibt, und jede übrige Kachel genau einmal mit ihrem Grund (B1)
@@ -837,6 +853,7 @@
     $('#btnExpAll').textContent = UI('exp.dlg.zip');
     if (!tabKeys().includes(cur)) cur = 'prompt';
     showExp(cur); $('#dlgExport').showModal();
+    ready(spec).then(() => { if (cur === 'deneb' && $('#dlgExport').open) showExp(cur); });
   }
   function showExp(k) {
     cur = k; $$('#expTabs button').forEach(b => { const on = b.dataset.exp === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -848,6 +865,7 @@
       brief: () => UI('exp.hint.brief'),
       docs: () => UI(app ? 'exp.hint.docsApp' : 'exp.hint.docs'),
       pbir: () => UI('exp.hint.pbir', { p: MK.page().name, file: pbirName(MK.page(), spec), nat: ps.nat, all: ps.all, s: ps.slicers, empty: ps.empty ? UI('exp.hint.pbirEmpty') : '' }),
+      deneb: () => UI('exp.hint.deneb'),
       prompt: () => UI(app ? 'exp.hint.promptApp' : 'exp.hint.prompt'),
     }[k]();
   }
@@ -861,7 +879,7 @@
   $('#btnExpAll').onclick = async () => {
     const btn = $('#btnExpAll'); btn.disabled = true;
     try {
-      const files = textFiles(spec);
+      await ready(spec); const files = textFiles(spec);
       const entries = files.map(([name, data]) => ({ name, data })); let png = 0, pngErr = null;
       if (window.MK_PNG && window.MK_PNG.allPagesPng) {
         try { const pngs = await window.MK_PNG.allPagesPng({ scale: 2, chips: !!($('#expPngChips') || {}).checked, notes: !!($('#expPngNotes') || {}).checked }); for (const x of pngs) { entries.push({ name: x.fileName, data: new Uint8Array(await x.blob.arrayBuffer()) }); png++; } }
@@ -921,5 +939,5 @@
     dlg.showModal();
   }
 
-  window.MK_EXPORT = { buildSpec, buildBrief, buildDocs, buildPbir, buildPrompt, pbirName, textFiles, addOnlyOf, pbirFileNames: sp => pbirFileNames(sp.pages, slug), specVersion: SPEC_VERSION, lang };
+  window.MK_EXPORT = { buildSpec, buildBrief, buildDocs, buildPbir, buildPrompt, pbirName, textFiles, denebText, ready, addOnlyOf, pbirFileNames: sp => pbirFileNames(sp.pages, slug), specVersion: SPEC_VERSION, lang };
 })();

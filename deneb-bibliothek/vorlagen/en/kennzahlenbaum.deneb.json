@@ -355,11 +355,15 @@
    ]
   },
   {
+   "calculate": "datum._gn_v2 === 1 && !datum._g",
+   "as": "_eine"
+  },
+  {
    "calculate": "height-ckP-ckO",
    "as": "_H"
   },
   {
-   "calculate": "datum._H/datum._cnt >= ckF*1.9 && width > ckF*30",
+   "calculate": "datum._H/datum._cnt >= ckF*1.9 && (datum._eine || width > ckF*30)",
    "as": "_dr"
   },
   {
@@ -367,7 +371,7 @@
    "as": "_nb"
   },
   {
-   "calculate": "datum._q === 1 ? (datum._dr ? [0,1,2] : [0,1]) : datum._q === datum._gq_v2 ? (datum._dr ? [1,2] : [1]) : (datum._dr ? [2] : [])",
+   "calculate": "datum._eine ? (datum._q === 1 ? (datum._dr ? [0,2] : [0]) : datum._dr ? [2] : []) : datum._q === 1 ? (datum._dr ? [0,1,2] : [0,1]) : datum._q === datum._gq_v2 ? (datum._dr ? [1,2] : [1]) : (datum._dr ? [2] : [])",
    "as": "_em"
   },
   {
@@ -507,7 +511,7 @@
    "as": "_rh"
   },
   {
-   "calculate": "datum._dr ? 3 : 2",
+   "calculate": "datum._dr && !datum._eine ? 3 : 2",
    "as": "_nc"
   },
   {
@@ -549,7 +553,7 @@
    "as": "_y"
   },
   {
-   "calculate": "ckP+datum._e*datum._sw",
+   "calculate": "ckP+(datum._eine ? min(datum._e, 1) : datum._e)*datum._sw",
    "as": "_x"
   },
   {
