@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChartKitchen für Deneb · Anleitung</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/deneb-bibliothek-doku.html">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/deneb-bibliothek-doku.html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/deneb-bibliothek-doku_en.html">
+<link rel="alternate" hreflang="x-default" href="https://datenwgknowledgekitchen.com/deneb-bibliothek-doku.html">
+<meta name="description" content="Anleitung zu ChartKitchen für Deneb: Vorlage in Power BI importieren, Daten vorbereiten, Einstellungen im Code, Kachelgrößen, Kreuzfilter, alle 62 Charts mit ihren Feldern, Vega-Lite, Vega und HTML sowie der Weg über MockupKitchen.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ChartKitchen für Deneb · Anleitung">
+<meta property="og:description" content="Anleitung zu ChartKitchen für Deneb: Vorlage in Power BI importieren, Daten vorbereiten, Einstellungen im Code, Kachelgrößen, Kreuzfilter, alle 62 Charts mit ihren Feldern, Vega-Lite, Vega und HTML sowie der Weg über MockupKitchen.">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/deneb-bibliothek-doku.html">
+<meta property="og:image" content="https://datenwgknowledgekitchen.com/assets/start/shots/tool-deneb-bibliothek.webp">
+<link rel="alternate" type="text/markdown" title="Markdown" href="md/deneb-bibliothek-doku.md">
+<style>
+:root{
+  --bg:#FAFAF7; --bg-card:#FFFFFF; --bg-soft:#F4F1E8;
+  --ink:#0F1E2E; --ink-soft:#475569; --ink-mute:#6B7686;
+  --line:#E4E2DA; --accent:#C25A2D; --accent-deep:#A2481F; --teal:#1B9AA8;
+  --radius:10px; --radius-lg:16px;
+  --shadow-sm:0 1px 2px rgba(15,30,46,.04),0 1px 3px rgba(15,30,46,.06);
+  --shadow-md:0 6px 18px rgba(15,30,46,.08),0 2px 6px rgba(15,30,46,.05);
+  --serif:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);font-size:16px;line-height:1.62;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(circle at 10% -5%,rgba(194,90,45,.05),transparent 34%),radial-gradient(circle at 96% 8%,rgba(27,154,168,.05),transparent 40%);
+  -webkit-font-smoothing:antialiased;min-height:100vh;}
+a{color:inherit;}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 26px 120px;display:grid;grid-template-columns:230px 1fr;gap:48px;}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:20px;}}
+
+/* top chrome */
+.topbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.back-link,.lang-pill,.pdf-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  padding:8px 14px;border:1px solid var(--line);border-radius:100px;color:var(--ink-mute);transition:all .15s ease;background:var(--bg-card);}
+.back-link:hover,.pdf-btn:hover{color:var(--accent);border-color:var(--accent);}
+.lang-group{display:inline-flex;gap:6px;}
+.lang-pill.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.lang-pill:hover{border-color:var(--accent);}
+.pdf-btn{color:var(--accent);border-color:var(--accent);}
+.pdf-btn:hover{background:var(--accent);color:#fff;}
+
+/* header */
+header.doc-head{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:8px;}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--accent);}
+h1.doc-title{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,5.5vw,3.5rem);line-height:1.04;letter-spacing:-.02em;margin-bottom:16px;}
+h1.doc-title em{font-style:normal;color:var(--accent);}
+.dek{font-size:17px;color:var(--ink-soft);line-height:1.55;max-width:74ch;margin-bottom:20px;}
+.meta{display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-mute);}
+.meta strong{color:var(--ink);}
+
+/* sticky toc */
+nav.toc{position:sticky;top:24px;align-self:start;font-size:14px;}
+@media(max-width:900px){nav.toc{position:static;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;}}
+nav.toc .toc-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:12px;}
+nav.toc ol{list-style:none;counter-reset:toc;}
+nav.toc li{counter-increment:toc;margin-bottom:2px;}
+nav.toc a{display:flex;gap:10px;padding:7px 10px;border-radius:8px;color:var(--ink-soft);text-decoration:none;line-height:1.3;transition:all .12s ease;border-left:2px solid transparent;}
+nav.toc a::before{content:counter(toc,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--ink-mute);}
+nav.toc a:hover{background:var(--bg-soft);color:var(--ink);}
+nav.toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--bg-card);font-weight:600;}
+
+/* content */
+main{min-width:0;}
+section.doc-sec{margin-bottom:8px;padding-top:14px;scroll-margin-top:20px;}
+section.doc-sec>h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,3.4vw,2.05rem);letter-spacing:-.01em;margin:40px 0 18px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:flex;align-items:baseline;gap:14px;}
+section.doc-sec>h2 .snum{font-family:var(--mono);font-size:1rem;color:var(--accent);font-weight:700;}
+h3{font-family:var(--serif);font-weight:600;font-size:1.16rem;margin:26px 0 10px;color:var(--ink);}
+p{margin:0 0 14px;color:var(--ink-soft);max-width:76ch;}
+strong{color:var(--ink);font-weight:600;}
+em{color:var(--ink);font-style:normal;font-weight:600;}
+code{font-family:var(--mono);font-size:.86em;background:var(--bg-soft);padding:1px 5px;border-radius:4px;color:var(--accent-deep);}
+ol.steps,ul.steps{margin:0 0 16px;padding-left:0;list-style:none;counter-reset:st;max-width:78ch;}
+ol.steps li,ul.steps li{position:relative;padding:7px 0 7px 34px;color:var(--ink-soft);border-bottom:1px solid var(--line);}
+ol.steps li:last-child,ul.steps li:last-child{border-bottom:none;}
+ol.steps{counter-reset:st;}
+ol.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:8px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-family:var(--mono);font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;}
+ul.steps li::before{content:'';position:absolute;left:8px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--teal);}
+
+/* figures */
+figure.fig{margin:18px 0 8px;}
+figure.fig img{width:100%;display:block;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);background:#fff;}
+figcaption{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--ink-mute);margin-top:10px;line-height:1.5;}
+
+/* modes / feats / faq */
+.mode,.feat{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px 24px;margin:18px 0;box-shadow:var(--shadow-sm);}
+.mode-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px;}
+.mode-n{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);}
+.mode h3,.feat h3{margin:0 0 8px;}
+.mode p,.feat li{max-width:none;}
+.mode p{margin-top:6px;margin-bottom:0;}
+.faq{border-left:3px solid var(--teal);background:var(--bg-card);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:var(--radius);padding:16px 20px;margin:12px 0;box-shadow:var(--shadow-sm);}
+.faq h3{margin:0 0 6px;font-size:1.05rem;}
+.faq p{margin:0;}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line);border-radius:var(--radius);}
+table.ref{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--bg-card);}
+table.ref th{text-align:left;background:var(--bg-soft);border-bottom:2px solid var(--ink);padding:9px 12px;font-weight:600;color:var(--ink);white-space:nowrap;}
+table.ref td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top;color:var(--ink-soft);}
+table.ref tr:last-child td{border-bottom:none;}
+td.rname,td.sname{font-weight:600;color:var(--ink);white-space:nowrap;}
+td.rkind{color:var(--teal);font-family:var(--mono);font-size:12px;white-space:nowrap;}
+td.sopt{font-family:var(--mono);font-size:11.5px;color:var(--ink-mute);min-width:170px;}
+.muted{color:var(--ink-mute);}
+.card-h{font-family:var(--serif);font-size:1.28rem;margin:30px 0 6px;padding-top:6px;color:var(--accent-deep);}
+.grp-h{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);margin:16px 0 6px;}
+.notebox{background:var(--bg-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:14px 18px;margin:6px 0 18px;font-size:14px;color:var(--ink-soft);}
+
+/* settings-reference pane schematics */
+.sref-row{display:grid;grid-template-columns:266px minmax(0,1fr);gap:26px;align-items:start;margin:12px 0 24px;}
+@media(max-width:760px){.sref-row{grid-template-columns:1fr;gap:14px;}}
+.sref-row .tbl-wrap{margin:0;}
+figure.pane-fig{margin:14px 0 8px;}
+.sref-row figure.pane-fig{margin:0;}
+figure.pane-fig img{width:100%;max-width:266px;background:#fff;}
+figure.pane-fig.pane-overview{max-width:320px;margin:16px 0 20px;}
+figure.pane-fig.pane-overview img{max-width:320px;}
+
+/* footer */
+footer.doc-foot{grid-column:1/-1;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-mute);line-height:1.65;}
+footer.doc-foot a{color:var(--accent);}
+footer.doc-foot .ibcs{font-size:12px;margin-top:12px;color:var(--ink-mute);}
+
+figure.fig-pbi img{border-color:#B9DEE2;}
+.pbi-badge{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--teal);padding:2px 8px;border-radius:100px;margin-right:8px;vertical-align:1.5px;}
+/* product family: shared chapter in chartkitchen-doku + pnl-doku (DE/EN) */
+.fam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 18px;}
+@media(max-width:760px){.fam-grid{grid-template-columns:1fr;}}
+.fam-col{background:var(--bg-card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius-lg);padding:18px 20px 16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;}
+.fam-col.fam-pnl{border-top-color:var(--teal);}
+.fam-col.fam-self{box-shadow:var(--shadow-md);}
+.fam-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:6px;}
+h4.fam-h{font-family:var(--serif);font-weight:600;font-size:1.14rem;line-height:1.3;color:var(--ink);margin:0 0 8px;}
+.fam-col p{max-width:none;}
+.fam-col ul.steps{margin-bottom:12px;}
+p.fam-foot{margin:auto 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;}
+a.fam-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:7px 13px;border:1px solid var(--accent);border-radius:100px;color:var(--accent);background:var(--bg-card);transition:all .15s ease;}
+a.fam-link:hover{background:var(--accent);color:#fff;}
+.fam-here{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);}
+td.fam-what{color:var(--ink-soft);min-width:190px;}
+td.fam-what strong{display:block;}
+@media(max-width:760px){table.fam-tbl{min-width:620px;}td.fam-what{min-width:0;}}
+figure.fig.narrow{max-width:380px;}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}@media(max-width:760px){.two{grid-template-columns:1fr;}}
+main p a,main li a,main td a{color:var(--accent);}
+main pre{font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--ink);color:#EDF1F5;border-radius:var(--radius);padding:14px 18px;margin:0 0 18px;overflow-x:auto;}
+td.felder{font-family:var(--mono);font-size:12px;color:var(--ink-mute);min-width:150px;}
+h3.gr{margin-top:28px;}
+@media(max-width:700px){table.ref thead{display:none;}table.ref tr{display:block;padding:10px 14px;border-bottom:1px solid var(--line);}table.ref tr:last-child{border-bottom:none;}
+  table.ref td,table.ref tr:last-child td{display:block;border:none;padding:2px 0;min-width:0;white-space:normal;}td.felder{padding-top:4px!important;}#code table.ref td:nth-child(3)::before{content:"Vorgabe: ";color:var(--ink-mute);}}
+</style>
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datenwgknowledgekitchen.com/deneb-bibliothek-doku.html#article","headline":"ChartKitchen für Deneb · Anleitung","url":"https://datenwgknowledgekitchen.com/deneb-bibliothek-doku.html","name":"ChartKitchen für Deneb · Anleitung","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Anleitung zu ChartKitchen für Deneb: Vorlage in Power BI importieren, Daten vorbereiten, Einstellungen im Code, Kachelgrößen, Kreuzfilter, alle 62 Charts mit ihren Feldern, Vega-Lite, Vega und HTML sowie der Weg über MockupKitchen.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/tool-deneb-bibliothek.webp","mainEntityOfPage":"https://datenwgknowledgekitchen.com/deneb-bibliothek-doku.html","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back-link" href="dokumentation.html">← Alle Anleitungen</a>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <div class="lang-group">
+        <a class="lang-pill active" href="deneb-bibliothek-doku.html">DE</a>
+        <a class="lang-pill" href="deneb-bibliothek-doku_en.html">EN</a>
+      </div>
+      <a class="pdf-btn" href="deneb-bibliothek.html">Galerie öffnen ↗</a>
+    </div>
+  </div>
+
+  <header class="doc-head">
+    <div class="eyebrow">Werkzeug · Anleitung</div>
+    <h1 class="doc-title">ChartKitchen <em>für Deneb</em></h1>
+    <p class="dek">62 Business-Charts als fertige Vorlagen für Power BI. Diese Anleitung zeigt den Import in Deneb, die passenden Daten, alle Einstellungen und den Weg über MockupKitchen zu ganzen Berichtsseiten.</p>
+    <div class="meta">
+      <span>Für · <strong>Deneb ab 2.0</strong></span>
+      <span>Stand · <strong>2027-01-01</strong></span>
+      <span><a href="deneb-bibliothek-post.html">Beitrag dazu</a></span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="toc-t">Inhalt</div>
+    <ol><li><a href='#intro'>Was ist ChartKitchen für Deneb?</a></li><li><a href='#start'>Das erste Chart in Power BI</a></li><li><a href='#daten'>Daten vorbereiten</a></li><li><a href='#galerie'>Die Galerie bedienen</a></li><li><a href='#code'>Einstellungen im Code</a></li><li><a href='#groesse'>Kachelgröße und Klicks</a></li><li><a href='#typen'>Alle 62 Charts und ihre Felder</a></li><li><a href='#formate'>Vega-Lite, Vega, HTML</a></li><li><a href='#mockup'>Ganze Seiten mit MockupKitchen</a></li><li><a href='#hilfe'>Wenn etwas hakt</a></li><li><a href='#grenzen'>Grenzen und Prüfstand</a></li></ol>
+  </nav>
+
+  <main><section class='doc-sec' id='intro'><h2><span class='snum'>01</span>Was ist ChartKitchen für Deneb?</h2><p><strong>ChartKitchen für Deneb</strong> ist eine Sammlung von 62 Business-Charts für das Power-BI-Visual Deneb. Du lädst eine Vorlage aus der <a href="deneb-bibliothek.html">Galerie</a>, importierst sie in Deneb und ordnest deine Felder zu. Programmieren ist nicht nötig, der Code bleibt aber offen und änderbar.</p>
+<figure class="fig"><img src="doku-assets/deneb/galerie-de.webp" alt="Galerie mit Filterleiste und Vorschaukarten der Charts" loading="lazy"><figcaption>Die Galerie: oben Gruppen, Suche, Referenz, Farben und Sprache, darunter je Chart eine Karte mit Vorschau und Feldern.</figcaption></figure>
+<ul class="steps">
+<li><strong>Was du brauchst:</strong> Power BI Desktop und das Visual Deneb ab Version 2.0 aus AppSource. Ist AppSource in deiner Organisation gesperrt, muss die IT Deneb freigeben.</li>
+<li><strong>Was es kostet:</strong> nichts, und es gibt keine Anmeldung.</li>
+<li><strong>Wo deine Daten bleiben:</strong> Zahlen, die du in der Galerie einfügst, bleiben im Browser. In der Deneb-Vorlage stecken keine Daten, nur Platzhalter für deine Felder.</li>
+</ul>
+</section>
+<section class='doc-sec' id='start'><h2><span class='snum'>02</span>Das erste Chart in Power BI</h2><ol class="steps">
+<li><strong>Chart aussuchen.</strong> In der <a href="deneb-bibliothek.html">Galerie</a> auf die Vorschau klicken. Der Dialog zeigt das Chart groß.</li>
+<li><strong>Einstellen und laden.</strong> Titel, Referenz und Einheit setzen, dann „Deneb-Template laden“. Alles lässt sich später in Power BI noch ändern.</li>
+<li><strong>Visual anlegen.</strong> In Power BI Desktop ein Deneb-Visual auf die Seite setzen und die Felder hineinziehen.</li>
+<li><strong>Importieren.</strong> Den Deneb-Editor öffnen, „Neu aus Vorlage“ wählen und die heruntergeladene Datei laden.</li>
+<li><strong>Zuordnen.</strong> Deneb fragt je Platzhalter nach einem Feld und zeigt dazu eine kurze Beschreibung. Bestätigen, fertig.</li>
+</ol>
+<figure class="fig"><img src="doku-assets/deneb/import.webp" alt="Importiertes Säulenchart in Power BI Desktop neben einer Tabelle" loading="lazy"><figcaption>Das Ergebnis in Power BI Desktop. Die Felder heißen hier „Umsatz Ist“, „Umsatz Prognose“ und „Umsatz Vorjahr“, die Namen sind also frei. Demodaten.</figcaption></figure>
+</section>
+<section class='doc-sec' id='daten'><h2><span class='snum'>03</span>Daten vorbereiten</h2><p>Die meisten Charts brauchen eine Textspalte und ein bis vier Measures. Die Kürzel stehen für das Szenario:</p>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Feld</th><th>Bedeutung</th><th>Darstellung</th></tr></thead><tbody>
+<tr><td class="sname">AC</td><td>Ist. In künftigen Perioden leer.</td><td>dunkel gefüllt</td></tr>
+<tr><td class="sname">FC</td><td>Forecast. Wird nur gezeichnet, wo AC leer ist.</td><td>schraffiert</td></tr>
+<tr><td class="sname">PL</td><td>Plan als Referenz</td><td>weiß mit Rand</td></tr>
+<tr><td class="sname">PY</td><td>Vorjahr als Referenz</td><td>hellgrau</td></tr>
+</tbody></table></div>
+<h3>Beispiel für die Measures</h3>
+<pre>AC = CALCULATE ( [Umsatz], Szenario[Szenario] = "AC" )
+FC = CALCULATE ( [Umsatz], Szenario[Szenario] = "FC" )
+PL = CALCULATE ( [Umsatz], Szenario[Szenario] = "PL" )
+PY = CALCULATE ( [AC], SAMEPERIODLASTYEAR ( 'Kalender'[Datum] ) )</pre>
+<h3>Worauf es ankommt</h3>
+<ul class="steps">
+<li><strong>Kein Forecast?</strong> Ordne AC noch einmal zu. Der Platzhalter muss belegt sein.</li>
+<li><strong>Reihenfolge:</strong> Sie kommt aus der Sortierung des Visuals. Monate und GuV-Zeilen brauchen im Modell eine Sortierspalte („Nach Spalte sortieren“).</li>
+<li><strong>Summenzeilen:</strong> Beginnt ein Name mit „=“, wird die Zeile zur Summe, zum Beispiel <code>=EBITDA</code>. Das Zeichen wird nicht angezeigt.</li>
+<li><strong>GuV-Tabellen und GuV-Ausblick</strong> kennen mehr Zeichen: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „%“ Marge. Was im Einzelfall gilt, steht in Deneb beim Zuordnen neben dem Feld.</li>
+<li><strong>Leere Zeilen:</strong> Power BI entfernt Zeilen, in denen alle Measures leer sind. Soll eine Summenzeile erst vom Chart gerechnet werden, schalte am Feld „Elemente ohne Daten anzeigen“ ein.</li>
+</ul>
+</section>
+<section class='doc-sec' id='galerie'><h2><span class='snum'>04</span>Die Galerie bedienen</h2><p>Die Leiste oben filtert nach Gruppe und Suchbegriff und stellt Referenz, Farben und Sprache für alle Karten um. Ein Klick auf eine Vorschau öffnet den Dialog.</p>
+<figure class="fig"><img src="doku-assets/deneb/dialog-de.webp" alt="Dialog mit großer Vorschau links und Einstellungen rechts" loading="lazy"><figcaption>Der Dialog am Beispiel der GuV. Links die Größen zum Testen, rechts Ausgaben und Einstellungen.</figcaption></figure>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Einstellung</th><th>Wirkung</th></tr></thead><tbody>
+<tr><td class="sname">Größe</td><td>Zeigt das Chart von 240 × 120 bis 1280 × 720. Die Ecke rechts unten lässt sich auch frei ziehen.</td></tr>
+<tr><td class="sname">Titel, Zeile 1 bis 3</td><td>Wer, was, wann. Zeile 2 steht fett.</td></tr>
+<tr><td class="sname">Botschaft</td><td>Ein Satz über dem Titel, zum Beispiel „Operatives Ergebnis unter Plan“.</td></tr>
+<tr><td class="sname">Höhere Werte sind</td><td>Gut oder schlecht. Bestimmt die Farbe der Abweichungen, wichtig bei Kosten.</td></tr>
+<tr><td class="sname">Referenz</td><td>PY, PL oder BU (Budget). Ändert Darstellung und Beschriftung.</td></tr>
+<tr><td class="sname">Einheit, Nachkommastellen</td><td>Automatisch oder fest vorgegeben.</td></tr>
+<tr><td class="sname">Daten</td><td>Eigene Zahlen aus Excel einfügen. Die erste Zeile enthält die Feldnamen.</td></tr>
+</tbody></table></div>
+<p>Zur Wahl stehen drei Farbpaare für gut und schlecht: Teal und Rot, Grün und Rot, Blau und Orange. Das letzte ist für Menschen mit Farbfehlsichtigkeit am besten zu unterscheiden.</p>
+</section>
+<section class='doc-sec' id='code'><h2><span class='snum'>05</span>Einstellungen im Code</h2><p>Nach dem Import stehen alle Einstellungen oben im Deneb-Editor unter <code>params</code>. Ändere dort den Wert hinter <code>value</code>, den Rest des Codes kannst du in Ruhe lassen. Diese gibt es in jedem Chart:</p>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Name</th><th>Wirkung</th><th>Vorgabe</th></tr></thead><tbody>
+<tr><td class="sname"><code>ckTitel1</code> bis <code>ckTitel3</code></td><td>Titelzeilen. Leer lassen blendet die Zeile aus.</td><td>aus der Galerie</td></tr>
+<tr><td class="sname"><code>ckBotschaft</code></td><td>Satz über dem Titel</td><td>leer</td></tr>
+<tr><td class="sname"><code>ckHoeherIstBesser</code></td><td><code>false</code> dreht die Farben, etwa bei Kosten</td><td><code>true</code></td></tr>
+<tr><td class="sname"><code>ckGut</code>, <code>ckSchlecht</code></td><td>Farben der Abweichungen</td><td><code>#1E8F9E</code>, <code>#D64541</code></td></tr>
+<tr><td class="sname"><code>ckEinheit</code></td><td>Teiler, zum Beispiel <code>1000</code> oder <code>1000000</code></td><td><code>0</code> = automatisch</td></tr>
+<tr><td class="sname"><code>ckEinheitZeigen</code></td><td>Kürzel der Einheit an den Werten</td><td><code>true</code></td></tr>
+<tr><td class="sname"><code>ckNachkomma</code></td><td>Feste Nachkommastellen</td><td><code>-1</code> = automatisch</td></tr>
+<tr><td class="sname"><code>ckSchriftfaktor</code></td><td>Schrift größer oder kleiner, zum Beispiel <code>1.2</code></td><td><code>1</code></td></tr>
+</tbody></table></div>
+<p>Dazu kommen Einstellungen einzelner Charts, zum Beispiel <code>ckSortierung</code> bei Balken und Tabellen, <code>ckSchwelle</code> beim Pareto oder <code>ckStichtag</code> beim Projektplan. Sie stehen an derselben Stelle.</p>
+</section>
+<section class='doc-sec' id='groesse'><h2><span class='snum'>06</span>Kachelgröße und Klicks</h2><p>Jedes Chart rechnet seine Positionen aus der Größe der Kachel. Die kleinste vorgesehene Kachel hat 240 × 120 Pixel. Wird es eng, fallen zuerst Titelzeilen, Legende und Zusatzebenen weg. Beschriftungen, die sich überlappen würden, entfallen ebenfalls.</p>
+<ul class="steps">
+<li><strong>Tooltip</strong> und Kontextmenü sind eingeschaltet.</li>
+<li><strong>Kreuzfilter:</strong> Ein Klick auf einen Datenpunkt filtert die anderen Visuals der Seite, und umgekehrt. Ein Klick auf eine gerechnete Gesamtsumme hebt die Auswahl auf.</li>
+<li><strong>Viele Datenpunkte:</strong> Die Auswahl ist auf 250 Datenpunkte eingestellt. In Deneb lässt sich die Grenze in den Einstellungen ändern.</li>
+</ul>
+</section>
+<section class='doc-sec' id='typen'><h2><span class='snum'>07</span>Alle 62 Charts und ihre Felder</h2><p>Die Feldnamen sind Platzhalter. Beim Import ordnest du deine eigenen Spalten und Measures zu.</p>
+<h3 class="gr">Zeit (15)</h3>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Chart</th><th>Wofür</th><th>Felder</th></tr></thead><tbody>
+<tr><td class="sname">Säulen</td><td>Ist und Forecast gegen eine Referenz über die Zeit.</td><td class="felder">Periode, AC, FC, PY</td></tr>
+<tr><td class="sname">Säulen mit Δ und Δ%</td><td>Drei Ebenen: Δ% als Nadeln, Δ als Säulen in gleicher Skala, darunter Ist und Plan. In flachen Kacheln fallen die oberen Ebenen weg.</td><td class="felder">Periode, AC, FC, PL, PY</td></tr>
+<tr><td class="sname">Säulen und Linie</td><td>Ist als Säule, Referenz als Linie, eine gemeinsame Skala.</td><td class="felder">Periode, AC, FC, PY</td></tr>
+<tr><td class="sname">Säulen, Δ integriert</td><td>Die Abweichung zur Referenz sitzt farbig in der Säule.</td><td class="felder">Periode, AC, FC, PL</td></tr>
+<tr><td class="sname">Linie</td><td>Verlauf mit Referenzlinie, für viele Perioden geeignet.</td><td class="felder">Periode, AC, FC, PY</td></tr>
+<tr><td class="sname">Δ absolut</td><td>Nur die absolute Abweichung zur Referenz.</td><td class="felder">Periode, AC, FC, PY</td></tr>
+<tr><td class="sname">Δ in Prozent</td><td>Nur die relative Abweichung, Ausreißer werden gekappt und markiert.</td><td class="felder">Periode, AC, FC, PY</td></tr>
+<tr><td class="sname">Wasserfall über die Zeit</td><td>Bestand, Veränderungen, Endbestand. Namen mit „=“ am Anfang sind Bestände, leere Werte werden gerechnet.</td><td class="felder">Periode, AC, FC</td></tr>
+<tr><td class="sname">Z-Diagramm</td><td>Monatswert, kumulierter Wert und gleitende zwölf Monate auf einer Skala. Die gleitende Linie braucht zwölf Monate mit Vorjahr oder mehr als zwölf Monate Ist.</td><td class="felder">Periode, AC, FC, PY</td></tr>
+<tr><td class="sname">Forecast mit Bandbreite</td><td>Ist, Forecast und eine Spanne aus Unter- und Obergrenze.</td><td class="felder">Periode, AC, FC, Untergrenze, Obergrenze</td></tr>
+<tr><td class="sname">Säulen mit Δ, Δ% und Jahr</td><td>Drei Ebenen über die Monate, rechts das Jahr aus Ist und Forecast mit eigener Skala. Das blaue Band zeigt in beiden Feldern denselben Wert.</td><td class="felder">Periode, AC, FC, PL</td></tr>
+<tr><td class="sname">Säulen mit Überleitung zum Jahr</td><td>Von der Referenz über die Abweichung jedes Monats zum Jahr aus Ist und Forecast. Alles auf einer Skala. Sind die Abweichungen dafür zu klein, wird die Überleitung vergrößert, der Faktor steht dabei und die Summen sind sichtbar unterbrochen.</td><td class="felder">Periode, AC, FC, PL, PY</td></tr>
+<tr><td class="sname">Säulen mit kumulierten Linien</td><td>Monatswerte als Säulen, darüber Ist, Forecast und Plan kumuliert und die gleitenden zwölf Monate (R12) auf einer Skala. Rechts der Abstand heute und am Jahresende. Verglichen werden nur Perioden, die beide Seiten haben, der Rest der Referenz ist gestrichelt.</td><td class="felder">Periode, AC, FC, PL, PY</td></tr>
+<tr><td class="sname">Bestand mit Zugang und Abgang</td><td>Bestand als Linie, Zugang über und Abgang unter der Nulllinie, oben die Veränderung. Alles auf einer Skala, Szenario je Periode.</td><td class="felder">Periode, Block, Szenario, Zugang, Abgang, Endbestand</td></tr>
+<tr><td class="sname">Indexlinien</td><td>Jede Linie beginnt bei 100, damit sich verschieden große Reihen vergleichen lassen. Wichtige Linien sind hervorgehoben, am Ende steht der Abstand zur Basis. Reihen, deren erster Wert nicht positiv ist, werden nur gezählt.</td><td class="felder">Periode, Block, Serie, Wert</td></tr>
+</tbody></table></div>
+<h3 class="gr">Struktur (21)</h3>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Chart</th><th>Wofür</th><th>Felder</th></tr></thead><tbody>
+<tr><td class="sname">Balken</td><td>Ist gegen Referenz je Kategorie. Was nicht passt, wird zu Übrige summiert.</td><td class="felder">Kategorie, AC, PY</td></tr>
+<tr><td class="sname">Balken mit Δ und Δ%</td><td>Ist und Plan, daneben Δ in gleicher Skala und Δ% als Nadeln.</td><td class="felder">Kategorie, AC, PL, PY</td></tr>
+<tr><td class="sname">Bullet</td><td>Ist als Balken, Ziel als Marke, Vorjahr als Hintergrund.</td><td class="felder">Kategorie, AC, PL, PY</td></tr>
+<tr><td class="sname">Punktvergleich</td><td>Zwei Szenarien als Punkte, dazwischen die Abweichung.</td><td class="felder">Kategorie, AC, PY</td></tr>
+<tr><td class="sname">Tornado</td><td>Zwei Kennzahlen links und rechts einer Mittelachse, gleiche Skala.</td><td class="felder">Kategorie, Links, Rechts</td></tr>
+<tr><td class="sname">Pareto</td><td>Absteigend sortiert, daneben der kumulierte Anteil mit 80-%-Schwelle.</td><td class="felder">Kategorie, AC</td></tr>
+<tr><td class="sname">GuV-Wasserfall</td><td>Rechenschema von oben nach unten. Kosten negativ liefern, Summenzeilen mit „=“ beginnen.</td><td class="felder">Kategorie, AC</td></tr>
+<tr><td class="sname">GuV-Wasserfall mit Δ und Δ%</td><td>GuV als Wasserfall, daneben Δ in gleicher Skala und Δ% als Nadeln.</td><td class="felder">Kategorie, AC, PL</td></tr>
+<tr><td class="sname">GuV-Wasserfall, Δ integriert</td><td>Die Abweichung zum Plan sitzt direkt im Wasserfallbalken.</td><td class="felder">Kategorie, AC, PL</td></tr>
+<tr><td class="sname">Abweichungsbrücke</td><td>Von der Referenz zum Ist, je Kategorie ein Schritt.</td><td class="felder">Kategorie, AC, PL</td></tr>
+<tr><td class="sname">Tabelle mit Δ-Balken</td><td>Zahlen je Szenario, Δ als Balken, Δ% als Nadeln, Summenzeile.</td><td class="felder">Kategorie, AC, PL, PY</td></tr>
+<tr><td class="sname">Tabelle mit Gruppen</td><td>Zwei Ebenen mit Zwischensummen. Reicht die Höhe nicht, bleiben die Gruppen stehen.</td><td class="felder">Gruppe, Kategorie, AC, PL</td></tr>
+<tr><td class="sname">Vorher-Nachher</td><td>Referenz links, Ist rechts, je Kategorie eine Linie. Beschriftungen weichen einander aus.</td><td class="felder">Kategorie, AC, PY</td></tr>
+<tr><td class="sname">Balken mit Rest und Summe</td><td>Ist vor Referenz, Δ und Δ%, Trennlinien, Restzeile unten und Summenzeile. Sortierbar nach Wert, Δ oder Δ%.</td><td class="felder">Kategorie, AC, PL</td></tr>
+<tr><td class="sname">Balken mit Abweichungsbrücke</td><td>Von der Summe der Referenz über die Schritte je Zeile zur Summe Ist, daneben Ist gegen Referenz und Δ%. Alles auf einer Skala.</td><td class="felder">Kategorie, AC, PY, PL</td></tr>
+<tr><td class="sname">GuV mit zwei Kaskaden</td><td>Referenz und Ist (oder Plan) als Kaskaden nebeneinander, Δ in gleicher Skala, Δ% als Nadeln. Aufwand mit „-“ am Namen.</td><td class="felder">Kategorie, AC, PY</td></tr>
+<tr><td class="sname">GuV-Ausblick auf das Jahr</td><td>Bisheriges Ist und Forecast für den Rest gestapelt in einer Kaskade, daneben das Vorjahr, Δ und Δ%.</td><td class="felder">Kategorie, AC, FC, PY</td></tr>
+<tr><td class="sname">Zweiblock-Tabelle</td><td>Monat links, kumuliert rechts, Zeilennamen in der Mitte. Zahlen je Szenario mit Δ und Δ%, Zwischensummen, Rot ab einstellbarer Schwelle.</td><td class="felder">Gruppe, Kategorie, AC, PL, PY, AC kum, PL kum, PY kum</td></tr>
+<tr><td class="sname">Zweiblock-Tabelle mit Δ-Balken</td><td>Monat links, kumuliert rechts, Zeilennamen in der Mitte. Δ als Balken und Δ% als Nadeln, in beiden Blöcken auf derselben Skala.</td><td class="felder">Gruppe, Kategorie, AC, PL, AC kum, PL kum</td></tr>
+<tr><td class="sname">GuV-Tabelle</td><td>GuV als Zahlentabelle mit Rechenzeichen, mehreren Szenarien, Δ und Δ%. Leere Summen und Margen werden gerechnet.</td><td class="felder">Kategorie, AC, PL, PY</td></tr>
+<tr><td class="sname">GuV-Tabelle mit Δ-Wasserfall</td><td>Zahlen je Szenario, daneben Δ als Wasserfall oder als Balken und Δ% als Nadeln. Mehrkosten laufen nach links und sind rot.</td><td class="felder">Kategorie, AC, PL</td></tr>
+</tbody></table></div>
+<h3 class="gr">Serien (13)</h3>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Chart</th><th>Wofür</th><th>Felder</th></tr></thead><tbody>
+<tr><td class="sname">Gestapelte Säulen</td><td>Zusammensetzung über die Zeit. Ab acht Serien wird der Rest zu Übrige.</td><td class="felder">Periode, Serie, AC</td></tr>
+<tr><td class="sname">Gestapelte Balken</td><td>Zusammensetzung je Kategorie, auf Wunsch als Anteil (ckAnteil).</td><td class="felder">Periode, Serie, AC</td></tr>
+<tr><td class="sname">Marimekko</td><td>Breite = Größe der Kategorie, Höhe = Anteil der Serie.</td><td class="felder">Periode, Serie, AC</td></tr>
+<tr><td class="sname">Heatmap</td><td>Werte als Farbtiefe. Mit negativen Werten zweifarbig um Null.</td><td class="felder">Periode, Serie, AC</td></tr>
+<tr><td class="sname">Kleine Vielfache</td><td>Ein Feld je Serie, alle mit derselben Skala.</td><td class="felder">Periode, Serie, AC, FC, PY</td></tr>
+<tr><td class="sname">Sparktabelle</td><td>Verlauf je Zeile auf gemeinsamer Skala, dazu Summe und Abweichung. ckGleicheSkala = false gibt jeder Zeile ihre eigene.</td><td class="felder">Periode, Serie, AC, FC, PY</td></tr>
+<tr><td class="sname">Gestapelte Säulen mit Szenarien</td><td>Zusammensetzung über Ist, Forecast und Plan. Klammern zeigen Differenzen, ckAnteil macht 100-Prozent-Säulen.</td><td class="felder">Periode, Serie, AC, FC, PL</td></tr>
+<tr><td class="sname">Gestapelte Säulen mit Zusatzsäulen</td><td>Entwicklung nach einer Gliederung, rechts dieselbe Summe nach weiteren Gliederungen auf gleicher Skala.</td><td class="felder">Sicht, Periode, Serie, AC, FC, PL</td></tr>
+<tr><td class="sname">Gestapelte Balken mit Zwischensummen</td><td>Sortierte Zeilen je Gruppe, Restzeilen kursiv, Zwischensummen als Zahlen mit Anteil an der Gesamtsumme.</td><td class="felder">Gruppe, Kategorie, Serie, AC</td></tr>
+<tr><td class="sname">Anteilsbalken mit Gesamtwerten</td><td>100-Prozent-Balken je Zeile, rechts die Gesamtwerte als eigene Balken. ckSortierung: summe, serie oder daten.</td><td class="felder">Kategorie, Serie, AC</td></tr>
+<tr><td class="sname">Marimekko waagrecht</td><td>Höhe der Zeile = Summe, Breite = Anteil der Serie. Rechts Summe und Anteil. Zu dünne Zeilen werden zu Übrige. Negative Werte zählen in der Summe (*), bekommen aber keine Fläche.</td><td class="felder">Kategorie, Serie, AC</td></tr>
+<tr><td class="sname">Gestapelte Flächen</td><td>Zusammensetzung über viele Perioden mit Summenlinie. Forecast schraffiert. Negative Werte zählen in der Summe (*), bekommen aber keine Fläche.</td><td class="felder">Periode, Serie, AC, FC</td></tr>
+<tr><td class="sname">Kleine Vielfache mit Durchschnitt</td><td>Alle Kacheln auf einer Skala, dazu der Durchschnitt und bei Platzmangel der Rest. Ein Ausreißer bekommt eine größere Kachel. ckAnsicht zeigt wert, absolut (ΔØ) oder prozent (ΔØ %).</td><td class="felder">Periode, Serie, AC, PL</td></tr>
+</tbody></table></div>
+<h3 class="gr">KPI (4)</h3>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Chart</th><th>Wofür</th><th>Felder</th></tr></thead><tbody>
+<tr><td class="sname">KPI-Karte</td><td>Große Zahl mit Abweichung zu Plan und Vorjahr. Ordnet sich je nach Kachelform unter- oder nebeneinander.</td><td class="felder">AC, PL, PY</td></tr>
+<tr><td class="sname">KPI mit Vergleichsbalken</td><td>Ist, Plan und Vorjahr als Balken auf einer Skala, daneben die Abweichungen.</td><td class="felder">AC, PL, PY</td></tr>
+<tr><td class="sname">KPI mit Verlauf</td><td>Letzter Istwert groß, darunter der Verlauf mit Referenzmarken. Auf Wunsch kumuliert (ckKumuliert).</td><td class="felder">Periode, AC, FC, PL</td></tr>
+<tr><td class="sname">KPI-Statusliste</td><td>Kennzahlen mit eigener Einheit je Zeile, vergleichbar über Δ%. Form und Farbe zeigen die Lage, kein Ampelpunkt.</td><td class="felder">Kennzahl, AC, PL</td></tr>
+</tbody></table></div>
+<h3 class="gr">Weitere (9)</h3>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Chart</th><th>Wofür</th><th>Felder</th></tr></thead><tbody>
+<tr><td class="sname">Streudiagramm mit Blasen</td><td>Zwei Kennzahlen gegeneinander, Größe als dritte. Mittelwerte gestrichelt, Namen nur wo Platz ist.</td><td class="felder">Kategorie, X-Wert, Y-Wert, Größe</td></tr>
+<tr><td class="sname">Boxplot</td><td>Verteilung je Kategorie: Median, Quartile, Spanne bis 1,5 IQR, Ausreißer. Braucht einzelne Datensätze.</td><td class="felder">Kategorie, Datensatz, Wert</td></tr>
+<tr><td class="sname">Projektplan (Gantt)</td><td>Phasen, Vorgänge, Meilensteine und Fortschritt mit Stichtag. Überfällige Vorgänge sind rot umrandet.</td><td class="felder">Phase, Vorgang, Beginn, Ende, Fortschritt</td></tr>
+<tr><td class="sname">Kennzahlenbaum</td><td>Gesamt, Gruppen und Kategorien als Baum mit Abweichung. Reicht der Platz nicht, entfällt die unterste Ebene.</td><td class="felder">Gruppe, Kategorie, AC, PL</td></tr>
+<tr><td class="sname">Rechenbaum über die Jahre</td><td>Je Kennzahl eine Karte mit Zeitreihe, verbunden durch Rechenzeichen, z. B. Rendite = Marge × Umschlag. Gleiche Einheit, gleiche Skala.</td><td class="felder">Kennzahl, Übergeordnet, Rechenzeichen, Einheit, Periode, AC, PL</td></tr>
+<tr><td class="sname">Portfolio mit Blasen</td><td>Einheiten nach zwei Kennzahlen, Größe als Fläche mit Wert, Farbe nach Gruppe. Heißt die Gruppe AC, PY, PL oder FC, gilt deren Notation, und eine Linie führt von PY (sonst PL oder BU) zu AC (sonst FC).</td><td class="felder">Einheit, Gruppe oder Szenario, X-Wert, Y-Wert, Größe</td></tr>
+<tr><td class="sname">Marktfelder mit Kreissegment</td><td>Je Feld ein Blasendiagramm auf gemeinsamen Achsen. Der Kreis zeigt das Ganze, das Segment den eigenen Teil, der Umriss die Gesamtblase des Felds.</td><td class="felder">Feld, Einheit, X-Wert, Y-Wert, Größe, Teil</td></tr>
+<tr><td class="sname">Punktwolke in Feldern</td><td>Hunderte Einzelwerte je Feld, z. B. Artikel nach Abweichung zu Vorjahr und Plan. Achsenkreuz bei null, Namen nur für die größten oder für eine Auswahl.</td><td class="felder">Feld, Einheit, Gruppe oder Szenario, X-Wert, Y-Wert, Größe</td></tr>
+<tr><td class="sname">Zeitpfad mit Quotenstrahlen</td><td>Zwei Kennzahlen je Zeitpunkt, verbunden zum Pfad je Serie. Strahlen durch den Nullpunkt zeigen gleiche Quoten, Pfeile auf Wunsch die Veränderung eines Pfads.</td><td class="felder">Serie, Jahr, X-Wert, Y-Wert</td></tr>
+</tbody></table></div>
+</section>
+<section class='doc-sec' id='formate'><h2><span class='snum'>08</span>Vega-Lite, Vega, HTML</h2><p>Im Dialog der Galerie stehen neben dem Deneb-Template vier weitere Knöpfe:</p>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Ausgabe</th><th>Wofür</th><th>Stand</th></tr></thead><tbody>
+<tr><td class="sname">Vega-Lite</td><td>Alles, was Vega-Lite 6 liest. Die Datei enthält die Daten aus dem Dialog unter <code>data.values</code>.</td><td>nutzbar</td></tr>
+<tr><td class="sname">Vega</td><td>Fertig übersetzt, gedacht für das Vega-Visual von Microsoft. Laut <a href="https://roadmap.fabric.microsoft.com/?product=powerbi">Roadmap</a> kommt es im ersten Quartal 2027 als Vorschau.</td><td>vorbereitet, dort noch nicht testbar</td></tr>
+<tr><td class="sname">HTML</td><td>Eine Datei für Webseiten, iframes und Apps. Sie läuft ohne Netzzugriff.</td><td>nutzbar</td></tr>
+<tr><td class="sname">Prompt</td><td>Beschreibt Chart, Felder und Notation als Auftrag für eine KI, die selbst HTML erzeugt.</td><td>nutzbar</td></tr>
+</tbody></table></div>
+<h3>Daten in die HTML-Datei geben</h3>
+<p>Innerhalb der Datei stehen zwei Funktionen bereit:</p>
+<pre>ChartKitchen.setData([
+  { "Periode": "Jan", "AC": 97, "FC": null, "PY": 90 },
+  { "Periode": "Feb", "AC": 102, "FC": null, "PY": 95 }
+]);
+ChartKitchen.setParam("ckTitel2", "Absatz in Stück");</pre>
+<p>Liegt die Datei in einem iframe, schickt die umgebende Seite die Zeilen so:</p>
+<pre>iframe.contentWindow.postMessage(
+  { type: "chartkitchen-daten", rows: zeilen }, "*");</pre>
+<p>Mit <code>"*"</code> als Ziel empfängt jede Seite die Daten, die gerade im iframe liegt. Setze bei echten Daten die Adresse deiner eigenen Seite ein.</p>
+</section>
+<section class='doc-sec' id='mockup'><h2><span class='snum'>09</span>Ganze Seiten mit MockupKitchen</h2><p>In <a href="mockup-kitchen.html">MockupKitchen</a> stellst du die Charts zu einer Berichtsseite zusammen. Für 42 Kachelarten gibt es eine Deneb-Vorlage. Die Kachel zeigt dann das echte Chart statt einer Skizze, mit deinen Feldnamen und Beispielwerten.</p>
+<ol class="steps">
+<li><strong>Modell laden:</strong> ein Demo-Modell oder den TMDL-Ordner deines eigenen Modells.</li>
+<li><strong>Chart wählen:</strong> Kachel doppelklicken und ein Visual aussuchen.</li>
+<li><strong>Auf Deneb stellen:</strong> rechts unter „Engine“ auf „Deneb“ klicken. Steht dort kein Deneb, gibt es für diese Kachelart noch keine Vorlage.</li>
+<li><strong>Felder zuordnen:</strong> „Einrichten“ öffnet den Arbeitsbereich mit großer Vorschau und Rollen. Pflichtrollen tragen einen Stern.</li>
+<li><strong>Exportieren:</strong> „Export für Claude Code“, dann „Alles als ZIP herunterladen“.</li>
+<li><strong>Bauen lassen:</strong> Das ZIP im Ordner deines Power-BI-Projekts (PBIP) entpacken und Claude Code mit dem Skill <a href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/.claude/skills/mockup-to-powerbi"><code>mockup-to-powerbi</code></a> starten. Er setzt die Charts als Deneb-Visuals in den Bericht.</li>
+</ol>
+<figure class="fig"><img src="doku-assets/deneb/umsetzung-de.webp" alt="MockupKitchen mit einer Berichtsseite aus Deneb-Kacheln" loading="lazy"><figcaption>Rechts die Umschaltung auf Deneb und die Deneb-Einstellungen: Titel, Farben, Einheit, Hintergrund.</figcaption></figure>
+<figure class="fig"><img src="doku-assets/deneb/export-de.webp" alt="Exportdialog mit der Datei deneb-visuals.json" loading="lazy"><figcaption>Der Export enthält <code>deneb-visuals.json</code> mit der fertigen Spezifikation je Kachel.</figcaption></figure>
+<div class="notebox">Fehlt einer Kachel ein Pflichtfeld, nennt der Export es beim Namen. Die Kachel bleibt dann im Bericht ein Platzhalter. Benenne die Felder im fertigen Visual nicht um, denn das Chart liest sie über ihren Anzeigenamen.</div>
+<p>Mehr zum Werkzeug steht in der <a href="mockupkitchen-doku.html">MockupKitchen-Dokumentation</a>.</p>
+</section>
+<section class='doc-sec' id='hilfe'><h2><span class='snum'>10</span>Wenn etwas hakt</h2><div class="faq"><h3>Das Chart bleibt leer</h3><p>Prüfe, ob alle Platzhalter ein Feld haben und die Measures für sich Werte liefern, am schnellsten in einer Tabelle daneben.</p></div>
+<div class="faq"><h3>Monate stehen alphabetisch</h3><p>Im Modell die Monatsspalte nach der Monatsnummer sortieren und das Visual aufsteigend nach Monat sortieren.</p></div>
+<div class="faq"><h3>Eine Summenzeile fehlt</h3><p>Power BI hat sie entfernt, weil alle Measures leer sind. „Elemente ohne Daten anzeigen“ am Feld einschalten oder die Summe im Modell rechnen.</p></div>
+<div class="faq"><h3>Nach dem Umbenennen eines Feldes ist das Chart kaputt</h3><p>Der Code liest Felder über ihren Namen im Visual. Den alten Namen wiederherstellen oder die Vorlage neu importieren.</p></div>
+<div class="faq"><h3>Abweichungen haben die falsche Farbe</h3><p><code>ckHoeherIstBesser</code> auf <code>false</code> setzen. In den GuV-Wasserfällen zählt das Vorzeichen: Kosten als negative Werte liefern.</p></div>
+<div class="faq"><h3>Zahlen erscheinen in der falschen Größenordnung</h3><p><code>ckEinheit</code> festlegen, zum Beispiel <code>1000000</code> für Millionen, und die Einheit in Titelzeile 2 nennen.</p></div>
+</section>
+<section class='doc-sec' id='grenzen'><h2><span class='snum'>11</span>Grenzen und Prüfstand</h2><ul class="steps">
+<li><strong>Geprüft:</strong> Alle 62 Typen wurden in Power BI Desktop gezeichnet. Importdialog und Kreuzfilter haben wir an zwei Vorlagen von Hand geprüft.</li>
+<li><strong>Nicht geprüft:</strong> Power-BI-Dienst, mobile Ansicht und PDF-Export.</li>
+<li><strong>Fabric Apps:</strong> Eine Deneb-Kachel aus MockupKitchen ist dort noch ein Platzhalter, auch im Live-Deploy.</li>
+<li><strong>MockupKitchen mit Deneb:</strong> Small Multiples als Kacheloption und Feldparameter gehen nicht.</li>
+<li><strong>Sprache:</strong> Vorlagen gibt es auf Deutsch und Englisch. Die Namen der Einstellungen im Code sind in beiden Fassungen deutsch.</li>
+</ul>
+<p>Fehler, Wünsche und fehlende Charts bitte als <a href="https://github.com/Losveratos/PowerBI-Kitchen-/issues">Issue auf GitHub</a>, am besten mit Chart und Kachelgröße. Quelltext und fertige Vorlagen liegen im Ordner <a href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/deneb-bibliothek">deneb-bibliothek</a>.</p>
+</section>
+</main>
+
+  <footer class="doc-foot">ChartKitchen für Deneb ist ein unabhängiges Projekt der Daten-WG. Einzelne Konzepte der Notation sind an IBCS® angelehnt, das Projekt ist nicht zertifiziert und nicht mit der IBCS Association verbunden. Microsoft, Power BI und Fabric sind Marken von Microsoft. Deneb ist ein eigenständiges Projekt und gehört nicht zur Daten-WG.</footer>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function onScroll(){
+    var y=window.scrollY+120,cur=0;
+    for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)cur=i;}
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>

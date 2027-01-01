@@ -46,7 +46,7 @@
     'ki-entwicklung-zehn-tage', 'morally_aligned_ai', 'pnl-beta-post', 'pnl-doku', 'pnl-schnellstart', 'prototyping-pnl-treiberbaum',
     'sankey-wasserfall-post', 'visuals-sicherheit', 'fabscan', 'whitepaper-ki-entwicklung-roi', 'index',
     'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg', 'fabric-app-werkzeugkette', 'dokumentation',
-    'michael-tenner', 'start-hier', 'lernen'];
+    'michael-tenner', 'start-hier', 'lernen', 'deneb-bibliothek-post', 'deneb-bibliothek-doku'];
   var base = rel.replace(/_en\.html$/, '').replace(/\.html$/, '');
   var hasPair = PAIRS.indexOf(base) !== -1;
   var HOME = EN ? 'index_en.html' : 'index.html';
@@ -119,7 +119,7 @@
   ];
   var FOOTER_EN = [
     ['Visuals', VISUALS_EN.map(function (l) { return [l[0], l[1]]; }).concat([DOCS_EN])],
-    ['Articles', [['Finance reporting talk', 'finance-reporting-budapest-post_en.html'], ['Fabric Apps', 'fabric-apps-controlling-post_en.html'], ['Sankey meets the waterfall', 'sankey-wasserfall-post_en.html'], ['AI prototyping', 'prototyping-pnl-treiberbaum_en.html'], ['All articles', 'index_en.html#articles']]],
+    ['Articles', [['Finance reporting talk', 'finance-reporting-budapest-post_en.html'], ['Fabric Apps', 'fabric-apps-controlling-post_en.html'], ['62 charts for Deneb', 'deneb-bibliothek-post_en.html'], ['Sankey meets the waterfall', 'sankey-wasserfall-post_en.html'], ['AI prototyping', 'prototyping-pnl-treiberbaum_en.html'], ['All articles', 'index_en.html#articles']]],
     ['Tools', TOOLS_EN.map(function (l) { return [l[0], l[1]]; })],
     ['Subscribe', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['LinkedIn', 'https://de.linkedin.com/in/michael-tenner-5b885970'], ['Skool community', 'https://www.skool.com/daten-wg-3203/about'], ['English episodes', 'index_en.html#episodes'], ['daten-wg.com', 'https://daten-wg.com']]],
     ['Start', [['Start here', 'start-hier_en.html'], ['Learning paths', 'lernen_en.html'], ['Who\'s cooking here?', 'michael-tenner_en.html']]],
