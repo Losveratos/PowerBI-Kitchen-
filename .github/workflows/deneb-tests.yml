@@ -1,0 +1,75 @@
+name: ChartKitchen für Deneb · Prüfungen
+
+# Alle Teile aus deneb-bibliothek/test, parallel, damit der Lauf kurz bleibt. Der Job vorlagen prüft, dass die
+# eingecheckten Vorlagen und manifest.json zum Quelltext passen (Neubau ohne Unterschied).
+on:
+  push:
+    paths:
+      - "deneb-bibliothek/**"
+      - "assets/js/vendor/vega*"
+      - ".github/workflows/deneb-tests.yml"
+  pull_request:
+    paths:
+      - "deneb-bibliothek/**"
+      - "assets/js/vendor/vega*"
+      - ".github/workflows/deneb-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deneb-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: Europe/Berlin
+
+jobs:
+  vorlagen:
+    name: Vorlagen aktuell
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Neu bauen und vergleichen
+        run: |
+          node deneb-bibliothek/build.js
+          git add -A deneb-bibliothek
+          git diff --cached --exit-code --stat
+
+  browser:
+    name: Browser (${{ matrix.teil }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - teil: Schema, Regeln, Zahlen, Formate
+            befehl: node deneb-bibliothek/test/pruefen.js schema regeln zahlen formate
+          - teil: Ränder
+            befehl: node deneb-bibliothek/test/pruefen.js raender
+          - teil: Flächen
+            befehl: node deneb-bibliothek/test/pruefen.js flaechen
+          - teil: Klicks
+            befehl: node deneb-bibliothek/test/klick.js
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Playwright und Chromium installieren
+        run: |
+          npm install -g playwright
+          playwright install --with-deps chromium
+
+      - name: Prüfungen
+        run: ${{ matrix.befehl }}

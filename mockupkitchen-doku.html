@@ -27,7 +27,7 @@ body{font-family:var(--sans);font-size:16px;line-height:1.62;color:var(--ink);ba
   -webkit-font-smoothing:antialiased;min-height:100vh;}
 a{color:inherit;}
 .wrap{max-width:1180px;margin:0 auto;padding:32px 26px 120px;display:grid;grid-template-columns:230px 1fr;gap:48px;}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:20px;}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:20px;}}
 
 /* top chrome */
 .topbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;}
@@ -146,9 +146,9 @@ td.fam-what{color:var(--ink-soft);min-width:190px;}
 td.fam-what strong{display:block;}
 @media(max-width:760px){table.fam-tbl{min-width:620px;}td.fam-what{min-width:0;}}
 figure.fig.narrow{max-width:380px;}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}@media(max-width:760px){.two{grid-template-columns:1fr;}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);}}
 </style>
-<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#article","headline":"MockupKitchen byDatenWG · Dokumentation","url":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","name":"MockupKitchen byDatenWG · Dokumentation","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Dokumentation von MockupKitchen byDatenWG: Power-BI-Berichte und Fabric Apps im Workshop skizzieren, Templates von ChartKitchen und P&L Statement als Schalter je Kachel, bedingte Formatierung je Tabellenspalte, Export als Spec für dwg und Claude Code, dazu die Claude-App.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/tool-mockup-kitchen.webp","mainEntityOfPage":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","datePublished":"2026-12-01","dateModified":"2026-12-22","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#article","headline":"MockupKitchen byDatenWG · Dokumentation","url":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","name":"MockupKitchen byDatenWG · Dokumentation","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Dokumentation von MockupKitchen byDatenWG: Power-BI-Berichte und Fabric Apps im Workshop skizzieren, Templates von ChartKitchen und P&L Statement als Schalter je Kachel, bedingte Formatierung je Tabellenspalte, Export als Spec für dwg und Claude Code, dazu die Claude-App.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/tool-mockup-kitchen.webp","mainEntityOfPage":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","datePublished":"2026-12-01","dateModified":"2027-01-01","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="full"></script>
@@ -169,8 +169,8 @@ figure.fig.narrow{max-width:380px;}
     <h1 class="doc-title">MockupKitchen <em>byDatenWG</em></h1>
     <p class="dek">MockupKitchen skizziert Berichtsseiten für Power BI und Fabric Apps, bevor jemand baut: im Workshop, am eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude Code den Bericht oder die dwg cli die App baut.</p>
     <div class="meta">
-      <span>Version · <strong>0.16.0</strong></span>
-      <span>Stand · <strong>2026-12-13</strong></span>
+      <span>Version · <strong>0.17.0</strong></span>
+      <span>Stand · <strong>2026-12-31</strong></span>
       <span>Läuft im Browser</span>
     </div>
   </header>
@@ -226,6 +226,7 @@ figure.fig.narrow{max-width:380px;}
 </section>
 <section class='doc-sec' id='visuals'><h2><span class='snum'>05</span>Visuals, Felder und Modell</h2><ul class="steps">
 <li><strong>Visual wählen</strong> legt den Typ der Kachel fest: ChartKitchen, native Power-BI-Visuals, Deneb und die Custom Visuals von DatenWG. <strong>Einrichten</strong> öffnet den Arbeitsbereich mit großer Vorschau, Rollen und Darstellung.</li>
+<li>Mit der Engine <strong>Deneb</strong> zeigt die Kachel das echte Chart aus der Bibliothek <a href="deneb-bibliothek-doku.html">„ChartKitchen für Deneb“</a>. Der Export enthält dazu <code>deneb-visuals.json</code> mit der fertigen Vega-Lite-Spezifikation und deinen Feldern, der Skill <code>mockup-to-powerbi</code> setzt sie in den Bericht ein. In Fabric Apps und im Live-Deploy bleibt eine Deneb-Kachel vorerst ein Platzhalter.</li>
 <li><strong>Felder</strong> ziehst du aus dem Modell auf die Kachel oder in eine Rolle. Ein Klick legt ein Feld auf die gewählte Kachel.</li>
 <li><strong>Kennzahlen-Steckbrief:</strong> Doppelklick auf ein Feld. Dort stehen Typ, Format, DAX aus dem TMDL, Verantwortliche, Quelle, Ziel und eine <em>DAX-Notiz</em>. Die Notiz geht als <code>daxComment</code> in die Spec.</li>
 <li><strong>Small Multiples</strong> sind eine Option, kein eigenes Visual: Kachel wählen, Schalter „▦ Small Multiples“ unter der Visual-Wahl, dann ein Feld in die Rolle „Small Multiples nach“ ziehen. Geht bei allen Diagrammen mit Kategorieachse (Säulen, Balken, Linie, Wasserfall, ChartKitchen-Templates), nicht bei Kreis, Karte, Treemap, Tacho und P&amp;L. Beim Wechsel von Art oder Template bleibt die Option, wenn das Ziel sie kann. Das ältere feste Visual „Small Multiples (Säulen, fest)“ stellt ein Klick auf Säulen mit dieser Option um. In der Spec steht <code>analysis.smallMultiples</code>; Power BI bekommt die Rolle <em>Small multiples</em> (native Diagramme) bzw. <em>multiples</em> (ChartKitchen).</li>

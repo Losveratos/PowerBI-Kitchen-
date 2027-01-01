@@ -2815,6 +2815,102 @@ def review_d_tests(res: Results, tmp: Path):
               and not (out / "Detail_neu" / "VERALTET.md").exists(), err[-200:])
 
 
+def deneb_tests(res: Results, tmp: Path):
+    """Vertragsfall pbi-deneb: deneb-visuals.json (per Node erzeugt oder fertig daneben) ->
+    visual.json je Kachel -> deneb_insert.py in einen kleinen PBIR-Bericht."""
+    src = CONTRACT / "pbi-deneb.mockup-spec.json"
+    if not src.is_file():
+        res.check("Deneb · Vertragsfall pbi-deneb vorhanden", False, str(src))
+        return
+    guid = "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+    base = tmp / "deneb"
+    base.mkdir()
+    spec = json.loads(src.read_text(encoding="utf-8"))
+    tiles = [v for p in spec["pages"] for v in p["visuals"] if v["engine"] == "deneb"]
+    full = [v for v in tiles if v["deneb"]["complete"]]
+    res.check("Deneb · Fall hat fertige und offene Kacheln", 0 < len(full) < len(tiles),
+              "%d von %d" % (len(full), len(tiles)))
+    work = base / "mockup-spec.json"
+    conv = SKILL / "scripts" / "mockup_to_pbir.py"
+
+    def convert(name, env=None):
+        out = base / name
+        rc = run([str(conv), str(work), "--plan", "--report", "R.Report",
+                  "--out", str(out)], env)
+        return out / "Ubersicht", rc[0], rc[2]
+
+    def slots_of(d):
+        return json.loads((d / "deneb-slots.json").read_text(encoding="utf-8"))
+
+    # Fertige Datei neben der Spec, von Hand gebaut: der Test braucht dafuer kein Node
+    work.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+    ready = {"specHash": spec["meta"]["specHash"], "visuals": [
+        {"id": v["id"], "page": v["page"], "kind": v["kind"], "type": v["deneb"]["type"],
+         "visualType": guid, "provider": "vegaLite", "version": "6.4.3", "selection": True,
+         "fields": v["deneb"]["fields"], "sort": v["deneb"]["sort"],
+         "spec": {"mark": "bar", "title": "Müller's"}, "config": {}} for v in full]}
+    side = base / "deneb-visuals.json"
+    side.write_text(json.dumps(ready, ensure_ascii=False), encoding="utf-8")
+    d1, rc, err = convert("fertig")
+    slots = slots_of(d1)
+    res.check("Deneb · fertige Datei neben der Spec wird genommen",
+              rc == 0 and sum(1 for s in slots if s.get("ready")) == len(full)
+              and "neu erzeugt" not in err, err[-300:])
+    bar = next(v for v in full if v["kind"] == "bars")
+    vj = json.loads((d1 / "deneb-visuals" / (bar["id"] + ".visual.json")).read_text(encoding="utf-8"))
+    props = vj["visual"]["objects"]["vega"][0]["properties"]
+    text = props["jsonSpec"]["expr"]["Literal"]["Value"]
+    names = [p["displayName"] for p in vj["visual"]["query"]["queryState"]["dataset"]["projections"]]
+    res.check("Deneb · visual.json: GUID, Felder mit Anzeigename, Hochkomma verdoppelt",
+              vj["visual"]["visualType"] == guid and names == [f["name"] for f in bar["deneb"]["fields"]]
+              and "Müller''s" in text and text[0] == text[-1] == "'", text[:80])
+    res.check("Deneb · Sortierung steht in der Abfrage",
+              vj["visual"]["query"]["sortDefinition"]["sort"][0]["direction"] == "Descending")
+    an = (d1 / "analysis-commands.sh").read_text(encoding="utf-8")
+    res.check("Deneb · Top N als Filter am Visual", "TopN" in an and bar["id"] in an)
+    cmds = (d1.parent / "commands.md").read_text(encoding="utf-8")
+    res.check("Deneb · commands.md: erst einsetzen, dann Analyse",
+              0 < cmds.find("deneb_insert.py") < cmds.find("analysis-commands.sh"))
+
+    # Einsetzen: Platzhalter ersetzen, Filter behalten, fremdes Visual nicht anfassen
+    rep = base / "R.Report"
+    pg = rep / "definition" / "pages" / "s1"
+    pg.mkdir(parents=True)
+    (rep / "definition" / "report.json").write_text(json.dumps({"publicCustomVisuals": ["x"]}), encoding="utf-8")
+    (pg / "page.json").write_text(json.dumps({"name": "s1", "displayName": "Übersicht"}), encoding="utf-8")
+
+    def put(vid, vtype, **extra):
+        f = pg / "visuals" / vid / "visual.json"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(dict({"name": vid, "visual": {"visualType": vtype}}, **extra)), encoding="utf-8")
+        return f
+    held = put(bar["id"], "shape", filterConfig={"filters": [{"name": "topn"}]})
+    foreign = put(next(v for v in full if v is not bar)["id"], "tableEx")
+    ins = [str(SKILL / "scripts" / "deneb_insert.py"), str(rep), str(d1), "Übersicht"]
+    r1, r2 = run(ins), run(ins)
+    now = json.loads(held.read_text(encoding="utf-8"))
+    reg = json.loads((rep / "definition" / "report.json").read_text(encoding="utf-8"))["publicCustomVisuals"]
+    res.check("Deneb · einsetzen: Platzhalter ersetzt, Filter bleibt, GUID genau einmal",
+              now["visual"]["visualType"] == guid and now["filterConfig"]["filters"][0]["name"] == "topn"
+              and reg == ["x", guid], r1[1] + r2[1])
+    res.check("Deneb · einsetzen: fremdes Visual bleibt, Exit 1",
+              "tableEx" in foreign.read_text(encoding="utf-8") and r1[0] == r2[0] == 1)
+    res.check("Deneb · einsetzen: unbekannte Seite bricht ab",
+              run(ins[:-1] + ["Gibt es nicht"])[0] != 0)
+
+    # Falscher Hash: neu erzeugen (Node), ohne Node offener Slot mit Hinweis
+    ready["specHash"] = "00000000"
+    side.write_text(json.dumps(ready), encoding="utf-8")
+    d3, rc, err = convert("ohne-node", {"PATH": str(base)})
+    res.check("Deneb · ohne Node: Kacheln bleiben Slots, Hinweis statt Abbruch",
+              rc == 0 and not any(s.get("ready") for s in slots_of(d3)) and "offene Slots" in err, err[-300:])
+    if shutil.which("node"):
+        d4, rc, err = convert("neu")
+        made = json.loads((d4 / "deneb-visuals" / (bar["id"] + ".visual.json")).read_text(encoding="utf-8"))
+        res.check("Deneb · falscher specHash: Spezifikation neu aus der Spec erzeugt",
+                  rc == 0 and "neu erzeugt" in err and "vega-lite" in json.dumps(made), err[-300:])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Evals fuer mockup-to-powerbi")
     ap.add_argument("--update", action="store_true",
@@ -2862,6 +2958,8 @@ def main() -> int:
             shell_tests(res, tmp)
             print("Vertrag specVersion 4 (MockupKitchen 1.0)")
             contract_tests(res, tmp)
+            print("Deneb-Kacheln (ChartKitchen für Deneb)")
+            deneb_tests(res, tmp)
             print("Review D: Herkunft der Seiten, add-only, sichere Skripte")
             review_d_tests(res, tmp)
     finally:

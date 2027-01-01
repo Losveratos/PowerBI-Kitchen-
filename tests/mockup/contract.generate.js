@@ -87,6 +87,16 @@ const SCENARIOS = {
     S.chrome.chips = Object.assign({}, S.chrome.chips || {}, { on: false });
     MK.commit();
   },
+  // Deneb-Kacheln aus „ChartKitchen für Deneb“: Säulen mit Referenz, Top N, Einstellungen; eine Kachel ohne Pflichtfeld
+  'pbi-deneb': () => {
+    const S = MK.state;
+    S.name = 'Vertrag · Deneb';
+    const leaves = MK.leaves(MK.page().layout).filter(l => l.visual && window.MK_DENEB.supports(l.visual.kind));
+    leaves.forEach((l, i) => { l.visual.engine = 'deneb'; if (i === 1) { MK.setDeneb(l.visual, 'titleMode', 'chart'); MK.setDeneb(l.visual, 'palette', 'barrierearm'); } });
+    const bar = leaves.find(l => l.visual.kind === 'bars'); if (bar) bar.visual.analysis = Object.assign({}, bar.visual.analysis || {}, { topN: 5, sort: { by: 'value', dir: 'desc' } });
+    leaves[0].visual.roles = {};
+    MK.commit();
+  },
   // Power BI quer mit Pixelraster, Seite 2 frei, eine Kachel frei, Chip-Zeile aus, Sprache EN
   'pbi-raster-frei-en': () => {
     const S = MK.state;

@@ -1,4 +1,4 @@
-# MockupKitchen (v0.16.0)
+# MockupKitchen (v0.17.0)
 
 MockupKitchen skizziert Berichtsseiten für **Power BI** und **Fabric Apps**, bevor jemand baut: im Workshop, am
 eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude
@@ -101,6 +101,13 @@ gewählte Kachel. Doppelklick auf ein Feld öffnet den Kennzahlen-Steckbrief. Fe
 legt man sie mit „+ Kennzahl / Dimension“ an (bei Dimensionen fragt das Tool nach der Tabelle); sie geht als To-do in
 den Export. Taste N öffnet Notiz, Priorität, Status, offene Frage und Verhalten der Kachel.
 
+**Deneb.** Mit der Engine Deneb zeigt die Kachel das echte Chart aus der Bibliothek „ChartKitchen für Deneb“
+(`deneb-bibliothek/`), gezeichnet mit Beispieldaten und den Namen der gebundenen Felder. Unter „Darstellung“ lassen sich
+Titel, Referenz, Farben und Einheit einstellen. Der Export enthält `deneb-visuals.json` mit der fertigen
+Vega-Lite-Spezifikation je Kachel; der Skill `mockup-to-powerbi` setzt sie als Deneb-Visual in den Bericht. Small
+Multiples und Feldparameter gibt es mit Deneb nicht, die dwg cli baut Deneb-Kacheln noch nicht in Fabric Apps ein.
+Zuordnung der Kachelarten zu den Vorlagen: `MAP` in `deneb.js`.
+
 **Modell.** Eines der acht Demo-Modelle laden oder einen TMDL-Ordner (`*.SemanticModel/definition`) auf die
 Ablagefläche links ziehen. Gelesen werden Namen, Typen, Beschreibungen, Formate, Anzeigeordner und DAX. Im Modell
 ausgeblendete Felder zeigt der Schalter „ausgeblendete Felder zeigen“, die Suche findet sie immer.
@@ -153,8 +160,8 @@ vollständige Liste der Einträge steht in [`datenschutz.html`](../../datenschut
 
 - **Skizzen, keine echten Visuals.** Die Kacheln zeigen Skizzen mit Beispielwerten; gebaut wird danach.
 - **Bau für Power BI:** Der Skill nutzt die `pbir`-CLI, die nur für nicht-kommerzielle Nutzung lizenziert ist; für
-  kommerziellen Einsatz braucht es eine eigene Lizenzklärung. Die Tabular-Editor-CLI `te` ist eine Preview und läuft
-  bis 31.12.2026.
+  kommerziellen Einsatz braucht es eine eigene Lizenzklärung. Die Tabular-Editor-CLI `te` ist eine Preview mit
+  Ablaufdatum: Fassungen bis 31.12.2026 laufen nicht mehr, die aktuelle bis 28.02.2027 (`te --version` prüfen).
 - **Live-Modus** (`?live=1`, siehe Kapitel Live-Modus der Doku und `mockup-live/BETA.md`): Beta, nur in Chromium-Browsern (Chrome, Edge), weil er
   Projektordner über die File System Access API öffnet.
 - **Bildschirm:** ab 1280 px Breite; auf dem Handy erscheint ein Hinweis.

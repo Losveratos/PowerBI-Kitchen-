@@ -1827,7 +1827,7 @@ dialog#mkx .mkx-tag.k-rep{background:#EEF4F2;color:#1F5F52}
     const proj = await absP(projIn);
     LS.set('proj', proj); deployPlan = null;   // neue Spec: ein alter Plan gilt nicht mehr (Review E3)
     const dir = joinP(proj, 'mockup'); await desktop.fs.mkdir(dir, { recursive: true });
-    const spec = EX.buildSpec();
+    const spec = EX.buildSpec(); if (EX.ready) await EX.ready(spec);   // Deneb-Bibliothek für deneb-visuals.json
     // Dieselben Dateien wie das Export-ZIP (MK_EXPORT.textFiles, mit eindeutigen pbir-Namen), sonst wie bisher
     const files = EX.textFiles ? EX.textFiles(spec).map(f => [f[0], f[1]]) : [['mockup-spec.json', JSON.stringify(spec, null, 2)], ['AGENT-BRIEF.md', EX.buildBrief(spec)], ['WORKSHOP-DOKU.md', EX.buildDocs(spec)], ['claude-prompt.txt', EX.buildPrompt(spec)]];
     if (!EX.textFiles && spec.meta.target !== 'app') S().pages.forEach(p => files.push([EX.pbirName(p), JSON.stringify(EX.buildPbir(spec, p.id), null, 2)]));

@@ -6,7 +6,7 @@ Tool · Documentation
 
 MockupKitchen sketches report pages for Power BI and Fabric Apps before anyone builds: in a workshop, on your own computer, without sign-in and without a server. The sketch becomes a machine-readable spec from which Claude Code builds the report or the dwg cli builds the app.
 
-Version · **0.16.0** · Updated · **2026-12-13** · Runs in the browser
+Version · **0.17.0** · Updated · **2026-12-31** · Runs in the browser
 
 ## Contents
 
@@ -98,6 +98,7 @@ The pill at the top left selects *Power BI*, *Fabric App* or *Wireframe*. The ta
 ## 05 · Visuals, fields and model
 
 - **Choose visual** sets the tile type: ChartKitchen, native Power BI visuals, Deneb and the DatenWG custom visuals. **Set up** opens the workspace with a large preview, roles and formatting.
+- With the **Deneb** engine the tile shows the real chart from the [“ChartKitchen for Deneb”](../deneb-bibliothek-doku_en.html) library. The export adds `deneb-visuals.json` with the finished Vega-Lite spec and your fields, and the `mockup-to-powerbi` skill places it in the report. In Fabric Apps and in live deploy a Deneb tile stays a placeholder for now.
 - Drag **fields** from the model onto the tile or into a role. A click puts a field on the selected tile.
 - **Measure profile:** double-click a field. It shows type, format, DAX from the TMDL, owner, source, target and a *DAX note*. The note goes into the spec as `daxComment`.
 - **Small multiples** are an option, not a visual of their own: select the tile, switch “▦ Small multiples” below the visual choice, then drag a field into the role “Small multiples by”. Works for every chart with a category axis (columns, bars, line, waterfall, ChartKitchen templates), not for pie, map, treemap, gauge and P&L. When you change the type or template the option stays if the target supports it. One click turns the older fixed visual “Small multiples (columns, fixed)” into columns with this option. The spec holds `analysis.smallMultiples`; Power BI gets the role *Small multiples* (native charts) or *multiples* (ChartKitchen).

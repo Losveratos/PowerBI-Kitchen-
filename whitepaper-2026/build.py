@@ -279,7 +279,7 @@ def build_html():
                            "--wrap=none"],
                           input=body_md, capture_output=True, text=True, check=True).stdout
     frag = frag.replace('src="abb/', 'src="whitepaper-2026/abb/')
-    frag = re.sub(r"<table>", '<div class="tablewrap"><table>', frag)
+    frag = re.sub(r"<table( [^>]*)?>", r'<div class="tablewrap"><table\1>', frag)
     frag = frag.replace("</table>", "</table></div>")
     frag = re.sub(r"\[(M|A|S|H)\]", r'<span class="ev ev-\1">\1</span>', frag)
     heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', frag)
@@ -306,6 +306,7 @@ def build_html():
 <link rel="stylesheet" href="assets/fonts/geist/geist.css">
 <link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
 <style>{v1_css()}
+  li {{ overflow-wrap:anywhere; }}
 .fact .n {{ font-size:23px; letter-spacing:-0.02em; white-space:nowrap; }}
 @media print {{
   h2 {{ break-before:auto; margin-top:30px; }}
