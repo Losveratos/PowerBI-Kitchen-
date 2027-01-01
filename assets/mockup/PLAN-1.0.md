@@ -146,5 +146,6 @@ Entschieden am 01.12.2026 (Auswahldialog, jeweils die Empfehlung):
 
 Noch offen:
 
-4. `te` läuft am 31.12.2026 ab; der Live-Doctor findet zusätzlich ein te 0.9.3 mit Ablauf 31.10. im Pfad. Vor der
-   Abnahme klären, welches te gilt.
+4. `te`: 0.8.1.1 ist am 31.12.2026 abgelaufen, das zusätzliche te 0.9.3 im Pfad am 31.10. Die aktuelle Preview läuft
+   bis 28.02.2027 ([Doku](https://docs.tabulareditor.com/en/cli/index.html), Stand 01.01.2027). Vor der Abnahme
+   aktualisieren und klären, welches te gilt.

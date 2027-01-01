@@ -1,0 +1,5290 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "description": "ChartKitchen für Deneb · Säulen mit Δ, Δ% und Jahr · Notation angelehnt an IBCS (unabhängig, nicht zertifiziert) · datenwgknowledgekitchen.com",
+ "width": "container",
+ "height": "container",
+ "padding": 0,
+ "autosize": {
+  "type": "fit",
+  "contains": "padding"
+ },
+ "background": "#FFFFFF",
+ "params": [
+  {
+   "name": "ckTitel1",
+   "value": "DataKitchen Inc."
+  },
+  {
+   "name": "ckTitel2",
+   "value": "Umsatz in Mio. EUR"
+  },
+  {
+   "name": "ckTitel3",
+   "value": "2026 AC und FC, PL, ΔPL, ΔPL %"
+  },
+  {
+   "name": "ckBotschaft",
+   "value": ""
+  },
+  {
+   "name": "ckHoeherIstBesser",
+   "value": true
+  },
+  {
+   "name": "ckGut",
+   "value": "#1E8F9E"
+  },
+  {
+   "name": "ckSchlecht",
+   "value": "#D64541"
+  },
+  {
+   "name": "ckNachkomma",
+   "value": -1
+  },
+  {
+   "name": "ckEinheit",
+   "value": 0
+  },
+  {
+   "name": "ckEinheitZeigen",
+   "value": true
+  },
+  {
+   "name": "ckSchriftfaktor",
+   "value": 1
+  },
+  {
+   "name": "ckF",
+   "expr": "clamp(sqrt(width*height)/44, 9, 17)*ckSchriftfaktor"
+  },
+  {
+   "name": "ckP",
+   "expr": "ckF*0.7"
+  },
+  {
+   "name": "ckTitelStufe",
+   "expr": "height < ckF*9 ? 0 : height < ckF*17 ? 1 : 3"
+  },
+  {
+   "name": "ckTitelZeilen",
+   "expr": "ckTitelStufe === 0 ? 0 : ckTitelStufe === 1 ? (ckTitel2 !== \"\" || ckTitel1 !== \"\" ? 1 : 0) : (ckTitel1 !== \"\" ? 1 : 0) + (ckTitel2 !== \"\" ? 1 : 0) + (ckTitel3 !== \"\" ? 1 : 0)"
+  },
+  {
+   "name": "ckBotschaftH",
+   "expr": "ckBotschaft !== \"\" && ckTitelStufe === 3 ? ckF*1.75 : 0"
+  },
+  {
+   "name": "ckO",
+   "expr": "ckP + ckBotschaftH + ckTitelZeilen*ckF*1.32 + (ckTitelZeilen > 0 ? ckF*0.55 : 0)"
+  },
+  {
+   "name": "ckGesamt",
+   "value": "Summe"
+  },
+  {
+   "name": "ckHervor",
+   "value": ""
+  },
+  {
+   "name": "ckSkalenband",
+   "value": true
+  },
+  {
+   "name": "ckKappung",
+   "value": 100
+  },
+  {
+   "name": "ckLegende",
+   "value": true
+  },
+  {
+   "name": "ckLegendeSichtbar",
+   "expr": "ckLegende && ckTitelStufe === 3 && width-2*ckP > ckF*(10.95+0.56*length(ckTitel3))"
+  }
+ ],
+ "data": {
+  "name": "dataset"
+ },
+ "transform": [
+  {
+   "calculate": "datum.__selected__ === 'off' ? 1 : 0",
+   "as": "_off"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.0__\"]) ? null : date(datum[\"__dataset.0__\"]) !== 1 ? 0 : month(datum[\"__dataset.0__\"]) === 0 ? 2 : 1",
+   "as": "_dan"
+  },
+  {
+   "calculate": "!isDate(datum[\"__dataset.0__\"]) ? null : date(time(datum[\"__dataset.0__\"])+86400000) !== 1 ? 0 : month(datum[\"__dataset.0__\"]) === 11 ? 2 : 1",
+   "as": "_den"
+  },
+  {
+   "calculate": "isDate(datum[\"__dataset.0__\"]) ? year(datum[\"__dataset.0__\"]) : null",
+   "as": "_dja"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "min",
+     "field": "_dan",
+     "as": "_dan_v2"
+    },
+    {
+     "op": "min",
+     "field": "_den",
+     "as": "_den_v2"
+    },
+    {
+     "op": "min",
+     "field": "_dja",
+     "as": "_dj1"
+    },
+    {
+     "op": "max",
+     "field": "_dja",
+     "as": "_dj2"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._dan_v2) ? datum._dan_v2 : 0",
+   "as": "_dan_v3"
+  },
+  {
+   "calculate": "isValid(datum._den_v2) ? datum._den_v2 : 0",
+   "as": "_den_v3"
+  },
+  {
+   "calculate": "isValid(datum._dj1) ? datum._dj1 : 0",
+   "as": "_dj1_v2"
+  },
+  {
+   "calculate": "isValid(datum._dj2) ? datum._dj2 : 0",
+   "as": "_dj2_v2"
+  },
+  {
+   "calculate": "max(datum._dan_v3, datum._den_v3)",
+   "as": "_dan_v4"
+  },
+  {
+   "calculate": "!isValid(datum[\"__dataset.0__\"]) || datum[\"__dataset.0__\"] === '' ? '' : !isDate(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : datum._dan_v4 === 2 && datum._dj1_v2 < datum._dj2_v2 ? toString(year(datum[\"__dataset.0__\"])) : datum._dan_v4 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.0__\"])]+' '+timeFormat(datum[\"__dataset.0__\"], '%y') : timeFormat(datum[\"__dataset.0__\"], '%d.%m.')+(datum._dj1_v2 < datum._dj2_v2 ? timeFormat(datum[\"__dataset.0__\"], '%y') : '')",
+   "as": "_k"
+  },
+  {
+   "calculate": "isValid(datum[\"__dataset.1__\"]) && datum[\"__dataset.1__\"] !== '' && isFinite(toNumber(datum[\"__dataset.1__\"])) ? toNumber(datum[\"__dataset.1__\"]) : null",
+   "as": "_ist"
+  },
+  {
+   "calculate": "isValid(datum[\"__dataset.2__\"]) && datum[\"__dataset.2__\"] !== '' && isFinite(toNumber(datum[\"__dataset.2__\"])) ? toNumber(datum[\"__dataset.2__\"]) : null",
+   "as": "_fcw"
+  },
+  {
+   "calculate": "isValid(datum._ist) ? datum._ist : datum._fcw",
+   "as": "_v"
+  },
+  {
+   "calculate": "!isValid(datum._ist) && isValid(datum._fcw)",
+   "as": "_fc"
+  },
+  {
+   "calculate": "isValid(datum[\"__dataset.3__\"]) && datum[\"__dataset.3__\"] !== '' && isFinite(toNumber(datum[\"__dataset.3__\"])) ? toNumber(datum[\"__dataset.3__\"]) : null",
+   "as": "_r"
+  },
+  {
+   "calculate": "null",
+   "as": "_r2"
+  },
+  {
+   "calculate": "isValid(datum._v) && isValid(datum._r) ? datum._v-datum._r : null",
+   "as": "_d"
+  },
+  {
+   "calculate": "isValid(datum._d) && datum._r !== 0 && datum._v*datum._r >= 0 ? datum._d/abs(datum._r)*100 : null",
+   "as": "_p"
+  },
+  {
+   "window": [
+    {
+     "op": "row_number",
+     "as": "_i"
+    }
+   ]
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "count",
+     "as": "_n"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._ist) ? datum._i : 0",
+   "as": "_li"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_li",
+     "as": "_lm"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._lm) ? datum._lm : 0",
+   "as": "_lm_v2"
+  },
+  {
+   "calculate": "datum._lm_v2 > 0 && datum._lm_v2 < datum._n",
+   "as": "_gz"
+  },
+  {
+   "calculate": "isValid(datum._v) && isValid(datum._r2) ? 1 : 0",
+   "as": "_v2"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "valid",
+     "field": "_d",
+     "as": "_cd"
+    },
+    {
+     "op": "valid",
+     "field": "_r",
+     "as": "_cr"
+    },
+    {
+     "op": "valid",
+     "field": "_r2",
+     "as": "_cr2"
+    },
+    {
+     "op": "sum",
+     "field": "_v2",
+     "as": "_cx"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._cx) ? datum._cx : 0",
+   "as": "_cx_v2"
+  },
+  {
+   "calculate": "datum._cd > 0 ? isValid(datum._d) : datum._cr === 0 && datum._cx_v2 > 0 ? datum._v2 === 1 : true",
+   "as": "_vgl"
+  },
+  {
+   "calculate": "datum._vgl && isValid(datum._ist) ? datum._ist : 0",
+   "as": "_a0"
+  },
+  {
+   "calculate": "datum._vgl && datum._fc ? datum._fcw : 0",
+   "as": "_f0"
+  },
+  {
+   "calculate": "datum._vgl && datum._fc ? 1 : 0",
+   "as": "_c1"
+  },
+  {
+   "calculate": "datum._vgl && isValid(datum._ist) ? 1 : 0",
+   "as": "_c2"
+  },
+  {
+   "calculate": "datum._vgl && isValid(datum._r) ? datum._r : 0",
+   "as": "_b0"
+  },
+  {
+   "calculate": "datum._vgl && isValid(datum._r2) ? datum._r2 : 0",
+   "as": "_b2"
+  },
+  {
+   "calculate": "datum._vgl && isValid(datum._r2) ? 1 : 0",
+   "as": "_c3"
+  },
+  {
+   "calculate": "datum._vgl && true ? 1 : 0",
+   "as": "_c4"
+  },
+  {
+   "calculate": "datum._vgl ? datum._i : 1e9",
+   "as": "_c5"
+  },
+  {
+   "calculate": "datum._vgl ? datum._i : 0",
+   "as": "_c6"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "sum",
+     "field": "_a0",
+     "as": "_sa"
+    },
+    {
+     "op": "sum",
+     "field": "_f0",
+     "as": "_sf"
+    },
+    {
+     "op": "sum",
+     "field": "_c1",
+     "as": "_cf"
+    },
+    {
+     "op": "sum",
+     "field": "_c2",
+     "as": "_ca"
+    },
+    {
+     "op": "sum",
+     "field": "_b0",
+     "as": "_sr"
+    },
+    {
+     "op": "sum",
+     "field": "_b2",
+     "as": "_sr2"
+    },
+    {
+     "op": "sum",
+     "field": "_c3",
+     "as": "_c2v"
+    },
+    {
+     "op": "sum",
+     "field": "_c4",
+     "as": "_cg"
+    },
+    {
+     "op": "min",
+     "field": "_c5",
+     "as": "_ci"
+    },
+    {
+     "op": "max",
+     "field": "_c6",
+     "as": "_ce"
+    },
+    {
+     "op": "sum",
+     "field": "_v",
+     "as": "_svg"
+    },
+    {
+     "op": "sum",
+     "field": "_r",
+     "as": "_srg"
+    },
+    {
+     "op": "sum",
+     "field": "_r2",
+     "as": "_sg2"
+    },
+    {
+     "op": "sum",
+     "field": "_d",
+     "as": "_dj"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._sa) ? datum._sa : 0",
+   "as": "_sa_v2"
+  },
+  {
+   "calculate": "isValid(datum._sf) ? datum._sf : 0",
+   "as": "_sf_v2"
+  },
+  {
+   "calculate": "isValid(datum._cf) ? datum._cf : 0",
+   "as": "_cf_v2"
+  },
+  {
+   "calculate": "isValid(datum._ca) ? datum._ca : 0",
+   "as": "_ca_v2"
+  },
+  {
+   "calculate": "isValid(datum._sr) ? datum._sr : 0",
+   "as": "_sr_v2"
+  },
+  {
+   "calculate": "isValid(datum._sr2) ? datum._sr2 : 0",
+   "as": "_sr2_v2"
+  },
+  {
+   "calculate": "isValid(datum._c2v) ? datum._c2v : 0",
+   "as": "_c2v_v2"
+  },
+  {
+   "calculate": "isValid(datum._cg) ? datum._cg : 0",
+   "as": "_cg_v2"
+  },
+  {
+   "calculate": "isValid(datum._ci) ? datum._ci : 0",
+   "as": "_ci_v2"
+  },
+  {
+   "calculate": "isValid(datum._ce) ? datum._ce : 0",
+   "as": "_ce_v2"
+  },
+  {
+   "calculate": "isValid(datum._svg) ? datum._svg : 0",
+   "as": "_svg_v2"
+  },
+  {
+   "calculate": "isValid(datum._srg) ? datum._srg : 0",
+   "as": "_srg_v2"
+  },
+  {
+   "calculate": "isValid(datum._sg2) ? datum._sg2 : 0",
+   "as": "_sg2_v2"
+  },
+  {
+   "calculate": "isValid(datum._dj) ? datum._dj : 0",
+   "as": "_dj_v2"
+  },
+  {
+   "calculate": "datum._i === datum._ci_v2 ? datum._k : null",
+   "as": "_k1"
+  },
+  {
+   "calculate": "datum._i === datum._ce_v2 ? datum._k : null",
+   "as": "_k2"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_k1",
+     "as": "_kn1"
+    },
+    {
+     "op": "max",
+     "field": "_k2",
+     "as": "_kn2"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._kn1) ? datum._kn1 : 0",
+   "as": "_kn1_v2"
+  },
+  {
+   "calculate": "isValid(datum._kn2) ? datum._kn2 : 0",
+   "as": "_kn2_v2"
+  },
+  {
+   "calculate": "datum._cg_v2 >= datum._n ? '' : datum._ce_v2-datum._ci_v2+1 > datum._cg_v2 || length(datum._kn1_v2)+length(datum._kn2_v2) > 14 ? datum._cg_v2+\" von \"+datum._n : datum._cg_v2 === 1 ? datum._kn1_v2 : datum._kn1_v2+'..'+datum._kn2_v2",
+   "as": "_zt"
+  },
+  {
+   "calculate": "datum._sa_v2+datum._sf_v2",
+   "as": "_sv"
+  },
+  {
+   "calculate": "datum._cd > 0 && datum._sr_v2 !== 0 && datum._sv*datum._sr_v2 >= 0 ? datum._dj_v2/abs(datum._sr_v2)*100 : null",
+   "as": "_pj"
+  },
+  {
+   "calculate": "datum._cd > 0 ? datum._dj_v2 : null",
+   "as": "_dj_v3"
+  },
+  {
+   "calculate": "datum._zt !== '' ? datum._zt : ckGesamt",
+   "as": "_gn"
+  },
+  {
+   "calculate": "max(0, datum._v, datum._r)",
+   "as": "_hi"
+  },
+  {
+   "calculate": "min(0, datum._v, datum._r)",
+   "as": "_lo"
+  },
+  {
+   "calculate": "abs(datum._d)",
+   "as": "_da"
+  },
+  {
+   "calculate": "(isValid(datum._v) && datum._v !== round(datum._v)) || (isValid(datum._r) && datum._r !== round(datum._r)) ? 1 : 0",
+   "as": "_br"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_hi",
+     "as": "_mx"
+    },
+    {
+     "op": "min",
+     "field": "_lo",
+     "as": "_mn"
+    },
+    {
+     "op": "max",
+     "field": "_d",
+     "as": "_dx"
+    },
+    {
+     "op": "min",
+     "field": "_d",
+     "as": "_dn"
+    },
+    {
+     "op": "max",
+     "field": "_da",
+     "as": "_dmaxa"
+    },
+    {
+     "op": "max",
+     "field": "_p",
+     "as": "_px"
+    },
+    {
+     "op": "min",
+     "field": "_p",
+     "as": "_pn"
+    },
+    {
+     "op": "max",
+     "field": "_br",
+     "as": "_brch"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._mx) ? datum._mx : 0",
+   "as": "_mx_v2"
+  },
+  {
+   "calculate": "isValid(datum._mn) ? datum._mn : 0",
+   "as": "_mn_v2"
+  },
+  {
+   "calculate": "isValid(datum._dx) ? datum._dx : 0",
+   "as": "_dx_v2"
+  },
+  {
+   "calculate": "isValid(datum._dn) ? datum._dn : 0",
+   "as": "_dn_v2"
+  },
+  {
+   "calculate": "isValid(datum._dmaxa) ? datum._dmaxa : 0",
+   "as": "_dmaxa_v2"
+  },
+  {
+   "calculate": "isValid(datum._px) ? datum._px : 0",
+   "as": "_px_v2"
+  },
+  {
+   "calculate": "isValid(datum._pn) ? datum._pn : 0",
+   "as": "_pn_v2"
+  },
+  {
+   "calculate": "isValid(datum._brch) ? datum._brch : 0",
+   "as": "_brch_v2"
+  },
+  {
+   "calculate": "datum._dmaxa_v2",
+   "as": "_dm"
+  },
+  {
+   "calculate": "max(datum._mx_v2, -datum._mn_v2)",
+   "as": "_amax"
+  },
+  {
+   "calculate": "ckEinheit > 0 ? ckEinheit : datum._amax >= 1e10 ? 1e9 : datum._amax >= 1e7 ? 1e6 : datum._amax >= 1e4 ? 1e3 : 1",
+   "as": "_div"
+  },
+  {
+   "calculate": "!ckEinheitZeigen || datum._div === 1 ? '' : datum._div === 1e3 ? \" T\" : datum._div === 1e6 ? \" M\" : datum._div === 1e9 ? \" Mrd\" : ' ×'+datum._div",
+   "as": "_suf"
+  },
+  {
+   "calculate": "ckNachkomma >= 0 ? ckNachkomma : datum._div === 1 && !datum._brch_v2 ? 0 : datum._amax/datum._div < 0.1 ? 3 : datum._amax/datum._div < 1 ? 2 : datum._amax/datum._div < 100 ? 1 : 0",
+   "as": "_dez"
+  },
+  {
+   "calculate": "ckNachkomma >= 0 ? ckNachkomma : datum._dez > 0 ? datum._dez : datum._div === 1 && !datum._brch_v2 ? 0 : datum._dmaxa_v2/datum._div < 10 ? 1 : 0",
+   "as": "_ddez"
+  },
+  {
+   "calculate": "(isValid(datum._v) ? join(split(join(split(join(split(format((datum._v)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : '')",
+   "as": "_tw"
+  },
+  {
+   "calculate": "length(datum._tw)",
+   "as": "_twl"
+  },
+  {
+   "calculate": "(isValid(datum._d) ? (abs((datum._d)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._d)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')",
+   "as": "_td"
+  },
+  {
+   "calculate": "length(datum._td)",
+   "as": "_tdl"
+  },
+  {
+   "calculate": "(isValid(datum._p) ? (abs(datum._p) < 0.5*pow(10, -(abs(datum._p) < 99.95 ? 1 : 0)) ? join(split(join(split(join(split(format(0, '.'+(abs(datum._p) < 99.95 ? 1 : 0)+'f'), ','), '~'), '.'), ','), '~'), '.') : join(split(join(split(join(split(format(datum._p, '+,.'+(abs(datum._p) < 99.95 ? 1 : 0)+'f'), ','), '~'), '.'), ','), '~'), '.')) : \"n.a.\")",
+   "as": "_tp"
+  },
+  {
+   "calculate": "length(datum._tp)",
+   "as": "_tpl"
+  },
+  {
+   "calculate": "(isValid(datum._sv) ? join(split(join(split(join(split(format((datum._sv)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : '')",
+   "as": "_tj"
+  },
+  {
+   "calculate": "(isValid(datum._dj_v3) ? (abs((datum._dj_v3)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._dj_v3)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')",
+   "as": "_tdj"
+  },
+  {
+   "calculate": "(isValid(datum._pj) ? (abs(datum._pj) < 0.5*pow(10, -(abs(datum._pj) < 99.95 ? 1 : 0)) ? join(split(join(split(join(split(format(0, '.'+(abs(datum._pj) < 99.95 ? 1 : 0)+'f'), ','), '~'), '.'), ','), '~'), '.') : join(split(join(split(join(split(format(datum._pj, '+,.'+(abs(datum._pj) < 99.95 ? 1 : 0)+'f'), ','), '~'), '.'), ','), '~'), '.')) : \"n.a.\")",
+   "as": "_tpj"
+  },
+  {
+   "calculate": "width",
+   "as": "_W"
+  },
+  {
+   "calculate": "datum._W > ckF*24 && datum._n > 1",
+   "as": "_sj"
+  },
+  {
+   "calculate": "datum._W > ckF*40 ? 1 : 0",
+   "as": "_ns"
+  },
+  {
+   "calculate": "max(length(datum._tj), length(datum._tdj), length(datum._tpj), length(datum._gn), 4)*ckF*0.6+ckF*0.5",
+   "as": "_js"
+  },
+  {
+   "calculate": "datum._ns && datum._cf_v2 > 0 && datum._ca_v2 > 0 ? max(datum._js, (max(length((isValid(datum._sa_v2) ? join(split(join(split(join(split(format((datum._sa_v2)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : '')), length((isValid(datum._sf_v2) ? join(split(join(split(join(split(format((datum._sf_v2)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : '')))*ckF*0.57+4)/0.72) : datum._js",
+   "as": "_js_v2"
+  },
+  {
+   "calculate": "min(datum._js_v2, datum._W*0.2)",
+   "as": "_js_v3"
+  },
+  {
+   "calculate": "datum._sj ? datum._js_v3+ckF*(1.4+1.9*datum._ns) : 0",
+   "as": "_rR"
+  },
+  {
+   "calculate": "height-ckP-ckF*(1.5+1.2*(height > ckF*17 ? 1 : 0))",
+   "as": "_U"
+  },
+  {
+   "calculate": "datum._U-ckO",
+   "as": "_H"
+  },
+  {
+   "calculate": "datum._H > ckF*17",
+   "as": "_zr"
+  },
+  {
+   "calculate": "datum._H > ckF*10",
+   "as": "_za"
+  },
+  {
+   "calculate": "ckP+(datum._za ? ckF*3.3 : 0)",
+   "as": "_L"
+  },
+  {
+   "calculate": "datum._W-ckP-datum._rR",
+   "as": "_Re"
+  },
+  {
+   "calculate": "max(0.01, (datum._Re-datum._L)/datum._n)",
+   "as": "_sl"
+  },
+  {
+   "calculate": "datum._L+(datum._i-0.5)*datum._sl",
+   "as": "_x"
+  },
+  {
+   "calculate": "((length(datum._k)*0.556-(length(datum._k)-length(replace(datum._k, regexp('[iIjltfr .,:;|!()-]', 'g'), '')))*0.27+(length(datum._k)-length(replace(datum._k, regexp('[A-HJ-LN-VX-ZÄÖÜ]', 'g'), '')))*0.16+(length(datum._k)-length(replace(datum._k, regexp('[mMwW%&@↓]', 'g'), '')))*0.32)*1.04)",
+   "as": "_kl"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_kl",
+     "as": "_klm"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._klm) ? datum._klm : 0",
+   "as": "_klm_v2"
+  },
+  {
+   "calculate": "min(datum._klm_v2*ckF+1, max(ckF*2.6, (datum._Re-datum._L)*0.45))",
+   "as": "_kb"
+  },
+  {
+   "calculate": "datum._kb+max(ckF*min(0.5, 0.25+datum._klm_v2*0.14), datum._kb*0.09+ckF*0.2)+max(0, (datum._kb-datum._sl)/2)",
+   "as": "_kab"
+  },
+  {
+   "calculate": "max(1, ceil(datum._kab/datum._sl))",
+   "as": "_ks"
+  },
+  {
+   "calculate": "(datum._n-datum._i) % datum._ks === 0 || datum._i === 1 && ((datum._n-1) % datum._ks)*datum._sl >= datum._kab",
+   "as": "_kz"
+  },
+  {
+   "calculate": "min(datum._kl*ckF+1, datum._kb)",
+   "as": "_kw"
+  },
+  {
+   "calculate": "clamp(datum._x, datum._L+datum._kw/2, max(datum._L+datum._kw/2, datum._Re-datum._kw/2))",
+   "as": "_kx"
+  },
+  {
+   "calculate": "height > ckF*17 ? 1 : 0",
+   "as": "_z2"
+  },
+  {
+   "calculate": "height-ckP-ckF*(1.5+1.2*datum._z2)",
+   "as": "_U_v2"
+  },
+  {
+   "calculate": "max(0, datum._U_v2-ckO)",
+   "as": "_H_v2"
+  },
+  {
+   "calculate": "height-ckP-ckF*(0.55+1.2*datum._z2)",
+   "as": "_y1"
+  },
+  {
+   "calculate": "height-ckP-ckF*0.55",
+   "as": "_y2"
+  },
+  {
+   "calculate": "min(datum._sl*0.6, 96)",
+   "as": "_bw"
+  },
+  {
+   "calculate": "datum._bw*0.15",
+   "as": "_vs"
+  },
+  {
+   "calculate": "datum._x+datum._vs",
+   "as": "_xa"
+  },
+  {
+   "calculate": "datum._x-datum._vs",
+   "as": "_xr"
+  },
+  {
+   "calculate": "datum._W-ckP-ckF*1.9*datum._ns-datum._js_v3/2",
+   "as": "_xj"
+  },
+  {
+   "calculate": "min(datum._js_v3*0.74, max(datum._bw*1.15, ckF*3))",
+   "as": "_bj"
+  },
+  {
+   "calculate": "datum._xj-datum._js_v3/2",
+   "as": "_xj1"
+  },
+  {
+   "calculate": "datum._xj+datum._js_v3/2",
+   "as": "_xj2"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_v",
+     "as": "_vx"
+    },
+    {
+     "op": "min",
+     "field": "_v",
+     "as": "_vn"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._vx) ? datum._vx : 0",
+   "as": "_vx_v2"
+  },
+  {
+   "calculate": "isValid(datum._vn) ? datum._vn : 0",
+   "as": "_vn_v2"
+  },
+  {
+   "calculate": "datum._v === datum._vx_v2 ? datum._i : 0",
+   "as": "_wx"
+  },
+  {
+   "calculate": "datum._v === datum._vn_v2 ? datum._i : 0",
+   "as": "_wn"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_twl",
+     "as": "_twm"
+    },
+    {
+     "op": "max",
+     "field": "_tdl",
+     "as": "_tdm"
+    },
+    {
+     "op": "max",
+     "field": "_tpl",
+     "as": "_tpm"
+    },
+    {
+     "op": "max",
+     "field": "_wx",
+     "as": "_ix"
+    },
+    {
+     "op": "max",
+     "field": "_wn",
+     "as": "_in"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._twm) ? datum._twm : 0",
+   "as": "_twm_v2"
+  },
+  {
+   "calculate": "isValid(datum._tdm) ? datum._tdm : 0",
+   "as": "_tdm_v2"
+  },
+  {
+   "calculate": "isValid(datum._tpm) ? datum._tpm : 0",
+   "as": "_tpm_v2"
+  },
+  {
+   "calculate": "isValid(datum._ix) ? datum._ix : 0",
+   "as": "_ix_v2"
+  },
+  {
+   "calculate": "isValid(datum._in) ? datum._in : 0",
+   "as": "_in_v2"
+  },
+  {
+   "calculate": "(datum._twm_v2*ckF*0.57+3 <= datum._sl) || datum._i === datum._n || (datum._i === datum._ix_v2 && datum._n-datum._i > (datum._twm_v2*ckF*0.84+3)/datum._sl) || (datum._i === datum._in_v2 && datum._n-datum._i > (datum._twm_v2*ckF*0.84+3)/datum._sl && abs(datum._i-datum._ix_v2) > (datum._twm_v2*ckF*0.84+3)/datum._sl)",
+   "as": "_wz"
+  },
+  {
+   "calculate": "(datum._tdm_v2*ckF*0.57+3 <= datum._sl)",
+   "as": "_dz"
+  },
+  {
+   "calculate": "(datum._tpm_v2*ckF*0.57+3 <= datum._sl)",
+   "as": "_pz"
+  },
+  {
+   "calculate": "datum._sj && isValid(datum._dj_v3) && abs(datum._dj_v3) <= min(1.2*datum._amax, 4*datum._dm)",
+   "as": "_dg"
+  },
+  {
+   "calculate": "max(0, datum._dx_v2, datum._dg ? datum._dj_v3 : 0)",
+   "as": "_dx_v3"
+  },
+  {
+   "calculate": "min(0, datum._dn_v2, datum._dg ? datum._dj_v3 : 0)",
+   "as": "_dn_v3"
+  },
+  {
+   "calculate": "clamp(max(0, datum._px_v2, datum._sj && isValid(datum._pj) ? datum._pj : 0), 0, ckKappung)",
+   "as": "_px_v3"
+  },
+  {
+   "calculate": "clamp(min(0, datum._pn_v2, datum._sj && isValid(datum._pj) ? datum._pj : 0), -ckKappung, 0)",
+   "as": "_pn_v3"
+  },
+  {
+   "calculate": "datum._zr ? datum._H_v2*0.24 : 0",
+   "as": "_Hr"
+  },
+  {
+   "calculate": "datum._za ? datum._dx_v3-datum._dn_v3 : 0",
+   "as": "_spA"
+  },
+  {
+   "calculate": "ckF*1.35*(1+(datum._mn_v2 < 0 ? 1 : 0))+(datum._za ? ckF*1.35*(1+(datum._dn_v3 < 0 ? 1 : 0))+ckF*0.6 : 0)",
+   "as": "_fix"
+  },
+  {
+   "calculate": "max(0, datum._H_v2-datum._Hr-datum._fix)/max(1e-9, datum._mx_v2-datum._mn_v2+datum._spA)",
+   "as": "_u"
+  },
+  {
+   "calculate": "datum._U_v2-(datum._mn_v2 < 0 ? ckF*1.35 : 0)+datum._mn_v2*datum._u",
+   "as": "_y0"
+  },
+  {
+   "calculate": "ckO+datum._Hr+ckF*1.35+datum._dx_v3*datum._u",
+   "as": "_ya"
+  },
+  {
+   "calculate": "max(0, datum._Hr-ckF*0.6-ckF*1.35*(1+(datum._pn_v3 < 0 ? 1 : 0)))/max(1e-9, datum._px_v3-datum._pn_v3)",
+   "as": "_ur"
+  },
+  {
+   "calculate": "ckO+ckF*1.35+datum._px_v3*datum._ur",
+   "as": "_yr"
+  },
+  {
+   "calculate": "abs(datum._srg_v2) > abs(datum._sr_v2) && datum._srg_v2*datum._sr_v2 >= 0 ? datum._srg_v2 : abs(datum._svg_v2) > abs(datum._sv) && datum._svg_v2*datum._sv >= 0 ? datum._svg_v2 : 0",
+   "as": "_rst"
+  },
+  {
+   "calculate": "max(datum._sv, datum._sr_v2, datum._rst, 0)",
+   "as": "_jx"
+  },
+  {
+   "calculate": "min(datum._sv, datum._sr_v2, datum._rst, 0)",
+   "as": "_jn"
+  },
+  {
+   "calculate": "min(datum._jx > 0 ? 0.8*datum._mx_v2/datum._jx : 1, datum._jn < 0 ? 0.8*datum._mn_v2/datum._jn : 1)*datum._u",
+   "as": "_uj"
+  },
+  {
+   "calculate": "datum._dg ? datum._u : isValid(datum._dj_v3) && datum._dj_v3 !== 0 ? min(datum._u, (datum._dj_v3 > 0 ? datum._dx_v3 : -datum._dn_v3)*datum._u/abs(datum._dj_v3)) : 0",
+   "as": "_ud"
+  },
+  {
+   "calculate": "datum._mx_v2 > 0 ? pow(10, floor(log(datum._mx_v2)/LN10+1e-9)) : 0",
+   "as": "_pot"
+  },
+  {
+   "calculate": "datum._pot*(datum._mx_v2/max(1e-12, datum._pot) >= 5 ? 5 : 1)",
+   "as": "_sk"
+  },
+  {
+   "calculate": "ckSkalenband && datum._sj && datum._sk > 0 && datum._sk*datum._u > ckF*0.8",
+   "as": "_sw"
+  },
+  {
+   "calculate": "datum._dj_v3 < 0 ? -datum._dn_v3 : datum._dx_v3",
+   "as": "_dv"
+  },
+  {
+   "calculate": "datum._dv > 0 ? pow(10, floor(log(datum._dv)/LN10+1e-9)) : 0",
+   "as": "_po2"
+  },
+  {
+   "calculate": "(datum._dj_v3 < 0 ? -1 : 1)*datum._po2*(datum._dv >= 5*datum._po2 ? 5 : datum._dv >= 2*datum._po2 ? 2 : 1)",
+   "as": "_sd"
+  },
+  {
+   "calculate": "ckSkalenband && datum._sj && datum._za && !datum._dg && isValid(datum._dj_v3) && datum._ud > 0 && abs(datum._sd)*datum._u > ckF*0.7",
+   "as": "_sdw"
+  },
+  {
+   "calculate": "datum._k",
+   "as": "_tt0"
+  },
+  {
+   "calculate": "isValid(datum._v) ? join(split(join(split(join(split(format(datum._v, ',.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
+   "as": "_tt1"
+  },
+  {
+   "calculate": "isValid(datum._r) ? join(split(join(split(join(split(format(datum._r, ',.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
+   "as": "_tt2"
+  },
+  {
+   "calculate": "isValid(datum._d) ? join(split(join(split(join(split(format(datum._d, '+,.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
+   "as": "_tt3"
+  },
+  {
+   "calculate": "isValid(datum._p) ? join(split(join(split(join(split(format(datum._p, '+,.1f'), ','), '~'), '.'), ','), '~'), '.')+' %' : ''",
+   "as": "_tt4"
+  }
+ ],
+ "layer": [
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sw"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._sk)*datum._u"
+     }
+    },
+    "fill": {
+     "value": "#2F75B5"
+    },
+    "opacity": {
+     "value": 0.18
+    }
+   },
+   "name": "skalenband"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sw"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._sk)*datum._uj"
+     }
+    },
+    "fill": {
+     "value": "#2F75B5"
+    },
+    "opacity": {
+     "value": 0.18
+    }
+   },
+   "name": "skalenband_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sw"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-(datum._sk)*datum._u"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._sk)*datum._u"
+     }
+    },
+    "stroke": {
+     "value": "#2F75B5"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(0.8, ckF*0.07)"
+     }
+    }
+   },
+   "name": "skalenlinie"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sw"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-(datum._sk)*datum._u"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._sk)*datum._uj"
+     }
+    },
+    "stroke": {
+     "value": "#2F75B5"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(0.8, ckF*0.07)"
+     }
+    }
+   },
+   "name": "skalenlinie_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sw"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-(datum._sk)*datum._uj"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._sk)*datum._uj"
+     }
+    },
+    "stroke": {
+     "value": "#2F75B5"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(0.8, ckF*0.07)"
+     }
+    }
+   },
+   "name": "skalenlinie_3"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sw && datum._za"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "right",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "limit": {
+     "expr": "max(1, ckF*3.2)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L-ckF*0.3"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-(datum._sk)*datum._u"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "(isValid(datum._sk) ? join(split(join(split(join(split(format((datum._sk)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : '')"
+     }
+    },
+    "fill": {
+     "value": "#2F75B5"
+    }
+   },
+   "name": "skalenwert"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sw && datum._ns > 0 && length((isValid(datum._sk) ? join(split(join(split(join(split(format((datum._sk)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : ''))*0.58 < 2.4"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "limit": {
+     "expr": "max(1, ckF*2.4+ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj2+ckF*0.15"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "min(datum._y0-(datum._sk)*datum._uj, datum._y0-ckF*0.6)"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "(isValid(datum._sk) ? join(split(join(split(join(split(format((datum._sk)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : '')"
+     }
+    },
+    "fill": {
+     "value": "#2F75B5"
+    }
+   },
+   "name": "skalenwert_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sdw"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._ya-datum._sd*datum._u"
+     }
+    },
+    "fill": {
+     "value": "#2F75B5"
+    },
+    "opacity": {
+     "value": 0.18
+    }
+   },
+   "name": "skalenband_3"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sdw"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._ya-datum._sd*datum._ud"
+     }
+    },
+    "fill": {
+     "value": "#2F75B5"
+    },
+    "opacity": {
+     "value": 0.18
+    }
+   },
+   "name": "skalenband_4"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sdw"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya-datum._sd*datum._u"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._ya-datum._sd*datum._u"
+     }
+    },
+    "stroke": {
+     "value": "#2F75B5"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(0.8, ckF*0.07)"
+     }
+    }
+   },
+   "name": "skalenlinie_4"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sdw"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya-datum._sd*datum._u"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._ya-datum._sd*datum._ud"
+     }
+    },
+    "stroke": {
+     "value": "#2F75B5"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(0.8, ckF*0.07)"
+     }
+    }
+   },
+   "name": "skalenlinie_5"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sdw"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya-datum._sd*datum._ud"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._ya-datum._sd*datum._ud"
+     }
+    },
+    "stroke": {
+     "value": "#2F75B5"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(0.8, ckF*0.07)"
+     }
+    }
+   },
+   "name": "skalenlinie_6"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sdw"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "right",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "limit": {
+     "expr": "max(1, ckF*3.2)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L-ckF*0.3"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._sd < 0 ? max(datum._ya-datum._sd*datum._u, datum._ya+ckF*1.1) : min(datum._ya-datum._sd*datum._u, datum._ya-ckF*1.1)"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "(isValid(datum._sd) ? (abs((datum._sd)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._sd)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')"
+     }
+    },
+    "fill": {
+     "value": "#2F75B5"
+    }
+   },
+   "name": "skalenwert_3"
+  },
+  {
+   "transform": [
+    {
+     "filter": "isValid(datum._r)"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xr-datum._bw/2"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xr+datum._bw/2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._r)*datum._u"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.12)"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Periode"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "AC/FC"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "PL"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "ΔPL"
+     },
+     {
+      "field": "_tt4",
+      "type": "nominal",
+      "title": "ΔPL %"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "referenz"
+  },
+  {
+   "transform": [
+    {
+     "filter": "isValid(datum._v) && !datum._fc"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xa-datum._bw/2"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xa+datum._bw/2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._v)*datum._u"
+     }
+    },
+    "fill": {
+     "value": "#404040"
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Periode"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "AC/FC"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "PL"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "ΔPL"
+     },
+     {
+      "field": "_tt4",
+      "type": "nominal",
+      "title": "ΔPL %"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "ist"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._fc"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xa-datum._bw/2"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xa+datum._bw/2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._v)*datum._u"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.12)"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Periode"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "AC/FC"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "PL"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "ΔPL"
+     },
+     {
+      "field": "_tt4",
+      "type": "nominal",
+      "title": "ΔPL %"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "forecast"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._fc"
+    },
+    {
+     "calculate": "min(datum._xa-datum._bw/2, datum._xa+datum._bw/2)",
+     "as": "_hx"
+    },
+    {
+     "calculate": "abs((datum._xa+datum._bw/2)-(datum._xa-datum._bw/2))",
+     "as": "_hw"
+    },
+    {
+     "calculate": "min(datum._y0, datum._y0-(datum._v)*datum._u)",
+     "as": "_hy"
+    },
+    {
+     "calculate": "abs((datum._y0-(datum._v)*datum._u)-(datum._y0))",
+     "as": "_hh"
+    },
+    {
+     "calculate": "datum._hw > 0 && datum._hh > 0 ? sequence(ckF*0.28, datum._hw+datum._hh, max(ckF*0.5, (datum._hw+datum._hh)/160)) : []",
+     "as": "_hc"
+    },
+    {
+     "flatten": [
+      "_hc"
+     ]
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._hx + max(0, datum._hc-datum._hh)"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._hx + min(datum._hc, datum._hw)"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._hy + min(datum._hc, datum._hh)"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._hy + max(0, datum._hc-datum._hw)"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.13)"
+     }
+    },
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "forecast_schraffur"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._cr > 0"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj-datum._bj*0.65"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.35"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._sr_v2)*datum._uj"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.12)"
+     }
+    }
+   },
+   "name": "summe_referenz"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._sa_v2*datum._sf_v2 >= 0 && datum._ca_v2 > 0"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj-datum._bj*0.35"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.65"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-(0)*datum._uj"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._sa_v2)*datum._uj"
+     }
+    },
+    "fill": {
+     "value": "#404040"
+    }
+   },
+   "name": "summe_ist"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._sa_v2*datum._sf_v2 >= 0 && datum._cf_v2 > 0"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj-datum._bj*0.35"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.65"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-(datum._sa_v2)*datum._uj"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._sv)*datum._uj"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.12)"
+     }
+    }
+   },
+   "name": "summe_fc"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._sa_v2*datum._sf_v2 >= 0 && datum._cf_v2 > 0"
+    },
+    {
+     "calculate": "min(datum._xj-datum._bj*0.35, datum._xj+datum._bj*0.65)",
+     "as": "_hx"
+    },
+    {
+     "calculate": "abs((datum._xj+datum._bj*0.65)-(datum._xj-datum._bj*0.35))",
+     "as": "_hw"
+    },
+    {
+     "calculate": "min(datum._y0-(datum._sa_v2)*datum._uj, datum._y0-(datum._sv)*datum._uj)",
+     "as": "_hy"
+    },
+    {
+     "calculate": "abs((datum._y0-(datum._sv)*datum._uj)-(datum._y0-(datum._sa_v2)*datum._uj))",
+     "as": "_hh"
+    },
+    {
+     "calculate": "datum._hw > 0 && datum._hh > 0 ? sequence(ckF*0.28, datum._hw+datum._hh, max(ckF*0.5, (datum._hw+datum._hh)/160)) : []",
+     "as": "_hc"
+    },
+    {
+     "flatten": [
+      "_hc"
+     ]
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._hx + max(0, datum._hc-datum._hh)"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._hx + min(datum._hc, datum._hw)"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._hy + min(datum._hc, datum._hh)"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._hy + max(0, datum._hc-datum._hw)"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.13)"
+     }
+    }
+   },
+   "name": "summe_fc_schraffur"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && !(datum._sa_v2*datum._sf_v2 >= 0)"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj-datum._bj*0.35"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.65"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-(0)*datum._uj"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._sv)*datum._uj"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.12)"
+     }
+    }
+   },
+   "name": "summe_gesamt"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && !(datum._sa_v2*datum._sf_v2 >= 0)"
+    },
+    {
+     "calculate": "min(datum._xj-datum._bj*0.35, datum._xj+datum._bj*0.65)",
+     "as": "_hx"
+    },
+    {
+     "calculate": "abs((datum._xj+datum._bj*0.65)-(datum._xj-datum._bj*0.35))",
+     "as": "_hw"
+    },
+    {
+     "calculate": "min(datum._y0-(0)*datum._uj, datum._y0-(datum._sv)*datum._uj)",
+     "as": "_hy"
+    },
+    {
+     "calculate": "abs((datum._y0-(datum._sv)*datum._uj)-(datum._y0-(0)*datum._uj))",
+     "as": "_hh"
+    },
+    {
+     "calculate": "datum._hw > 0 && datum._hh > 0 ? sequence(ckF*0.28, datum._hw+datum._hh, max(ckF*0.5, (datum._hw+datum._hh)/160)) : []",
+     "as": "_hc"
+    },
+    {
+     "flatten": [
+      "_hc"
+     ]
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._hx + max(0, datum._hc-datum._hh)"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._hx + min(datum._hc, datum._hw)"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._hy + min(datum._hc, datum._hh)"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._hy + max(0, datum._hc-datum._hw)"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.13)"
+     }
+    }
+   },
+   "name": "summe_gesamt_schraffur"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._sa_v2*datum._sf_v2 >= 0 && datum._ca_v2 > 0 && datum._cf_v2 > 0 && abs((datum._y0-(0)*datum._uj)-(datum._y0-(datum._sa_v2)*datum._uj)) > ckF*1.5 && length((isValid(datum._sa_v2) ? join(split(join(split(join(split(format((datum._sa_v2)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : ''))*ckF*0.57+2 < (datum._xj+datum._bj*0.65)-(datum._xj-datum._bj*0.35)"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "((datum._xj-datum._bj*0.35)+(datum._xj+datum._bj*0.65))/2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "((datum._y0-(0)*datum._uj)+(datum._y0-(datum._sa_v2)*datum._uj))/2"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "(isValid(datum._sa_v2) ? join(split(join(split(join(split(format((datum._sa_v2)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : '')"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    }
+   },
+   "name": "summe_teil"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._sa_v2*datum._sf_v2 >= 0 && datum._ca_v2 > 0 && datum._cf_v2 > 0 && abs((datum._y0-(0)*datum._uj)-(datum._y0-(datum._sa_v2)*datum._uj)) > ckF*1.5 && datum._ns > 0 && (!datum._sw || abs(datum._sa_v2/2)*datum._uj > datum._sk*datum._uj+ckF*1.2)"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "(datum._xj+datum._bj*0.65+ckF*0.95)-length(\"AC\")*ckF*0.29-1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "(datum._xj+datum._bj*0.65+ckF*0.95)+length(\"AC\")*ckF*0.29+1"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(((datum._y0-(0)*datum._uj)+(datum._y0-(datum._sa_v2)*datum._uj))/2)-ckF*0.58"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(((datum._y0-(0)*datum._uj)+(datum._y0-(datum._sa_v2)*datum._uj))/2)+ckF*0.58"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "opacity": {
+     "value": 0.8
+    }
+   },
+   "name": "schild"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._sa_v2*datum._sf_v2 >= 0 && datum._ca_v2 > 0 && datum._cf_v2 > 0 && abs((datum._y0-(0)*datum._uj)-(datum._y0-(datum._sa_v2)*datum._uj)) > ckF*1.5 && datum._ns > 0 && (!datum._sw || abs(datum._sa_v2/2)*datum._uj > datum._sk*datum._uj+ckF*1.2)"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.65+ckF*0.3"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "((datum._y0-(0)*datum._uj)+(datum._y0-(datum._sa_v2)*datum._uj))/2"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"AC\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "summe_name"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._sa_v2*datum._sf_v2 >= 0 && datum._ca_v2 > 0 && datum._cf_v2 > 0 && abs((datum._y0-(datum._sa_v2)*datum._uj)-(datum._y0-(datum._sv)*datum._uj)) > ckF*1.5 && length((isValid(datum._sf_v2) ? join(split(join(split(join(split(format((datum._sf_v2)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : ''))*ckF*0.57+2 < (datum._xj+datum._bj*0.65)-(datum._xj-datum._bj*0.35)"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "(((datum._xj-datum._bj*0.35)+(datum._xj+datum._bj*0.65))/2)-length((isValid(datum._sf_v2) ? join(split(join(split(join(split(format((datum._sf_v2)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : ''))*ckF*0.29-1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "(((datum._xj-datum._bj*0.35)+(datum._xj+datum._bj*0.65))/2)+length((isValid(datum._sf_v2) ? join(split(join(split(join(split(format((datum._sf_v2)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : ''))*ckF*0.29+1"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(((datum._y0-(datum._sa_v2)*datum._uj)+(datum._y0-(datum._sv)*datum._uj))/2)-ckF*0.58"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(((datum._y0-(datum._sa_v2)*datum._uj)+(datum._y0-(datum._sv)*datum._uj))/2)+ckF*0.58"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "opacity": {
+     "value": 0.8
+    }
+   },
+   "name": "schild_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._sa_v2*datum._sf_v2 >= 0 && datum._ca_v2 > 0 && datum._cf_v2 > 0 && abs((datum._y0-(datum._sa_v2)*datum._uj)-(datum._y0-(datum._sv)*datum._uj)) > ckF*1.5 && length((isValid(datum._sf_v2) ? join(split(join(split(join(split(format((datum._sf_v2)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : ''))*ckF*0.57+2 < (datum._xj+datum._bj*0.65)-(datum._xj-datum._bj*0.35)"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "((datum._xj-datum._bj*0.35)+(datum._xj+datum._bj*0.65))/2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "((datum._y0-(datum._sa_v2)*datum._uj)+(datum._y0-(datum._sv)*datum._uj))/2"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "(isValid(datum._sf_v2) ? join(split(join(split(join(split(format((datum._sf_v2)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : '')"
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "summe_teil_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._sa_v2*datum._sf_v2 >= 0 && datum._ca_v2 > 0 && datum._cf_v2 > 0 && abs((datum._y0-(datum._sa_v2)*datum._uj)-(datum._y0-(datum._sv)*datum._uj)) > ckF*1.5 && datum._ns > 0 && (!datum._sw || abs(datum._sa_v2/2)*datum._uj > datum._sk*datum._uj+ckF*1.2)"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "(datum._xj+datum._bj*0.65+ckF*0.95)-length(\"FC\")*ckF*0.29-1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "(datum._xj+datum._bj*0.65+ckF*0.95)+length(\"FC\")*ckF*0.29+1"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(((datum._y0-(datum._sa_v2)*datum._uj)+(datum._y0-(datum._sv)*datum._uj))/2)-ckF*0.58"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(((datum._y0-(datum._sa_v2)*datum._uj)+(datum._y0-(datum._sv)*datum._uj))/2)+ckF*0.58"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "opacity": {
+     "value": 0.8
+    }
+   },
+   "name": "schild_3"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._sa_v2*datum._sf_v2 >= 0 && datum._ca_v2 > 0 && datum._cf_v2 > 0 && abs((datum._y0-(datum._sa_v2)*datum._uj)-(datum._y0-(datum._sv)*datum._uj)) > ckF*1.5 && datum._ns > 0 && (!datum._sw || abs(datum._sa_v2/2)*datum._uj > datum._sk*datum._uj+ckF*1.2)"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.65+ckF*0.3"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "((datum._y0-(datum._sa_v2)*datum._uj)+(datum._y0-(datum._sv)*datum._uj))/2"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"FC\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "summe_name_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "(datum._i === 1 && datum._sj) && datum._cg_v2 < datum._n && (datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2))*datum._rst >= 0 && abs(datum._rst) > abs((datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2))) && abs((datum._y0-(datum._rst)*datum._uj)-(datum._y0-((datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2)))*datum._uj)) > ckF*1.5"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "strokeDash": [
+     3,
+     2
+    ],
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj-datum._bj*0.65"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj-datum._bj*0.65"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-((datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2)))*datum._uj"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._rst)*datum._uj"
+     }
+    },
+    "stroke": {
+     "value": "#8C8C8C"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "rest"
+  },
+  {
+   "transform": [
+    {
+     "filter": "(datum._i === 1 && datum._sj) && datum._cg_v2 < datum._n && (datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2))*datum._rst >= 0 && abs(datum._rst) > abs((datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2))) && abs((datum._y0-(datum._rst)*datum._uj)-(datum._y0-((datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2)))*datum._uj)) > ckF*1.5"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "strokeDash": [
+     3,
+     2
+    ],
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.65"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.65"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-((datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2)))*datum._uj"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._rst)*datum._uj"
+     }
+    },
+    "stroke": {
+     "value": "#8C8C8C"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "rest_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "(datum._i === 1 && datum._sj) && datum._cg_v2 < datum._n && (datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2))*datum._rst >= 0 && abs(datum._rst) > abs((datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2))) && abs((datum._y0-(datum._rst)*datum._uj)-(datum._y0-((datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2)))*datum._uj)) > ckF*1.5"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "strokeDash": [
+     3,
+     2
+    ],
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj-datum._bj*0.65"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.65"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-(datum._rst)*datum._uj"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0-(datum._rst)*datum._uj"
+     }
+    },
+    "stroke": {
+     "value": "#8C8C8C"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "rest_3"
+  },
+  {
+   "transform": [
+    {
+     "filter": "(datum._i === 1 && datum._sj) && datum._cg_v2 < datum._n && (datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2))*datum._rst >= 0 && abs(datum._rst) > abs((datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2))) && abs((datum._y0-(datum._rst)*datum._uj)-(datum._y0-((datum._rst < 0 ? min(datum._sv, datum._sr_v2) : max(datum._sv, datum._sr_v2)))*datum._uj)) > ckF*1.5"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "((datum._xj-datum._bj*0.65)+(datum._xj+datum._bj*0.65))/2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0-(datum._rst)*datum._uj+(datum._rst < 0 ? 0.85 : -0.8)*ckF"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "(datum._rst === datum._srg_v2 ? \"PL \" : 'AC ')+(isValid(datum._rst) ? join(split(join(split(join(split(format((datum._rst)/datum._div, ',.'+datum._dez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : '')"
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "rest_wert"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "fontWeight": "bold",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._sv < 0 ? datum._y0-(min(datum._sv, datum._sr_v2))*datum._uj+ckF*0.85 : datum._y0-(max(datum._sv, datum._sr_v2, 0))*datum._uj-ckF*0.8"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "datum._tj"
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "summe"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.12)"
+     }
+    }
+   },
+   "name": "nulllinie"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y0"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y0"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.12)"
+     }
+    }
+   },
+   "name": "nulllinie_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._wz && isValid(datum._v) && datum._twl*ckF*0.57 > datum._sl"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "(clamp(datum._x, datum._L-ckF+datum._twl*ckF*0.28, max(datum._L-ckF+datum._twl*ckF*0.28, datum._Re+ckF*0.4-datum._twl*ckF*0.28)))-length(datum._tw)*ckF*0.29-1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "(clamp(datum._x, datum._L-ckF+datum._twl*ckF*0.28, max(datum._L-ckF+datum._twl*ckF*0.28, datum._Re+ckF*0.4-datum._twl*ckF*0.28)))+length(datum._tw)*ckF*0.29+1"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._v < 0 ? datum._y0-(min(datum._v, isValid(datum._r) ? datum._r : 0))*datum._u+ckF*0.85 : datum._y0-(max(datum._v, datum._r, 0))*datum._u-ckF*0.8)-ckF*0.58"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(datum._v < 0 ? datum._y0-(min(datum._v, isValid(datum._r) ? datum._r : 0))*datum._u+ckF*0.85 : datum._y0-(max(datum._v, datum._r, 0))*datum._u-ckF*0.8)+ckF*0.58"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "opacity": {
+     "value": 0.8
+    }
+   },
+   "name": "schild_4"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._wz && isValid(datum._v)"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "clamp(datum._x, datum._L-ckF+datum._twl*ckF*0.28, max(datum._L-ckF+datum._twl*ckF*0.28, datum._Re+ckF*0.4-datum._twl*ckF*0.28))"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._v < 0 ? datum._y0-(min(datum._v, isValid(datum._r) ? datum._r : 0))*datum._u+ckF*0.85 : datum._y0-(max(datum._v, datum._r, 0))*datum._u-ckF*0.8"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "datum._tw"
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    },
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "werte"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._za && isValid(datum._d) && datum._d !== 0 && !datum._fc"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xa-datum._bw/2"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xa+datum._bw/2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._ya-datum._d*datum._u"
+     }
+    },
+    "fill": {
+     "value": {
+      "expr": "!isValid(datum._d) || (datum._d) === 0 ? \"#2F75B5\" : ((datum._d) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Periode"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "AC/FC"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "PL"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "ΔPL"
+     },
+     {
+      "field": "_tt4",
+      "type": "nominal",
+      "title": "ΔPL %"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "abw_absolut"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._za && isValid(datum._d) && datum._d !== 0 && datum._fc"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xa-datum._bw/2"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xa+datum._bw/2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._ya-datum._d*datum._u"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": {
+      "expr": "!isValid(datum._d) || (datum._d) === 0 ? \"#2F75B5\" : ((datum._d) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.1)"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Periode"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "AC/FC"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "PL"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "ΔPL"
+     },
+     {
+      "field": "_tt4",
+      "type": "nominal",
+      "title": "ΔPL %"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "abw_absolut_fc"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._za && isValid(datum._d) && datum._d !== 0 && datum._fc"
+    },
+    {
+     "calculate": "min(datum._xa-datum._bw/2, datum._xa+datum._bw/2)",
+     "as": "_hx"
+    },
+    {
+     "calculate": "abs((datum._xa+datum._bw/2)-(datum._xa-datum._bw/2))",
+     "as": "_hw"
+    },
+    {
+     "calculate": "min(datum._ya, datum._ya-datum._d*datum._u)",
+     "as": "_hy"
+    },
+    {
+     "calculate": "abs((datum._ya-datum._d*datum._u)-(datum._ya))",
+     "as": "_hh"
+    },
+    {
+     "calculate": "datum._hw > 0 && datum._hh > 0 ? sequence(ckF*0.28, datum._hw+datum._hh, max(ckF*0.5, (datum._hw+datum._hh)/160)) : []",
+     "as": "_hc"
+    },
+    {
+     "flatten": [
+      "_hc"
+     ]
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._hx + max(0, datum._hc-datum._hh)"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._hx + min(datum._hc, datum._hw)"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._hy + min(datum._hc, datum._hh)"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._hy + max(0, datum._hc-datum._hw)"
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "!isValid(datum._d) || (datum._d) === 0 ? \"#2F75B5\" : ((datum._d) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.13)"
+     }
+    },
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "abw_absolut_fc_schraffur"
+  },
+  {
+   "transform": [
+    {
+     "calculate": "datum._cf_v2 > 0",
+     "as": "_fc_v2"
+    },
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._za && isValid(datum._dj_v3) && !datum._fc_v2"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj-datum._bj*0.35"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.65"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._ya-datum._dj_v3*datum._ud"
+     }
+    },
+    "fill": {
+     "value": {
+      "expr": "!isValid(datum._dj_v3) || (datum._dj_v3) === 0 ? \"#2F75B5\" : ((datum._dj_v3) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    }
+   },
+   "name": "summe_abw"
+  },
+  {
+   "transform": [
+    {
+     "calculate": "datum._cf_v2 > 0",
+     "as": "_fc_v2"
+    },
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._za && isValid(datum._dj_v3) && datum._fc_v2"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj-datum._bj*0.35"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj+datum._bj*0.65"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._ya-datum._dj_v3*datum._ud"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": {
+      "expr": "!isValid(datum._dj_v3) || (datum._dj_v3) === 0 ? \"#2F75B5\" : ((datum._dj_v3) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.1)"
+     }
+    }
+   },
+   "name": "summe_abw_fc"
+  },
+  {
+   "transform": [
+    {
+     "calculate": "datum._cf_v2 > 0",
+     "as": "_fc_v2"
+    },
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._za && isValid(datum._dj_v3) && datum._fc_v2"
+    },
+    {
+     "calculate": "min(datum._xj-datum._bj*0.35, datum._xj+datum._bj*0.65)",
+     "as": "_hx"
+    },
+    {
+     "calculate": "abs((datum._xj+datum._bj*0.65)-(datum._xj-datum._bj*0.35))",
+     "as": "_hw"
+    },
+    {
+     "calculate": "min(datum._ya, datum._ya-datum._dj_v3*datum._ud)",
+     "as": "_hy"
+    },
+    {
+     "calculate": "abs((datum._ya-datum._dj_v3*datum._ud)-(datum._ya))",
+     "as": "_hh"
+    },
+    {
+     "calculate": "datum._hw > 0 && datum._hh > 0 ? sequence(ckF*0.28, datum._hw+datum._hh, max(ckF*0.5, (datum._hw+datum._hh)/160)) : []",
+     "as": "_hc"
+    },
+    {
+     "flatten": [
+      "_hc"
+     ]
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._hx + max(0, datum._hc-datum._hh)"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._hx + min(datum._hc, datum._hw)"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._hy + min(datum._hc, datum._hh)"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._hy + max(0, datum._hc-datum._hw)"
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "!isValid(datum._dj_v3) || (datum._dj_v3) === 0 ? \"#2F75B5\" : ((datum._dj_v3) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.13)"
+     }
+    }
+   },
+   "name": "summe_abw_fc_schraffur"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._za"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._ya)-1.6"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(datum._ya)-1.6"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "achse_abw"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._za"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._ya)+1.6"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(datum._ya)+1.6"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "achse_abw_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._zr"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._yr)-1.6"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(datum._yr)-1.6"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "achse_prozent"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._zr"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._Re"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._yr)+1.6"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(datum._yr)+1.6"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "achse_prozent_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._za"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._ya)-1.6"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(datum._ya)-1.6"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "achse_abw_3"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._za"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._ya)+1.6"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(datum._ya)+1.6"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "achse_abw_4"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._zr"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._yr)-1.6"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(datum._yr)-1.6"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "achse_prozent_3"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._zr"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj1"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._yr)+1.6"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "(datum._yr)+1.6"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "achse_prozent_4"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._za && datum._dz && isValid(datum._d)"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "clamp(datum._x, datum._L-ckF+datum._tdl*ckF*0.28, max(datum._L-ckF+datum._tdl*ckF*0.28, datum._Re+ckF*0.4-datum._tdl*ckF*0.28))"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya-datum._d*datum._u+(datum._d < 0 ? 1 : -1)*ckF*0.8"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "datum._td"
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    },
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "abw_wert"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._za && isValid(datum._dj_v3)"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya-datum._dj_v3*datum._ud+(datum._dj_v3 < 0 ? 1 : -1)*ckF*0.8"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "datum._tdj"
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "summe_abw_wert"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._za && isValid(datum._dj_v3) && !datum._dg && datum._u > 0 && datum._ud > 0"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "max(8, ckF*0.85)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya+(datum._dj_v3 < 0 ? -1 : 1)*ckF*0.95"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "'×'+join(split(join(split(join(split(format(datum._ud/datum._u, '.1~g'), ','), '~'), '.'), ','), '~'), '.')"
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "summe_skala"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._za"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "limit": {
+     "expr": "max(1, ckF*3.2)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"ΔPL\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "ebene"
+  },
+  {
+   "transform": [
+    {
+     "filter": "(datum._zr) && isValid(datum._p)"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._x"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._x"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._yr"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._yr-clamp(datum._p, -ckKappung, ckKappung)*datum._ur"
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "!isValid(datum._p) || (datum._p) === 0 ? \"#2F75B5\" : ((datum._p) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "clamp(datum._sl*0.09, 1.5, ckF*0.3)"
+     }
+    },
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "abw_prozent"
+  },
+  {
+   "transform": [
+    {
+     "filter": "(datum._zr) && isValid(datum._p) && abs(datum._p) <= ckKappung"
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "filled": false,
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._x"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._yr-clamp(datum._p, -ckKappung, ckKappung)*datum._ur"
+     }
+    },
+    "size": {
+     "value": {
+      "expr": "pow(clamp(datum._sl*0.2, 3, ckF*0.62), 2)"
+     }
+    },
+    "shape": {
+     "value": {
+      "expr": "datum._fc ? \"M-1,-1H1V1H-1ZM-1,0L0,-1M-1,1L1,-1M0,1L1,0\" : \"square\""
+     }
+    },
+    "fill": {
+     "value": {
+      "expr": "datum._fc ? \"#FFFFFF\" : \"#404040\""
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "datum._fc ? 0.8 : 1.2"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Periode"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "AC/FC"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "PL"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "ΔPL"
+     },
+     {
+      "field": "_tt4",
+      "type": "nominal",
+      "title": "ΔPL %"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "abw_prozent_kopf"
+  },
+  {
+   "transform": [
+    {
+     "filter": "(datum._zr) && isValid(datum._p) && abs(datum._p) > ckKappung"
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "filled": false,
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._x"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._yr-clamp(datum._p, -ckKappung, ckKappung)*datum._ur"
+     }
+    },
+    "size": {
+     "value": {
+      "expr": "pow(clamp(datum._sl*0.3, 4, ckF*0.8), 2)"
+     }
+    },
+    "shape": {
+     "value": {
+      "expr": "datum._p > 0 ? 'triangle-up' : 'triangle-down'"
+     }
+    },
+    "fill": {
+     "value": {
+      "expr": "!isValid(datum._p) || (datum._p) === 0 ? \"#2F75B5\" : ((datum._p) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "!isValid(datum._p) || (datum._p) === 0 ? \"#2F75B5\" : ((datum._p) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "strokeWidth": {
+     "value": 1.2
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Periode"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "AC/FC"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "PL"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "ΔPL"
+     },
+     {
+      "field": "_tt4",
+      "type": "nominal",
+      "title": "ΔPL %"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "abw_prozent_kappung"
+  },
+  {
+   "transform": [
+    {
+     "filter": "(datum._zr) && (datum._pz) && isValid(datum._v)"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "clamp(datum._x, datum._L-ckF+datum._tpl*ckF*0.28, max(datum._L-ckF+datum._tpl*ckF*0.28, datum._Re+ckF*0.4-datum._tpl*ckF*0.28))"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._yr-clamp(datum._p, -ckKappung, ckKappung)*datum._ur)+(isValid(datum._p) && datum._p < 0 ? 1 : -1)*ckF*0.98"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "datum._tp"
+     }
+    },
+    "fill": {
+     "value": {
+      "expr": "isValid(datum._p) ? \"#262626\" : \"#6B6B6B\""
+     }
+    },
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "abw_prozent_wert"
+  },
+  {
+   "transform": [
+    {
+     "calculate": "datum._cf_v2 > 0",
+     "as": "_fc_v2"
+    },
+    {
+     "filter": "(datum._i === 1 && datum._sj && datum._zr) && isValid(datum._pj)"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xj"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._yr"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._yr-clamp(datum._pj, -ckKappung, ckKappung)*datum._ur"
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "!isValid(datum._pj) || (datum._pj) === 0 ? \"#2F75B5\" : ((datum._pj) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "clamp(datum._sl*0.09, 1.5, ckF*0.3)"
+     }
+    }
+   },
+   "name": "summe_prozent"
+  },
+  {
+   "transform": [
+    {
+     "calculate": "datum._cf_v2 > 0",
+     "as": "_fc_v2"
+    },
+    {
+     "filter": "(datum._i === 1 && datum._sj && datum._zr) && isValid(datum._pj) && abs(datum._pj) <= ckKappung"
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "filled": false,
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._yr-clamp(datum._pj, -ckKappung, ckKappung)*datum._ur"
+     }
+    },
+    "size": {
+     "value": {
+      "expr": "pow(clamp(datum._sl*0.2, 3, ckF*0.62), 2)"
+     }
+    },
+    "shape": {
+     "value": {
+      "expr": "datum._fc_v2 ? \"M-1,-1H1V1H-1ZM-1,0L0,-1M-1,1L1,-1M0,1L1,0\" : \"square\""
+     }
+    },
+    "fill": {
+     "value": {
+      "expr": "datum._fc_v2 ? \"#FFFFFF\" : \"#404040\""
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "datum._fc_v2 ? 0.8 : 1.2"
+     }
+    }
+   },
+   "name": "summe_prozent_kopf"
+  },
+  {
+   "transform": [
+    {
+     "calculate": "datum._cf_v2 > 0",
+     "as": "_fc_v2"
+    },
+    {
+     "filter": "(datum._i === 1 && datum._sj && datum._zr) && isValid(datum._pj) && abs(datum._pj) > ckKappung"
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "filled": false,
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._yr-clamp(datum._pj, -ckKappung, ckKappung)*datum._ur"
+     }
+    },
+    "size": {
+     "value": {
+      "expr": "pow(clamp(datum._sl*0.3, 4, ckF*0.8), 2)"
+     }
+    },
+    "shape": {
+     "value": {
+      "expr": "datum._pj > 0 ? 'triangle-up' : 'triangle-down'"
+     }
+    },
+    "fill": {
+     "value": {
+      "expr": "!isValid(datum._pj) || (datum._pj) === 0 ? \"#2F75B5\" : ((datum._pj) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "!isValid(datum._pj) || (datum._pj) === 0 ? \"#2F75B5\" : ((datum._pj) > 0) === ckHoeherIstBesser ? ckGut : ckSchlecht"
+     }
+    },
+    "strokeWidth": {
+     "value": 1.2
+    }
+   },
+   "name": "summe_prozent_kappung"
+  },
+  {
+   "transform": [
+    {
+     "calculate": "datum._cf_v2 > 0",
+     "as": "_fc_v2"
+    },
+    {
+     "filter": "(datum._i === 1 && datum._sj && datum._zr) && (true) && isValid(datum._sv)"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "(datum._yr-clamp(datum._pj, -ckKappung, ckKappung)*datum._ur)+(isValid(datum._pj) && datum._pj < 0 ? 1 : -1)*ckF*0.98"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "datum._tpj"
+     }
+    },
+    "fill": {
+     "value": {
+      "expr": "isValid(datum._pj) ? \"#262626\" : \"#6B6B6B\""
+     }
+    }
+   },
+   "name": "summe_prozent_wert"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._zr"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "limit": {
+     "expr": "max(1, ckF*3.2)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._yr"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"ΔPL %\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "ebene_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._gz && width > ckF*24"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L+datum._lm_v2*datum._sl"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._L+datum._lm_v2*datum._sl"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckO"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._z2 && datum._ks === 1 ? height-ckP*0.5 : datum._U_v2"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.09)"
+     }
+    }
+   },
+   "name": "grenze"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._gz && width > ckF*24 && datum._z2 && datum._ks > 1"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._L+datum._lm_v2*datum._sl"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._L+datum._lm_v2*datum._sl"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y2-ckF*0.6"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "height-ckP*0.5"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.09)"
+     }
+    }
+   },
+   "name": "grenze_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._z2 && datum._lm_v2 > 0 && (!datum._gz || datum._lm_v2*datum._sl > ckF*2)"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "max(datum._x, datum._L+ckF*0.8)"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y2"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"AC\""
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "szenario"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._z2 && datum._i === datum._lm_v2+1 && datum._fc"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "min(max(datum._x, datum._L+datum._lm_v2*datum._sl+ckF*0.95), datum._Re-ckF*0.8)"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y2"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"FC\""
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "szenario_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._kz"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "limit": {
+     "expr": "max(1, max(ckF, min(datum._ks === 1 ? max(datum._sl-ckF*0.3, datum._kb) : datum._kb*1.08, 2*min(datum._kx-datum._L, datum._Re-datum._kx)+ckF*0.4)))"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._kx"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y1"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "datum._k"
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    },
+    "opacity": {
+     "condition": {
+      "test": "datum._off === 1",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "perioden"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "limit": {
+     "expr": "max(1, datum._js_v3+ckF*0.6)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y1"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "datum._gn"
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "summe_periode"
+  },
+  {
+   "transform": [
+    {
+     "calculate": "'M-'+(length(datum._tdj)*ckF*0.3+ckF*0.55)+',0A'+(length(datum._tdj)*ckF*0.3+ckF*0.55)+','+(ckF*0.82)+',0,1,1,'+(length(datum._tdj)*ckF*0.3+ckF*0.55)+',0A'+(length(datum._tdj)*ckF*0.3+ckF*0.55)+','+(ckF*0.82)+',0,1,1,-'+(length(datum._tdj)*ckF*0.3+ckF*0.55)+',0Z'",
+     "as": "_el"
+    },
+    {
+     "filter": "datum._i === 1 && datum._sj && datum._za && isValid(datum._dj_v3) && (ckHervor !== '' && indexof(';'+ckHervor+';', ';'+ckGesamt+';') >= 0)"
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "filled": false,
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xj"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._ya-datum._dj_v3*datum._ud+(datum._dj_v3 < 0 ? 1 : -1)*ckF*0.8"
+     }
+    },
+    "size": {
+     "value": 4
+    },
+    "shape": {
+     "value": {
+      "expr": "datum._el"
+     }
+    },
+    "fill": {
+     "value": "transparent"
+    },
+    "stroke": {
+     "value": "#2F75B5"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1.3, ckF*0.11)"
+     }
+    }
+   },
+   "name": "hervorhebung"
+  },
+  {
+   "transform": [
+    {
+     "calculate": "'M-'+(length(datum._tw)*ckF*0.3+ckF*0.55)+',0A'+(length(datum._tw)*ckF*0.3+ckF*0.55)+','+(ckF*0.82)+',0,1,1,'+(length(datum._tw)*ckF*0.3+ckF*0.55)+',0A'+(length(datum._tw)*ckF*0.3+ckF*0.55)+','+(ckF*0.82)+',0,1,1,-'+(length(datum._tw)*ckF*0.3+ckF*0.55)+',0Z'",
+     "as": "_el"
+    },
+    {
+     "filter": "datum._wz && isValid(datum._v) && (ckHervor !== '' && indexof(';'+ckHervor+';', ';'+datum._k+';') >= 0)"
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "filled": false,
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "clamp(datum._x, datum._L-ckF+datum._twl*ckF*0.28, max(datum._L-ckF+datum._twl*ckF*0.28, datum._Re+ckF*0.4-datum._twl*ckF*0.28))"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._v < 0 ? datum._y0-(min(datum._v, isValid(datum._r) ? datum._r : 0))*datum._u+ckF*0.85 : datum._y0-(max(datum._v, datum._r, 0))*datum._u-ckF*0.8"
+     }
+    },
+    "size": {
+     "value": 4
+    },
+    "shape": {
+     "value": {
+      "expr": "datum._el"
+     }
+    },
+    "fill": {
+     "value": "transparent"
+    },
+    "stroke": {
+     "value": "#2F75B5"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1.3, ckF*0.11)"
+     }
+    }
+   },
+   "name": "hervorhebung_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i === 1 && datum._sj"
+    },
+    {
+     "calculate": "datum._xj1",
+     "as": "_cx_v3"
+    },
+    {
+     "calculate": "datum._xj2",
+     "as": "_cx2"
+    },
+    {
+     "calculate": "ckO",
+     "as": "_cy"
+    },
+    {
+     "calculate": "height",
+     "as": "_cy2"
+    },
+    {
+     "aggregate": [
+      {
+       "op": "count",
+       "as": "_cz"
+      }
+     ],
+     "groupby": [
+      "_cx_v3",
+      "_cx2",
+      "_cy",
+      "_cy2"
+     ]
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._cx_v3"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._cx2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._cy"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._cy2"
+     }
+    },
+    "fill": {
+     "value": "transparent"
+    }
+   },
+   "name": "auswahl"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": {
+     "expr": "ckF*1.25"
+    },
+    "fontWeight": "bold",
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "ckBotschaftH > 0 ? ckBotschaft : \"\""
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "botschaft"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": {
+     "expr": "ckF*1.08"
+    },
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "ckTitelStufe === 3 ? ckTitel1 : ckTitelStufe === 1 && ckTitel2 === \"\" ? ckTitel1 : \"\""
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "titel_wer"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": {
+     "expr": "ckF*1.08"
+    },
+    "fontWeight": "bold",
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelStufe === 3 && ckTitel1 !== \"\" ? ckF*1.32 : 0)"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "ckTitelStufe >= 1 ? ckTitel2 : \"\""
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "titel_was"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": {
+     "expr": "ckF*1.08"
+    },
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+((ckTitel1 !== \"\" ? 1 : 0)+(ckTitel2 !== \"\" ? 1 : 0))*ckF*1.32"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "ckTitelStufe === 3 ? ckTitel3 : \"\""
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "titel_wann"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*2.75"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "width-ckP-ckF*2.75+ckF"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1-ckF*0.36"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1+ckF*0.36"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.12)"
+     }
+    }
+   },
+   "name": "legende"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*1.40"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"PL\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "legende_2"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*6.40"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "width-ckP-ckF*6.40+ckF"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1-ckF*0.36"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1+ckF*0.36"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.12)"
+     }
+    }
+   },
+   "name": "legende_3"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    },
+    {
+     "calculate": "min(width-ckP-ckF*6.40, width-ckP-ckF*6.40+ckF)",
+     "as": "_hx"
+    },
+    {
+     "calculate": "abs((width-ckP-ckF*6.40+ckF)-(width-ckP-ckF*6.40))",
+     "as": "_hw"
+    },
+    {
+     "calculate": "min(ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1-ckF*0.36, ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1+ckF*0.36)",
+     "as": "_hy"
+    },
+    {
+     "calculate": "abs((ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1+ckF*0.36)-(ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1-ckF*0.36))",
+     "as": "_hh"
+    },
+    {
+     "calculate": "datum._hw > 0 && datum._hh > 0 ? sequence(ckF*0.28, datum._hw+datum._hh, max(ckF*0.5, (datum._hw+datum._hh)/160)) : []",
+     "as": "_hc"
+    },
+    {
+     "flatten": [
+      "_hc"
+     ]
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._hx + max(0, datum._hc-datum._hh)"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._hx + min(datum._hc, datum._hw)"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._hy + min(datum._hc, datum._hh)"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._hy + max(0, datum._hc-datum._hw)"
+     }
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.13)"
+     }
+    }
+   },
+   "name": "legende_schraffur"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*5.05"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"FC\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "legende_4"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*10.05"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "width-ckP-ckF*10.05+ckF"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1-ckF*0.36"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1+ckF*0.36"
+     }
+    },
+    "fill": {
+     "value": "#404040"
+    }
+   },
+   "name": "legende_5"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*8.70"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"AC\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "legende_6"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF*1.1"
+    },
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width/2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "height/2"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "length(data('dataset')) === 0 ? \"Keine Daten für diese Auswahl\" : ''"
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "leer"
+  }
+ ],
+ "usermeta": {
+  "deneb": {
+   "build": "2.0.1.0",
+   "metaVersion": 2,
+   "provider": "vegaLite",
+   "providerVersion": "6.4.3"
+  },
+  "information": {
+   "name": "ChartKitchen · Säulen mit Δ, Δ% und Jahr",
+   "description": "Drei Ebenen über die Monate, rechts das Jahr aus Ist und Forecast mit eigener Skala. Das blaue Band zeigt in beiden Feldern denselben Wert.",
+   "author": "Daten-WG Knowledge Kitchen",
+   "uuid": "d851e9c7-f11d-4946-a23c-13fa3b64a4b1",
+   "generated": "2026-12-29T00:00:00.000Z",
+   "supportUri": "https://datenwgknowledgekitchen.com/deneb-bibliothek.html"
+  },
+  "datasets": {
+   "dataset": [
+    {
+     "key": "__dataset.0__",
+     "name": "Periode",
+     "description": "Zeitachse, z. B. Monat. Sortierung kommt aus dem Visual.",
+     "kind": "column",
+     "type": "text"
+    },
+    {
+     "key": "__dataset.1__",
+     "name": "AC",
+     "description": "Ist. In Forecast-Perioden leer.",
+     "kind": "measure",
+     "type": "numeric"
+    },
+    {
+     "key": "__dataset.2__",
+     "name": "FC",
+     "description": "Forecast. Wird gezeigt, wo AC leer ist. Kein Forecast? AC noch einmal zuordnen.",
+     "kind": "measure",
+     "type": "numeric"
+    },
+    {
+     "key": "__dataset.3__",
+     "name": "PL",
+     "description": "Plan als Referenz.",
+     "kind": "measure",
+     "type": "numeric"
+    }
+   ]
+  },
+  "interactivity": {
+   "tooltip": true,
+   "contextMenu": true,
+   "contextMenuSelector": true,
+   "selection": true,
+   "selectionMode": "simple",
+   "highlight": false,
+   "dataPointLimit": 250
+  },
+  "config": "{\n  \"view\": {\n    \"stroke\": null,\n    \"cursor\": \"default\"\n  },\n  \"font\": \"Arial, Helvetica, sans-serif\",\n  \"text\": {\n    \"font\": \"Arial, Helvetica, sans-serif\"\n  }\n}"
+ }
+}

@@ -27,8 +27,8 @@ dort, wo sie bisher falsch waren oder fehlten.
   weiter ihre Operanden.
 - Kontaktadresse im Paket ist jetzt die der Website.
 - `i18n-test.js` und `gen-stock.js --check` vergleichen ohne Zeilenenden und laufen damit auch unter Windows durch (T2).
-- Tests: fünf Blöcke in `engine-test.js`, `npm run test:fix` (14 Prüfungen im Browser, 11 davon gegen 1.12 rot), neuer
-  Workflow `pnl-build.yml`. DOM-Vergleich gegen 1.12: 11 von 180 Stufen anders, überall nur das Minus an negativen
+- Tests: fünf Blöcke in `engine-test.js`, `npm run test:fix` (14 Prüfungen im Browser, 11 davon gegen 1.12 rot), läuft
+  auf GitHub mit. DOM-Vergleich gegen 1.12: 11 von 180 Stufen anders, überall nur das Minus an negativen
   Anteilen vom Umsatz (Finanzergebnis −16,8 → −1,0 %).
 
 Paket `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.13.0.0.pbiviz`, 260 578 Byte,

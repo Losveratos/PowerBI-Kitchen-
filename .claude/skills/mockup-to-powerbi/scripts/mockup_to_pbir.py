@@ -35,6 +35,7 @@ Erzeugt im Ausgabeordner je Seite:
   <Seitenslug>/chartkitchen-slots.json ChartKitchen-Slots inkl. Rollen-Vorschlag
   <Seitenslug>/deneb-slots.json       Deneb-Slots
   <Seitenslug>/custom-visuals.json    Custom Visuals (engine "custom") als Index
+  <Seitenslug>/deneb-visuals/<id>.visual.json    fertige Deneb-Visuals (deneb_insert.py)
   <Seitenslug>/custom-visuals/<id>.visual.json   je Custom Visual eine fertige
                                       PBIR-visual.json (visualType = GUID,
                                       queryState = Buckets aus der Spec)
@@ -90,7 +91,10 @@ import json
 import os
 import re
 import shlex
+import shutil
+import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -1400,6 +1404,110 @@ def build_custom_visuals(nspec: dict, page: dict, st):
     return slots, warn
 
 
+# --------------------------------------------------------------------------- #
+# Deneb: fertige Visuals aus „ChartKitchen für Deneb" (deneb-visuals.json)
+# --------------------------------------------------------------------------- #
+DENEB_GUID = "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+DENEB_FILE = "deneb-visuals.json"
+
+
+def deneb_generate(spec_path: Path):
+    """deneb-visuals.json aus der Spec erzeugen (Node + assets/mockup/deneb.js im Repo).
+    (Inhalt, Hinweis); Inhalt None, wenn Node oder das Kitchen-Repo fehlt."""
+    script = Path(__file__).resolve().parents[4] / "assets" / "mockup" / "deneb.js"
+    node = shutil.which("node")
+    if not node or not script.is_file():
+        return None, "Node.js oder assets/mockup/deneb.js nicht gefunden"
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            cp = subprocess.run([node, str(script), str(spec_path.resolve()), tmp],
+                                capture_output=True, text=True, encoding="utf-8",
+                                errors="replace", timeout=120, stdin=subprocess.DEVNULL)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            return None, one_line(str(e))
+        made = Path(tmp) / DENEB_FILE
+        if cp.returncode or not made.is_file():
+            return None, one_line((cp.stderr or cp.stdout or "keine Ausgabe").strip()[-300:])
+        return json.loads(made.read_text(encoding="utf-8")), None
+
+
+def load_deneb(nspec: dict, spec_path: Path) -> list:
+    """`v["denebReady"]` an jeder Deneb-Kachel mit fertiger Spezifikation. Gibt Hinweise zurueck.
+
+    deneb-visuals.json neben der Spec gilt nur mit demselben specHash; sonst (Spec danach
+    geaendert, Datei vergessen) wird sie aus der Spec neu erzeugt."""
+    tiles = [v for p in nspec["pages"] for v in p["visuals"]
+             if v.get("engine") == "deneb" and (v.get("deneb") or {}).get("complete")]
+    if not tiles:
+        return []
+    notes, data = [], None
+    path = spec_path.parent / DENEB_FILE
+    if path.is_file():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+        except ValueError as e:
+            notes.append("%s ist kein gültiges JSON (%s)" % (DENEB_FILE, one_line(str(e))))
+        if data is not None and (not isinstance(data, dict)
+                                 or data.get("specHash") != build_hash(nspec)):
+            notes.append("%s passt nicht zur Spec (anderer specHash), wird neu erzeugt"
+                         % DENEB_FILE)
+            data = None
+    if data is None:
+        data, why = deneb_generate(spec_path)
+        if data is None:
+            return notes + ["%s fehlt und lässt sich hier nicht erzeugen (%s): Die "
+                            "Deneb-Kacheln bleiben offene Slots. Im MockupKitchen neu "
+                            "exportieren und die Datei neben mockup-spec.json legen."
+                            % (DENEB_FILE, why)]
+    ready = {(e.get("page"), e.get("id")): e for e in data.get("visuals") or []
+             if isinstance(e, dict) and e.get("visualType") == DENEB_GUID
+             and isinstance(e.get("spec"), dict)}
+    for p in nspec["pages"]:
+        for v in p["visuals"]:
+            hit = ready.get((p["name"], v["id"]))
+            if v.get("engine") == "deneb" and hit:
+                v["denebReady"] = hit
+    return notes
+
+
+def deneb_visual_json(v: dict, st) -> dict:
+    """Vollstaendige PBIR-visual.json einer Deneb-Kachel."""
+    d = v["denebReady"]
+    x, y, w, h = rect(v["rect"])
+    by_name, projections = {}, []
+    for f in d.get("fields") or []:
+        table, prop = split_ref(f.get("ref") or "")
+        node = "Measure" if f.get("kind") == "measure" else "Column"
+        field = {node: {"Expression": {"SourceRef": {"Entity": table}}, "Property": prop}}
+        by_name[f["name"]] = field
+        # Deneb liest den Anzeigenamen: er muss dem Feldnamen in der Spezifikation entsprechen
+        projections.append({"field": field, "queryRef": f["ref"], "nativeQueryRef": prop,
+                            "displayName": f["name"]})
+    query = {"queryState": {"dataset": {"projections": projections}}}
+    sort = [{"field": by_name[s["field"]],
+             "direction": "Ascending" if s.get("dir") == "asc" else "Descending"}
+            for s in d.get("sort") or [] if s.get("field") in by_name]
+    if sort:
+        query["sortDefinition"] = {"sort": sort, "isDefaultSort": False}
+    dump = lambda o: json.dumps(o or {}, ensure_ascii=False, separators=(",", ":"))  # noqa: E731
+    props = {"jsonSpec": dump(d["spec"]), "jsonConfig": dump(d.get("config")),
+             "provider": d.get("provider") or "vegaLite", "version": d.get("version") or "6.4.3",
+             "enableTooltips": True, "enableContextMenu": True,
+             "enableSelection": d.get("selection") is not False, "enableHighlight": False,
+             "selectionMode": "simple", "selectionMaxDataPoints": 250}
+    return {
+        "$schema": VISUAL_SCHEMA,
+        "name": v["id"],
+        "position": {"x": x, "y": y, "z": Z["content"], "width": w, "height": h, "tabOrder": 0},
+        "visual": {
+            "visualType": DENEB_GUID, "query": query,
+            "objects": {"vega": [{"properties": {k: _lit(val) for k, val in props.items()}}]},
+            "drillFilterOtherVisuals": True,
+            "visualContainerObjects": container_objects(v, st),
+        },
+    }
+
+
 CUSTOM_HEAD = {
     "sh": """#!/usr/bin/env bash
 # Custom Visuals dieser Seite. `pbir add visual` kennt die GUIDs nicht
@@ -2675,6 +2783,8 @@ def analysis_actions(nspec: dict, page: dict, built_names, lang: str):
                 todo(v, "SORT_NO_FIELD",
                      "Sortierung nach %s verlangt ein Feld, die Kachel hat keines "
                      "gebunden." % by)
+        elif sort and (v.get("denebReady") or {}).get("sort"):
+            pass        # Sortierung steht in der erzeugten visual.json
         elif sort and not in_report:
             where = ("das Custom Visual regelt" if v.get("engine") == "custom"
                      else "ChartKitchen/Deneb regeln")
@@ -2692,7 +2802,7 @@ def analysis_actions(nspec: dict, page: dict, built_names, lang: str):
         elif a.get("topN"):
             cat = lead_category(v)
             meas = lead_measure(v)
-            if in_report and cat and meas:
+            if (in_report or v.get("denebReady")) and cat and meas:
                 ct, cf = split_ref(cat["ref"])
                 mt, mf = split_ref(meas["ref"])
                 direction = "Bottom" if (a.get("sort") or {}).get("dir") == "asc" else "Top"
@@ -3212,6 +3322,14 @@ def build_slots(page: dict, nspec=None, st=None):
             ck.append(slot)
             warn.extend("[%s / %s] %s" % (page["name"], v["id"], m) for m in w)
         elif v.get("engine") == "deneb":
+            if v.get("denebReady"):
+                # Datei ist fertig: deneb_insert.py setzt sie ein (kein Platzhalter noetig)
+                base.update({"ready": True, "guid": DENEB_GUID, "type": v["denebReady"].get("type"),
+                             "file": "deneb-visuals/%s.visual.json" % v["id"],
+                             "visualJson": deneb_visual_json(v, st)})
+            elif isinstance(v.get("deneb"), dict):
+                base.update({"ready": False, "type": v["deneb"].get("type"),
+                             "missing": v["deneb"].get("missing") or []})
             deneb.append(base)
     return ck, deneb, warn
 
@@ -4401,7 +4519,12 @@ def build_commands_md(nspec: dict, report: str, out_dir: Path, per_page,
               "",
               "# Fallback, wenn batch streikt (~1,5 s je Aufruf, läuft ein paar Minuten)",
               shf('# bash "%s/%s/chrome-commands.sh"   # PowerShell: chrome-commands.ps1', o, e["dir"]),
-              "",
+              ""]
+        if any(s.get("ready") for s in e["deneb"]):
+            L += ["# Deneb-Visuals einsetzen (vor der Analyse: dort kommt der Top-N-Filter dazu)",
+                  shf('python .claude/skills/mockup-to-powerbi/scripts/deneb_insert.py "%s" "%s/%s" "%s"',
+                      report, o, e["dir"], e["name"]), ""]
+        L += [
               "# Analyse: Sortierung, Top-N, Slicer-Vorauswahl, Annotationen",
               shf('bash "%s/%s/analysis-commands.sh"', o, e["dir"])]
         if e["custom"]:
@@ -4496,6 +4619,20 @@ def build_commands_md(nspec: dict, report: str, out_dir: Path, per_page,
         L += ["```", ""]
 
     deneb_all = [(e["name"], s) for e in per_page for s in e["deneb"]]
+    deneb_done = [(n, s) for n, s in deneb_all if s.get("ready")]
+    deneb_all = [(n, s) for n, s in deneb_all if not s.get("ready")]
+    if deneb_done:
+        L += ["## Deneb-Visuals (fertig)", "",
+              "%d Kachel(n) kommen fertig aus „ChartKitchen für Deneb\": Spezifikation und "
+              "Felder stehen in `<Seitenslug>/deneb-visuals/<id>.visual.json`, "
+              "`deneb_insert.py` (oben je Seite) setzt sie ein und trägt Deneb in "
+              "`report.json` ein. Power BI lädt das Visual beim Öffnen aus AppSource; in "
+              "gesperrten Umgebungen muss die Verwaltung Deneb freigeben." % len(deneb_done), "",
+              "Im zweiten Lauf denselben Befehl wiederholen. Ein Filter am Visual (Top N) "
+              "bleibt erhalten, Änderungen im Deneb-Editor werden überschrieben.", ""]
+        for page_name, s in deneb_done:
+            L.append(ln("- %s · `%s` — %s (`%s`)", page_name, s["id"], s["titleText"] or s["label"], s["type"]))
+        L.append("")
     if deneb_all:
         L += ["## Deneb-Slots", "",
               "Über den Skill `deploy-to-powerbi` (Template aus dem Chart-Builder) "
@@ -4994,7 +5131,7 @@ def build_acceptance(nspec: dict, report: str, per_page, st: Style) -> dict:
                              "role": "chartkitchen", "optional": True, "fields": {}})
         for s in e["deneb"]:
             r = s["rect"]
-            expected.append({"name": s["id"], "type": "deneb|shape",
+            expected.append({"name": s["id"], "type": "%s|shape" % (s.get("guid") or "deneb"),
                              "rect": {"x": r["x"], "y": r["y"], "w": r["w"], "h": r["h"]},
                              "role": "deneb", "optional": True, "fields": {}})
         for s in e["custom"]:
@@ -5320,6 +5457,9 @@ def main() -> int:
                   "neu exportieren. Nichts geschrieben.", file=sys.stderr)
             return 2
 
+    for w in load_deneb(nspec, Path(opt.spec).expanduser()):
+        print("Hinweis: %s" % w, file=sys.stderr)
+
     lang = opt.lang or (nspec["meta"].get("lang") or "de")
     if lang not in T:
         lang = "de"
@@ -5445,8 +5585,14 @@ def main() -> int:
             ("analysis-commands.ps1", an_ps + an_cmds.render("ps1", page_expr_ps)),
             ("zones.json", json.dumps(zones_json, ensure_ascii=False, indent=2) + "\n"),
             ("chartkitchen-slots.json", json.dumps(ck_slots, ensure_ascii=False, indent=2) + "\n"),
-            ("deneb-slots.json", json.dumps(deneb_slots, ensure_ascii=False, indent=2) + "\n"),
+            ("deneb-slots.json", json.dumps([{k: v for k, v in s_.items() if k != "visualJson"}
+                                             for s_ in deneb_slots],
+                                            ensure_ascii=False, indent=2) + "\n"),
         ]
+        for slot in deneb_slots:
+            if slot.get("ready"):
+                files.append((slot["file"], json.dumps(slot["visualJson"], ensure_ascii=False,
+                                                       indent=2) + "\n"))
         if custom_slots:
             out_expr = (pout.as_posix() if opt.report else "<Ausgabeordner>/%s" % pdir)
             files.append(("custom-commands.sh",

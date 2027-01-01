@@ -51,7 +51,7 @@ const SHOT_FOR = {
   'power-bi-on-claude.html': 'talk-pbi-on-claude', 'sessions/how-i-started-to-build-custom-visuals.html': 'talk-custom-visuals',
   'wohlstandsatlas.html': 'tool-wohlstandsatlas', 'laender-indikatoren-explorer.html': 'tool-laender',
   'ibcs-trainer.html': 'tool-ibcs-trainer', 'mockup-kitchen.html': 'tool-mockup-kitchen',
-  'mockupkitchen-post.html': 'tool-mockup-kitchen', 'mockupkitchen-doku.html': 'tool-mockup-kitchen', 'business-chart-builder.html': 'tool-chart-builder',
+  'mockupkitchen-post.html': 'tool-mockup-kitchen', 'mockupkitchen-doku.html': 'tool-mockup-kitchen', 'business-chart-builder.html': 'tool-chart-builder', 'deneb-bibliothek.html': 'tool-deneb-bibliothek', 'deneb-bibliothek-doku.html': 'tool-deneb-bibliothek',
   'business-chart-builder-anleitung.html': 'tool-chart-builder', 'ki-co2-simulator.html': 'tool-co2',
   'daten-imperium.html': 'tool-daten-imperium', 'sankey-wasserfall-post.html': 'post-sankey',
   'fabric-apps-controlling-post.html': 'post-fabric-apps', 'pnl-doku.html': 'vis-pnl-tabelle',

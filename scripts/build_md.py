@@ -1458,6 +1458,36 @@ PAGES: list[dict] = [
         ),
     },
 
+    # --- ChartKitchen für Deneb: Anleitung (gleiches Markup wie mockupkitchen-doku)
+    {
+        **DOKU_COMMON,
+        "basename": "deneb-bibliothek-doku",
+        "lang": "de",
+        "title": "ChartKitchen für Deneb — Anleitung",
+        "append_md": (
+            "---\n\n"
+            "## Weitere Fassungen dieser Seite\n\n"
+            "- HTML (maßgeblich): https://datenwgknowledgekitchen.com/deneb-bibliothek-doku.html\n"
+            "- Englisch: [deneb-bibliothek-doku_en.html](../deneb-bibliothek-doku_en.html) · "
+            "[deneb-bibliothek-doku_en.md](deneb-bibliothek-doku_en.md)\n"
+            "- Galerie: [deneb-bibliothek.html](../deneb-bibliothek.html)\n"
+        ),
+    },
+    {
+        **DOKU_COMMON,
+        "basename": "deneb-bibliothek-doku_en",
+        "lang": "en",
+        "title": "ChartKitchen for Deneb — Guide",
+        "append_md": (
+            "---\n\n"
+            "## Other versions of this page\n\n"
+            "- HTML (authoritative): https://datenwgknowledgekitchen.com/deneb-bibliothek-doku_en.html\n"
+            "- German: [deneb-bibliothek-doku.html](../deneb-bibliothek-doku.html) · "
+            "[deneb-bibliothek-doku.md](deneb-bibliothek-doku.md)\n"
+            "- Gallery: [deneb-bibliothek.html](../deneb-bibliothek.html)\n"
+        ),
+    },
+
     # --- Sicherheit & Betrieb der byDatenWG-Visuals (Admin-Seite, DE/EN)
     {
         **SICHERHEIT_COMMON,

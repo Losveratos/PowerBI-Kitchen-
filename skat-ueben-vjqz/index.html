@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Skat üben</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#7a182b">
+<meta name="description" content="Skat lernen mit deutschem Blatt: Bedienen, Stiche, Augen zählen, Reizen und eine ganze Runde.">
+<meta property="og:title" content="Skat üben"><meta property="og:description" content="Kurze Übungen und eine ganze Runde gegen zwei Computergegner, mit deutschem Blatt."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237a182b'/%3E%3Cpath d='M16 26C4 17 7 7 12 8c2 0 4 3 4 4 0-1 2-4 4-4 5-1 8 9-4 18z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="../assets/fonts/fraunces/fraunces.css">
+<style>
+:root{color-scheme:dark;--bg:#7a182b;--deep:#5a0f1e;--ink:#fff6ee;--soft:#f3cfc9;--card:#fffdf8;--red:#c8102e;--black:#1b1517;--hot:#ffc9a3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Geist,system-ui,sans-serif;overflow-x:clip}
+main,header{max-width:680px;margin:auto;padding-inline:16px}
+h1{font:700 38px/1 Fraunces,Georgia,serif;margin:0}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px}p{margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="k" viewBox="0 0 40 40"><path d="M20 2v7" stroke="#5b7a24" stroke-width="4" stroke-linecap="round"/><path d="M9 19h22c1 10-5 17-11 20C14 36 8 29 9 19z" fill="#b8702a"/><path d="M14 20c-1 7 1 12 4 15" stroke="#e8b26c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M5 20C5 11 12 7 20 7s15 4 15 13c-8 3-22 3-30 0z" fill="#4d6a1e"/><path d="M9 16h22M13 11h14" stroke="#8fae4c" stroke-width="2" stroke-dasharray="3 3"/></symbol>
+<symbol id="p" viewBox="0 0 40 40"><path d="M20 1C30 9 37 16 34 24c-2 6-9 7-13 3l2 12h-6l2-12c-4 4-11 3-13-3C3 16 10 9 20 1z" fill="#2f8a3a"/><path d="M20 8v21M20 17l-7 5M20 17l7 5" stroke="#a9dd92" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="h" viewBox="0 0 40 40"><path d="M20 38C4 26 1 17 4 9c3-7 13-7 16 1 3-8 13-8 16-1 3 8 0 17-16 29z" fill="#d0142c"/><path d="M8 14c0-4 3-6 6-5" stroke="#ff9d9d" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="c" viewBox="0 0 40 40"><path d="M16 5a4 4 0 0 1 8 0" stroke="#8a5a00" stroke-width="3" fill="none"/><circle cx="20" cy="22" r="16" fill="#f2b21b"/><path d="M4 21c10 4 22 4 32 0v4c-10 4-22 4-32 0z" fill="#c4312c"/><circle cx="20" cy="29" r="3" fill="#5a3300"/><path d="M20 30v7" stroke="#5a3300" stroke-width="2.5"/><path d="M10 14c2-3 5-4 7-4" stroke="#fff0b8" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+<style>
+header{padding-block:18px 10px;display:flex;justify-content:space-between;align-items:end}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--deep);max-width:680px;margin:auto}
+nav button{background:none;min-height:54px;padding:6px 1px;font-size:15px;font-weight:700;color:var(--soft)}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+nav small{display:block;font-size:13px;font-weight:500;line-height:1}
+</style>
+<header><h1>Skat üben</h1><span id="count"></span></header>
+<nav id="tabs" aria-label="Übungen"></nav>
+<style>
+main{padding-block:18px 40px}
+#task{min-height:78px}
+.tr{display:inline-block;background:var(--card);color:var(--black);border-radius:5px;padding:0 8px;font-weight:800;white-space:nowrap}
+.table{display:flex;justify-content:center;gap:12px;padding:16px 8px;background:var(--deep);border-radius:12px;margin:14px 0;min-height:158px;align-items:center}
+.table figure{margin:0;width:78px;text-align:center}figcaption{font-size:14px;color:var(--soft);line-height:1.2;margin-top:6px}
+.c{display:block;position:relative;width:100%;aspect-ratio:100/148;background:var(--card);color:var(--black);border-radius:7px;box-shadow:0 2px 0 #0005;padding:0;transition:transform .12s;line-height:1}
+.c svg{display:block;width:100%;height:100%}.c text{font:800 30px Geist,system-ui,sans-serif;fill:#1b1517}.tr svg{width:17px;height:17px;vertical-align:-3px}
+.c.sel{transform:translateY(-8px);box-shadow:0 0 0 4px var(--hot)}
+.c.ok{box-shadow:0 0 0 4px #7fe0a0}.c.no{opacity:.42}
+.hand{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:10px 6px;margin:14px 0}
+.jacks{display:grid;grid-template-columns:repeat(4,minmax(0,70px));gap:10px;justify-content:center}
+.jacks div{text-align:center;font-size:14px}.jacks .c{margin-bottom:6px}
+.gone .c{opacity:.22}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.opts button,.go{min-height:52px;border-radius:8px;font-weight:800;font-size:19px;background:var(--ink);color:var(--deep)}
+.opts .ok{background:#7fe0a0;color:#0c3a1d}.opts .no{opacity:.45}
+.go{width:100%;background:var(--hot)}.go:disabled{opacity:.45}
+.go.alt{background:none;box-shadow:inset 0 0 0 2px var(--soft);color:var(--ink);margin-top:10px}
+#msg{min-height:80px;margin:12px 0;font-size:18px}#msg b{display:block;font-size:21px}
+.score{display:grid;grid-template-columns:1fr 1fr;font-weight:700}.score span:last-child{text-align:right}
+.bar{height:14px;background:var(--ink);border-radius:7px;position:relative;overflow:hidden;margin:4px 0}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--hot)}.bar::after{content:"";position:absolute;left:50.8%;top:0;bottom:0;width:3px;background:var(--deep)}
+details{border-top:2px solid var(--deep);margin-top:26px;padding-top:6px}summary{min-height:44px;padding-top:8px;font-weight:700;cursor:pointer}
+details p{margin-bottom:10px}details+details{margin-top:6px}.qr{max-width:260px;margin:8px auto 12px;border-radius:12px;overflow:hidden}.qr svg{display:block;width:100%}.url{text-align:center;overflow-wrap:anywhere}
+.recht{border-top:2px solid var(--deep);margin-top:6px;padding-top:6px}.recht a{color:var(--soft);display:inline-block;padding:12px 16px 12px 0}
+</style>
+<main><div id="app" aria-live="polite"></div>
+<details><summary>Spickzettel</summary>
+<p><b>Trumpf, von stark nach schwach:</b> Eichel-Unter, Grün-Unter, Rot-Unter, Schellen-Unter, dann Ass, 10, König, Ober, 9, 8, 7 der Trumpffarbe.</p>
+<p><b>Andere Farben:</b> Ass, 10, König, Ober, 9, 8, 7.</p>
+<p><b>Augen:</b> Ass 11, Zehn 10, König 4, Ober 3, Unter 2, der Rest 0. Zusammen 120.</p>
+<p><b>Grundwerte beim Reizen:</b> Schellen 9, Rot 10, Grün 11, Eichel 12.</p>
+<p><b>Ober oder Unter?</b> Beim Ober steht das Farbzeichen oben, beim Unter unten.</p>
+<p><b>Andere Namen:</b> Unter = Bube, Ober = Dame, Ass = Daus. Eichel = Kreuz, Grün = Pik, Rot = Herz, Schellen = Karo.</p></details>
+<details id="teilen"><summary>Teilen mit QR-Code</summary><div class="qr" role="img" aria-label="QR-Code zu dieser Seite"><svg viewBox="0 0 39 39" class="segno"><path fill="#fff" d="M0 0h39v39h-39z"/><path class="qrline" stroke="#1b1517" d="M3 3.5h7m5 0h3m2 0h2m2 0h1m4 0h7m-33 1h1m5 0h1m1 0h1m2 0h2m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m4 0h2m4 0h3m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h2m1 0h3m1 0h3m1 0h3m-25 1h1m5 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h3m2 0h3m-31 1h1m1 0h2m3 0h4m1 0h3m1 0h3m1 0h3m4 0h3m-29 1h1m1 0h1m1 0h1m1 0h1m3 0h6m4 0h1m5 0h1m1 0h2m-32 1h2m3 0h1m2 0h1m1 0h4m1 0h1m1 0h2m1 0h1m4 0h1m1 0h6m-32 1h2m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h2m3 0h2m-25 1h3m1 0h2m4 0h2m3 0h1m1 0h3m1 0h1m1 0h2m-33 1h4m1 0h3m2 0h1m1 0h6m4 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m1 0h3m2 0h1m1 0h2m2 0h1m2 0h1m2 0h2m4 0h1m3 0h2m1 0h1m-33 1h1m2 0h1m2 0h3m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1m-32 1h1m2 0h1m4 0h1m1 0h1m2 0h3m1 0h4m1 0h1m2 0h1m2 0h2m1 0h1m-32 1h1m4 0h1m1 0h1m1 0h2m3 0h5m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m-33 1h1m2 0h3m4 0h2m4 0h1m2 0h2m1 0h1m5 0h3m1 0h1m-32 1h1m1 0h1m1 0h2m3 0h2m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m-33 1h1m4 0h1m2 0h1m1 0h2m7 0h1m1 0h1m1 0h1m3 0h3m-30 1h1m2 0h4m1 0h1m1 0h1m2 0h2m5 0h1m4 0h1m2 0h4m-32 1h1m3 0h1m3 0h1m1 0h1m2 0h4m5 0h1m7 0h1m-31 1h7m1 0h1m1 0h2m2 0h1m4 0h1m3 0h7m2 0h1m-25 1h1m1 0h1m2 0h1m1 0h6m2 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h1m3 0h5m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m2 0h1m2 0h3m1 0h4m2 0h3m3 0h3m-31 1h1m1 0h3m1 0h1m2 0h3m1 0h2m1 0h1m2 0h2m1 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m2 0h5m3 0h5m1 0h3m1 0h3m1 0h2m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m2 0h3m2 0h3m1 0h2m2 0h2m-33 1h1m5 0h1m2 0h2m2 0h1m5 0h1m3 0h1m1 0h6m-31 1h7m1 0h2m3 0h3m1 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1"/></svg></div>
+<p class="url">https://datenwgknowledgekitchen.com/skat-ueben-vjqz/</p><button class="go" id="share">Link teilen</button></details>
+<p class="recht"><a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p></main>
+<script>
+{
+const SU={k:['Eichel','#8a5220',12],p:['Grün','#2f8a3a',11],h:['Rot','#b3122a',10],c:['Schellen','#d99a10',9]},SK='kphc';
+const RN={7:'7',8:'8',9:'9',D:'Ober',K:'König',X:'10',A:'Ass',B:'Unter'},OR='789DKXA',AU={A:11,X:10,K:4,D:3,B:2};
+const eyes=c=>AU[c[1]]||0, sum=a=>a.reduce((s,c)=>s+eyes(c),0);
+const DECK=[...SK].flatMap(s=>[...'789DKXAB'].map(r=>s+r));
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const grp=(c,T)=>c[1]=='B'||c[0]==T?'T':c[0];
+const str=(c,T)=>c[1]=='B'?103-SK.indexOf(c[0]):(c[0]==T?50:0)+OR.indexOf(c[1]);
+const beats=(a,b,T)=>grp(a,T)==grp(b,T)?str(a,T)>str(b,T):grp(a,T)=='T';
+const win=(t,T)=>t.reduce((w,c,i)=>beats(c,t[w],T)?i:w,0);
+const legal=(h,l,T)=>{if(!l)return h;const f=h.filter(c=>grp(c,T)==grp(l,T));return f.length?f:h};
+const nm=c=>SU[c[0]][0]+'-'+RN[c[1]];
+const sortH=(h,T)=>[...h].sort((a,b)=>{const g=x=>grp(x,T)=='T'?-1:SK.indexOf(x[0]);return g(a)-g(b)||str(b,T)-str(a,T)});
+const LB={X:'10',D:'O',B:'U'},sy=(u,x,y,w)=>`<use href="#${u}" x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}"/>`;
+// Figuren: Koenig mit Krone, Ober mit Federhut (Farbzeichen oben), Unter mit Kappe (Farbzeichen unten)
+const HAT={K:'<path d="M32 58l-3-20 11 8 8-13 8 13 11-8-3 20z" fill="#f2b21b" stroke="#8a5a00" stroke-width="1.5"/>',
+D:'<path d="M26 58c8-5 36-5 44 0-3-3-7-5-8-14-8-6-20-6-28 0-1 9-5 11-8 14z" fill="#5a0f1e"/><path d="M60 46c10-2 16-10 15-18-9 1-16 8-15 18z" fill="#f2b21b"/>',
+B:'<path d="M31 59c-2-17 8-23 18-23 9 0 19 5 17 14-1 3-4 2-5 0l2 9z" fill="#2b4c86"/>'};
+const face=(u,k)=>`<path d="M14 142c0-34 14-46 34-46s34 12 34 46z" fill="${SU[u][1]}"/><path d="M38 97l10 14 10-14 4 45H34z" fill="#fff6ee"/><path d="M48 111v31" stroke="${SU[u][1]}" stroke-width="3" stroke-dasharray="3 6"/>
+<path d="M30 60c-3 26 4 34 18 34s21-8 18-34z" fill="${k=='B'?'#a8672c':'#8d8178'}"/><path d="M34 58h28c1 20-4 ${k=='K'?24:30}-14 ${k=='K'?24:30}S33 78 34 58z" fill="#f3c9a5"/>${k=='K'?'<path d="M35 76c3 22 23 22 26 0-6-4-20-4-26 0z" fill="#8d8178"/>':''}
+<circle cx="42" cy="68" r="2"/><circle cx="54" cy="68" r="2"/><path d="M43 ${k=='K'?81:79}q5 4 10 0" stroke="#7a2c20" stroke-width="2" fill="none"/>${HAT[k]}`;
+const art=(u,k)=>{
+  if('DKB'.includes(k))return face(u,k)+(k=='B'?sy(u,80,126,34):sy(u,80,20,34));
+  if(k=='A')return sy(u,56,50,54)+sy(u,56,110,54);
+  const n=k=='X'?10:+k,l=Math.ceil(n/2);
+  return sy(u,80,20,32)+Array.from({length:n},(_,i)=>sy(u,i<l?31:69,50+(i<l?i:i-l+(n%2)*.5)*(l>4?20.5:26),l>4?20:25)).join('');
+};
+const card=(c,cls='',at='')=>`<button class="c ${cls}" data-c="${c}" aria-label="${nm(c)}" ${at}><svg viewBox="0 0 100 148" aria-hidden="true">${art(c[0],c[1])}<text x="7" y="31">${LB[c[1]]||c[1]}</text></svg></button>`;
+const tr=T=>`<span class="tr">Trumpf: <svg><use href="#${T}"/></svg> ${SU[T][0]}</span>`;
+const TABS=['Bedienen','Stiche','Augen','Reizen','Runde'];
+let S={tab:0,ok:[0,0,0,0],q:null,g:null},timer;
+const $=i=>document.getElementById(i);
+
+function newQ(){
+  const T=pick([...SK]),d=shuf(DECK),q={T,done:false,sel:[]};
+  if(S.tab==0){
+    const want=rnd(4);let i=0;
+    do{const x=shuf(DECK);q.lead=x[0];q.hand=sortH(x.slice(1,6),T)}while(++i<200&&(want?legal(q.hand,q.lead,T).length==5:legal(q.hand,q.lead,T).length<5||grp(q.lead,T)=='T'));
+  }else if(S.tab==1){
+    // zweite und dritte Karte meist passend zur ersten, damit der Stich echt wirkt
+    q.t=[d[0]];const rest=d.slice(1);
+    for(let i=0;i<2;i++){const f=rest.filter(c=>!q.t.includes(c)&&grp(c,T)==grp(d[0],T)),t=rest.filter(c=>!q.t.includes(c)&&grp(c,T)=='T'),o=rest.filter(c=>!q.t.includes(c));const r=rnd(10);q.t.push(pick(r<5&&f.length?f:r<8&&t.length?t:o))}
+  }else if(S.tab==2){
+    do q.t=shuf(DECK).slice(0,3);while(!sum(q.t));
+    const a=sum(q.t),o=new Set([a]);for(const x of shuf([a+1,a-1,a+7,a-7,a+3,a+10]))if(x>=0&&x<=33&&o.size<4)o.add(x);
+    q.o=[...o].sort((x,y)=>x-y);q.a=a;
+  }else{
+    const m=1+rnd(14);q.j=[0,1,2,3].map(i=>m>>i&1);
+    q.n=1;while(q.j[q.n]==q.j[0])q.n++;
+    const v=SU[T][2];q.a=(q.n+1)*v;q.o=[...new Set([q.a,q.n*v,(q.n+2)*v,(q.n+3)*v])].sort((x,y)=>x-y);
+  }
+  S.q=q;
+}
+function whyFollow(q){
+  const g=grp(q.lead,q.T),l=legal(q.hand,q.lead,q.T),has=q.hand.some(c=>grp(c,q.T)==g),f=SU[q.lead[0]][0];
+  let s=!has?`Du hast ${g=='T'?'keinen Trumpf':'kein '+f}. Also darfst du jede Karte legen${g=='T'?'.':': mit Trumpf stechen oder etwas abwerfen.'}`
+   :g=='T'?'Trumpf liegt, also musst du Trumpf legen. Alle vier Unter zählen dazu.':`${f} liegt, also musst du ${f} legen.`;
+  if(g!='T'&&q.hand.includes(q.lead[0]+'B'))s+=` Der ${f}-Unter ist Trumpf und zählt nicht als ${f}.`;
+  return s;
+}
+function whyWin(t,T){
+  const w=t[win(t,T)],n=t.filter(c=>grp(c,T)=='T').length;
+  return n>1?`${nm(w)} ist der höchste Trumpf im Stich.`:n==1?`${nm(w)} ist der einzige Trumpf und schlägt alles andere.`
+   :`Kein Trumpf dabei. ${nm(w)} ist die höchste Karte in ${SU[t[0][0]][0]}, der zuerst gelegten Farbe.`;
+}
+const fig=(c,cap,cls,at)=>`<figure>${card(c,cls,at)}<figcaption>${cap}</figcaption></figure>`;
+function drawQ(){
+  const q=S.q,T=q.T,D=q.done;let h='';
+  const msg=(why)=>`<div id="msg">${D?`<b>${q.right?'Richtig!':'Nicht ganz.'}</b>${why}`:''}</div>`;
+  const next=D?'<button class="go" id="next">Nächste Aufgabe</button>':'';
+  const opts=`<div class="opts">${(q.o||[]).map(o=>`<button data-o="${o}" class="${D?(o==q.a?'ok':'no'):''}" ${D?'disabled':''}>${o}</button>`).join('')}</div>`;
+  if(S.tab==0){
+    const L=legal(q.hand,q.lead,T);
+    h=`<div id="task"><h2>Welche Karten darfst du legen?</h2><p>Tippe alle erlaubten an. ${tr(T)}</p></div><div class="table">${fig(q.lead,'angespielt','','disabled')}</div>
+    <div class="hand">${q.hand.map(c=>card(c,D?(L.includes(c)?'ok':'no'):q.sel.includes(c)?'sel':'',D?'disabled':`aria-pressed="${q.sel.includes(c)}"`)).join('')}</div>${msg(whyFollow(q))}${next||`<button class="go" id="check" ${q.sel.length?'':'disabled'}>Prüfen</button>`}`;
+  }else if(S.tab==1){
+    const w=win(q.t,T);
+    h=`<div id="task"><h2>Welche Karte gewinnt den Stich?</h2><p>Tippe sie an. ${tr(T)}</p></div><div class="table">${q.t.map((c,i)=>fig(c,['zuerst','als Zweites','als Drittes'][i],D?(i==w?'ok':'no'):'',D?'disabled':'')).join('')}</div>${msg(whyWin(q.t,T)+` Der Stich bringt ${sum(q.t)} Augen.`)}${next}`;
+  }else if(S.tab==2){
+    h=`<div id="task"><h2>Wie viele Augen hat der Stich?</h2><p>Mit 61 von 120 Augen gewinnt der Alleinspieler.</p></div><div class="table">${q.t.map(c=>fig(c,D?eyes(c)+' Augen':RN[c[1]],'','disabled')).join('')}</div>${opts}${msg(q.t.map(eyes).join(' + ')+' = '+q.a)}${next}`;
+  }else{
+    const v=SU[T][2],mit=q.j[0]?'mit':'ohne';
+    h=`<div id="task"><h2>Bis wohin darfst du reizen?</h2><p>Zähle ab dem Eichel-Unter, wie viele du in Folge hast oder wie viele dir fehlen. Dann plus 1, mal Grundwert.</p></div>
+    <div class="table"><div class="jacks">${[...SK].map((s,i)=>`<div class="${q.j[i]?'':'gone'}">${card(s+'B','','disabled')}${q.j[i]?'hast du':'fehlt'}</div>`).join('')}</div></div><p>${tr(T)} Grundwert ${v}</p>${opts}${msg(`${mit[0].toUpperCase()+mit.slice(1)} ${q.n}, Spiel ${q.n+1}, mal ${SU[T][0]} (${v}) = ${q.a}.`)}${next}`;
+  }
+  $('app').innerHTML=h;
+}
+function answer(r){S.q.done=true;S.q.right=r;if(r)S.ok[S.tab]++;draw()}
+
+/* Ganze Runde: Spieler 0 = Mensch als Alleinspieler */
+function newG(){
+  clearTimeout(timer);let d,h,T,n=0;
+  do{d=shuf(DECK);h=d.slice(0,12);T=[...SK].sort((a,b)=>h.filter(c=>c[0]==b&&c[1]!='B').length-h.filter(c=>c[0]==a&&c[1]!='B').length)[0]}
+  while(++n<5000&&!(h.filter(c=>c[1]=='B').length>=2&&h.filter(c=>grp(c,T)=='T').length>=7));
+  S.g={T,h:[sortH(h,T),d.slice(12,22),d.slice(22)],skat:[],sel:[],t:[],lead:0,turn:0,pts:[0,0],seen:[],ph:'druck',msg:'',tip:''};
+}
+const low=(a,T)=>[...a].sort((x,y)=>eyes(x)-eyes(y)||str(x,T)-str(y,T))[0];
+function choose(g,p){
+  const T=g.T,h=g.h[p],t=g.t,L=legal(h,t[0],T),nt=L.filter(c=>grp(c,T)!='T');
+  if(!t.length){
+    if(p==0){
+      const own=[...h,...g.skat,...g.seen].filter(c=>grp(c,T)=='T').length,tp=L.filter(c=>grp(c,T)=='T').sort((a,b)=>str(b,T)-str(a,T));
+      if(own<11&&tp.length)return tp[0];
+      return (nt.length?nt:L).sort((a,b)=>str(b,T)-str(a,T))[0];
+    }
+    return nt.find(c=>c[1]=='A')||low(nt.length?nt:L,T);
+  }
+  const w=win(t,T),wp=(g.lead+w)%3,last=t.length==2,mate=p>0&&wp>0;
+  if(mate&&last)return [...(nt.length?nt:L)].sort((a,b)=>eyes(b)-eyes(a))[0];
+  const b=L.filter(c=>beats(c,t[w],T));
+  if(!mate&&b.length){
+    const bn=b.filter(c=>grp(c,T)!='T');
+    if(bn.length)return bn.sort((x,y)=>str(y,T)-str(x,T))[0];
+    if(sum(t)>0||grp(t[0],T)=='T'||L.length==b.length)return last?b.sort((x,y)=>str(x,T)-str(y,T))[0]:b.sort((x,y)=>str(y,T)-str(x,T))[0];
+  }
+  return low(nt.length?nt:L,T);
+}
+function play(p,c){
+  const g=S.g;g.h[p]=g.h[p].filter(x=>x!=c);g.t.push(c);g.seen.push(c);g.tip='';g.msg='';
+  if(g.t.length==3){
+    const w=(g.lead+win(g.t,g.T))%3,e=sum(g.t);g.w=w;g.pts[w?1:0]+=e;g.ph='pause';
+    g.msg=`<b>${w?NAMES[w]+' holt':'Du holst'} den Stich: ${e} Augen</b>${whyWin(g.t,g.T)}`;
+  }else g.turn=(p+1)%3;
+}
+const NAMES=['Du','Mia','Ben'];
+function step(){
+  clearTimeout(timer);const g=S.g;
+  if(S.tab==4&&g&&g.ph=='play'&&g.turn)timer=setTimeout(()=>{play(g.turn,choose(g,g.turn));draw()},650);
+}
+function cont(){
+  const g=S.g;g.t=[];g.lead=g.turn=g.w;g.msg='';
+  if(!g.h[0].length){
+    g.ph='end';const p=g.pts[0]+=sum(g.skat);
+    g.msg=`<b>${p>=61?'Gewonnen':'Verloren'} mit ${p} zu ${120-p} Augen</b>Darin stecken ${sum(g.skat)} Augen aus deinem gedrückten Skat. ${p>=90?'Mit 90 oder mehr hast du die Gegner sogar Schneider gespielt.':p>=61?'Ab 61 gehört das Spiel dir.':p==60?'60 reicht nicht, es fehlte ein einziges Auge.':'Du hättest 61 gebraucht. Tipp: zuerst mit hohen Trümpfen die Trümpfe der Gegner ziehen.'}`;
+  }else g.ph='play';
+}
+function drawG(){
+  const g=S.g,T=g.T,dr=g.ph=='druck',my=g.ph=='play'&&!g.turn,L=legal(g.h[0],g.t[0],T);
+  const head=dr?['Lege zwei Karten in den Skat',`Du spielst allein und hast den Skat schon aufgenommen. Gut zum Weglegen: Farben, von denen du wenig hast. Die Augen zählen am Ende für dich.`]
+   :g.ph=='end'?['Runde vorbei','']:my?[g.t.length?'Du bist dran':'Du kommst raus','Mia und Ben spielen zusammen gegen dich.']:g.ph=='pause'?['Stich fertig','Mia und Ben spielen zusammen gegen dich.']:[NAMES[g.turn]+' überlegt','Mia und Ben spielen zusammen gegen dich.'];
+  $('app').innerHTML=`<div id="task"><h2>${head[0]}</h2><p>${head[1]} ${tr(T)}</p></div>
+  ${dr?'':`<div class="table">${g.t.map((c,i)=>fig(c,NAMES[(g.lead+i)%3],g.ph=='pause'?((g.lead+i)%3==g.w?'ok':'no'):'','disabled')).join('')||`<p>${g.ph=='end'?'Alle zehn Stiche gespielt':'Der Tisch ist leer'}</p>`}</div>
+  <div class="score"><span>Du ${g.pts[0]}</span><span>Mia und Ben ${g.pts[1]}</span></div><div class="bar" role="img" aria-label="Du brauchst 61 Augen"><i style="width:${g.pts[0]/1.2}%"></i></div>`}
+  <div id="msg">${g.msg}</div>
+  ${g.ph=='pause'?`<button class="go" id="cont">${g.h[0].length?'Weiter':'Abrechnen'}</button>`:g.ph=='end'?'<button class="go" id="newg">Neue Runde</button>':''}
+  <div class="hand" style="--n:${dr?6:5}">${g.h[0].map(c=>card(c,g.sel.includes(c)||g.tip==c?'sel':'',dr?`aria-pressed="${g.sel.includes(c)}"`:my?'':'disabled')).join('')}</div>
+  ${dr?`<button class="go" id="druck" ${g.sel.length==2?'':'disabled'}>Diese zwei weglegen</button>`:my?'<button class="go alt" id="tip">Tipp zeigen</button>':''}`;
+}
+function draw(){
+  $('tabs').innerHTML=TABS.map((t,i)=>`<button data-t="${i}" aria-pressed="${i==S.tab}">${t}<small>${i<4?(S.ok[i]?S.ok[i]+' richtig':'üben'):'spielen'}</small></button>`).join('');
+  const n=S.ok.reduce((a,b)=>a+b);$('count').textContent=n?n+' richtig':'';
+  if(S.tab==4){drawG();step()}else drawQ();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;const q=S.q,g=S.g,c=b.dataset.c;
+  if(b.dataset.t){clearTimeout(timer);S.tab=+b.dataset.t;if(S.tab==4){if(!g)newG()}else newQ();return draw()}
+  if(b.id=='next'){newQ();draw();return scrollTo(0,0)}
+  if(S.tab==4){
+    if(b.id=='newg')newG();
+    else if(b.id=='cont')cont();
+    else if(b.id=='tip'){g.tip=choose(g,0);g.msg=`<b>Tipp: ${nm(g.tip)}</b>${g.t.length?(beats(g.tip,g.t[win(g.t,g.T)],g.T)?'Damit übernimmst du den Stich.':'Den Stich gewinnst du hier kaum, also gib möglichst wenig Augen her.'):grp(g.tip,g.T)=='T'?'Zieh den Gegnern erst die Trümpfe aus der Hand.':'Spiel jetzt deine stärkste Karte der anderen Farben.'}`}
+    else if(b.id=='druck'){g.skat=g.sel;g.h[0]=g.h[0].filter(x=>!g.sel.includes(x));g.sel=[];g.ph='play'}
+    else if(c&&g.ph=='druck')g.sel=g.sel.includes(c)?g.sel.filter(x=>x!=c):[...g.sel,c].slice(-2);
+    else if(c&&g.ph=='play'&&!g.turn){
+      if(legal(g.h[0],g.t[0],g.T).includes(c))play(0,c);
+      else g.msg=`<b>${nm(c)} geht hier nicht</b>${whyFollow({T:g.T,lead:g.t[0],hand:g.h[0]})}`;
+    }
+    return draw();
+  }
+  if(c&&S.tab==0){q.sel=q.sel.includes(c)?q.sel.filter(x=>x!=c):[...q.sel,c];return draw()}
+  if(b.id=='check'){const L=legal(q.hand,q.lead,q.T);return answer(L.length==q.sel.length&&L.every(x=>q.sel.includes(x)))}
+  if(c&&S.tab==1)return answer(q.t[win(q.t,q.T)]==c);
+  if(b.dataset.o)return answer(+b.dataset.o==q.a);
+});
+const KEY='skat-ueben-1',URL_='https://datenwgknowledgekitchen.com/skat-ueben-vjqz/';
+$('share').onclick=async e=>{
+  const b=e.currentTarget;
+  try{if(navigator.share)await navigator.share({title:'Skat üben',url:URL_});else{await navigator.clipboard.writeText(URL_);b.textContent='Link kopiert'}}
+  catch(x){if(x.name!='AbortError')b.textContent='Bitte den Link oben kopieren'}
+};
+addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}});
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.ok)S=d}catch(x){}
+if(S.tab<4&&!S.q)newQ();draw();
+}
+</script></body></html>

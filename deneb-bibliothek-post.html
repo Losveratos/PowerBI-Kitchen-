@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>62 Business-Charts für Deneb · Daten-WG</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/deneb-bibliothek-post.html">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/deneb-bibliothek-post.html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/deneb-bibliothek-post_en.html">
+<link rel="alternate" hreflang="x-default" href="https://datenwgknowledgekitchen.com/deneb-bibliothek-post.html">
+<meta name="description" content="ChartKitchen für Deneb: 62 fertige Business-Charts für Power BI, kostenlos als Vorlage. Importieren, Felder zuordnen, fertig. Dazu der Weg über MockupKitchen von der Skizze zur ganzen Berichtsseite und die Ausgaben als Vega-Lite, Vega und HTML.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="62 Business-Charts für Deneb · Daten-WG">
+<meta property="og:description" content="ChartKitchen für Deneb: 62 fertige Business-Charts für Power BI, kostenlos als Vorlage. Importieren, Felder zuordnen, fertig. Dazu der Weg über MockupKitchen von der Skizze zur ganzen Berichtsseite und die Ausgaben als Vega-Lite, Vega und HTML.">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/deneb-bibliothek-post.html">
+<meta property="og:image" content="https://datenwgknowledgekitchen.com/assets/start/covers/p-deneb-bibliothek-post.webp">
+<style>
+:root {
+  --bg:#FAFAF5; --bg-card:#FFFFFF; --bg-soft:#F4F1E8;
+  --ink:#1A1A1A; --ink-soft:#4A4A4A; --ink-mute:#6B6B6B; --black:#0A0A0A;
+  --line:#E5E2D8; --line-strong:#1A1A1A;
+  --accent:#117865; --accent-deep:#0A5A4D;
+  --topic:#C25A2D; --low:#2A857A; --mid:#C9962E; --high:#8B2E2E; --beta:#C0392B;
+  --shadow-sm:0 1px 2px rgba(10,10,10,.04),0 1px 3px rgba(10,10,10,.06);
+  --shadow-md:0 4px 12px rgba(10,10,10,.08),0 2px 4px rgba(10,10,10,.06);
+  --radius-sm:6px; --radius:10px; --radius-lg:16px;
+  --serif:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Segoe UI Variable Small","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:var(--sans); font-size:16px; line-height:1.62; color:var(--ink); background:var(--bg);
+  background-image:radial-gradient(circle at 12% -5%,rgba(194,90,45,.05),transparent 35%),radial-gradient(circle at 95% 12%,rgba(17,120,101,.05),transparent 40%);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; min-height:100vh;
+}
+a { color:inherit; }
+.container { max-width:820px; margin:0 auto; padding:36px 28px 110px; }
+
+.back-link {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--ink-mute); text-decoration:none; padding:8px 14px; border:1px solid var(--line); border-radius:100px;
+  transition:all .15s ease; margin-bottom:40px;
+}
+.back-link:hover { color:var(--accent); border-color:var(--accent); background:var(--bg-card); }
+.lang-switch { display:inline-flex; align-items:center; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-mute); text-decoration:none; margin-left:8px; padding:8px 14px; border:1px solid var(--line); border-radius:100px; transition:all .15s ease; }
+.lang-switch:hover { color:var(--accent); border-color:var(--accent); background:var(--bg-card); }
+
+.post-eyebrow { display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--topic); margin-bottom:20px; }
+.post-eyebrow::before { content:''; width:28px; height:1px; background:var(--topic); }
+.post-title { font-family:var(--serif); font-weight:300; font-size:clamp(2.1rem,5.5vw,3.6rem); line-height:1.05; letter-spacing:-0.025em; color:var(--black); margin-bottom:18px; }
+.post-title em { font-style:italic; font-weight:300; color:var(--topic); }
+.beta-badge { display:inline-block; margin-left:12px; padding:4px 11px 5px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#fff; background:var(--beta); border-radius:100px; vertical-align:middle; line-height:1; }
+.post-dek { font-size:18px; color:var(--ink-soft); line-height:1.5; max-width:64ch; margin-bottom:24px; }
+.post-meta { display:flex; flex-wrap:wrap; gap:18px; align-items:center; font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-mute); padding:16px 0 28px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:40px; }
+.post-meta strong { color:var(--ink); font-weight:600; }
+
+.prose h2 { font-family:var(--serif); font-weight:500; font-size:clamp(1.5rem,3.2vw,2rem); letter-spacing:-0.015em; color:var(--black); margin:52px 0 16px; line-height:1.15; }
+.prose h2 em { font-style:italic; color:var(--topic); font-weight:500; }
+.prose p { margin-bottom:18px; color:var(--ink-soft); max-width:70ch; }
+.prose p strong { color:var(--ink); font-weight:600; }
+.prose ul { margin:0 0 20px; padding-left:0; list-style:none; max-width:70ch; }
+.prose ul li { position:relative; padding:8px 0 8px 26px; color:var(--ink-soft); border-bottom:1px solid var(--line); }
+.prose ul li:last-child { border-bottom:none; }
+.prose ul li::before { content:''; position:absolute; left:6px; top:16px; width:7px; height:7px; border-radius:50%; background:var(--topic); }
+.prose ul li strong { color:var(--ink); font-weight:600; }
+.prose code { font-family:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,monospace; font-size:.86em; background:var(--bg-soft); padding:1px 5px; border-radius:4px; color:var(--accent-deep); }
+
+.bigstat { display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center; background:linear-gradient(135deg,var(--bg-card) 0%,rgba(194,90,45,.05) 100%); border:1px solid var(--line); border-left:4px solid var(--topic); border-radius:var(--radius-lg); padding:26px 30px; margin:36px 0; }
+.bigstat-num { font-family:var(--serif); font-weight:300; font-style:italic; font-size:clamp(2rem,6vw,3.4rem); line-height:1; letter-spacing:-0.03em; color:var(--topic); white-space:nowrap; }
+.bigstat-text { font-size:15px; color:var(--ink-soft); line-height:1.55; }
+.bigstat-text strong { color:var(--ink); font-weight:600; }
+@media (max-width:560px){ .bigstat { grid-template-columns:1fr; gap:12px; } }
+
+.src-box { background:var(--bg-soft); border:1px solid var(--line); border-left:4px solid var(--ink-mute); border-radius:var(--radius); padding:20px 24px; margin:28px 0; font-size:13.5px; color:var(--ink-soft); line-height:1.6; }
+.src-box h3 { font-family:var(--serif); font-weight:600; font-size:1.05rem; color:var(--black); margin-bottom:8px; }
+.src-box a { color:var(--accent); }
+.src-box.beta { border-left-color:var(--beta); }
+
+.cta-card { display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; background:var(--black); color:#fff; border-radius:var(--radius-lg); padding:28px 32px; margin:52px 0 0; }
+.cta-card-text { max-width:46ch; }
+.cta-card-text .k { font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mid); display:block; margin-bottom:8px; }
+.cta-card-text h3 { font-family:var(--serif); font-weight:500; font-size:1.35rem; color:#fff; margin:0 0 6px; }
+.cta-card-text p { color:rgba(255,255,255,.7); font-size:14px; margin:0; }
+.cta-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.cta-btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); background:var(--mid); padding:13px 22px; border-radius:100px; text-decoration:none; white-space:nowrap; transition:filter .15s ease; }
+.cta-btn:hover { filter:brightness(1.08); }
+.cta-btn.ghost { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); }
+.cta-btn.ghost:hover { border-color:#fff; filter:none; }
+
+.post-foot { margin-top:56px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:11.5px; color:var(--ink-mute); line-height:1.6; }
+.post-foot a { color:var(--accent); }
+.post-foot .ibcs { margin-top:12px; font-size:11px; line-height:1.6; }
+.post-fig { margin:32px 0; }
+.post-fig img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--bg-card); box-shadow:var(--shadow-sm); }
+.post-fig figcaption { font-family:var(--mono); font-size:11.5px; color:var(--ink-mute); margin-top:10px; line-height:1.5; }
+.fig-pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:640px){ .fig-pair { grid-template-columns:1fr; } }
+.prose pre { font-family:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,monospace; font-size:13px; line-height:1.55; background:var(--black); color:#EDEBE4; border-radius:var(--radius); padding:16px 20px; margin:0 0 20px; overflow-x:auto; white-space:pre; }
+.prose pre .c { color:#9C9A92; }
+.prose ol.steps { list-style:none; counter-reset:st; margin:0 0 20px; padding:0; max-width:70ch; }
+.prose ol.steps > li { counter-increment:st; position:relative; padding:14px 0 14px 48px; color:var(--ink-soft); border-bottom:1px solid var(--line); }
+.prose ol.steps > li:last-child { border-bottom:none; }
+.prose ol.steps > li::before { content:counter(st); position:absolute; left:0; top:12px; width:30px; height:30px; border-radius:50%; background:var(--topic); color:#fff; font-family:var(--mono); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.prose ol.steps > li strong { color:var(--ink); font-weight:600; }
+.prose ol.steps pre { margin:10px 0 0; }
+.chain { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:28px 0 32px; }
+.chain div { background:var(--bg-card); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:var(--radius-sm); padding:12px 12px 14px; font-size:13px; color:var(--ink-soft); line-height:1.45; }
+.chain div b { display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-deep); margin-bottom:6px; }
+@media (max-width:720px){ .chain { grid-template-columns:1fr 1fr; } }
+.prose a { color:var(--accent); }
+.prose .cta-card a.cta-btn { color:var(--black); } .prose .cta-card a.ghost { color:#fff; }
+.post-video { max-width:460px; margin:32px auto; }
+.post-video video { display:block; width:100%; height:auto; aspect-ratio:4/5; border:1px solid var(--line); border-radius:var(--radius); background:var(--bg-card); box-shadow:var(--shadow-sm); }
+.post-video figcaption { font-family:var(--mono); font-size:11.5px; color:var(--ink-mute); margin-top:10px; line-height:1.5; }
+.chain.vier { grid-template-columns:repeat(4,1fr); }
+@media (max-width:720px){ .chain.vier { grid-template-columns:1fr 1fr; } }
+.post-fig img.schmal { max-width:620px; margin:0 auto; }
+@media (max-width:560px){ .back-link { margin-bottom:10px; } .lang-switch { margin:0 0 30px; } .post-eyebrow { display:flex; } }
+</style>
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://datenwgknowledgekitchen.com/deneb-bibliothek-post.html#article","headline":"62 Business-Charts für Deneb","url":"https://datenwgknowledgekitchen.com/deneb-bibliothek-post.html","name":"62 Business-Charts für Deneb","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"ChartKitchen für Deneb: 62 fertige Business-Charts für Power BI, kostenlos als Vorlage. Importieren, Felder zuordnen, fertig. Dazu der Weg über MockupKitchen von der Skizze zur ganzen Berichtsseite und die Ausgaben als Vega-Lite, Vega und HTML.","image":"https://datenwgknowledgekitchen.com/assets/start/covers/p-deneb-bibliothek-post.webp","mainEntityOfPage":"https://datenwgknowledgekitchen.com/deneb-bibliothek-post.html","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<div class="container">
+
+<a class="back-link" href="index.html">← Zurück zur Knowledge Kitchen</a>
+<a class="lang-switch" href="deneb-bibliothek-post_en.html">EN</a>
+
+<header>
+<div class="post-eyebrow">Post · Power BI &amp; Deneb</div>
+<h1 class="post-title">62 Business-Charts für Deneb, <em>fertig zum Importieren</em></h1>
+<p class="post-dek">Deneb kann fast alles zeichnen, nur fängt man jedes Mal bei null an. <strong>ChartKitchen für Deneb</strong> nimmt einem den Anfang ab: 62 Vorlagen für Säulen, Abweichungen, GuV, Tabellen und KPI-Karten, kostenlos. Und wer eine ganze Seite braucht, skizziert sie in MockupKitchen und lässt sie bauen.</p>
+<div class="post-meta">
+<span>Von <strong>Michael Tenner</strong></span>
+<span>Stand · <strong>Januar 2027</strong></span>
+<span>Lesezeit · <strong>~5 min</strong></span>
+</div>
+</header>
+
+<div class="prose">
+
+<h2>Warum eine <em>Bibliothek</em></h2>
+<p>Ein Säulenchart mit Plan, Vorjahr und Abweichung klingt harmlos. In Vega-Lite sind das <strong>über 2.600 Zeilen Code</strong>, wenn die Beschriftungen nicht überlappen, der Forecast schraffiert ist und das Chart auch in einer kleinen Kachel noch lesbar bleibt. Diese Arbeit macht man einmal gern, aber nicht in jedem Bericht neu.</p>
+<p>Deshalb gibt es die Charts jetzt fertig. Alle 62 stehen in der <a href="deneb-bibliothek.html">Galerie</a>, mit Vorschau und zum Ausprobieren mit eigenen Zahlen.</p>
+
+<figure class="post-fig"><img class="schmal" src="doku-assets/deneb/alle-de.webp" alt="Übersicht der 62 Chart-Vorlagen als kleine Vorschaubilder" loading="lazy"><figcaption>Die 62 Vorlagen: Zeit, Struktur, Serien, KPI und Weitere. Das 63. Feld ist frei für das Chart, das dir fehlt. Beispieldaten.</figcaption></figure>
+
+<ul>
+<li><strong>Zeit:</strong> Säulen und Linien mit Forecast, Abweichungen absolut und in Prozent, Wasserfall, Z-Diagramm</li>
+<li><strong>Struktur:</strong> Balken, Brücken, Tabellen mit Abweichungsbalken und die GuV in sieben Varianten</li>
+<li><strong>Serien:</strong> gestapelte Säulen, Marimekko, Heatmap, kleine Vielfache, Sparktabelle</li>
+<li><strong>KPI und Weitere:</strong> KPI-Karten, Statusliste, Kennzahlenbaum, Portfolio, Boxplot, Projektplan</li>
+</ul>
+
+<h2>Ein Chart in Power BI, <em>drei Schritte</em></h2>
+<ol class="steps">
+<li><strong>Vorlage herunterladen.</strong> In der <a href="deneb-bibliothek.html">Galerie</a> ein Chart öffnen, Titel, Referenz und Farben einstellen, „Deneb-Template laden“.</li>
+<li><strong>In Deneb importieren.</strong> Deneb-Visual anlegen, im Editor „Neu aus Vorlage“ wählen und die Datei laden. Es braucht Deneb ab Version 2.0.</li>
+<li><strong>Felder zuordnen.</strong> Periode oder Kategorie, dann die Measures für Ist (AC), Forecast (FC), Plan (PL) und Vorjahr (PY). Deine Namen dürfen anders lauten.</li>
+</ol>
+
+<figure class="post-fig"><img src="doku-assets/deneb/import.webp" alt="Säulenchart in Power BI Desktop neben einer Tabelle mit denselben Werten" loading="lazy"><figcaption>Importiert in Power BI Desktop, mit den Feldern „Umsatz Ist“, „Umsatz Prognose“ und „Umsatz Vorjahr“. Ein Klick auf eine Säule filtert die Tabelle, ein Klick in die Tabelle das Chart. Demodaten.</figcaption></figure>
+
+<p>Zwei Dinge waren uns dabei wichtig. Die Vorlagen <strong>passen sich der Kachel an</strong>: Ist wenig Platz, fallen zuerst Titelzeilen und Zusatzebenen weg, nicht die Zahlen. Und sie verhalten sich wie ein normales Visual, mit Tooltip und Kreuzfilter in beide Richtungen.</p>
+
+<h2>Eine ganze Seite: <em>skizzieren, dann bauen lassen</em></h2>
+<p>Ein einzelnes Chart ist schnell importiert. Bei einer Seite mit fünf Kacheln wird es mühsam. Deshalb stecken die Charts auch in <a href="mockup-kitchen.html">MockupKitchen</a>, unserem kostenlosen Werkzeug zum Skizzieren von Berichtsseiten. Für 42 Kachelarten zeigt die Skizze das echte Deneb-Chart, mit den eigenen Feldern und Beispielwerten.</p>
+
+<div class="chain vier">
+<div><b>1 · Kachel</b>Kachel doppelklicken, Chart wählen</div>
+<div><b>2 · Engine</b>Auf „Deneb“ stellen, Felder zuordnen</div>
+<div><b>3 · Export</b>ZIP mit den fertigen Specs herunterladen</div>
+<div><b>4 · Bauen</b>Claude Code setzt die Seite in den Bericht</div>
+</div>
+
+<figure class="post-video"><video controls muted playsinline preload="none" poster="doku-assets/deneb/rundgang-de.webp" aria-label="Rundgang: von der Galerie über die Skizze zur Power-BI-Seite"><source src="doku-assets/deneb/rundgang-de.mp4" type="video/mp4"></video><figcaption>Rundgang in 48 Sekunden, ohne Ton: Galerie, Skizze, Export, Power BI.</figcaption></figure>
+
+<figure class="post-fig"><img src="doku-assets/deneb/skizze-de.webp" alt="Skizze einer Umsatzseite in MockupKitchen mit fünf Deneb-Kacheln" loading="lazy"><figcaption>Die Skizze in MockupKitchen. Alle Werte sind Beispielwerte, auch die Zeilennamen.</figcaption></figure>
+<figure class="post-fig"><img src="doku-assets/deneb/powerbi-de.webp" alt="Dieselbe Umsatzseite in Power BI Desktop" loading="lazy"><figcaption>Dieselbe Seite in Power BI Desktop, auf einem kleinen Demomodell. Deshalb stehen hier andere Zahlen und die Regionen heißen richtig.</figcaption></figure>
+
+<p>Ganz ohne Handarbeit ging es bei dieser Demoseite nicht: Datenabfragen, Titelfarbe und Kopfzeile haben wir nach dem Bau noch angepasst. Die fünf Charts kamen fertig an.</p>
+
+<h2>Warum auch <em>Vega und HTML</em></h2>
+<p>Bei den freien Visuals in Power BI bewegt sich gerade viel. Microsoft <a href="https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/announcing-the-retirement-of-r-and-python-visuals-in-power-bi/5400748">stellt R- und Python-Visuals ein</a> und führt ein eigenes Vega-Visual auf der <a href="https://roadmap.fabric.microsoft.com/?product=powerbi">Roadmap</a>, als Vorschau für das erste Quartal 2027 (Stand Dezember 2026). Wir wollten nicht auf ein Format setzen. Jedes Chart kommt deshalb aus einer Quelle in vier Ausgaben:</p>
+<ul>
+<li><strong>Deneb-Template</strong> für Power BI, heute nutzbar</li>
+<li><strong>Vega-Lite</strong> für alles, was Vega-Lite 6 liest</li>
+<li><strong>Vega</strong> vorbereitet für das Visual von Microsoft. Testen können wir es dort erst, wenn es da ist.</li>
+<li><strong>HTML</strong> als eine Datei, die ohne Netz läuft, für Webseiten, iframes und Apps</li>
+</ul>
+
+<div class="src-box">
+<h3>Was geprüft ist und was nicht</h3>
+Alle 62 Typen haben wir in Power BI Desktop gezeichnet. Den Importdialog und den Kreuzfilter haben wir an zwei Vorlagen von Hand durchgespielt. Nicht getestet sind der Power-BI-Dienst, die mobile Ansicht und der PDF-Export. In Fabric Apps ist eine Deneb-Kachel aus MockupKitchen noch ein Platzhalter. Und die GuV-Charts sortieren nichts um: Sie brauchen eine saubere Reihenfolge aus dem Modell.
+</div>
+
+<h2>Welches Chart <em>fehlt dir?</em></h2>
+<p>Die <a href="deneb-bibliothek-doku.html">Anleitung</a> beschreibt alles Weitere: wie die Daten aussehen müssen, welche Einstellungen es gibt und welche Felder jedes der 62 Charts braucht. Wenn bei dir etwas hakt oder ein Chart fehlt, schreib uns das Chart und die Kachelgröße dazu, am besten als <a href="https://github.com/Losveratos/PowerBI-Kitchen-/issues">Issue auf GitHub</a>.</p>
+
+<div class="cta-card">
+<div class="cta-card-text">
+<span class="k">ChartKitchen für Deneb</span>
+<h3>Ein Chart aussuchen und ausprobieren</h3>
+<p>Kostenlos, ohne Anmeldung. Eigene Zahlen lassen sich aus Excel einfügen, sie bleiben im Browser.</p>
+</div>
+<div class="cta-actions">
+<a class="cta-btn" href="deneb-bibliothek.html">Zur Galerie →</a>
+<a class="cta-btn ghost" href="deneb-bibliothek-doku.html">Anleitung</a>
+</div>
+</div>
+
+<div class="post-foot">
+Mehr dazu: <a href="deneb-bibliothek-doku.html">Anleitung zu ChartKitchen für Deneb</a> · <a href="mockupkitchen-doku.html">MockupKitchen-Dokumentation</a> · <a href="https://github.com/Losveratos/PowerBI-Kitchen-">Quelltext auf GitHub</a>
+<div class="ibcs">ChartKitchen für Deneb ist ein unabhängiges Projekt der Daten-WG. Einzelne Konzepte der Notation sind an IBCS® angelehnt, das Projekt ist nicht zertifiziert und nicht mit der IBCS Association verbunden. Microsoft, Power BI und Fabric sind Marken von Microsoft. Deneb ist ein eigenständiges Projekt und gehört nicht zur Daten-WG.</div>
+</div>
+
+</div>
+</div>
+</body>
+</html>

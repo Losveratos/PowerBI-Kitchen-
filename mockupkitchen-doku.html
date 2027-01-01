@@ -27,7 +27,7 @@ body{font-family:var(--sans);font-size:16px;line-height:1.62;color:var(--ink);ba
   -webkit-font-smoothing:antialiased;min-height:100vh;}
 a{color:inherit;}
 .wrap{max-width:1180px;margin:0 auto;padding:32px 26px 120px;display:grid;grid-template-columns:230px 1fr;gap:48px;}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:20px;}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:20px;}}
 
 /* top chrome */
 .topbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;}
@@ -146,9 +146,9 @@ td.fam-what{color:var(--ink-soft);min-width:190px;}
 td.fam-what strong{display:block;}
 @media(max-width:760px){table.fam-tbl{min-width:620px;}td.fam-what{min-width:0;}}
 figure.fig.narrow{max-width:380px;}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}@media(max-width:760px){.two{grid-template-columns:1fr;}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);}}
 </style>
-<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#article","headline":"MockupKitchen byDatenWG · Dokumentation","url":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","name":"MockupKitchen byDatenWG · Dokumentation","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Dokumentation von MockupKitchen byDatenWG: Power-BI-Berichte und Fabric Apps im Workshop skizzieren, Templates von ChartKitchen und P&L Statement als Schalter je Kachel, bedingte Formatierung je Tabellenspalte, Export als Spec für dwg und Claude Code, dazu die Claude-App.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/tool-mockup-kitchen.webp","mainEntityOfPage":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","datePublished":"2026-12-01","dateModified":"2026-12-13","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#article","headline":"MockupKitchen byDatenWG · Dokumentation","url":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","name":"MockupKitchen byDatenWG · Dokumentation","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Dokumentation von MockupKitchen byDatenWG: Power-BI-Berichte und Fabric Apps im Workshop skizzieren, Templates von ChartKitchen und P&L Statement als Schalter je Kachel, bedingte Formatierung je Tabellenspalte, Export als Spec für dwg und Claude Code, dazu die Claude-App.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/tool-mockup-kitchen.webp","mainEntityOfPage":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","datePublished":"2026-12-01","dateModified":"2027-01-01","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="full"></script>
@@ -169,8 +169,8 @@ figure.fig.narrow{max-width:380px;}
     <h1 class="doc-title">MockupKitchen <em>byDatenWG</em></h1>
     <p class="dek">MockupKitchen skizziert Berichtsseiten für Power BI und Fabric Apps, bevor jemand baut: im Workshop, am eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude Code den Bericht oder die dwg cli die App baut.</p>
     <div class="meta">
-      <span>Version · <strong>0.16.0</strong></span>
-      <span>Stand · <strong>2026-12-13</strong></span>
+      <span>Version · <strong>0.17.0</strong></span>
+      <span>Stand · <strong>2026-12-31</strong></span>
       <span>Läuft im Browser</span>
     </div>
   </header>
@@ -206,7 +206,7 @@ figure.fig.narrow{max-width:380px;}
 <h3>Bestehendes Projekt in die Standards bringen</h3>
 <p>Gedacht für den Workshop mit einem Bericht, den es schon gibt: einlesen, ansehen, was vom Standard abweicht, und Punkt für Punkt entscheiden.</p>
 <ol class="steps">
-<li><strong>Ordner wählen.</strong> Power BI: der Projektordner mit der Datei <code>.pbip</code> (darin <code>.Report</code> im PBIR-Format und <code>.SemanticModel</code>). Fabric App: der Ordner mit <code>rayfin/rayfin.yml</code>. Die Dateien bleiben auf deinem Rechner. Ordnerzugriff gibt es im Browser nur in Chrome und Edge; die Claude-App liest den Ordner selbst. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP (Claude-App „Aus Fabric holen“ oder <code>dwg fabric pull</code>).</li>
+<li><strong>Ordner wählen.</strong> Power BI: der Projektordner mit der Datei <code>.pbip</code> (darin <code>.Report</code> im PBIR-Format und <code>.SemanticModel</code>). Fabric App: der Ordner mit <code>rayfin/rayfin.yml</code>. Die Dateien bleiben auf deinem Rechner. Ordnerzugriff gibt es im Browser nur in Chrome und Edge; die Claude-App liest den Ordner selbst. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP (Claude-App: Workspace binden und den Bericht öffnen, oder <code>dwg fabric pull</code>).</li>
 <li><strong>Prüfen.</strong> Der Dialog <em>In DatenWG-Standards bringen</em> listet den Rahmen (Kopfband, Navigation, Filter, Fußleiste, bei einer Fabric App Burger-Menü), Pixelraster, Zwischenraum, Lücken und Farben, dazu je Kachel einen Vorschlag: ChartKitchen mit Szenario-Notation statt Säulen, Balken statt Kreis, KPI-Karte statt Tacho, die GuV mit P&amp;L Statement, Slicer ins Filterpanel. Fehlt einer Kachel die Vergleichskennzahl, schlägt das Modell eine passende vor (z. B. „Umsatz VJ“ zu „Umsatz“). Hinweise zum Einlesen (übereinanderliegende oder ausgeblendete Kacheln, Measures, die nur im Bericht stehen, fehlendes Datenmodell) stehen oben.</li>
 <li><strong>Auswählen.</strong> Jeder Punkt lässt sich abwählen. <em>Farben DatenWG</em> abwählen behält die Firmenfarben (Kunden-CI). Vorschläge, bei denen Felder verloren gingen, sind nicht vorgewählt. Der Knopf zählt, was übernommen wird.</li>
 <li><strong>Übernehmen.</strong> Geänderte Seiten bekommen den Zusatz <code>(Standard)</code> (eindeutig: „(Standard 2)“ und so weiter) und kommen beim Bau als neue Seiten neben die alten; Seiten ohne Änderung bleiben mit dem Original verbunden. <em>Vorher und nachher</em> zeigt beide Stände nebeneinander, ein Klick vergrößert das Bild. Strg+Z nimmt alles in einem Schritt zurück.</li>
@@ -226,6 +226,7 @@ figure.fig.narrow{max-width:380px;}
 </section>
 <section class='doc-sec' id='visuals'><h2><span class='snum'>05</span>Visuals, Felder und Modell</h2><ul class="steps">
 <li><strong>Visual wählen</strong> legt den Typ der Kachel fest: ChartKitchen, native Power-BI-Visuals, Deneb und die Custom Visuals von DatenWG. <strong>Einrichten</strong> öffnet den Arbeitsbereich mit großer Vorschau, Rollen und Darstellung.</li>
+<li>Mit der Engine <strong>Deneb</strong> zeigt die Kachel das echte Chart aus der Bibliothek <a href="deneb-bibliothek-doku.html">„ChartKitchen für Deneb“</a>. Der Export enthält dazu <code>deneb-visuals.json</code> mit der fertigen Vega-Lite-Spezifikation und deinen Feldern, der Skill <code>mockup-to-powerbi</code> setzt sie in den Bericht ein. In Fabric Apps und im Live-Deploy bleibt eine Deneb-Kachel vorerst ein Platzhalter.</li>
 <li><strong>Felder</strong> ziehst du aus dem Modell auf die Kachel oder in eine Rolle. Ein Klick legt ein Feld auf die gewählte Kachel.</li>
 <li><strong>Kennzahlen-Steckbrief:</strong> Doppelklick auf ein Feld. Dort stehen Typ, Format, DAX aus dem TMDL, Verantwortliche, Quelle, Ziel und eine <em>DAX-Notiz</em>. Die Notiz geht als <code>daxComment</code> in die Spec.</li>
 <li><strong>Small Multiples</strong> sind eine Option, kein eigenes Visual: Kachel wählen, Schalter „▦ Small Multiples“ unter der Visual-Wahl, dann ein Feld in die Rolle „Small Multiples nach“ ziehen. Geht bei allen Diagrammen mit Kategorieachse (Säulen, Balken, Linie, Wasserfall, ChartKitchen-Templates), nicht bei Kreis, Karte, Treemap, Tacho und P&amp;L. Beim Wechsel von Art oder Template bleibt die Option, wenn das Ziel sie kann. Das ältere feste Visual „Small Multiples (Säulen, fest)“ stellt ein Klick auf Säulen mit dieser Option um. In der Spec steht <code>analysis.smallMultiples</code>; Power BI bekommt die Rolle <em>Small multiples</em> (native Diagramme) bzw. <em>multiples</em> (ChartKitchen).</li>
@@ -332,9 +333,19 @@ figure.fig.narrow{max-width:380px;}
 <tr><td class="sname">Export prüfen</td><td>prüft die Spec und behebt, was den Export blockiert</td></tr>
 </tbody></table></div>
 <p>Auf Wunsch schickt die App ein Bild der aktuellen Seite mit, damit Claude das Layout sieht (Schalter „Seitenbild mitschicken“).</p>
-<h3>Projekt öffnen</h3>
-<p>In der installierten App liest „⇄ Projekt öffnen“ deinen PBIP-Ordner direkt: das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar. Ein Ordner mit <code>rayfin/rayfin.yml</code> wird als Fabric App gelesen, eine von dwg gebaute App exakt über <code>dwg mockup export --app</code>. Danach öffnet sich gleich <em>In DatenWG-Standards bringen</em>.</p>
-<p><strong>Aus Fabric holen:</strong> Liegt der Bericht nur im Fabric-Workspace, trägst du Workspace und Bericht ein. <code>dwg fabric pull</code> holt Bericht und Modell mit deiner fab-Anmeldung als PBIP in einen Ordner (nur lesend, Standard <code>~/Projekte/Fabric-&lt;Bericht&gt;</code>), danach geht es weiter wie bei „Projekt öffnen“. Workspace und Modell stehen dann schon unter Spec &amp; Deploy.</p>
+<h3>Workspace oder Projekt binden</h3>
+<p>In der installierten App bindest du einmal einen Fabric-Workspace oder einen Projektordner. Die App merkt sich die Bindung: Die Kopfleiste zeigt ihren Namen („⇄ Vertrieb“), und „Bestehendes Projekt“ im Startdialog führt direkt zu ihren Berichten und Apps.</p>
+<ul>
+<li><strong>Fabric-Workspace:</strong> Vorher prüft die App, ob alles bereit ist: dwg (sie sucht es auch selbst), die Fabric CLI und deine Anmeldung. Fehlt etwas, steht dort der nächste Schritt, bei fehlender Anmeldung mit dem Knopf „Anmelden“ (öffnet ein Terminal mit <code>fab auth login</code>, die Anmeldung läuft im Browser). Danach wählst du den Workspace aus der Liste (mit Suche) und bindest ihn.</li>
+<li><strong>Projektordner:</strong> Links „Zuletzt genutzt“ und Orte, rechts die Unterordner. Power-BI-Projekte sind mit <em>PBIP</em> markiert, Fabric Apps (<code>rayfin/rayfin.yml</code>) mit <em>Fabric App</em>. „Ordner binden“ bindet den gewählten Ordner, „Nur öffnen“ liest ihn einmal ein, ohne zu binden. Ein Pfad lässt sich auch eintippen.</li>
+</ul>
+<p>Gebunden zeigt der Dialog die Berichte und Fabric Apps des Workspace bzw. die Projekte im Ordner. Ein Klick auf „Öffnen“ liest sie ein, danach öffnet sich <em>In DatenWG-Standards bringen</em>.</p>
+<ul>
+<li><strong>Bericht aus dem Workspace:</strong> Die App holt ihn mit deiner Anmeldung als PBIP nach <code>~/Projekte/&lt;Workspace&gt;/&lt;Bericht&gt;</code> (nur lesend). Beim nächsten Öffnen frischt <code>dwg fabric pull --update</code> diese Kopie auf: Hat sich der Bericht im Workspace nicht geändert, bleibt alles, wie es ist; sonst kommt der neue Stand, und der alte liegt daneben. Der Ordner <code>mockup/</code> mit Spec und Entwurf bleibt unberührt.</li>
+<li><strong>Fabric App aus dem Workspace:</strong> Im Workspace liegt die App nur gebaut. Die App sucht den Quellordner auf deinem Rechner (<code>rayfin/.deployments.json</code> nennt Workspace und App). Findet sie keinen, wählst du ihn einmal mit „Ordner wählen“, die App merkt sich die Zuordnung.</li>
+<li><strong>Nichts wird still ersetzt:</strong> Hat dein Entwurf Änderungen, fragt die App vor dem Öffnen. „Nein“ lässt Entwurf und Kopie, wie sie sind.</li>
+</ul>
+<p>⟳ neben dem Namen in der Kopfleiste liest das zuletzt Geöffnete neu. „Anderes binden“ und „Bindung lösen“ stehen oben im Dialog. Der Reiter <em>Projekt</em> zeigt Bindung und aktuelles Projekt. Der bisherige Stand bleibt mit Strg+Z erreichbar.</p>
 <h3>Spec &amp; Deploy</h3>
 <ol class="steps">
 <li>Prüfung des Entwurfs, Export als ZIP oder nur <code>mockup-spec.json</code>, Auftrag für Claude Code kopieren.</li>

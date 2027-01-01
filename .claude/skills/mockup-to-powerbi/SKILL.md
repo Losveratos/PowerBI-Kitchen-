@@ -111,7 +111,8 @@ geht auch allein, ohne PBIP.
    wandern sie in Schritt 8 in die PowerPoint.
    **Leere `pbir-visuals.<Seite>.json` (`[]`) sind kein Fehler.** Die Tool-Datei
    enthält nur native Visuals mit vollständigen Pflichtrollen und die Slicer.
-   ChartKitchen-, Custom- und Deneb-Kacheln stehen nur in `mockup-spec.json`,
+   ChartKitchen- und Custom-Kacheln stehen nur in `mockup-spec.json`, Deneb-Kacheln
+   mit fertiger Vega-Lite-Spezifikation zusätzlich in `deneb-visuals.json`,
    Text- und Button-Kacheln baut der Skill als `shape`/`actionButton` mit Text
    (ab Tool 0.5.2 fehlen sie in der Tool-Datei, ältere Exporte führen sie noch als
    `textbox`). Die Vorlagen setzen für Diagramme `engine: "ck"`, eine Seite nur
@@ -224,6 +225,8 @@ mockup-out/
 │                  chrome-commands.sh · chrome-commands.ps1
 │                  analysis-commands.sh · analysis-commands.ps1
 │                  zones.json · chartkitchen-slots.json · deneb-slots.json
+│                  deneb-visuals/<id>.visual.json
+│                                    (nur wenn die Seite fertige Deneb-Kacheln hat)
 │                  custom-visuals.json  (Index der Custom Visuals)
 │                  custom-visuals/<id>.visual.json · custom-commands.sh/.ps1
 │                                    (nur wenn die Seite Custom Visuals hat)
@@ -350,7 +353,7 @@ sich bei Wiederholung verhält (`idempotent`) und was beim zweiten Lauf gilt
 - ChartKitchen-Slots: Anzahl, Typ → `chartKitchenMode` (korrigierte Modi mit
   `orientationFrom`), Weg (Live-Runner, Referenz-Instanz, Platzhalter oder
   Ersatzvisual), Warnungen aus den Slots
-- Deneb-Slots: Anzahl
+- Deneb-Slots: Anzahl, davon fertig (`ready`), und was offenen Kacheln fehlt (`missing`)
 - Custom Visuals: welche (`dataKitchenGantt`, `pnlByDatenWG`, `ibcsKpiCard`),
   welche `.pbiviz` registriert werden muss, und ob eine Pflichtrolle leer ist
   (`plan.json` → `issues`, `customVisuals`)
@@ -713,7 +716,18 @@ Die `warnings` je Slot sind die Stellen, an denen das Mapping aufpassen muss:
   **Vorschlag** — was die Referenz-Instanz zeigt, gewinnt.
 - **Weder noch:** Platzhalter setzen (Befehle in `commands.md`) oder
   `--ck-fallback` (Schritt 0), und im Abschlussbericht auflisten. Nicht raten.
-- **Deneb-Slots** (`deneb-slots.json`): über den Skill
+- **Deneb-Slots** (`deneb-slots.json`): Steht `ready: true`, liegt das Visual fertig
+  unter `deneb-visuals/<id>.visual.json` (Vorlage aus „ChartKitchen für Deneb“, Felder
+  der Kachel, Sortierung, Titel). Einsetzen, nachdem die Seite steht und **vor** den
+  Analyse-Befehlen (der genaue Aufruf steht in `commands.md`):
+  `python scripts/deneb_insert.py "<Name>.Report" "mockup-out/<Seitenslug>" "<Seitenname>"`.
+  Das Skript trägt das Deneb-Visual in `publicCustomVisuals` ein, ersetzt nur
+  Platzhalter und frühere Deneb-Visuals, behält Filter am Visual und lässt sich
+  wiederholen. Power BI lädt das Deneb-Visual beim Öffnen aus AppSource; ist AppSource
+  in der Organisation gesperrt, muss es der Admin freigeben.
+  Die Vorlage liest die Felder über ihren Anzeigenamen im Visual: dort nichts umbenennen.
+  Slots mit `ready: false` bleiben Platzhalter; `missing` nennt die fehlenden Rollen.
+  Kacheln ohne Vorlage: über den Skill
   [`deploy-to-powerbi`](../deploy-to-powerbi/SKILL.md) bzw. `pbir visuals deneb`.
 
 ### Schritt 6a · Custom Visuals (`engine: "custom"`)

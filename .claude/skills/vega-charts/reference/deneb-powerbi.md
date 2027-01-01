@@ -36,13 +36,19 @@ Ein Template ist ein VL/Vega-Spec **plus** `usermeta`:
 ```json
 "usermeta": {
   "information": {"name":…, "description":…, "author":…, "uuid":…, "generated":…},
-  "deneb": {"build":…, "metaVersion":1, "provider":"vegaLite", "providerVersion":"5.16.3"},
+  "deneb": {"build":"2.0.1.0", "metaVersion":2, "provider":"vegaLite", "providerVersion":"6.4.3"},
   "interactivity": {"tooltip":true, "contextMenu":true, "selection":false, "highlight":false, "dataPointLimit":60},
-  "dataset": [ {"key":"__0__","name":"Kategorie","description":…,"type":"text","kind":"column"}, … ]
+  "config": "{…}",
+  "datasets": {"dataset": [ {"key":"__dataset.0__","name":"Kategorie","description":…,"type":"text","kind":"column"}, … ]}
 }
 ```
-- `dataset[*].key` = **Platzhalter** (`__0__`, `__1__`, …), die im Spec-Body stehen.
-- `type`: `text|numeric|dateTime|boolean` · `kind`: `column` (row-level) | `measure` (aggregiert).
+- Stand Deneb 2.0 (Dez 2026): `metaVersion` 2, `datasets.dataset` statt `dataset`, `config` als String. Alte Vorlagen (metaVersion 1,
+  `dataset`, `__0__`) importiert Deneb weiter.
+- `datasets.dataset[*].key` = **Platzhalter** (`__dataset.0__`, …). Deneb ersetzt sie beim Import im ganzen Text der Spezifikation.
+- `type`: `text|numeric|dateTime|bool` · `kind`: `column` (row-level) | `measure` (aggregiert). Name ≤ 100, Beschreibung ≤ 300 Zeichen.
+- Fertige Typen samt Kern und Prüfskript: `deneb-bibliothek/` (Seite `deneb-bibliothek.html`). Neue Vorlagen am besten dort als Typ anlegen.
+- **Klick auf gerechnete Teile:** Hat das Datum `__row__`, wählt Deneb genau diese Zeile. Fehlt es, sucht Deneb Zeilen mit denselben Feldwerten;
+  passen alle oder ist kein Quellfeld da, wird die Auswahl geleert. Summen und „Übrige“ deshalb per `aggregate` ohne `__row__` zeichnen.
 - **Boxplot/Verteilung:** Wert als `column`, NICHT `measure` (sonst aggregiert PBI vorab).
 - `FC`-Flag o. Ä. als `numeric column` (1/0).
 - Import in Deneb: „Neue Spezifikation → Aus Vorlage erstellen → Importieren", dann Felder zuordnen.

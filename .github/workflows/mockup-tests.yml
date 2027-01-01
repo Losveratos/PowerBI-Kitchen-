@@ -20,6 +20,9 @@ on:
       - "scripts/mockup-release.js"
       - "scripts/build_mockup_standalone.py"
       - "assets/fonts/**"
+      # Deneb-Kacheln: MockupKitchen lädt Bibliothek und Vega direkt
+      - "deneb-bibliothek/**"
+      - "assets/js/vendor/vega*"
       - ".github/workflows/mockup-tests.yml"
   pull_request:
     paths:
@@ -32,6 +35,9 @@ on:
       - "scripts/mockup-release.js"
       - "scripts/build_mockup_standalone.py"
       - "assets/fonts/**"
+      # Deneb-Kacheln: MockupKitchen lädt Bibliothek und Vega direkt
+      - "deneb-bibliothek/**"
+      - "assets/js/vendor/vega*"
       - ".github/workflows/mockup-tests.yml"
   workflow_dispatch:
 

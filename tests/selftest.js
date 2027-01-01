@@ -59,7 +59,7 @@ window.runChartBuilderSelfTest = async function runChartBuilderSelfTest(opts){
     unit:state.unit, unitScale:state.unitScale, decimals:state.decimals, msg:state.msg,
     stack100:state.stack100, bridgePY:state.bridgePY, bridgeRel:state.bridgeRel,
     treeJson:state.treeJson, varRefCols:state.varRefCols, varYTD:state.varYTD,
-    grpFacet:state.grpFacet, grpScale:state.grpScale, zMonthCol:state.zMonthCol, zMonthRef:state.zMonthRef, tableDims:state.tableDims, rawVega:state.rawVega,
+    grpFacet:state.grpFacet, grpScale:state.grpScale, zMonthCol:state.zMonthCol, zMonthRef:state.zMonthRef, tableDims:state.tableDims, rawVega:state.rawVega, rawVegaTouched:state.rawVegaTouched,
     t1:$t('t1'), t2:$t('t2'), t3:$t('t3'),
   };
   const restore = ()=>{
@@ -70,7 +70,7 @@ window.runChartBuilderSelfTest = async function runChartBuilderSelfTest(opts){
       decimals:snap.decimals, msg:snap.msg, stack100:snap.stack100,
       bridgePY:snap.bridgePY, bridgeRel:snap.bridgeRel,
       treeJson:snap.treeJson, varRefCols:snap.varRefCols, varYTD:snap.varYTD,
-      grpFacet:snap.grpFacet, grpScale:snap.grpScale, zMonthCol:snap.zMonthCol, zMonthRef:snap.zMonthRef, tableDims:snap.tableDims, rawVega:snap.rawVega});
+      grpFacet:snap.grpFacet, grpScale:snap.grpScale, zMonthCol:snap.zMonthCol, zMonthRef:snap.zMonthRef, tableDims:snap.tableDims, rawVega:snap.rawVega, rawVegaTouched:snap.rawVegaTouched});
     const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v==null?'':v; };
     set('t1',snap.t1); set('t2',snap.t2); set('t3',snap.t3);
     try{ renderAll(); }catch(e){}
@@ -80,6 +80,10 @@ window.runChartBuilderSelfTest = async function runChartBuilderSelfTest(opts){
     await loadVegaLibs();
     const VL = window.vegaLite, embed = window.vegaEmbed;
     ok('vega-libs geladen', VL && embed, 'vegaLite/vegaEmbed nicht verfügbar');
+
+    /* KPI-Kacheln laufen ohne bewusste Wahl als Raw-Vega. Die Vega-Lite-Prüfungen
+       brauchen deshalb eine feste Engine; Raw-Vega prüfen die Gruppen W und AA. */
+    state.rawVegaTouched=true; state.rawVega=false;
 
     /* === A) Regression über alle Typen ============================== */
     for(const id of TYPES){
@@ -771,7 +775,7 @@ window.runChartBuilderSelfTest = async function runChartBuilderSelfTest(opts){
         const host=document.createElement('div'); host.style.width='700px'; host.style.height='300px'; document.body.appendChild(host);
         let renderOk=false, html='';
         try{ await embed(host, bodyT, {actions:false, renderer:'svg'}); html=host.innerHTML; renderOk=true; }catch(e){}
-        const diamondCount = (html.match(/aria-roledescription="point"/g)||[]).length;
+        const diamondCount = host.querySelectorAll('.mark-symbol path').length;  /* Vega 6 beschriftet einzelne Symbole nicht mehr */
         const hasLegend = ['LETZTE 30 TAGE','5T Ø','TÄGLICH'].every(t=>html.includes(t));
         host.remove();
         ok('M · kpiTrend · Deneb-Export: Diamant-Marker vorhanden, kein NaN',
@@ -784,7 +788,7 @@ window.runChartBuilderSelfTest = async function runChartBuilderSelfTest(opts){
         const host2=document.createElement('div'); host2.style.width='700px'; host2.style.height='300px'; document.body.appendChild(host2);
         let html2='';
         try{ await embed(host2, bodyT2, {actions:false, renderer:'svg'}); html2=host2.innerHTML; }catch(e){}
-        const diamondCount2 = (html2.match(/aria-roledescription="point"/g)||[]).length;
+        const diamondCount2 = host2.querySelectorAll('.mark-symbol path').length;
         host2.remove();
         ok('M · kpiTrend · kpiNoLabels blendet Legende aus, Marker bleiben',
            !['LETZTE 30 TAGE','5T Ø','TÄGLICH'].some(t=>html2.includes(t)) && diamondCount2===diamondCount);
@@ -1374,9 +1378,9 @@ window.runChartBuilderSelfTest = async function runChartBuilderSelfTest(opts){
       loadPreset('tableHier'); state.rawVega=true;
       const tpl=denebTemplate();
       let parses=false; try{ parses=!!window.vega.parse(tpl); }catch(e){}
-      ok('W · Raw-Vega-Tabelle · Deneb-Template gültiges Vega (provider vega, baked=0, Limit≥1000, Signale)',
+      ok('W · Raw-Vega-Tabelle · Deneb-Template gültiges Vega (provider vega, baked=0, Limit≤250, Signale)',
          parses && tpl.usermeta && tpl.usermeta.deneb.provider==='vega' && tplBakedRows(tpl)===0 &&
-         tpl.usermeta.interactivity.dataPointLimit>=1000 && Array.isArray(tpl.signals));
+         tpl.usermeta.interactivity.dataPointLimit<=250 && Array.isArray(tpl.signals));
       ok('W · Raw-Vega-Tabelle · Hierarchie-Dims + Messwerte im Dataset',
          tpl.usermeta.dataset.filter(d=>d.kind==='column'&&d.type==='text').length>=2 && tpl.usermeta.dataset.some(d=>d.kind==='measure'));
       /* eingebettet rendern + Collapse versteckt Kinder (Eltern-Synthese + Signal) */
@@ -1496,7 +1500,7 @@ window.runChartBuilderSelfTest = async function runChartBuilderSelfTest(opts){
          !JSON.stringify(denebTemplate()).includes('"content":"data"') && !JSON.stringify(denebTemplate()).includes('__selected__'));
       state.vlTooltip=saveTip; state.vlCross=saveCross;
 
-      /* vlVega: Export als reines Vega v5 (vegaLite.compile), nicht mehr Vega-Lite-JSON */
+      /* vlVega: Export als reines Vega v6 (vegaLite.compile), nicht mehr Vega-Lite-JSON */
       const saveVega=state.vlVega; state.vlVega=true; renderAll();
       const spec = vegaSpec(false);
       let vegaText=null, err=null;
@@ -1507,9 +1511,30 @@ window.runChartBuilderSelfTest = async function runChartBuilderSelfTest(opts){
         parsedOk = !!window.vega.parse(parsed);
         isRawVega = Array.isArray(parsed.marks) && !('encoding' in parsed) && !('mark' in parsed);
       }catch(e){}
-      ok('Z1b · vlVega · exportSpecText liefert gültiges, geparstes Vega v5 (kein Vega-Lite mehr)',
+      ok('Z1b · vlVega · exportSpecText liefert gültiges, geparstes Vega v6 (kein Vega-Lite mehr)',
          !err && parsedOk && isRawVega, err||'');
       state.vlVega=saveVega;
+    }
+
+    /* === Y2) Ausgabeform Deneb 2.x: Schlüssel, Grenzen, Feldnamen mit Leerzeichen ===== */
+    if(typeof denebV2==='function'){
+      let bad=[], n=0;
+      for(const roh of [false,true]) for(const id of TYPES){
+        if(SVG_ONLY.includes(id)) continue;
+        setType(id); state.rawVega=roh; renderAll();
+        const t=denebV2(denebTemplate()); if(!t){ bad.push(id+': leer'); continue; } n++;
+        const um=t.usermeta, wo=id+(roh?'@raw':''), body=clone(t); delete body.usermeta; const txt=JSON.stringify(body);
+        if(um.deneb.metaVersion!==2 || um.dataset || !um.datasets.dataset.every(d=>/^__[a-zA-Z0-9_]+\.\d+__$/.test(d.key))) bad.push(wo+': usermeta');
+        if(!(um.interactivity.dataPointLimit>=1 && um.interactivity.dataPointLimit<=250)) bad.push(wo+': Limit');
+        if(um.information.name.length>100 || um.information.description.length>300) bad.push(wo+': Textlänge');
+        if(/__\d+__/.test(txt.replace(/__dataset\.\d+__/g,''))) bad.push(wo+': alter Platzhalter');
+        if(/datum\.__dataset/.test(txt)) bad.push(wo+': Punktschreibweise');
+        /* so wie Deneb beim Import: Schlüssel gegen den echten Feldnamen tauschen */
+        const imp=JSON.parse(txt.replace(/__dataset\.(\d+)__/g,(m,i)=>'Net Sales '+i)); imp.config=JSON.parse(um.config);
+        try{ window.vega.parse(um.deneb.provider==='vega' ? imp : VL.compile(imp).spec); }catch(e){ bad.push(wo+': '+(e.message||e).slice(0,80)); }
+      }
+      state.rawVega=false;
+      ok('Y · Deneb-2-Ausgabe · '+n+' Templates gültig, auch mit Leerzeichen im Feldnamen', bad.length===0, bad.slice(0,8).join(' | '));
     }
 
     /* === Z2) Barrierefreiheit: Tastatur-Bedienbarkeit + Accessible Name ===== */

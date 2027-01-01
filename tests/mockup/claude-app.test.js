@@ -24,6 +24,11 @@
      Tour: --mk-dock-right statt CSS-Umweg
      E10  Vollzugriff „prompt“ gilt als erlaubt (nichts beim Laden), Ablehnung → Downloads und „Berechtigungen öffnen“,
           ENOTSUP nur einmal über Downloads
+   Abnahme 21.12.: Dialog „Bestehendes Projekt“ (Kopfleiste und Startdialog): Ordneransicht mit Zuletzt genutzt, Orten und
+     markierten PBIP- und App-Ordnern, Pfad als Ausweg; Fabric aus Listen (dwg fabric list), Suche, Holen über die Auswahl
+   Abnahme 22.12.: Binden. Check (dwg fabric status) mit Knopf „Anmelden“, Workspace binden, Berichte und Fabric Apps der
+     Bindung, Bericht als feste Kopie mit fabric pull --update (unverändert: nichts ersetzt), ⟳ in der Kopfleiste, Fabric App
+     ohne Quellordner: Ordner zuweisen (gemerkt), Ordner binden, Bindung lösen
    node tests/mockup/claude-app.test.js [--quiet] [--shots <ordner>]   (--shots: Bilder von Deploy, Projekt und Über) */
 
 const fs = require('fs');
@@ -174,7 +179,7 @@ async function runPlatform(browser, file, P) {
   cp(path.join(FIX, 'altbericht', 'Vertrieb.Report'), 'Projekte/OhneModell/Vertrieb.Report'); fs.copyFileSync(path.join(FIX, 'altbericht', 'Vertrieb.pbip'), path.join(real, 'Projekte/OhneModell/Vertrieb.pbip'));
   fs.mkdirSync(path.join(real, 'Projekte/Alt/Alt.Report'), { recursive: true }); fs.writeFileSync(path.join(real, 'Projekte/Alt/Alt.Report/report.json'), '{}');
   // svcMode: was der Plan beim Vergleich mit dem Workspace meldet (none: nicht verglichen, same, changed, error)
-  let savedState = null, pullDelay = 0, svcMode = 'none', repulls = 0;
+  let savedState = null, pullDelay = 0, svcMode = 'none', repulls = 0, statusMode = 'ok';
 
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'de-DE' });
   const page = await ctx.newPage();
@@ -198,10 +203,23 @@ async function runPlatform(browser, file, P) {
     if (args[0] === '--help') return { code: 0, stdout: 'dwg · eine App-Spec für Fabric App und Power BI\n', stderr: '' };
     if (args[0] === 'mockup' && args[1] === 'import') { fs.writeFileSync(toReal(opt(args, '--out')), '{"pages":[]}\n'); return { code: 0, stdout: 'app-spec.json geschrieben', stderr: '' }; }
     if (args[0] === 'check') return { code: 0, stdout: 'dwg check: 0 Fehler', stderr: '' };
+    if (args[0] === 'fabric' && args[1] === 'status' && statusMode === 'old') return { code: 1, stdout: 'dwg · eine App-Spec für Fabric App und Power BI\n\n  install | update | doctor\n', stderr: '' };
+    if (args[0] === 'fabric' && args[1] === 'status') {
+      // wie dwg fabric status --json: fab da, angemeldet oder nicht
+      const login = statusMode === 'ok' ? { ok: true, account: 'max@kunde.de', text: 'Angemeldet als max@kunde.de.', next: '' } : { ok: false, account: null, text: 'Die Fabric CLI ist nicht angemeldet.', next: 'Anmelden: fab auth login (öffnet den Browser), danach die App neu prüfen.' };
+      return { code: 0, stdout: JSON.stringify({ ok: login.ok, dwg: { ok: true, version: '0.2.0', node: '22' }, fab: { ok: true, cmd: 'fab', version: '1.3.1', text: 'Fabric CLI gefunden (1.3.1).', next: '' }, login }), stderr: '' };
+    }
+    if (args[0] === 'fabric' && args[1] === 'list') {
+      // wie dwg fabric list --json: ohne --workspace die Workspaces (persönlicher Bereich als Personal), mit Berichte und Fabric Apps
+      if (opt(args, '--workspace')) return { code: 0, stdout: JSON.stringify({ workspace: { id: 'ws-fin', name: 'Finanzen & Controlling' }, reports: [{ id: 'r1', name: 'Umsatz 2026' }, { id: 'r2', name: 'Kosten' }],
+        apps: [{ id: 'a1', name: 'Controlling App', type: 'App', local: (opt(args, '--local') || '').split(';').some(x => x === J(P.home, 'Projekte')) ? J(P.home, 'Projekte', 'App') : null }, { id: 'a2', name: 'Fremde App', type: 'App', local: null }] }), stderr: '' };
+      return { code: 0, stdout: JSON.stringify({ workspaces: [{ id: 'ws-fin', name: 'Finanzen & Controlling', type: 'Workspace' }, { id: 'ws-me', name: 'Mein Arbeitsbereich', type: 'Personal' }, { id: 'ws-v', name: 'Vertrieb', type: 'Workspace' }] }), stderr: '' };
+    }
     if (args[0] === 'fabric' && args[1] === 'pull') {
       // wie dwg fabric pull --json: Merkdatei .dwg-fabric-pull.json mit Modell-Workspace; --force holt neu in denselben Ordner
       if (pullDelay) await new Promise(r => setTimeout(r, pullDelay));
       const out = opt(args, '--out'), ws = opt(args, '--workspace'), force = args.includes('--force');
+      if (args.includes('--update') && fs.existsSync(path.join(toReal(out), '.dwg-fabric-pull.json'))) return { code: 0, stdout: JSON.stringify({ out, report: J(out, 'Vertrieb.Report'), model: J(out, 'Vertrieb.SemanticModel'), modelName: 'Vertrieb', modelWorkspace: 'Zentral', workspace: ws, unchanged: true, changed: false, notes: ['Im Workspace unverändert seit dem letzten Holen.'] }), stderr: '' };
       if (force) { repulls++; svcMode = 'same'; } else fs.cpSync(path.join(FIX, 'altbericht'), toReal(out), { recursive: true });
       const mf = path.join(toReal(out), '.dwg-fabric-pull.json');
       const mark = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, 'utf8')) : { tool: 'dwg fabric pull', reports: {} };
@@ -248,13 +266,20 @@ async function runPlatform(browser, file, P) {
   const tabBtn = name => page.locator('#mkc .tabs button', { hasText: name }).first().click();
   const btn = name => page.locator('#mkc button', { hasText: name }).first();
   const fill = async (label, v) => { const i = page.locator(`#mkc input[aria-label="${label}"]`).first(); await i.fill(v); await i.dispatchEvent('change'); };
-  const status = () => page.evaluate(() => Array.from(document.querySelectorAll('#mkc p.cur[role=status]')).map(x => x.textContent).join(' | '));
+  // Status: Reiter „Projekt“ (Ergebnis nach dem Öffnen) und, solange offen, die Zeile im Dialog „Bestehendes Projekt“
+  const ST = '#mkc p.cur[role=status], dialog#mkx[open] [data-x="st"]';
+  const status = () => page.evaluate(q => Array.from(document.querySelectorAll(q)).map(x => x.textContent).join(' | '), ST);
   const answerAsk = async (yes, ms) => { try { await page.waitForSelector('dialog.mk-ask[open]', { timeout: ms || 1500 }); } catch (e) { return null; } const txt = await page.textContent('dialog.mk-ask[open] p'); await page.click(`dialog.mk-ask[open] [data-a="${yes ? 1 : 0}"]`); return txt; };
-  const waitStatus = rx => page.waitForFunction(r => new RegExp(r).test(Array.from(document.querySelectorAll('#mkc p.cur[role=status]')).map(x => x.textContent).join(' ')), rx.source, { timeout: 15000 });
+  const waitStatus = rx => page.waitForFunction(([r, q]) => new RegExp(r).test(Array.from(document.querySelectorAll(q)).map(x => x.textContent).join(' ')), [rx.source, ST], { timeout: 15000 });
   const mk = () => page.evaluate(() => window.__mk);
   const open = async (proj, yes) => {
-    await tabBtn('Projekt'); await fill('Projektordner (PBIP oder dwg-Projekt)', proj);
-    await btn('Projekt öffnen (Modell und Seiten)').click();
+    // Abnahme 21.12.: Öffnen läuft im Dialog „Bestehendes Projekt“ (Kopfleiste ⇄ Projekt öffnen), hier über „Oder Pfad eingeben“
+    await tabBtn('Projekt');
+    await page.evaluate(() => { const p = document.querySelector('#mkc p.cur[role=status]'); if (p) p.textContent = ''; });
+    await page.locator('#btnOpenProject').click();
+    const pin = page.locator('dialog#mkx[open] input[aria-label="Projektordner (PBIP oder dwg-Projekt)"]');
+    await pin.fill(proj);
+    await page.locator('dialog#mkx[open] [data-k="pathgo"]').click();
     const asked = await answerAsk(yes !== false);
     await waitStatus(/geöffnet|Abgebrochen|Fehler|ging nicht|Das hat nicht|alten Format|Datenmodells|gibt es nicht|nicht geklappt|Weder/);
     await closeDialogs();
@@ -273,10 +298,31 @@ async function runPlatform(browser, file, P) {
   S.ok(asked && /ungespeicherte Änderungen/.test(asked), tag('Rückfrage bei ungespeicherten Änderungen (W5)'), asked);
   S.ok((await status()).includes('Abgebrochen') && (await page.evaluate(() => window.MK.state.pages[0].name)) === 'MEINE ARBEIT', tag('Abbrechen behält den Entwurf'));
   asked = await open('~/Projekte/Vertrieb');
-  const st1 = await page.evaluate(() => ({ n: window.MK.state.pages.length, pbir: window.MK.state.pages.every(p => p.pbir), name: window.MK.state.name, model: (window.MK.state.model || {}).source, proj: document.querySelector('#mkc input[aria-label^="Projektordner"]').value }));
+  const st1 = await page.evaluate(() => ({ n: window.MK.state.pages.length, pbir: window.MK.state.pages.every(p => p.pbir), name: window.MK.state.name, model: (window.MK.state.model || {}).source, proj: localStorage.getItem('mkapp.proj') }));
   S.ok(st1.n === 3 && st1.pbir && st1.name === 'Vertrieb', tag('PBIP eingelesen: 3 Seiten mit pbir'), JSON.stringify(st1));
   S.ok(st1.proj === J(P.home, 'Projekte', 'Vertrieb'), tag('Projektordner absolut statt ~'), st1.proj);
   S.ok(/Vertrieb/.test(st1.model || ''), tag('Modell aus dem Projekt'), st1.model);
+
+  S.section(P.plat + ' · Dialog „Bestehendes Projekt“: Ordner wählen statt tippen (Abnahme 21.12.)');
+  await page.locator('#btnOpenProject').click();
+  await page.waitForSelector('dialog#mkx[open] .mkx-side button', { timeout: 5000 });
+  const side = await page.evaluate(() => Array.from(document.querySelectorAll('dialog#mkx .mkx-side button')).map(b => b.textContent));
+  S.ok(side.some(x => /^Vertrieb/.test(x) && /PBIP/.test(x)) && side.includes('Projekte'), tag('Zuletzt genutzt (mit Markierung) und Orte'), JSON.stringify(side));
+  await page.locator('dialog#mkx .mkx-side button', { hasText: 'Projekte' }).click();
+  await page.waitForFunction(() => { const r = document.querySelector('dialog#mkx [data-xrow="App"]'); return r && r.querySelector('.mkx-tag'); }, null, { timeout: 10000 });
+  const rows = await page.evaluate(() => Array.from(document.querySelectorAll('dialog#mkx [data-xrow]')).map(b => b.dataset.xrow + ':' + ((b.querySelector('.mkx-tag') || {}).textContent || '-') + ':' + !!b.querySelector('[data-xopen]')));
+  S.ok(rows.includes('Vertrieb:PBIP:true') && rows.includes('App:Fabric App:true') && rows.includes('Monorepo:PBIP:true'), tag('PBIP und Fabric App markiert, mit Knopf „Öffnen“'), JSON.stringify(rows));
+  const go0 = await page.evaluate(() => { const b = document.querySelector('dialog#mkx [data-k="go"]'); return { d: b.disabled, t: b.textContent, o: !!document.querySelector('dialog#mkx [data-k="openonly"]') }; });
+  S.ok(!go0.d && /Ordner binden · Projekte/.test(go0.t) && !go0.o, tag('ohne markierten Ordner: den angezeigten Ordner binden, kein „Nur öffnen“'), JSON.stringify(go0));
+  await page.locator('dialog#mkx [data-xrow="Vertrieb"]').click();
+  const goT = await page.evaluate(() => { const b = document.querySelector('dialog#mkx [data-k="go"]'); return { d: b.disabled, t: b.textContent, o: !!document.querySelector('dialog#mkx [data-k="openonly"]'), m: !!document.querySelector('dialog#mkx [data-k="model"]') }; });
+  S.ok(!goT.d && /Ordner binden · Vertrieb/.test(goT.t) && goT.o && goT.m, tag('markierter Ordner gewählt: Binden, „Nur öffnen“ und „Nur das Modell laden“'), JSON.stringify(goT));
+  const nStd = (await mk()).std.length;
+  await page.locator('dialog#mkx [data-xrow="Vertrieb"] [data-xopen]').click();
+  await page.waitForFunction(n => window.__mk.std.length > n, nStd, { timeout: 15000 });
+  S.ok(await page.evaluate(() => !document.querySelector('dialog#mkx').open && window.MK.state.name === 'Vertrieb'), tag('ein Klick auf „Öffnen“ liest ein, Dialog zu, Standards-Dialog auf'));
+  await closeDialogs();
+  await page.evaluate(() => { window.__mk.std.pop(); });  // die Zählungen unten (W8) rechnen nur mit dem Öffnen oben
 
   S.section(P.plat + ' · Spec & Deploy (H1, H6, E3)');
   await tabBtn('Spec & Deploy');
@@ -455,28 +501,93 @@ async function runPlatform(browser, file, P) {
   const st2 = await page.evaluate(() => ({ kind: ((window.MK.state.source || {}).rayfin || {}).kind, name: window.MK.state.name }));
   S.ok(exps.length === 2 && opt(exps[0], '--out') === '-' && /\.mockup\.json$/.test(opt(exps[1], '--out')) && st2.kind === 'dwg' && st2.name === 'DwgApp', tag('abgeschnittene Ausgabe: Stand aus Datei statt stdout (E10b)'), JSON.stringify({ exps, st2 }));
 
-  S.section(P.plat + ' · Aus Fabric holen (E4, E10c)');
+  S.section(P.plat + ' · Workspace binden: Check, Liste, Bericht mit --update (Abnahme 22.12., E10c)');
   await page.evaluate(() => { window.MK.state.pages[0].name = 'GEÄNDERT'; window.MK.commit(); });
   await tabBtn('Projekt');
-  await fill('Workspace', 'Finanzen & Controlling'); await fill('Bericht', 'Umsatz 2026');
+  statusMode = 'old';
+  await page.locator('#btnOpenProject').click();
+  await page.locator('dialog#mkx[open] [data-xway="ws"]').click();
+  await page.waitForSelector('dialog#mkx[open] .mkx-chkrow.bad', { timeout: 15000 });
+  const old = await page.evaluate(() => document.querySelector('dialog#mkx .mkx-chkrow.bad').textContent);
+  S.ok(/dwg ist zu alt für das Binden\..*git pull/.test(old), tag('altes dwg (ohne fabric status): Satz mit git pull'), old);
+  statusMode = 'nologin';
+  await page.locator('dialog#mkx [data-k="chk-again"]').click();
+  await page.waitForSelector('dialog#mkx[open] [data-k="chk-login"]', { timeout: 15000 });
+  const chk = await page.evaluate(() => Array.from(document.querySelectorAll('dialog#mkx .mkx-chkrow')).map(r => r.className.replace('mkx-chkrow', '').trim() + ':' + r.querySelector('b').textContent));
+  S.ok(JSON.stringify(chk) === JSON.stringify(['ok:dwg gefunden (Version 0.2.0).', 'ok:Fabric CLI gefunden (1.3.1).', 'bad:Die Fabric CLI ist nicht angemeldet.']) && !(await page.$('dialog#mkx [data-xws]')),
+    tag('Check: dwg und fab da, nicht angemeldet, noch keine Liste'), JSON.stringify(chk));
+  if (SHOTS) await shot(page, P.plat + '-check');
+  const nLog = (await mk()).exec.length;
+  await page.locator('dialog#mkx [data-k="chk-login"]').click();
+  await page.waitForFunction(n => window.__mk.exec.slice(n).some(x => /fab auth login/.test(x.cmd)), nLog, { timeout: 5000 });
+  S.ok(true, tag('„Anmelden“ öffnet ein Terminal mit fab auth login'));
+  statusMode = 'ok';
+  await page.locator('dialog#mkx [data-k="chk-again"]').click();
+  await page.waitForSelector('dialog#mkx[open] [data-xws="Finanzen & Controlling"]', { timeout: 15000 });
+  const wsl = await page.evaluate(() => Array.from(document.querySelectorAll('dialog#mkx [data-xws]')).map(b => b.dataset.xws));
+  S.ok(JSON.stringify(wsl) === '["Finanzen & Controlling","Vertrieb"]', tag('angemeldet: Workspaces als Liste, ohne persönlichen Bereich'), JSON.stringify(wsl));
+  await page.locator('dialog#mkx [data-k="wsq"]').fill('finanz');
+  S.ok((await page.$$('dialog#mkx [data-xws]')).length === 1, tag('Suche filtert die Workspaces'));
+  S.ok(await page.evaluate(() => document.querySelector('dialog#mkx [data-k="go"]').disabled), tag('ohne gewählten Workspace kein Binden'));
+  await page.locator('dialog#mkx [data-xws="Finanzen & Controlling"]').click();
+  await page.locator('dialog#mkx [data-k="go"]').click();
+  await page.waitForSelector('dialog#mkx[open] [data-xitem="Umsatz 2026"]', { timeout: 15000 });
+  const la = split(argvOf((await mk()).exec.filter(x => / list /.test(x.cmd)).pop().cmd, P.plat)).args;
+  S.ok(opt(la, '--workspace') === 'ws-fin' && (opt(la, '--local') || '').split(';').includes(J(P.home, 'Projekte')) && la.includes('--json'), tag('Inhalt über die Workspace-ID, Apps mit --local (Projekte)'), JSON.stringify(la));
+  const bound = await page.evaluate(() => ({ chip: document.querySelector('#btnOpenProject').textContent, bind: JSON.parse(localStorage.getItem('mkapp.bind')), h: document.querySelector('dialog#mkx h2').textContent,
+    items: Array.from(document.querySelectorAll('dialog#mkx [data-xitem]')).map(b => b.dataset.xitem + ':' + ((b.querySelector('.mkx-tag') || {}).textContent || '') + ':' + ((b.querySelector('[data-xopen]') || {}).textContent || '')) }));
+  S.ok(bound.chip === '⇄ Finanzen & Controlling' && bound.bind.kind === 'ws' && bound.bind.id === 'ws-fin' && /Gebunden: Workspace „Finanzen & Controlling“/.test(bound.h), tag('gebunden: Kopfleiste und Titel nennen den Workspace, Bindung gemerkt'), JSON.stringify(bound));
+  S.ok(JSON.stringify(bound.items) === JSON.stringify(['Kosten:Bericht:Öffnen', 'Umsatz 2026:Bericht:Öffnen', 'Controlling App:Fabric App:Öffnen', 'Fremde App:Fabric App:Ordner wählen']), tag('Berichte und Fabric Apps, App ohne Quellordner mit „Ordner wählen“'), JSON.stringify(bound.items));
+  if (SHOTS) await shot(page, P.plat + '-gebunden');
+  await page.locator('dialog#mkx [data-xitem="Umsatz 2026"]').click();
   pullDelay = 600;
   const nEx = (await mk()).exec.length;
-  await btn('Holen und öffnen').click();
-  await answerAsk(true, 3000);
+  await page.locator('dialog#mkx [data-k="go"]').click();
+  const askPull = await answerAsk(true, 3000);
   await page.waitForFunction(n => window.__mk.exec.length > n, nEx, { timeout: 5000 });
-  const dis = await page.evaluate(() => Array.from(document.querySelectorAll('#mkc [data-job]')).map(b => b.disabled));
-  S.ok(dis.length >= 3 && dis.every(Boolean), tag('während des Laufs alle Projekt-Knöpfe gesperrt (E10c)'), JSON.stringify(dis));
+  const dis = await page.evaluate(() => Array.from(document.querySelectorAll('#mkc [data-job], #mkx [data-job]')).map(b => b.disabled));
+  S.ok(/ungespeicherte Änderungen/.test(askPull || '') && dis.length >= 3 && dis.every(Boolean), tag('Entwurf mit Änderungen: erst fragen; während des Laufs alle Knöpfe gesperrt (E10c)'), JSON.stringify({ askPull, dis }));
   await waitStatus(/Aus Fabric geholt|Fehler|ging nicht/);
   pullDelay = 0;
   M = await mk();
   const pa = split(argvOf(M.exec.filter(x => / pull /.test(x.cmd)).pop().cmd, P.plat)).args;
-  const dated = J(P.home, 'Projekte', 'Fabric-Umsatz-2026') + '-' + today;
-  S.ok(opt(pa, '--out') === dated && opt(pa, '--workspace') === 'Finanzen & Controlling', tag('Standardziel vorhanden: Ordner mit Datum (E4)'), JSON.stringify(pa));
-  S.ok(/Aus Fabric geholt nach .*Fabric-Umsatz-2026-\d{4}-\d\d-\d\d \(.*gab es schon\)/.test(await status()), tag('und die App sagt es'), await status());
+  const dated = J(P.home, 'Projekte', 'Finanzen-Controlling', 'Umsatz-2026');
+  S.ok(opt(pa, '--out') === dated && opt(pa, '--workspace') === 'Finanzen & Controlling' && pa.includes('--update'), tag('feste Kopie unter Projekte/<Workspace>/<Bericht>, mit --update'), JSON.stringify(pa));
   await closeDialogs(); await shot(page, P.plat + '-fabric');
-  const fab = await page.evaluate(() => ({ f: (window.MK.state.source || {}).fabric, pbir: window.MK.state.pages.every(p => p.pbir) }));
-  S.ok(fab.f && fab.f.workspace === 'Finanzen & Controlling' && fab.pbir, tag('geholt und geöffnet, Herkunft fabric'), JSON.stringify(fab));
+  const fab = await page.evaluate(() => ({ f: (window.MK.state.source || {}).fabric, pbir: window.MK.state.pages.every(p => p.pbir), rl: !document.querySelector('#btnBindReload').hidden }));
+  S.ok(fab.f && fab.f.workspace === 'Finanzen & Controlling' && fab.pbir && fab.rl, tag('geholt und geöffnet, Herkunft fabric, ⟳ in der Kopfleiste'), JSON.stringify(fab));
+  const nEx4 = (await mk()).exec.length;
+  await page.locator('#btnBindReload').click();
+  await waitStatus(/Unverändert im Workspace/);
+  M = await mk();
+  const pr = M.exec.slice(nEx4).filter(x => / pull /.test(x.cmd)).map(x => split(argvOf(x.cmd, P.plat)).args);
+  S.ok(pr.length === 1 && pr[0].includes('--update') && opt(pr[0], '--out') === dated, tag('⟳ liest den Bericht neu: unverändert, nichts ersetzt'), JSON.stringify(pr));
   await closeDialogs();
+  // Fabric App ohne Quellordner: Ordner zuweisen, die App merkt es sich
+  await page.locator('#btnOpenProject').click();
+  await page.waitForSelector('dialog#mkx[open] [data-xitem="Fremde App"]', { timeout: 15000 });
+  await page.locator('dialog#mkx [data-xitem="Fremde App"] [data-xopen]').click();
+  await page.waitForFunction(() => /Wo liegt der Quellcode von „Fremde App“/.test((document.querySelector('dialog#mkx h2') || {}).textContent || ''), null, { timeout: 5000 });
+  await page.locator('dialog#mkx .mkx-side button', { hasText: 'Projekte' }).click();
+  await page.waitForFunction(() => { const r = document.querySelector('dialog#mkx [data-xrow="App"]'); return r && r.querySelector('.mkx-tag'); }, null, { timeout: 10000 });
+  await page.locator('dialog#mkx [data-xrow="App"]').click();
+  const take = await page.evaluate(() => document.querySelector('dialog#mkx [data-k="go"]').textContent);
+  const nStd2 = (await mk()).std.length;
+  await page.locator('dialog#mkx [data-k="go"]').click();
+  await page.waitForFunction(n => window.__mk.std.length > n, nStd2, { timeout: 15000 });
+  await closeDialogs();
+  const src = await page.evaluate(() => ({ m: JSON.parse(localStorage.getItem('mkapp.appSrc') || '{}'), ray: !!(window.MK.state.source || {}).rayfin }));
+  S.ok(/Diesen Ordner nehmen · App/.test(take) && src.m['ws-fin/a2'] === J(P.home, 'Projekte', 'App') && src.ray, tag('App ohne Quellordner: Ordner zuweisen, gemerkt, App geöffnet'), JSON.stringify({ take, src }));
+  await page.evaluate(() => { window.__mk.std.splice(0); });
+  // zurück auf den geholten Bericht für den Deploy-Teil unten
+  await page.locator('#btnOpenProject').click();
+  await page.waitForSelector('dialog#mkx[open] [data-xitem="Umsatz 2026"]', { timeout: 15000 });
+  const nStd3 = (await mk()).std.length;
+  await page.locator('dialog#mkx [data-xitem="Umsatz 2026"] [data-xopen]').click();
+  await answerAsk(true, 1500);
+  await page.waitForFunction(n => window.__mk.std.length > n, nStd3, { timeout: 15000 });
+  await closeDialogs();
+  S.ok(await page.evaluate(() => ((window.MK.state.source || {}).fabric || {}).workspace === 'Finanzen & Controlling'), tag('Bericht aus der Bindung wieder offen'));
 
   S.section(P.plat + ' · Modell in anderem Workspace, Plan als JSON');
   await tabBtn('Spec & Deploy');
@@ -528,6 +639,22 @@ async function runPlatform(browser, file, P) {
   S.ok(opt(r.args, '--model') === 'Anderes Modell' && /, Modell „Anderes Modell“$/.test(r.view.target), tag('eingetragenes Modell hat Vorrang vor der Merkdatei'), JSON.stringify({ m: opt(r.args, '--model'), t: r.view.target }));
   await fill(mLbl, '');
 
+  S.section(P.plat + ' · Bindung lösen, Ordner binden (Abnahme 22.12.)');
+  await page.locator('#btnOpenProject').click();
+  await page.waitForSelector('dialog#mkx[open] [data-k="unbind"]', { timeout: 15000 });
+  await page.locator('dialog#mkx [data-k="unbind"]').click();
+  const ub = await page.evaluate(() => ({ chip: document.querySelector('#btnOpenProject').textContent, rl: document.querySelector('#btnBindReload').hidden, b: localStorage.getItem('mkapp.bind'), q: document.querySelector('dialog#mkx h2').textContent }));
+  S.ok(ub.chip === '⇄ Binden …' && ub.rl && !ub.b && ub.q === 'Was willst du binden?', tag('Bindung gelöst: Kopfleiste „Binden …“, Wahl wieder offen'), JSON.stringify(ub));
+  await page.locator('dialog#mkx [data-xway="dir"]').click();
+  await page.locator('dialog#mkx .mkx-side button', { hasText: 'Projekte' }).click();
+  await page.waitForFunction(() => /Ordner binden · Projekte/.test((document.querySelector('dialog#mkx [data-k="go"]') || {}).textContent || ''), null, { timeout: 10000 });
+  await page.locator('dialog#mkx [data-k="go"]').click();
+  await page.waitForSelector('dialog#mkx[open] [data-xitem="Vertrieb"]', { timeout: 15000 });
+  const bd = await page.evaluate(() => ({ chip: document.querySelector('#btnOpenProject').textContent, items: Array.from(document.querySelectorAll('dialog#mkx [data-xitem]')).map(b => b.dataset.xitem + ':' + ((b.querySelector('.mkx-tag') || {}).textContent || '')) }));
+  S.ok(bd.chip === '⇄ Projekte' && bd.items.includes('Vertrieb:PBIP') && bd.items.includes('App:Fabric App') && bd.items.includes('Monorepo:PBIP'), tag('Ordner gebunden: PBIP und Apps darin als Liste'), JSON.stringify(bd));
+  if (SHOTS) await shot(page, P.plat + '-ordner-gebunden');
+  await closeDialogs();
+
   S.section(P.plat + ' · Vollzugriff abgelehnt (E10a)');
   await page.evaluate(() => { window.__mkWriteErr = 'EPERM'; window.__mkPerm = 'denied'; window.__mkManageTo = 'granted'; });
   const saved = await page.evaluate(async () => { await window.MK_CLAUDE.saveFile('probe.txt', 'x'); return window.__mk.saved; });
@@ -560,7 +687,7 @@ async function runPlatform(browser, file, P) {
   M = await mk();
   S.ok(M.fsOps === 0 && M.permReq === 0 && M.manage === 0, tag('„prompt“: beim Laden weder Dateizugriff noch Frage'), JSON.stringify({ fsOps: M.fsOps, req: M.permReq }));
   await tabBtn('Projekt');
-  S.ok(!!(await page.$('#mkc input[aria-label^="Projektordner"]')) && !(await page.$('#mkc [data-mkc-perm]')), tag('„prompt“ gilt als erlaubt: Projektaktionen da'));
+  S.ok(!!(await page.$('#mkc [data-mkc-proj]')) && !(await page.$('#mkc [data-mkc-perm]')), tag('„prompt“ gilt als erlaubt: Projektaktionen da'));
   // der Mensch lehnt die Frage beim ersten Zugriff ab
   await page.evaluate(() => { window.__mkDenyAll = true; window.__mkPerm = 'denied'; window.__mkManageTo = 'granted'; });
   await tabBtn('Spec & Deploy');
@@ -570,13 +697,13 @@ async function runPlatform(browser, file, P) {
   S.ok(/Ohne Vollzugriff kann die App/.test(pst) && !/Home-Ordner unbekannt/.test(pst), tag('Frage abgelehnt: „Ohne Vollzugriff“ statt „Home-Ordner unbekannt“'), pst);
   await tabBtn('Projekt');
   await page.waitForFunction(() => /Berechtigungen öffnen/.test((document.querySelector('#mkc [data-mkc-perm]') || {}).textContent || ''), null, { timeout: 3000 }).catch(() => {});
-  S.ok(!(await page.$('#mkc input[aria-label^="Projektordner"]')) && !!(await page.$('#mkc [data-mkc-perm]')), tag('danach Projekt-Reiter mit Kasten statt Knöpfen'));
+  S.ok(!(await page.$('#mkc [data-mkc-proj]')) && !!(await page.$('#mkc [data-mkc-perm]')), tag('danach Projekt-Reiter mit Kasten statt Knöpfen'));
   const sv5 = await page.evaluate(async () => { await window.MK_CLAUDE.saveFile('probe5.txt', 'x'); return window.__mk.saved; });
   await page.evaluate(() => { window.__mkDenyAll = false; });
   await page.locator('#mkc [data-mkc-perm]').click();
-  await page.waitForSelector('#mkc input[aria-label^="Projektordner"]', { timeout: 5000 }).catch(() => {});
+  await page.waitForSelector('#mkc [data-mkc-proj]', { timeout: 5000 }).catch(() => {});
   M = await mk();
-  S.ok(sv5.includes('probe5.txt') && M.manage === 1 && !!(await page.$('#mkc input[aria-label^="Projektordner"]')), tag('Speichern über downloads; nach Erlauben in den Berechtigungen wieder Projektaktionen'), JSON.stringify({ sv5, manage: M.manage }));
+  S.ok(sv5.includes('probe5.txt') && M.manage === 1 && !!(await page.$('#mkc [data-mkc-proj]')), tag('Speichern über downloads; nach Erlauben in den Berechtigungen wieder Projektaktionen'), JSON.stringify({ sv5, manage: M.manage }));
 
   S.ok(!errors.length, tag('keine Konsolen- oder Seitenfehler'), errors.join(' | '));
   await ctx.close();

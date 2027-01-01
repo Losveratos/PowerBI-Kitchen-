@@ -3,6 +3,40 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
+## Unveröffentlicht
+
+- **Deneb-Kacheln bleiben Charts.** Nach mehr als 240 gezeichneten Bildern (viele Größen, lange Sitzung) fiel das älteste
+  aus dem Speicher und wurde nie neu gezeichnet: die Kachel zeigte dauerhaft die Skizze, auch nach Rückgängig und im
+  PNG. Jetzt wird es beim nächsten Anzeigen neu gezeichnet. Test: `tests/mockup/deneb.test.js`.
+
+## v0.17.0 (31.12.2026)
+
+- **Deneb-Kacheln aus „ChartKitchen für Deneb“.** Deneb lässt sich für alle 42 Kachelarten wählen, für die die
+  Bibliothek eine Vorlage hat. Die Kachel zeigt das echte Chart statt der Skizze, auch im Arbeitsbereich, im Vollbild und
+  im Seitenbild. Einstellbar sind Titel, Referenz, Farben und Einheit (`denebProps`). Neu in der Spec: `visuals[].deneb`
+  (optional, zählt zum specHash; ohne Deneb-Vorlage bleibt der Hash gleich) und im Export die Datei `deneb-visuals.json`.
+  Der Skill `mockup-to-powerbi` macht daraus fertige Visuals und setzt sie mit `scripts/deneb_insert.py` in den Bericht.
+  Fehlen Pflichtfelder, nennt der Export sie (`DENEB_INCOMPLETE`), die Kachel bleibt dann ein Platzhalter. Noch nicht
+  dabei: Fabric Apps über dwg und der Live-Deploy, dort bleibt Deneb ein Platzhalter. Tests: `tests/mockup/deneb.test.js`,
+  `tests/mockup/deneb-node.test.js`.
+- **Deneb-Bibliothek, Kennzahlenbaum:** ohne Gruppenfeld keine leere Zwischenebene mehr, Gesamt führt direkt zu den
+  Kategorien.
+- **Claude-App: Workspace oder Projekt binden (Abnahme 22.12.2026).** Einmal einen Fabric-Workspace oder einen
+  Projektordner binden, die App merkt es sich (`mkapp.bind`): Kopfleiste mit Namen und ⟳, „Bestehendes Projekt“ führt
+  direkt zu Berichten und Fabric Apps der Bindung. Vor dem ersten Workspace ein Check über `dwg fabric status --json`
+  (dwg wird auch an üblichen Orten gesucht, fab, Anmeldung) mit Knopf „Anmelden“ (Terminal mit `fab auth login`) und
+  Satz für ein zu altes dwg. Berichte liegen als feste Kopie unter `~/Projekte/<Workspace>/<Bericht>`, aufgefrischt mit
+  `dwg fabric pull --update` (unverändert: nichts ersetzt). Fabric Apps aus dem Workspace über `dwg fabric list
+  --local`, ohne Quellordner einmal zuweisen (`mkapp.appSrc`). Ein Entwurf mit Änderungen wird nie still ersetzt.
+  Fehler von dwg kommen vollständig statt nur der letzten Zeile. Braucht dwg mit `fabric status`. Test:
+  `tests/mockup/claude-app.test.js` (180 Prüfungen).
+- **Claude-App: Einstieg „Bestehendes Projekt“ als eigener Schritt (Abnahme 21.12.2026).** Startdialog und „⇄ Projekt
+  öffnen“ führen in einen Dialog mit zwei Wegen statt in die Seitenleiste vor dem Demo-Bericht. *Ordner auf dem Rechner*:
+  Ordneransicht mit „Zuletzt genutzt“, Orten und markierten PBIP- und App-Ordnern, „Öffnen“ in der Zeile, „Nur das Modell
+  laden“, Pfad als Ausweg. *Aus Fabric-Workspace*: Workspaces und Berichte als Listen mit Suche (`dwg fabric list`), dann
+  `dwg fabric pull` und der Standards-Dialog. Fehler und Fortschritt stehen im Dialog. Der Reiter „Projekt“ zeigt nur noch
+  das aktuelle Projekt, „Anderes Projekt …“ und „Neu einlesen“. Test: `tests/mockup/claude-app.test.js` (162 Prüfungen).
+
 ## v0.16.0 (21.12.2026)
 
 Neuer Einstieg „Bestehendes Projekt“: einen Power-BI-Bericht (PBIP), eine Fabric App oder einen Bericht aus dem

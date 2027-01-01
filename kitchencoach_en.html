@@ -74,7 +74,7 @@ a { color:inherit; }
 .step h3 span { font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); margin-left:8px; }
 .step p { font-size:14.5px; color:var(--ink-soft); margin:0; line-height:1.6; }
 .step p strong { color:var(--ink); font-weight:600; }
-@media (max-width:560px){ .step { grid-template-columns:1fr; gap:8px; } }
+@media (max-width:560px){ .step { grid-template-columns:minmax(0,1fr); gap:8px; } }
 
 .src-box { background:var(--bg-soft); border:1px solid var(--line); border-left:4px solid var(--ink-mute); border-radius:var(--radius); padding:20px 24px; margin:28px 0; font-size:13.5px; color:var(--ink-soft); line-height:1.6; }
 .src-box h3 { font-family:var(--serif); font-weight:600; font-size:1.05rem; color:var(--black); margin-bottom:8px; }

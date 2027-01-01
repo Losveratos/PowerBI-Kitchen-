@@ -473,6 +473,8 @@
     const dir = await mockupDir(true);
     await writeFile(dir, FILES.spec, JSON.stringify(f.spec, null, 2) + '\n');
     await writeFile(dir, FILES.brief, brief);
+    // Deneb-Kacheln: fertige Spezifikationen daneben; der Konverter nimmt sie nur mit passendem specHash
+    if (window.MK_EXPORT.ready) { await window.MK_EXPORT.ready(f.spec); const dn = window.MK_EXPORT.denebText(f.spec); if (dn) await writeFile(dir, 'deneb-visuals.json', dn); }
     lastCmp = f.cmp; lastWriteAt = Date.now();
     return f.spec;
   }

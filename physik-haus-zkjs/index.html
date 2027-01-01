@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Das Physik-Haus</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b4650">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16L16 4l14 12z' fill='%23ff6a45'/%3E%3Cpath d='M6 16h20v12H6z' fill='%23ffd36b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/fonts/geist/geist.css">
+<style>
+:root{color-scheme:dark;--bg:#0b4650;--deep:#07333b;--ink:#fff6e0;--sun:#ffd36b;--hot:#ff6a45;--mint:#8fe0c8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Geist,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,52px)}h2{font-size:clamp(32px,6vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:60ch}a{color:var(--sun)}
+button,.btn{font:900 17px/1.2 Geist,sans-serif;min-height:48px;padding:12px 20px;border:0;border-radius:14px;background:var(--hot);color:#2a0d04;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #b53a1c}
+button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b53a1c}
+button.alt{background:var(--ink);color:#0b3038;box-shadow:0 4px 0 #bfae86}
+button:disabled{opacity:.55;cursor:default}
+button.good{background:var(--mint);opacity:1}button.bad{background:#d9a192;opacity:1}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:24px 16px 48px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#home{display:grid;gap:24px;align-items:center}
+@media(min-width:680px){#home{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px}#home .txt{order:2}}
+.txt{display:grid;gap:16px;justify-items:start}
+#house{width:100%;max-height:92vh;display:block}
+#house a{cursor:pointer}#house a.geheim{cursor:default}
+#house text{font:900 13px Geist,sans-serif;fill:#fff6e0}
+.wall{fill:#145c66;transition:fill .6s}.lit .wall{fill:#ffd98a}.lit text{fill:#3a2200!important}
+#house a:hover .wall{fill:#1d727d}#house .lit:hover .wall{fill:#ffe3a6}
+#house a:focus-visible .wall{stroke:#ffd36b;stroke-width:4}
+.stand{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:900}
+.stand b{font:800 28px Geist,system-ui,sans-serif;color:var(--sun)}
+details{width:100%;background:var(--deep);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:900;min-height:28px}
+details li{margin:8px 0}details ol{margin:4px 0;padding-left:22px}
+footer{background:var(--deep);padding:20px 16px;font-size:14px;text-align:center}footer p{margin:auto}
+footer a{color:inherit;text-decoration:none;cursor:text}footer .recht{margin-top:10px}footer .recht a{text-decoration:underline;cursor:pointer;display:inline-block;padding:10px 6px}
+.leise{background:none;box-shadow:none;color:var(--ink);text-decoration:underline;padding:8px 0;font-size:15px;min-height:44px}
+</style>
+<main class="wrap">
+<section id="home">
+ <div class="txt">
+  <h1>Das Physik-Haus</h1>
+  <p>Kater Ohm hat im ganzen Haus das Licht ausgeknipst. Knack die Rätsel in allen vier Räumen, dann wird es wieder hell.</p>
+  <p>Aber pssst: Auf dieser Seite sind <strong>drei Links versteckt</strong>. Jeder führt in einen geheimen Raum mit einer Ziffer für den Tresor im Keller.</p>
+  <div class="stand"><span><b id="n1">0</b> von 4 Räumen hell</span><span><b id="n2">0</b> von 3 Geheimlinks</span></div>
+  <a class="btn" id="los" href="#spiegel">Los geht’s</a>
+  <details><summary>Hinweise zu den Geheimlinks</summary><ol>
+   <li>Ich leuchte die ganze Nacht, aber selbst mache ich kein Licht. Ich reflektiere nur.</li>
+   <li>Kater Ohm starrt mich seit Stunden an. Ich bin rund, dunkel und führe zu Käse.</li>
+   <li>Erst sieht man mich, dann hört man mich. Ich stehe im Kleingedruckten ganz unten.</li></ol></details>
+  <div><button class="leise" id="ton"></button> &nbsp; <button class="leise" id="reset">Spielstand löschen</button></div>
+ </div>
+ <svg id="house" viewBox="0 0 400 500" role="group" aria-label="Haus mit vier Laborräumen und Keller">
+  <defs><linearGradient id="erd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a34"/><stop offset="1" stop-color="#4c2c25"/></linearGradient></defs>
+  <g fill="#ffe9b0"><circle cx="40" cy="60" r="2"/><circle cx="95" cy="28" r="1.6"/><circle cx="160" cy="44" r="2"/><circle cx="235" cy="22" r="1.6"/><circle cx="378" cy="130" r="2"/><circle cx="22" cy="140" r="1.6"/><circle cx="270" cy="58" r="1.4"/></g>
+  <a class="geheim" href="#mond" aria-label="Mond"><circle cx="336" cy="56" r="32" fill="#ffe9b0"/><path d="M336 24a32 32 0 0 1 0 64a40 40 0 0 0 0-64" fill="#e6c27a"/><circle cx="324" cy="46" r="6" fill="#e6c27a"/><circle cx="334" cy="68" r="4" fill="#e6c27a"/><circle cx="316" cy="64" r="3" fill="#e6c27a"/></a>
+  <path d="M0 330Q60 270 130 320T290 310T400 300V390H0Z" fill="#0f5561"/>
+  <rect y="374" width="400" height="126" fill="url(#erd)"/><rect y="370" width="400" height="10" fill="#3c8d62"/>
+  <path d="M272 110V66h26v62z" fill="#a83d28"/><rect x="267" y="60" width="36" height="9" rx="3" fill="#d95a3c"/>
+  <path d="M36 156L200 54L364 156Z" fill="#ff6a45"/><path d="M200 54L364 156H300Z" fill="#cf4728"/>
+  <circle cx="200" cy="118" r="17" fill="#07333b" stroke="#fff6e0" stroke-width="5"/><path d="M200 101v34M183 118h34" stroke="#fff6e0" stroke-width="3"/>
+  <rect x="56" y="152" width="288" height="222" fill="#fff6e0"/><rect x="332" y="152" width="12" height="222" fill="#d9c79c"/>
+  <a href="#spiegel" data-r="spiegel"><rect class="wall" x="64" y="160" width="130" height="100" rx="3"/><text x="74" y="179">Spiegel</text>
+   <rect x="70" y="222" width="34" height="15" rx="4" fill="#07333b"/><rect x="102" y="226" width="6" height="7" fill="#ff6a45"/><path d="M108 230H158V190" stroke="#ff6a45" stroke-width="4" fill="none"/><path d="M146 242L170 218" stroke="#bfeef5" stroke-width="7" stroke-linecap="round"/><path d="M78 237v23M96 237v23" stroke="#07333b" stroke-width="4"/><circle cx="158" cy="186" r="7" fill="#8fe0c8"/></a>
+  <a href="#strom" data-r="strom"><rect class="wall" x="200" y="160" width="130" height="100" rx="3"/><text x="210" y="179">Strom</text>
+   <path d="M265 160v26" stroke="#07333b" stroke-width="3"/><path d="M265 184c-14 0-20 10-20 19c0 9 9 12 10 20h20c1-8 10-11 10-20c0-9-6-19-20-19" fill="#ffd36b"/><path d="M265 184c14 0 20 10 20 19c0 9-9 12-10 20h-6c6-12 8-26-4-39" fill="#eaa93a"/><rect x="256" y="224" width="18" height="9" rx="2" fill="#07333b"/><rect x="298" y="212" width="18" height="28" rx="3" fill="#fff6e0" stroke="#07333b" stroke-width="2"/><rect x="303" y="217" width="8" height="10" fill="#ff6a45"/></a>
+  <a href="#hebel" data-r="hebel"><rect class="wall" x="64" y="266" width="130" height="102" rx="3"/><text x="74" y="285">Hebel</text>
+   <path d="M129 334l-15 34h30z" fill="#ff6a45"/><path d="M129 334l15 34h-9z" fill="#b53a1c"/><path d="M76 346L182 322" stroke="#07333b" stroke-width="7" stroke-linecap="round"/><rect x="74" y="317" width="26" height="24" rx="3" fill="#8fe0c8" transform="rotate(-13 87 329)"/><circle cx="172" cy="311" r="9" fill="#ffd36b"/></a>
+  <a href="#tempo" data-r="tempo"><rect class="wall" x="200" y="266" width="130" height="102" rx="3"/><text x="210" y="285">Tempo</text>
+   <path d="M206 322h22M202 334h20M208 346h16" stroke="#8fe0c8" stroke-width="4" stroke-linecap="round"/><path d="M236 354v-16q2-8 12-9l8-13q3-4 9-4h18q6 0 9 5l8 13q13 2 14 12v12z" fill="#ff6a45"/><path d="M262 328l5-10h11v10zM283 318h5l6 10h-11z" fill="#bfeef5"/><g fill="#07333b"><circle cx="254" cy="356" r="10"/><circle cx="298" cy="356" r="10"/></g><g fill="#fff6e0"><circle cx="254" cy="356" r="4"/><circle cx="298" cy="356" r="4"/></g></a>
+  <rect x="56" y="386" width="288" height="98" rx="4" fill="#2a2024"/>
+  <a class="geheim" href="#maus" aria-label="Loch in der Wand"><path d="M76 484v-14a13 13 0 0 1 26 0v14z" fill="#0c0709" stroke="#5a4142" stroke-width="3"/><circle cx="86" cy="473" r="1.7" fill="#ffd36b"/><circle cx="93" cy="473" r="1.7" fill="#ffd36b"/></a>
+  <g id="ohm" role="button" tabindex="0" aria-label="Kater Ohm streicheln" style="cursor:pointer"><path d="M196 482q22-4 18-30" stroke="#e88a3c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M152 484q-4-44 24-44t26 44z" fill="#f09a48"/><path d="M182 441q20 5 20 43h-14q4-26-6-43" fill="#cf7429"/><path d="M144 430l2-24l12 10h14l12-10l2 24q0 18-21 18t-21-18" fill="#f09a48"/><g fill="#07333b"><ellipse cx="156" cy="429" rx="3" ry="5"/><ellipse cx="173" cy="429" rx="3" ry="5"/></g><path d="M161 437h7l-3.500 4z" fill="#ff6a45"/><path d="M152 438l-14-2M152 441l-13 3M177 438l14-2M177 441l13 3" stroke="#fff6e0" stroke-width="1.300"/></g>
+  <a href="#tresor" data-r="tresor"><rect class="wall" x="244" y="404" width="84" height="72" rx="6" style="fill:#7f97a0"/><rect x="252" y="412" width="68" height="56" rx="4" fill="#a9bec5"/><path d="M286 412h30q4 0 4 4v48q0 4-4 4h-30z" fill="#93abb4"/><circle cx="286" cy="440" r="15" fill="#33464d"/><path d="M286 428v24M274 440h24" stroke="#ffd36b" stroke-width="4" stroke-linecap="round"/><path d="M252 476v8M320 476v8" stroke="#33464d" stroke-width="8"/><text x="263" y="400">Tresor</text></a>
+  <g id="bub" visibility="hidden"><rect x="70" y="388" width="164" height="19" rx="8" fill="#fff6e0"/><text id="bubt" x="152" y="402" text-anchor="middle" style="fill:#2a2024;font-size:11px"></text></g>
+ </svg>
+</section>
+
+<style>
+#room{max-width:760px;margin:auto;display:grid;gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a{font-weight:900;min-height:44px;display:inline-flex;align-items:center}
+.dots{display:flex;gap:8px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--deep)}.dots i.d{background:var(--sun)}.dots i.c{background:var(--hot)}
+#play{background:var(--deep);border-radius:22px;padding:16px;display:grid;gap:14px;justify-items:center}
+#play svg{width:100%;max-width:480px;display:block;touch-action:manipulation}
+#play svg text{font:900 15px Geist,sans-serif;fill:var(--ink)}
+[data-k]{cursor:pointer}
+.opts{display:grid;gap:12px;width:100%;max-width:520px}.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.q{font-weight:900;font-size:20px;text-align:center}
+#msg{min-height:54px;font-weight:700}#msg .btn,#msg button{margin-top:12px}
+#msg strong{color:var(--sun)}
+.merke{background:var(--sun);color:#332000;border-radius:16px;padding:14px 18px}
+.merke h3{margin-bottom:4px}
+input[type=range]{width:100%;max-width:480px;height:44px;accent-color:var(--hot)}
+.big{font:800 40px/1 Geist,system-ui,sans-serif;color:var(--sun)}
+.bar{width:100%;height:12px;border-radius:9px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--hot)}
+.flash{animation:fl .7s}@keyframes fl{0%{background:#fff6e0}100%{background:var(--deep)}}
+.rumms{animation:ru .5s}@keyframes ru{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+</style>
+<section id="room" hidden>
+ <div class="top"><a href="#haus">← Zurück ins Haus</a><div class="dots" id="dots"></div></div>
+ <h2 id="rt" tabindex="-1"></h2><p id="ri"></p>
+ <div id="play"></div>
+ <div id="msg" aria-live="polite"></div>
+ <div class="merke"><h3>Merke</h3><p id="rm"></p></div>
+</section>
+</main>
+<footer><p>Laborordnung: Nicht rennen, nichts trinken, keine Kater füttern. Bei Blitz und <a href="#gewitter">Donner</a> bleiben die Fenster geschlossen.</p><p class="recht"><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='physikhaus1';
+let S={lv:{},sec:{},high:0,ton:true};
+const load=o=>{if(o&&o.lv&&o.sec)S={...S,...o}};
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let ac;
+const tone=(f,d=.14,at=0,type='triangle',v=.12)=>{if(!S.ton)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
+const yay=()=>[523,659,784].forEach((f,i)=>tone(f,.2,i*.1)),nope=()=>tone(170,.25,0,'sawtooth',.06),klick=()=>tone(420,.05);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const msg=h=>{$('msg').innerHTML=h};
+let act=null,inp=null,run=0;
+const later=(f,ms)=>{const r=run;setTimeout(()=>{if(r===run)f()},ms)};
+const put=h=>{const k=document.activeElement?.dataset?.k;$('play').innerHTML=h;if(k)$('play').querySelector(`[data-k="${k}"]`)?.focus()};
+
+/* Frage: [Text, richtige Antwort, falsche…, Erklärung] */
+const ask=(q,ok,bad,why,done)=>{const o=mix([ok,...bad]);let over=false;
+ put(`<p class="q">${q}</p><div class="opts">${o.map((t,i)=>`<button class="alt" data-k="o${i}">${t}</button>`).join('')}</div>`);
+ act=k=>{if(over)return;const b=$('play').querySelector(`[data-k="${k}"]`),r=o[+k.slice(1)]===ok;
+  if(r){over=true;b.classList.add('good');yay();done(why)}else{b.classList.add('bad');b.disabled=true;nope();msg('Noch nicht. Schau unten ins Merke-Feld und versuch es nochmal.')}}};
+
+/* ---------- Spiegel ---------- */
+const mirrorL=[
+ {row:3,m:[[3,3,1]],z:[3,0]},
+ {row:0,m:[[2,0,0],[2,3,0]],z:[4,3]},
+ {row:4,m:[[1,4,1],[1,1,1],[4,1,0],[4,3,1]],z:[2,3]}];
+const spiegel=(n,win)=>{const L=mirrorL[n],m=L.m.map(a=>[...a]),C=70,c=v=>v*C+75;let over=false;
+ const trace=()=>{let x=-1,y=L.row,dx=1,dy=0,p=[[20,c(y)]],hit=false;
+  for(let i=0;i<40;i++){x+=dx;y+=dy;if(x<0||y<0||x>4||y>4){p.push([c(x-dx*.5),c(y-dy*.5)]);break}
+   if(x===L.z[0]&&y===L.z[1]){p.push([c(x),c(y)]);hit=true;break}
+   const s=m.find(a=>a[0]===x&&a[1]===y);if(s){p.push([c(x),c(y)]);[dx,dy]=s[2]?[dy,dx]:[-dy,-dx]}}
+  return{p,hit}};
+ const draw=()=>{const t=trace();let g='';for(let y=0;y<5;y++)for(let x=0;x<5;x++)g+=`<rect x="${c(x)-33}" y="${c(y)-33}" width="66" height="66" rx="8" fill="#0b4650"/>`;
+  put(`<svg viewBox="0 0 400 400">${g}<rect x="0" y="${c(L.row)-13}" width="34" height="26" rx="6" fill="#ff6a45"/>
+  <circle cx="${c(L.z[0])}" cy="${c(L.z[1])}" r="22" fill="${t.hit?'#ffd36b':'#145c66'}" stroke="#8fe0c8" stroke-width="5"/><circle cx="${c(L.z[0])}" cy="${c(L.z[1])}" r="8" fill="#8fe0c8"/>
+  <polyline points="${t.p.join(' ')}" fill="none" stroke="#ff6a45" stroke-width="6" stroke-linejoin="round"/>
+  ${m.map((a,i)=>`<g data-k="m${i}" role="button" tabindex="0" aria-label="Spiegel ${i+1} drehen"><rect x="${c(a[0])-33}" y="${c(a[1])-33}" width="66" height="66" rx="8" fill="#fff" fill-opacity=".12"/><path d="${a[2]?`M${c(a[0])-23} ${c(a[1])-23}l46 46`:`M${c(a[0])-23} ${c(a[1])+23}l46 -46`}" stroke="#bfeef5" stroke-width="9" stroke-linecap="round"/></g>`).join('')}</svg>`);
+  if(t.hit&&!over){over=true;yay();win('Treffer! An jedem Spiegel kommt der Strahl mit 45° zum Lot an und geht mit 45° wieder weg. Zusammen macht das eine Kurve von 90°.')}};
+ act=k=>{if(over)return;m[+k.slice(1)][2]^=1;klick();draw()};msg('Tippe auf die Spiegel, um sie zu drehen. Triff das grüne Ziel.');draw()};
+
+/* ---------- Strom ---------- */
+const stromL=[
+ {t:'Bring die Lampe zum Leuchten.',s:[[130,60],[270,60]],l:[[340,150]],b:[200,240],
+  w:[['M60 60H340V240H60Z',s=>s[0]&&s[1]]],on:s=>[s[0]&&s[1]],go:[1],
+  y:'Bei der Reihenschaltung müssen beide Schalter zu sein. Eine einzige Lücke stoppt den ganzen Strom.'},
+ {t:'Nur Lampe 2 (unten) soll leuchten.',s:[[140,60],[140,160]],st:[1,0],l:[[260,60],[260,160]],b:[200,260],
+  w:[['M60 160V60H340V160',s=>s[0]],['M60 160H340',s=>s[1]],['M60 160V260H340V160',s=>s[0]||s[1]]],on:s=>[s[0],s[1]],go:[0,1],
+  y:'Bei der Parallelschaltung hat jede Lampe ihren eigenen Stromkreis. So sind auch die Lampen bei dir zu Hause geschaltet.'},
+ {t:'Beide Lampen sollen leuchten. Vorsicht: Ein Schalter ist eine Falle.',s:[[130,275],[140,50],[140,125],[200,200]],st:[0,0,0,1],l:[[260,50],[260,125]],b:[260,275],sh:s=>s[0]&&s[3],
+  w:[['M60 125V50H340V125',s=>s[0]&&s[1]&&!s[3]],['M60 125H340',s=>s[0]&&s[2]&&!s[3]],['M60 200V125M340 125V200',s=>s[0]&&(s[1]||s[2])&&!s[3]],['M60 200H340',s=>s[0]&&s[3]],['M60 200V275H340V200',s=>s[0]&&(s[1]||s[2]||s[3])]],on:s=>[s[0]&&s[1]&&!s[3],s[0]&&s[2]&&!s[3]],go:[1,1],
+  y:'Schalter 4 hätte den Strom direkt zurückgeleitet, ohne Lampe dazwischen. Das ist ein Kurzschluss: Der Strom wird riesig und die Leitung heiß.'}];
+const strom=(n,win)=>{const L=stromL[n],s=L.s.map((_,i)=>L.st?.[i]||0);let over=false;
+ const draw=()=>{const sh=L.sh?.(s),on=L.on(s).map(v=>v?1:0);
+  put(`<svg viewBox="0 0 400 310">${[0,1].map(z=>L.w.map(([d,f])=>!!f(s)==!!z?`<path d="${d}" fill="none" stroke="${z?(sh?'#ff6a45':'#ffd36b'):'#6d9aa0'}" stroke-width="${z?7:5}"/>`:'').join('')).join('')}
+  <rect x="${L.b[0]-9}" y="${L.b[1]-24}" width="18" height="48" fill="#07333b"/><path d="M${L.b[0]-9} ${L.b[1]-24}v48" stroke="#fff6e0" stroke-width="5"/><path d="M${L.b[0]+9} ${L.b[1]-12}v24" stroke="#fff6e0" stroke-width="9"/>
+  ${L.l.map(([x,y],i)=>`${on[i]?`<circle cx="${x}" cy="${y}" r="36" fill="#ffd36b" opacity=".3"/>`:''}<circle cx="${x}" cy="${y}" r="21" fill="${on[i]?'#ffd36b':'#0b4650'}" stroke="#fff6e0" stroke-width="4"/><path d="M${x-14} ${y-14}l28 28M${x+14} ${y-14}l-28 28" stroke="${on[i]?'#332000':'#fff6e0'}" stroke-width="4"/>`).join('')}
+  ${L.s.map(([x,y],i)=>`<g data-k="s${i}" role="button" tabindex="0" aria-label="Schalter ${i+1} ${s[i]?'geschlossen':'offen'}"><rect x="${x-36}" y="${y-34}" width="72" height="60" rx="8" fill="#07333b" fill-opacity="${s[i]?0:.01}"/><rect x="${x-24}" y="${y-6}" width="48" height="12" fill="#07333b"/><path d="M${x-24} ${y}L${x+(s[i]?24:16)} ${y-(s[i]?0:24)}" stroke="#8fe0c8" stroke-width="7" stroke-linecap="round"/><circle cx="${x-24}" cy="${y}" r="6" fill="#fff6e0"/><circle cx="${x+24}" cy="${y}" r="6" fill="#fff6e0"/><text x="${x-28}" y="${y+24}">S${i+1}</text></g>`).join('')}</svg>`);
+  if(sh){nope();msg('<strong>Kurzschluss!</strong> Der Strom nimmt den Weg ohne Lampe. Welcher Schalter ist schuld?')}
+  else if(on.join()===L.go.join()&&!over){over=true;yay();win(L.y)}
+  else msg(L.t+' Tippe auf die Schalter.')};
+ act=k=>{if(over)return;s[+k.slice(1)]^=1;klick();draw()};draw()};
+
+/* ---------- Hebel ---------- */
+const hebelL=[{l:[[4,3]],f:6,zeig:1},{l:[[2,6]],f:3,zeig:1},{l:[[5,2],[2,4]],f:3}];
+const hebel=(n,win)=>{const L=hebelL[n],M=L.l.reduce((a,[f,d])=>a+f*d,0);let p=0,over=false;
+ const box=(f,x,c)=>{const h=22+f*5;return`<rect x="${200+x*28-15}" y="${143-h}" width="30" height="${h}" rx="4" fill="${c}"/><text x="${200+x*28}" y="${143-h/2+5}" text-anchor="middle" style="fill:#07333b;font-size:13px">${f} N</text>`};
+ const draw=()=>{const R=L.f*p,a=Math.max(-13,Math.min(13,(R-M)*1.6));
+  put(`<svg viewBox="0 0 400 250"><path d="M200 152l-34 82h68z" fill="#ff6a45"/><path d="M200 152l34 82h-20z" fill="#b53a1c"/><path d="M20 236H380" stroke="#6d9aa0" stroke-width="4"/>
+  <g transform="rotate(${a} 200 150)"><rect x="18" y="143" width="364" height="13" rx="6" fill="#fff6e0"/>${[1,2,3,4,5,6].map(i=>`<path d="M${200+i*28} 143v13M${200-i*28} 143v13" stroke="#0b4650" stroke-width="2"/><text x="${200+i*28}" y="174" text-anchor="middle">${i}</text><text x="${200-i*28}" y="174" text-anchor="middle">${i}</text>`).join('')}${L.l.map(([f,d])=>box(f,-d,'#8fe0c8')).join('')}${p?box(L.f,p,'#ffd36b'):''}</g></svg>
+  ${L.zeig?`<p>Links: <strong>${L.l.map(([f,d])=>`${f} N · ${d} m`).join(' + ')} = ${M} Nm</strong><br>Rechts: <strong>${L.f} N · ${p||'?'} m = ${p?R:'?'} Nm</strong></p>`:'<p>Hier rechnest du selbst: Links zählen beide Kisten zusammen.</p>'}
+  <p>In welchem Abstand (in m) stellst du deine Kiste mit ${L.f} N hin?</p><div class="row">${[1,2,3,4,5,6].map(i=>`<button class="${i===p?'':'alt'}" data-k="p${i}">${i}</button>`).join('')}</div>`);
+  if(R===M&&!over){over=true;yay();win(`Gleichgewicht! Links und rechts wirken je ${M} Nm.`)}else if(p){nope();msg(R<M?'Links ist noch zu stark. Weiter außen wirkt deine Kiste mehr.':'Jetzt kippt es nach rechts. Rück deine Kiste näher zur Mitte.')}else msg('Bring die Wippe ins Gleichgewicht.')};
+ act=k=>{if(!over){p=+k.slice(1);draw()}};draw()};
+
+/* ---------- Tempo ---------- */
+const tempoL=[{s:20,t:4,u:'m/s',max:12,st:1,v0:2,f:1},{s:150,t:10,u:'m/s',max:30,st:1,v0:5,f:1},{s:1000,t:50,u:'km/h',max:120,st:4,v0:20,f:3.6}];
+const tempo=(n,win)=>{const L=tempoL[n];let v=L.v0,busy=false;
+ put(`<p class="q">Fahr ${L.s===1000?'1 km':L.s+' m'} in genau ${L.t} Sekunden.</p><svg viewBox="0 0 400 150"><rect y="96" width="400" height="40" fill="#2b4d54"/><path d="M0 116H400" stroke="#fff6e0" stroke-width="3" stroke-dasharray="18 14"/><path d="M300 28V98" stroke="#fff6e0" stroke-width="5"/><path d="M300 28h42l-10 13l10 13h-42z" fill="#ffd36b"/><text x="300" y="148" text-anchor="middle">${L.s} m</text><text x="30" y="148" text-anchor="middle">0</text>
+ <g id="car"><path d="M0 100v-14q2-8 11-8l8-12q3-4 8-4h14q6 0 9 5l7 11q10 2 11 10v12z" fill="#ff6a45"/><path d="M22 78l6-10h12l6 10z" fill="#bfeef5"/><g fill="#07333b"><circle cx="17" cy="102" r="9"/><circle cx="51" cy="102" r="9"/></g></g></svg>
+ <p class="big"><span id="vz">${v}</span> ${L.u}</p><input type="range" id="tempoRegler" aria-label="Geschwindigkeit in ${L.u}" min="0" max="${L.max}" step="${L.st}" value="${v}"><button data-k="go">Losfahren</button>`);
+ msg(n===2?'Achtung, Falle: Du rechnest in m/s, der Tacho zeigt km/h.':'Stell das Tempo ein. Welche Formel hilft dir?');
+ inp=e=>{v=+e.value;$('vz').textContent=v};
+ const pos=q=>$('car').setAttribute('transform',`translate(${-38+q*270})`);pos(.14);
+ act=()=>{if(busy)return;busy=true;$('tempoRegler').disabled=true;const weg=v/L.f*L.t,q=weg/L.s,r=run,t0=performance.now();tone(110,1.6,0,'sawtooth',.03);
+  const step=t=>{if(r!==run)return;const x=Math.max(0,Math.min(1,(t-t0)/1800));pos(.14+Math.min(q,1.35)*.86*x);if(x<1)return requestAnimationFrame(step);
+   if(Math.abs(q-1)<.001){yay();win(n===2?'Punktlandung! 1000 m : 50 s = 20 m/s, und 20 · 3,6 = 72 km/h.':`Punktlandung! ${L.s} m : ${L.t} s = ${v} m/s.`)}
+   else{nope();busy=false;$('tempoRegler').disabled=false;msg(`Nach ${L.t} s bist du bei ${Math.round(weg)} m. ${q<1?'Zu langsam!':'Zu schnell!'}`)}};requestAnimationFrame(step)}};
+
+/* ---------- Geheime Räume ---------- */
+const mond=(n,win)=>{if(n===0){let o='Erde';const g={Erde:9.8,Mond:1.6,Mars:3.7,Jupiter:24.8},seen={};
+  const draw=()=>{put(`<p class="q">Astronautin Mia hat eine Masse von 50 kg. Wie stark zieht welcher Himmelskörper an ihr?</p>
+   <svg viewBox="0 0 400 190"><ellipse cx="200" cy="215" rx="260" ry="65" fill="${{Erde:'#3c8d62',Mond:'#c9c2ae',Mars:'#c95b38',Jupiter:'#d9a066'}[o]}"/>
+   <rect x="165" y="50" width="70" height="80" rx="18" fill="#fff6e0"/><circle cx="200" cy="38" r="28" fill="#fff6e0"/><rect x="180" y="24" width="40" height="28" rx="13" fill="#0b4650"/><path d="M188 32q6-5 12-4" stroke="#bfeef5" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M180 128v24M220 128v24M168 70l-22 28M232 70l22 28" stroke="#fff6e0" stroke-width="17" stroke-linecap="round"/><rect x="184" y="80" width="32" height="20" rx="4" fill="#ff6a45"/><text x="330" y="60" text-anchor="middle">Masse</text><text x="330" y="82" text-anchor="middle" style="fill:#ffd36b;font-size:20px">50 kg</text><text x="70" y="60" text-anchor="middle">Gewichtskraft</text><text x="70" y="82" text-anchor="middle" style="fill:#ffd36b;font-size:20px">${Math.round(g[o]*50)} N</text></svg>
+   <div class="row">${Object.keys(g).map(k=>`<button class="${k===o?'':'alt'}" data-k="${k}">${k}</button>`).join('')}</div>`)};
+  msg('Besuch alle vier Himmelskörper und beobachte, was sich ändert und was gleich bleibt.');seen.Erde=1;let over=false;draw();
+  act=k=>{o=k;seen[k]=1;klick();draw();if(Object.keys(seen).length===4&&!over){over=true;yay();win('Alle besucht! Die Masse bleibt überall 50 kg. Nur die Gewichtskraft ändert sich.')}}}
+ else ask('Auf dem Mond ist der Ortsfaktor etwa 1,6 N/kg. Wie schwer drückt dort eine 10-kg-Kiste auf den Boden?','16 N',['10 N','98 N','1,6 kg'],'Genau: 10 kg · 1,6 N/kg = 16 N. Auf der Erde wären es rund 98 N, also etwa 6-mal so viel.',win)};
+const dinge=[['Holzklotz',.7,'#c98a4b'],['Stahlwürfel',7.9,'#9fb4bc'],['Eiswürfel',.92,'#d3f3fa'],['Kieselstein',2.6,'#8d8577'],['Kerzenwachs',.9,'#ffe9b0']];
+const maus=(n,win)=>{let i=0,busy=false;
+ const draw=y=>{const d=dinge[i];put(`<p class="q">${d[0]}: ${String(d[1]).replace('.',',')} g/cm³</p><svg viewBox="0 0 400 220"><rect x="90" y="80" width="220" height="130" fill="#2f93a8"/><rect x="178" y="${y}" width="44" height="44" rx="6" fill="${d[2]}"/><path d="M178 ${y+34}h44v4q0 6-6 6h-32q-6 0-6-6z" fill="#000" fill-opacity=".18"/><path d="M90 40V210H310V40" fill="none" stroke="#bfeef5" stroke-width="6" stroke-linejoin="round"/><text x="300" y="200" text-anchor="end">Wasser 1 g/cm³</text></svg><div class="row"><button data-k="auf">Schwimmt</button><button class="alt" data-k="ab">Sinkt</button></div>`)};
+ msg('Willkommen bei der Maus. Sag voraus, was passiert, wenn der Gegenstand ins Wasser fällt.');draw(4);
+ act=k=>{if(busy)return;busy=true;const d=dinge[i],sw=d[1]<1,r=(k==='auf')===sw;draw(sw?80-44*(1-d[1]):163);
+  if(r){yay();if(i===dinge.length-1)return win('Alles richtig einsortiert! Eis hat eine etwas kleinere Dichte als Wasser. Darum ragt vom Eisberg nur etwa ein Zehntel heraus.');msg('Richtig!');later(()=>{i++;busy=false;draw(4)},1300)}
+  else{nope();msg('Schau genau hin und vergleiche die Dichte mit der von Wasser.');later(()=>{busy=false;draw(4)},1800)}}};
+const gewitter=(n,win)=>{const sek=[6,3][n];let busy=false;
+ const start=()=>{put(`<p class="q">Zähl die Sekunden zwischen Blitz und Donner.</p><svg viewBox="0 0 400 170"><path d="M110 90a34 34 0 0 1 8-66a48 48 0 0 1 90-6a40 40 0 0 1 72 18a28 28 0 0 1 6 54z" fill="#6d9aa0"/><path d="M110 90a34 34 0 0 1-22-20q90 20 214-14a28 28 0 0 1-16 34z" fill="#4c7a82"/><path id="blitz" d="M204 78l-34 48h24l-12 40l46-56h-26l16-32z" fill="#ffd36b" opacity="0"/></svg><p id="bumm" class="big" style="min-height:44px"></p><button data-k="blitz">Blitz auslösen</button>`);
+  act=()=>{if(busy)return;busy=true;$('play').querySelector('button').disabled=true;$('blitz').setAttribute('opacity',1);$('play').classList.add('flash');msg('Blitz! Zähl mit: einundzwanzig, zweiundzwanzig …');later(()=>{$('blitz').setAttribute('opacity',.25);$('play').classList.remove('flash')},700);
+   later(()=>{$('bumm').textContent='Rummmms!';$('play').classList.add('rumms');[60,48,72].forEach((f,i)=>tone(f,.9,i*.12,'sawtooth',.2));msg('Da war der Donner.');
+    later(()=>{$('play').classList.remove('rumms');ask('Wie weit ist das Gewitter ungefähr weg?',sek/3+' km',['4 km','9 km',sek===6?'600 m':'3 km'],`Zwischen Blitz und Donner lagen ${sek} Sekunden. Der Schall braucht rund 3 s für 1 km, also ${sek} : 3 = ${sek/3} km.`,win)},1500)},sek*1000)}};
+ msg('Ton an macht es spannender, es geht aber auch ohne.');start()};
+
+/* ---------- Räume ---------- */
+const R={
+ spiegel:{t:'Spiegel-Labor',i:'Lenk den Laserstrahl um die Ecken bis ins Ziel.',m:'Einfallswinkel = Reflexionswinkel. Beide misst man zum Lot, also zur Senkrechten auf dem Spiegel.',g:spiegel,n:4,q:['Ein Lichtstrahl trifft mit 30° zum Lot auf einen Spiegel. Wie groß ist der Winkel zwischen einfallendem und reflektiertem Strahl?','60°',['30°','90°','15°'],'Ja: 30° hin und 30° wieder weg, zusammen 60°.']},
+ strom:{t:'Strom-Labor',i:'Schließ die richtigen Schalter, damit der Strom fließt.',m:'Strom fließt nur im geschlossenen Kreis. In Reihe gibt es einen einzigen Weg, parallel mehrere. Ein Weg ohne Gerät ist ein Kurzschluss.',g:strom,n:4,q:['In einer Lichterkette sind alle Lampen in Reihe geschaltet. Eine brennt durch. Was passiert?','Alle Lampen gehen aus',['Nur diese eine geht aus','Die anderen leuchten heller','Es gibt einen Kurzschluss'],'Genau, der einzige Stromweg ist unterbrochen.']},
+ hebel:{t:'Hebel-Labor',i:'Kleine Kraft, große Wirkung: Der Abstand entscheidet.',m:'Hebelgesetz: Kraft · Kraftarm = Last · Lastarm. Doppelter Abstand heißt, die halbe Kraft reicht.',g:hebel,n:4,q:['Wo drückst du eine Tür am leichtesten auf?','Weit weg von den Scharnieren',['Direkt an den Scharnieren','Genau in der Mitte','Das ist überall gleich'],'Richtig, dort ist dein Kraftarm am längsten. Deshalb sitzt dort auch die Klinke.']},
+ tempo:{t:'Tempo-Labor',i:'Komm genau pünktlich ins Ziel, nicht zu früh und nicht zu spät.',m:'Geschwindigkeit = Weg : Zeit, kurz v = s : t. Von m/s zu km/h rechnest du mal 3,6.',g:tempo,n:4,q:['Du radelst 6 km in einer halben Stunde. Wie schnell bist du im Durchschnitt?','12 km/h',['3 km/h','6 km/h','18 km/h'],'Ja! In einer ganzen Stunde würdest du doppelt so weit kommen: 12 km.']},
+ mond:{t:'Geheimraum: Auf dem Mond',i:'Du hast den Mond angetippt und bist jetzt dort.',m:'Masse (in kg) ist überall gleich. Gewichtskraft (in N) = Masse · Ortsfaktor, und der hängt vom Ort ab.',g:mond,n:2,z:6,zt:'Auf dem Mond ist alles 6-mal leichter als auf der Erde.'},
+ maus:{t:'Geheimraum: Im Mauseloch',i:'Hinter der Wand steht ein Aquarium. Kater Ohm darf das nie erfahren.',m:'Dichte = Masse : Volumen. Ist die Dichte kleiner als die von Wasser (1 g/cm³), schwimmt der Körper. Ist sie größer, sinkt er, wenn er keinen Hohlraum hat.',g:maus,n:1,z:1,zt:'Wasser hat die Dichte 1 g/cm³.'},
+ gewitter:{t:'Geheimraum: Gewitterturm',i:'Du hast das Kleingedruckte gelesen. Respekt!',m:'Licht siehst du fast sofort. Schall schafft in Luft nur etwa 340 m pro Sekunde, also rund 1 km in 3 Sekunden.',g:gewitter,n:2,z:3,zt:'Der Donner braucht 3 Sekunden pro Kilometer.'}};
+const open=id=>{const r=R[id];let l=(S.lv[id]||0)%r.n;$('rt').textContent=r.t;$('ri').textContent=r.i;$('rm').textContent=r.m;
+ const go=()=>{run++;act=inp=null;msg('');$('dots').innerHTML=Array.from({length:r.n},(_,i)=>`<i class="${i<l?'d':i===l?'c':''}"></i>`).join('');
+  const win=t=>{l++;S.lv[id]=Math.max(S.lv[id]||0,l);const end=l===r.n;if(end&&r.z)S.sec[id]=1;save();
+   const next=Object.keys(R).find(k=>!R[k].z&&(S.lv[k]||0)<4);
+   msg(`<strong>${t}</strong><br>`+(!end?'<button id="weiter">Weiter</button>':r.z?`Deine Geheimziffer: <span class="big">${r.z}</span><br>${r.zt}<br><a class="btn" href="#tresor">Zum Tresor</a>`:`In diesem Raum ist es wieder hell!<br><a class="btn" href="#${next||'haus'}">${next?'Nächster Raum: '+R[next].t:'Zurück ins Haus'}</a>`));
+   if(end)$('dots').innerHTML='<i class="d"></i>'.repeat(r.n);else $('weiter').onclick=go;$('msg').scrollIntoView({block:'nearest'})};
+  r.q&&l===3?(ask(...r.q,win),msg('Letzte Frage in diesem Raum.')):r.g(l,win)};go()};
+
+/* ---------- Tresor ---------- */
+const pool=[...['spiegel','strom','hebel','tempo'].map(k=>R[k].q),
+ ['Welches Gerät misst Kräfte?','Federkraftmesser',['Thermometer','Voltmeter','Stoppuhr'],'Der Federkraftmesser zeigt Newton an.'],
+ ['In welcher Einheit misst man Kraft?','Newton (N)',['Kilogramm (kg)','Volt (V)','Joule (J)'],'Kraft misst man in Newton.'],
+ ['36 km/h sind wie viele m/s?','10 m/s',['3,6 m/s','36 m/s','100 m/s'],'36 : 3,6 = 10.'],
+ ['Welcher Stoff leitet Strom gut?','Kupfer',['Glas','Gummi','Trockenes Holz'],'Kupfer ist ein Metall und ein guter Leiter.'],
+ ['Womit misst man die Stromstärke?','Amperemeter',['Voltmeter','Waage','Federkraftmesser'],'Die Stromstärke misst man in Ampere.'],
+ ['Zwei Nordpole von Magneten treffen sich. Was passiert?','Sie stoßen sich ab',['Sie ziehen sich an','Gar nichts','Sie werden heiß'],'Gleiche Pole stoßen sich ab.'],
+ ['200 g haben ein Volumen von 100 cm³. Wie groß ist die Dichte?','2 g/cm³',['0,5 g/cm³','100 g/cm³','300 g/cm³'],'200 g : 100 cm³ = 2 g/cm³.'],
+ ['Welcher Körper ist eine Lichtquelle?','Die Sonne',['Der Mond','Ein Spiegel','Eine Katze im Dunkeln'],'Nur die Sonne erzeugt selbst Licht.'],
+ ['Links hängen 10 N in 2 m Abstand. Rechts sind es 4 m. Welche Kraft hält das Gleichgewicht?','5 N',['20 N','10 N','2 N'],'10 · 2 = 20 und 5 · 4 = 20.'],
+ ['Wo hörst du nichts, auch wenn es knallt?','Im Weltall',['Unter Wasser','Im Nebel','In einer Höhle'],'Schall braucht einen Stoff, durch den er sich ausbreiten kann.']];
+const tresor=()=>{run++;inp=null;$('dots').innerHTML='';$('rt').textContent='Der Tresor';$('ri').textContent='Kater Ohm sitzt davor und tut unschuldig.';$('rm').textContent='Die Reihenfolge der Ziffern: Mond, Mauseloch, Gewitter.';
+ const c=[0,0,0],ord=['mond','maus','gewitter'];
+ const draw=()=>put(`<p class="q">Stell den Code ein</p><div class="row">${c.map((z,i)=>`<div style="display:grid;gap:10px;justify-items:center"><button class="alt" data-k="u${i}" aria-label="Ziffer ${i+1} hoch">▲</button><span class="big" style="font-size:64px">${z}</span><button class="alt" data-k="d${i}" aria-label="Ziffer ${i+1} runter">▼</button></div>`).join('')}</div><button data-k="auf">Öffnen</button>`);
+ draw();msg(`Gefundene Ziffern: ${ord.map(k=>S.sec[k]?R[k].z:'?').join(' – ')}`);
+ act=k=>{if(k==='auf'){if(c.join('')==='613'){yay();runde()}else{nope();msg('Klack. Bleibt zu. Dir fehlen noch Ziffern? Dann such die versteckten Links.')}return}
+  const i=+k[1];c[i]=(c[i]+(k[0]==='u'?1:9))%10;klick();draw()}};
+const runde=()=>{const qs=mix(pool).slice(0,8);let i=0,p=0;$('rt').textContent='Blitzrunde';$('ri').textContent='Der Tresor ist auf, aber innen ist noch eine Tür. 8 Fragen, je 25 Sekunden. Ab 6 Richtigen gehört der Schatz dir.';
+ const next=()=>{run++;if(i===qs.length)return ende();const [q,ok,bad,why]=qs[i],o=mix([ok,...bad]),r=run;let over=false,t0=performance.now();msg(`Frage ${i+1} von 8. Richtig: ${p}`);
+  put(`<div class="bar"><i id="zeit" style="width:100%"></i></div><p class="q">${q}</p><div class="opts">${o.map((t,j)=>`<button class="alt" data-k="o${j}">${t}</button>`).join('')}</div>`);
+  const fin=k=>{over=true;const g=k!=null&&o[+k.slice(1)]===ok;if(g){p++;yay()}else nope();$('play').querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(o[j]===ok)b.classList.add('good');else if('o'+j===k)b.classList.add('bad')});i++;msg(`<strong>${g?'Richtig!':k==null?'Zeit um!':'Leider nein.'}</strong> ${why}<br><button id="weiter">Weiter</button>`);$('weiter').onclick=next};
+  act=k=>{if(!over)fin(k)};
+  const tick=()=>{if(over||r!==run)return;const f=1-(performance.now()-t0)/25000;if(f<=0)return fin(null);$('zeit').style.width=f*100+'%';setTimeout(tick,150)};tick()};
+ const ende=()=>{const w=p>=6;S.high=Math.max(S.high,p);save();if(w)yay();$('dots').innerHTML='';
+  put(w?`<p class="q">Der Schatz: Kater Ohms goldene Thunfischdose!</p><svg viewBox="0 0 400 210"><path d="M200 105L20 20M200 105L120 0M200 105L280 0M200 105L380 20M200 105L10 130M200 105L390 130" stroke="#ffd36b" stroke-width="10" opacity=".25"/><path d="M90 85v75a110 34 0 0 0 220 0V85z" fill="#eaa93a"/><path d="M250 115v74q60-9 60-29V85q-10 22-60 30" fill="#b97a1c"/><ellipse cx="200" cy="85" rx="110" ry="34" fill="#ffd36b"/><ellipse cx="200" cy="85" rx="92" ry="26" fill="none" stroke="#b97a1c" stroke-width="4"/><path d="M160 148q30-28 62 0l20-14v28l-20-14q-32 28-62 0" fill="#fff6e0"/><circle cx="176" cy="145" r="3" fill="#332000"/></svg><p class="big">${p} von 8</p><p>Dein Titel: <strong>${p===8?'Physik-Legende':p===7?'Laborchef':'Tresorknacker'}</strong></p>`:`<p class="big">${p} von 8</p><p>Die Tür bleibt noch zu. Ab 6 Richtigen geht sie auf.</p>`);
+  act=null;msg('<button id="weiter">Nochmal spielen</button> &nbsp; <a class="btn" href="#haus">Ins Haus</a>');$('weiter').onclick=runde};
+ next()};
+
+/* ---------- Steuerung ---------- */
+const home=()=>{run++;const f=['spiegel','strom','hebel','tempo'],d=f.filter(k=>(S.lv[k]||0)>=4);
+ document.querySelectorAll('#house [data-r]').forEach(a=>a.classList.toggle('lit',d.includes(a.dataset.r)));
+ $('n1').textContent=d.length;$('n2').textContent=Object.keys(S.sec).length;const nx=f.find(k=>!d.includes(k))||'tresor';
+ $('los').href='#'+nx;$('los').textContent=nx==='tresor'?'Zum Tresor':d.length||S.lv[nx]?'Weiter: '+R[nx].t:'Los geht’s';$('ton').textContent=S.ton?'Ton ausschalten':'Ton einschalten'};
+const route=()=>{const h=location.hash.slice(1),inR=!!R[h]||h==='tresor';$('home').hidden=inR;$('room').hidden=!inR;act=inp=null;$('play').className='';
+ if(!inR)return home();h==='tresor'?tresor():open(h);scrollTo(0,0);$('rt').focus({preventScroll:true})};
+const hitK=e=>{const b=e.target.closest('[data-k]');if(b&&!b.disabled&&act)act(b.dataset.k)};
+$('play').addEventListener('click',hitK);
+$('play').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('g[data-k]')){e.preventDefault();hitK(e)}});
+$('play').addEventListener('input',e=>inp&&inp(e.target));
+const witze=['Miau. Widerstand ist zwecklos.','Schrödinger? Kenn ich nicht.','Ich liege. Das ist Trägheit.','Das Mauseloch? Welches Loch?','Ich falle immer auf 4 Pfoten.'];let wi=0;
+const ohm=()=>{$('bubt').textContent=witze[wi++%witze.length];$('bub').setAttribute('visibility','visible');tone(700,.12);tone(500,.25,.12);clearTimeout(ohm.t);ohm.t=setTimeout(()=>$('bub').setAttribute('visibility','hidden'),3000)};
+$('ohm').onclick=ohm;$('ohm').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ohm()}};
+$('ton').onclick=()=>{S.ton=!S.ton;save();home();klick()};
+let sure=0;$('reset').onclick=e=>{if(!sure){sure=1;e.target.textContent='Wirklich löschen? Nochmal tippen';setTimeout(()=>{sure=0;e.target.textContent='Spielstand löschen'},4000);return}S={lv:{},sec:{},high:0,ton:S.ton};save();sure=0;e.target.textContent='Spielstand löschen';home()};
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body></html>

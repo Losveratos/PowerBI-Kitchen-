@@ -73,7 +73,7 @@
   em { color:var(--soft); }
   hr { border:none; border-top:1px solid var(--line); margin:40px 0; }
   ul, ol { margin:0 0 14px; padding-left:24px; }
-  li { margin-bottom:6px; }
+  li { margin-bottom:6px; overflow-wrap:anywhere; }
   .ev { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10.5px;
         font-weight:600; line-height:1.7; border-radius:4px; padding:0 5px;
         vertical-align:2px; letter-spacing:0.5px; }
@@ -390,7 +390,7 @@ pre{max-width:100%;overflow-x:auto;}
 <hr />
 <h2 id="output-was-entstanden-ist">3 · Output: Was entstanden ist</h2>
 <h3 id="die-software-produkte">3.1 Die Software-Produkte</h3>
-<table style="width:100%;">
+<div class="tablewrap"><table style="width:100%;">
 <colgroup>
 <col style="width: 15%" />
 <col style="width: 15%" />
@@ -790,7 +790,7 @@ pre{max-width:100%;overflow-x:auto;}
 <li><p><strong>Der Umschlag im Hauptstand liegt bei 17 bis 19 gelöschten je 100 hinzugefügten Zeilen</strong> Quellcode: ChartKitchen 17, P&amp;L 17, MockupKitchen 19, in den ersten 30 Tagen 18 bis 24 (<code>daten/nacharbeit.py</code>). Eine geänderte Zeile zählt dabei als eine gelöschte und eine hinzugefügte. Ein Vergleichswert fehlt. Nicht enthalten sind Arbeit auf nie übernommenen Zweigen (siehe unten) und das Hin und Her innerhalb zusammengefasster Pull Requests. <span class="ev ev-M">M</span></p></li>
 <li><p><strong>Rücknahmen lassen sich nicht zählen, nur zeigen.</strong> Im Betreff als Rücknahme erkennbar sind mindestens sechs Commits, alle bis Mitte Juli: Das Skript findet vier, zwei weitere („Remove Favoriten feature“, „Remove scrolling top-strip marquee“) habe ich von Hand gefunden. Als Maß taugt die Zahl nicht. <span class="ev ev-M">M</span></p></li>
 <li><p><strong>Der frühe Code steht noch.</strong> Wie viele der Zeilen eines Stichtags stehen am 19.12. unverändert im Code? Die Spanne reicht von streng (jede Änderung an der Zeile zählt) bis tolerant (Leerraum und verschobene Zeilen zählen nicht):</p>
-<table style="width:100%;">
+<div class="tablewrap"><table style="width:100%;">
 <colgroup>
 <col style="width: 21%" />
 <col style="width: 21%" />
@@ -1216,7 +1216,7 @@ pre{max-width:100%;overflow-x:auto;}
 <hr />
 <h2 id="anhang-a-kennzahlen-je-fall">Anhang A · Kennzahlen je Fall</h2>
 <p>Aus <code>daten/git_kennzahlen.json</code> (Commits ohne Merges, ein Commit kann mehreren Fällen angehören):</p>
-<table style="width:100%;">
+<div class="tablewrap"><table style="width:100%;">
 <colgroup>
 <col style="width: 10%" />
 <col style="width: 13%" />

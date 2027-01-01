@@ -1,0 +1,4 @@
+/* Lädt Kern und alle Typen in fester Reihenfolge (Node). Im Browser stehen dieselben Dateien als <script>.
+   CKD_NUR=datei.js,… lädt von den Dateien in typen/blatt/ nur die genannten (für die Entwicklung). */
+const DATEIEN=['kern.js','typen/zeit.js','typen/struktur.js','typen/zeit2.js','typen/serien.js','typen/kpi.js','typen/weitere.js','typen/blatt/stapel.js','typen/blatt/zeit.js','typen/blatt/struktur.js','typen/blatt/streu.js','typen/blatt/tabellen.js','ausgabe.js'];
+if(typeof module!=='undefined'){ const fs=require('fs'),p=require('path'), nur=process.env.CKD_NUR; require('./kern.js'); DATEIEN.slice(1).forEach(f=>{ if(fs.existsSync(p.join(__dirname,f))&&!(nur&&f.includes('/blatt/')&&!nur.split(',').includes(p.basename(f)))) require('./'+f); }); module.exports=globalThis.CKD; module.exports.DATEIEN=DATEIEN; }
