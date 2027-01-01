@@ -1,4 +1,4 @@
-// renders test.html headless and writes render.png; fails on page errors
+// renders test.html headless and writes render-01.png … (slices); fails on page errors
 let chromium;
 try { ({ chromium } = require("playwright")); }
 catch { ({ chromium } = require("/opt/node22/lib/node_modules/playwright")); }
@@ -26,13 +26,22 @@ catch { ({ chromium } = require("/opt/node22/lib/node_modules/playwright")); }
         });
         return bad;
     });
-    // 160 stages on one page: the full-page screenshot gets more than the default 30 s
-    await page.screenshot({ path: __dirname + "/render.png", fullPage: true, timeout: 120000 });
+    // 160 stages on one page (about 135,000 px): newer Chromium refuses a screenshot that tall, so the page is
+    // saved in viewport-high slices render-01.png, render-02.png …
+    const step = page.viewportSize().height;
+    await page.setViewportSize({ width: await page.evaluate(() => document.documentElement.scrollWidth), height: step });
+    const total = await page.evaluate(() => document.documentElement.scrollHeight);
+    let shots = 0;
+    for (let y = 0; y < total; y += step) {
+        await page.evaluate(top => window.scrollTo({ left: 0, top, behavior: "instant" }), y);
+        shots++;
+        await page.screenshot({ path: __dirname + "/render-" + String(shots).padStart(2, "0") + ".png", timeout: 60000 });
+    }
     await browser.close();
     if (clipped.length > 0) {
         console.error(clipped.length + " clipped svg labels: " + clipped.slice(0, 5).join(", "));
         process.exit(1);
     }
     if (errors > 0) { console.error(errors + " render errors"); process.exit(1); }
-    console.log("render ok — see test/render.png");
+    console.log("render ok — see test/render-01.png to render-" + String(shots).padStart(2, "0") + ".png");
 })();

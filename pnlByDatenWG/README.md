@@ -107,7 +107,7 @@ npm test              # alles: Sprachdateien, Engine, Mega-Table, Wasserfall, Re
 npm run test:i18n     # Sprachdatei-Parität (4 Locales, Keys aus Code + Formatmenü + capabilities)
 npm run test:engine   # Unit-Tests des Rechenkerns (Hierarchie, Formeln, Vorzeichen)
 npm run test:mega     # Mega-Table: Layout-Unit-Tests, Render m1–m31, Template-/Echo-Guard
-npm run test:render   # Headless-Render aller Testfälle -> test/render.png
+npm run test:render   # Headless-Render aller Testfälle -> test/render-01.png … (Abschnitte)
 npm run test:tree     # Interaktionstest: Baum (Chevrons, Drill, ⌖) + Selektion/Kontextmenü
 npm run test:tile     # 1.7.1: Kachel-Zoom (eine Δ-Skala, „ΔPL ×n“, Ist = 0, Bestände als Stände)
 npm run test:toolbar  # Toolbar-Knöpfe in allen Ansichten, Echo-Guard, Wertspalten-Sweep, Template-Auswahl
