@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as _dt
 import html
 import json
+import os
 import re
 import subprocess
 from urllib.parse import quote
@@ -782,7 +783,8 @@ def to_html(apps: list[AppResult], root: str, title: str = "", tenant: dict | No
     now = _dt.datetime.now().strftime("%d.%m.%Y %H:%M")
     nq = sum(len(a.queries) for a in apps)
     cnt = {s: sum(1 for a in apps for f in a.findings if f.severity == s) for s in ("fail", "warn", "info")}
-    slug = meta.get("slug") or root or (tenant or {}).get("scope", "Tenant")
+    # kein absoluter Scan-Pfad im Kopf: er nennt den Nutzer, der den Bericht erzeugt hat
+    slug = (meta.get("slug") or os.path.basename(os.path.abspath(root))) if root else (tenant or {}).get("scope", "Tenant")
     lead = ("Rechnen die Apps mit den Kennzahlen des Semantikmodells oder mit eigener Logik? Ist der Datenweg "
             "nachvollziehbar, und sieht jeder nur, was er sehen darf? Geprüft wurden der Code und die Abfragen jeder App gegen "
             "das Modell im Repository, ohne Zugriff auf Fabric oder echte Daten.")

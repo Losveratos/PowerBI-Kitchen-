@@ -25,6 +25,22 @@ from . import dax
 FILE_NAME = "fabscan.json"
 
 
+def short_path(path: str, *bases: str) -> str:
+    """Pfad für Bericht und JSON: relativ zu einem der Ordner bzw. zum aktuellen, sonst nur der Dateiname. Ein absoluter
+    Pfad nennt den Nutzer, der den Scan ausgeführt hat."""
+    if not path:
+        return ""
+    full = os.path.abspath(path)
+    for b in [x for x in bases if x] + [os.getcwd()]:
+        try:
+            rel = os.path.relpath(full, os.path.abspath(b))
+        except ValueError:                    # anderes Laufwerk
+            continue
+        if not rel.startswith(".."):
+            return rel.replace("\\", "/")
+    return os.path.basename(full.rstrip("\\/"))
+
+
 @dataclass
 class VisibleFilter:
     table: str                       # klein, "" = jede Tabelle

@@ -41,7 +41,8 @@ class Client:
     item_id: str
     item_name: str
     workspace: str
-    texts: Counter = field(default_factory=Counter)
+    texts: Counter = field(default_factory=Counter)       # normalisierter Text → Ausführungen (nur zum Zählen)
+    samples: dict = field(default_factory=dict)           # normalisierter Text → erster Originaltext (zum Prüfen)
     users: set = field(default_factory=set)
     first: str = ""
     last: str = ""
@@ -211,6 +212,8 @@ def union_source(databases: list[str], table: str = "SemanticModelLogs") -> str:
 
 
 def normalize(text: str) -> str:
+    """Schlüssel zum Zusammenfassen gleicher Abfragen. Nicht zum Parsen: Ohne Zeilenumbrüche endet ein
+    //-Kommentar erst am Ende der Abfrage."""
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -231,6 +234,7 @@ def clients(entries: list[LogQuery], include_reports: bool = False, max_texts: i
         norm = normalize(q.text)
         if norm in c.texts or len(c.texts) < max_texts:
             c.texts[norm] += q.count
+            c.samples.setdefault(norm, q.text)
         else:
             c.dropped += q.count
         if q.user:

@@ -1,10 +1,49 @@
 # Änderungen an fabscan
 
-## Unveröffentlicht
+## 0.8.2 (31.12.2026)
+
+Enthält alles, was seit 0.8.1 auf `main` gesammelt war, und die offenen Korrekturen aus dem Review vom 12.12.2026.
+
+### Aus dem Review vom 12.12.2026
+
+#### Achtung: geändertes Verhalten
+
+- **Mehr Befunde im Tenant.** Abfragen, die mit `//` oder `--` beginnen (viele Werkzeuge schreiben so einen Kopf),
+  wurden bisher nicht geprüft und galten als unauffällig. Belege aus dem Log zeigen jetzt die Originalzeile statt der
+  zusammengezogenen Abfrage.
+- **Weniger Fehlalarme.** `KEEPFILTERS` ist keine Filteraufhebung mehr (`QRY-OVERRIDE`): es verschärft den Filter. In
+  der Abfrage definierte Measures gelten in `EVALUATE` nicht mehr als fehlend. `${…}`-Platzhalter ergeben kein
+  `LIN-MISSING-FIELD` mehr, zählen nicht in die Abdeckung und verhindern die Zuordnung zum Modell nicht;
+  `QRY-RUNTIME` meldet die Stelle weiter. Steht der Platzhalter an der Stelle eines Measures, entfällt auch `CALC-RAW`.
+- **Rollen ohne Filterausdruck zählen nicht als Zeilensicherheit.** `SEC-NO-RLS` erscheint jetzt auch für Modelle, die
+  nur solche Rollen haben, mit eigenem Titel. Ein Service Principal auf einem solchen Modell ist ℹ statt ⚠, und die
+  Spalte RLS in der Modell-Übersicht zählt nur Rollen mit Filter.
+- **Befund-IDs einmalig neu** bei Befunden mit einer Person im Titel (`LIN-SRC-LOCAL`, `LIN-SRC-PERSONAL`) oder einem
+  Geheimnis im Titel. ID und Stand hängen nicht mehr vom Salz ab und sind mit und ohne `--klarnamen` gleich. Der Stand
+  ändert sich auch dort, wo ein Beleg jetzt stärker maskiert wird. Zwei Personen mit demselben Pfad teilen sich die
+  ID; ihre Zahl gehört zum Stand, eine Ausnahme für die eine Person deckt die zweite nicht ab.
+- **Keine absoluten Pfade mehr** im Berichtskopf (nur noch der Ordnername, wenn das Repo keine Git-Adresse hat) und in
+  `befunde.json` unter `ausnahmen.datei` und `trend.previous.path` (relativ, sonst nur der Dateiname).
+
+#### Behoben
+
+- Absturz `dictionary changed size during iteration`, wenn beim Nachladen der Herkunft ein weiterer Workspace mit
+  Dataflows dazukam.
+- Auskommentierter M-Code galt als Quelle, in Partitionen, Expressions und Dataflows. `//` in einer Adresse ist weiter
+  kein Kommentar.
+- `DEFINE MEASURE` mit `VAR … RETURN` über mehrere Zeilen wurde nach der ersten Zeile abgeschnitten, auch bei
+  verschachtelten Ausdrücken. Mehrere Definitionen in einer Zeile werden erkannt.
+- RLS-Filter, die in den Zeilen unter `tablePermission` stehen, werden gelesen.
+- Personen standen im Klartext in den Ausgaben: Mailadressen in Abfragetexten, Nutzernamen in Freigaben wie
+  `\\fs01\home$\<name>\`, persönliches OneDrive über WebDAV, `cid=` bei `onedrive.live.com`. Titel, Erklärungen und Belege
+  aller Regeln laufen jetzt durch dieselbe Ersetzung. Umgekehrt bleiben `react@18.2.0`, `/users/me` und
+  `/home/dashboard` stehen.
+- Geheimnisse standen im Klartext in den Ausgaben: ODBC-Kennwörter in geschweiften Klammern (`Pwd={…;…}`) und in
+  doppelten Anführungszeichen, `Authorization: Basic …`, kurze Schlüssel, Namen mit Vorsilbe (`dbPassword`,
+  `VITE_API_KEY`), Schlüssel in Adressen von CDN-Diensten, Zugangsdaten im Servernamen von `SEC-EXTERNAL`.
+- Die Schwärzung brauchte bei Zeilen von 1 MB mehrere Sekunden, jetzt deutlich unter einer.
 
 ### Aus dem Review vom 21.12.2026 (Pakete 1 bis 3)
-
-Version und Website bleiben bei 0.8.1, bis die Freigabe kommt.
 
 #### Achtung: geändertes Verhalten
 
@@ -69,9 +108,7 @@ Version und Website bleiben bei 0.8.1, bis die Freigabe kommt.
 
 ### Aus dem UX-Review vom 03.12.2026 (Paket 1)
 
-Version und Website bleiben bei 0.8.1, bis die Freigabe kommt.
-
-### Achtung: geändertes Verhalten
+#### Achtung: geändertes Verhalten
 
 - **Exit-Code 2 bei fehlenden Pfaden.** `fabscan --config DATEI` und `fabscan --models ORDNER` brechen jetzt mit
   einer Zeile auf stderr und Exit-Code 2 ab, wenn die Datei oder der Ordner fehlt. Bisher lief der Scan still ohne
@@ -84,7 +121,7 @@ Version und Website bleiben bei 0.8.1, bis die Freigabe kommt.
   zählen jetzt wie die Ampel: je App die schlechteste Themenfarbe. Wer die Zeile „N Apps geprüft · N kritisch · …“
   aus `zusammenfassung.md` ausgewertet hat, nimmt stattdessen `themes` aus `befunde.json`.
 
-### Neu
+#### Neu
 
 - Unter dem Titel ein Zählsatz je Themenfarbe, etwa „2 von 7 Apps haben mindestens ein rotes Thema (✗), 4 weitere
   haben ein gelbes (⚠), 1 weitere ist in mindestens einem Thema nicht prüfbar (?), 0 sind in allen Themen
@@ -96,7 +133,7 @@ Version und Website bleiben bei 0.8.1, bis die Freigabe kommt.
   `reason` statt `begruendung`) und in `fabscan.json` (etwa `modells`), für unbekannte Regel-IDs unter `severity`
   (geprüft gegen die Regelliste `texts.RULE_IDS`) und für Pfade unter `models`, die es nicht gibt.
 
-### Behoben
+#### Behoben
 
 - Code-Links im Bericht führten bei Läufen unter Windows auf 404, weil Rückstriche als `%5C` in der Adresse standen.
   Pfade werden vor dem Verlinken und in der Anzeige auf Schrägstriche gebracht.

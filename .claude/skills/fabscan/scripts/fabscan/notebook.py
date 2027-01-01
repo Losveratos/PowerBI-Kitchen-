@@ -271,6 +271,7 @@ if HERKUNFT_ONLINE:
     _cat.loader = fsfetch.herkunft_loader(fsfetch.Fetcher(_NotebookAuth(), request=globals().get("FABSCAN_HTTP") or fsfetch.http,
                                                           admin=False))
 herkunft_block = herkunft.pruefen(apps, _cat, KLARNAMEN)
+herkunft.pseudonymize(apps, KLARNAMEN)
 for n in _cat.notes:
     print("Hinweis:", n)
 _sev, _sev_warns = config.parse_severity(SEVERITY, "SEVERITY")
@@ -283,7 +284,7 @@ _rules, _warns = ausnahmen.load(AUSNAHMEN)
 for w in _warns:
     print("Hinweis Ausnahmen:", w)
 aus_info = ausnahmen.apply(apps, _rules)
-aus_info.update({"datei": AUSNAHMEN if _rules or _warns else "", "warnungen": _warns})
+aus_info.update({"datei": config.short_path(AUSNAHMEN) if _rules or _warns else "", "warnungen": _warns})
 _mon = globals().get("_f")
 coverage = tenant.coverage(models, apps, workspaces=len(ids),
                            workspaces_monitoring=len(_mon.monitored_ws & {w.lower() for w in ids}) if _mon else None,
@@ -314,7 +315,7 @@ if WRITE_DELTA and apps:
     rows = export.rows(apps, SCOPE, run_date=stamp)      # Datenvertrag wie befunde.csv
     if rows:
         (spark.createDataFrame(pd.DataFrame(rows)).write.mode("append")
-         .option("mergeSchema", "true").saveAsTable("fabscan_findings"))      # Datenvertrag 3: neue Spalten
+         .option("mergeSchema", "true").saveAsTable("fabscan_findings"))      # Datenvertrag 4: neue Spalten
         print(f"{len(rows)} Befunde in fabscan_findings geschrieben")
 """
 

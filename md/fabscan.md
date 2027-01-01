@@ -2,7 +2,7 @@
 
 > Markdown-Fassung von [fabscan.html](../fabscan.html) · https://datenwgknowledgekitchen.com/fabscan.html · generiert mit scripts/build_md.py — bei Abweichungen gilt die HTML-Fassung.
 
-Werkzeug · Version 0.8.1 · Stand 01.12.2026
+Werkzeug · Version 0.8.2 · Stand 31.12.2026
 
 Rechnet die Fabric App mit den Kennzahlen des Semantikmodells oder mit eigener Logik? Sieht jeder nur, was er sehen darf? Kommt alles aus dem Modell, und woher kommt das Modell? fabscan liest App-Code, Modelle und die tatsächlich ausgeführten Abfragen und schreibt das Ergebnis als Bericht in Klartext: Ampel je Thema, Maßnahmen mit Verantwortlichen, Trend seit dem letzten Lauf.
 
@@ -143,7 +143,7 @@ Je App oder Client bekommt jedes Thema einen von vier Zuständen. Ein gefundener
 
 **Zeilensicherheit**
 
-*Sieht jeder nur, was er sehen darf?* Kritisch bei App-Identität am Modell oder einem Service Principal auf einem Modell mit RLS, denn RLS filtert Service Principals nicht.
+*Sieht jeder nur, was er sehen darf?* Kritisch bei App-Identität am Modell oder einem Service Principal auf einem Modell mit RLS (Rollen mit Filter), denn RLS filtert Service Principals nicht.
 
 **Datenweg**
 
@@ -243,7 +243,11 @@ Bündelt kritische und zu prüfende Befunde je Regel über alle Apps zu einer Ze
 
 ### Pseudonyme
 
-Wo Nutzerkennungen erscheinen, dann als „Kennung-“ mit acht Zeichen, gleich über Läufe. Ebenso Pfade mit Nutzernamen und OneDrive-Adressen in der Herkunft. Technische Identitäten bleiben lesbar. Klartext nur mit `--klarnamen`.
+Nutzerkennungen erscheinen als „Kennung-“ mit zwölf Zeichen, gebildet mit einem geheimen Salz je Installation und damit gleich über Läufe. Das gilt auch für Nutzernamen in Pfaden, persönliches OneDrive und Mailadressen in Abfragen. Es ist ein Pseudonym, keine Anonymisierung. Technische Identitäten bleiben lesbar. Klartext nur mit `--klarnamen`.
+
+### Geheimnisse
+
+Kennwörter, Schlüssel und Token in zitierten Zeilen und Adressen ersetzt fabscan durch „‹entfernt›“, in allen Ausgabedateien. Erkannt werden übliche Namen und Formate, deshalb den Bericht vor der Weitergabe ansehen. Die Rohdaten aus `fabscan fetch` enthalten Abfragen im Wortlaut und bleiben beim Team.
 
 ## Was fabscan nicht tut
 
@@ -291,13 +295,13 @@ Roadmap
 - Abfragen um Nutzer, Identität, Status und Ergebniszeilen erweitern
 - Wirksamkeit der Zeilensicherheit für beobachtete Modelle: wer mit Schreibrecht wird nicht gefiltert
 
-## Version 0.8.1 holen
+## Version 0.8.2 holen
 
-Beide Dateien enthalten fabscan 0.8.1 vom 01.12.2026. Keine Telemetrie, nichts wird nachgeladen. Netzzugriffe gibt es nur im Tenant-Modus und mit `--herkunft`, lesend auf die Fabric-APIs des eigenen Tenants.
+Beide Dateien enthalten fabscan 0.8.2 vom 31.12.2026. Keine Telemetrie, nichts wird nachgeladen. Netzzugriffe gibt es nur im Tenant-Modus und mit `--herkunft`, lesend auf die Fabric-APIs des eigenen Tenants.
 
 ### Skill für Claude
 
-0.8.1 · ZIP · 125 KB
+0.8.2 · ZIP · 146 KB
 
 1. In claude.ai *Einstellungen → Skills* öffnen, Code-Ausführung einschalten.
 2. `fabscan-skill.zip` hochladen.
@@ -305,11 +309,11 @@ Beide Dateien enthalten fabscan 0.8.1 vom 01.12.2026. Keine Telemetrie, nichts w
 
 Für Claude Code: Ordner `fabscan/` aus dem ZIP nach `.claude/skills/` kopieren.
 
-[fabscan-skill.zip 125 KB](../downloads/fabscan-skill.zip)
+[fabscan-skill.zip 146 KB](../downloads/fabscan-skill.zip)
 
 ### Notebook für den Tenant
 
-0.8.1 · ipynb · 170 KB
+0.8.2 · ipynb · 198 KB
 
 1. In einen Fabric-Workspace importieren und ein Lakehouse als Standard anhängen.
 2. Parameter ausfüllen: `WORKSPACES` (leer heißt alle), `DAYS`, bei Bedarf `MONITORING`, `AUSNAHMEN` und `SEVERITY`. `HERKUNFT_ONLINE` lädt Dataflows und Shortcuts nach (Standard an).
@@ -317,7 +321,7 @@ Für Claude Code: Ordner `fabscan/` aus dem ZIP nach `.claude/skills/` kopieren.
 
 Mit Admin-Rechten über den ganzen Tenant, ohne Admin-Rechte über die eigenen Workspaces. Lässt sich wöchentlich planen.
 
-[fabscan_tenant.ipynb 170 KB](../downloads/fabscan_tenant.ipynb)
+[fabscan_tenant.ipynb 198 KB](../downloads/fabscan_tenant.ipynb)
 
 ### Kommandozeile
 
@@ -328,7 +332,7 @@ pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory
 fabscan --version
 ```
 
-Keine weiteren Abhängigkeiten. Im Repo dazu ein Beispiel für GitHub Actions und 154 Tests.
+Keine weiteren Abhängigkeiten. Im Repo dazu ein Beispiel für GitHub Actions und 224 Tests.
 
 [fabric-app-scanner auf GitHub](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner)
 
