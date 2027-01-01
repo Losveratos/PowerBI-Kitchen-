@@ -335,7 +335,8 @@
         if (!G.forced.has(job.id) && inBrowser && !document.querySelector(`[data-dnb="${job.id}"]`)) { G.ids.delete(job.key); continue; }
         G.forced.delete(job.id);
         let svg = ''; try { svg = finish(await draw(job), job); } catch (e) { try { console.warn('MK_DENEB ' + job.kind + ': ' + (e && e.message)); } catch (x) { /* ohne Konsole */ } }
-        G.cache.set(job.key, svg || 'FEHLER'); if (G.cache.size > 240) G.cache.delete(G.cache.keys().next().value);
+        // Kennung nur, solange die Zeichnung offen ist: sonst würde ein später aus dem Speicher verdrängtes Bild nie neu gezeichnet
+        G.cache.set(job.key, svg || 'FEHLER'); G.ids.delete(job.key); if (G.cache.size > 240) G.cache.delete(G.cache.keys().next().value);
         if (svg) { G.last.set(job.node, svg); if (inBrowser) document.querySelectorAll(`svg[data-dnb="${job.id}"]`).forEach(el => { const t = document.createElement('template'); t.innerHTML = svg; if (t.content.firstElementChild) el.replaceWith(t.content.firstElementChild); }); }
         await new Promise(later);
       }
