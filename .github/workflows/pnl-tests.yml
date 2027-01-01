@@ -1,0 +1,66 @@
+name: P&L Statement · Prüfungen
+
+# Lint, Paket und alle Testgruppen aus pnlByDatenWG/package.json (npm test), im Browser über Playwright.
+on:
+  push:
+    paths:
+      - "pnlByDatenWG/**"
+      - ".github/workflows/pnl-tests.yml"
+  pull_request:
+    paths:
+      - "pnlByDatenWG/**"
+      - ".github/workflows/pnl-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pnl-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: Europe/Berlin
+
+jobs:
+  pruefen:
+    name: Lint, Paket, Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: pnlByDatenWG
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: pnlByDatenWG/package-lock.json
+
+      - name: Abhängigkeiten
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Visual paketieren
+        run: npx pbiviz package
+
+      - name: Playwright und Chromium installieren
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Prüfungen
+        run: npm test
+
+      - name: Bilder sichern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pnl-test-bilder
+          path: pnlByDatenWG/test/*.png
+          retention-days: 7
+          if-no-files-found: ignore

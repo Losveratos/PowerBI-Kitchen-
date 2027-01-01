@@ -7,6 +7,9 @@ Mehrere Dinge, die nichts miteinander zu tun haben:
 | **Visual-Standards-Rechner** (`visual-standards-rechner.html`) — Playwright-Regressionen | `tests/rechner/` | `node tests/run-all.js` |
 | **Chart-Builder** (`business-chart-builder.html`) — Selbsttest im Browser | `tests/selftest.js` · `tests/selftest.html` | `tests/selftest.html` im Browser öffnen |
 | **ChartKitchen für Deneb** (`deneb-bibliothek.html`) — Schema, Zahlen, Ausgaben, Ränder, Klicks | `deneb-bibliothek/test/` | siehe `deneb-bibliothek/README.md` |
+| **P&L Statement** · **dataKitchenGantt** — Lint, Paket, Testgruppen | `pnlByDatenWG/test/` · `dataKitchenGantt/test/` | `npm test` · `npm run test:datum` im jeweiligen Ordner |
+
+Deneb, P&L und Gantt laufen auch auf GitHub, wenn sich ihre Dateien ändern (`.github/workflows/deneb-tests.yml`, `pnl-tests.yml`, `gantt-tests.yml`).
 
 Die Kitchen-Seite (`daten_wg_learn_buckets.html`) wird nicht hier, sondern mit
 `node scripts/validate_html.js` geprüft (Episoden-Schema, Buckets, ytId-Duplikate).

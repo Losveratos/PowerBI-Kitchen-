@@ -52,6 +52,8 @@
   var HOME = EN ? 'index_en.html' : 'index.html';
   // Sprachwechsel: auf das Gegenstück der Seite, sonst auf die Startseite der anderen Sprache
   var ALT = EN ? (hasPair ? base + '.html' : 'index.html') : (hasPair ? base + '_en.html' : 'index_en.html');
+  // Seiten, die beide Sprachen in einer Datei haben (?lang=en)
+  if (['deneb-bibliothek'].indexOf(base) !== -1) ALT = base + '.html' + (EN ? '' : '?lang=en');
 
   /* ---------------------------------------------------------------- Inhalt */
   var LERNEN = [
