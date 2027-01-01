@@ -1,6 +1,6 @@
 """Ausgabeordner eines Laufs: Bericht, Zusammenfassung und Daten nach festem Datenvertrag.
 
-Datenvertrag (schema_version 1), gleich für CSV, JSON und die Tabelle fabscan_findings im Notebook.
+Datenvertrag (schema_version 4), gleich für CSV, JSON und die Tabelle fabscan_findings im Notebook.
 Eine Zeile je Befund:
 
 run_id, run_date, source, scope, client, client_path, workspace, model, category, category_label,

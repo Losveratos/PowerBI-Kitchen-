@@ -297,8 +297,15 @@ class SafeOutputs(Base):
         self.assertEqual(export.csv_cell(5), 5)
         self.assertNotIn("\x1b", report.one_line(evil))
         self.assertNotIn("\n", report.one_line(evil))
-        self.repo({"queries/demo/k.dax": "EVALUATE Sales\n"}, app="=bad |app")
-        self.scan()
+        self.repo({"queries/demo/k.dax": "EVALUATE Sales\n"})
+        real = cli.checks.scan_app
+
+        def renamed(*a, **kw):                  # „|“ ist unter Windows in Ordnernamen verboten: App nach dem Lesen umbenennen
+            app = real(*a, **kw)
+            app.name = "=bad |app"
+            return app
+        with mock.patch.object(cli.checks, "scan_app", renamed):
+            self.scan()
         md = self.text("zusammenfassung.md")
         self.assertIn("=bad \\|app", md)
         with open(os.path.join(self.out, "befunde.csv"), encoding="utf-8-sig", newline="") as fh:

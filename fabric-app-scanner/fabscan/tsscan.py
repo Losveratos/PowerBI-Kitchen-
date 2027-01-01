@@ -1,6 +1,7 @@
 """TypeScript/JavaScript einer Fabric App lesen: Abfragen, Rechnungen, Risiken."""
 from __future__ import annotations
 
+import functools
 import os
 import re
 import subprocess
@@ -22,36 +23,116 @@ SECRET_RX = [
     ("AWS-Schlüssel", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
 ]
 REDACTED = "‹entfernt›"
-_SECRET_NAME = (r"client[_-]?secret|api[_-]?key|access[_-]?token|auth[_-]?token|refresh[_-]?token|id[_-]?token|"
-                r"password|passwd|pwd|secret|token|sig|signature|subscription[_-]?key|x-functions-key|x-api-key|"
-                r"ocp-apim-subscription-key|authorization|accountkey|sharedaccesskey|sharedaccesssignature")
+# Namen, deren Wert immer ein Geheimnis ist, auch mit Vorsilbe (dbPassword, VITE_API_KEY). „key“ allein gehört nicht
+# dazu: sortKey = "Umsatz" und <li key={…}> sind Alltag.
+# Ohne Wortanfang, damit Vorsilben nichts kosten; der erste Buchstabe steht als [xX], damit die Suche auch bei Zeilen
+# von 1 MB schnell bleibt.
+_STRONG = (r"(?:[sS](?i:ecret|ignature|ubscription[_-]?key)|[pP](?i:assw(?:or[dt]|d)|wd)|[kK](?i:ennwort)|"
+           r"[aA](?i:uthorization|uth[_-]?token|pi[_-]?key|ccess[_-]?(?:key|token)|ccount[_-]?key)|"
+           r"[rR](?i:efresh[_-]?token)|[iI](?i:d[_-]?token)|[fF](?i:unctions[_-]key))")
+_CONN = (r"(?:[pP](?i:assw(?:or[dt]|d)|wd)|[kK](?i:ennwort)|[aA](?i:ccountkey|ccesskey|ccesssignature))")
+_TOKEN = r"[tT](?i:oken)"
+_Q = r"(?:\\{0,3}[\"'`]|\"\")"
+_SCHEME = r"(?:(?i:Bearer|Basic|ApiKey|Digest|Token)\s+)?"
+# Nach dem Anführungszeichen geht Code weiter ("Pwd=" & pw & ";…"), es beginnt kein Wert
+_CODE = r"(?!\s*[,+&;)\]}]\s|\s+[\w-]+=|‹)"
+# Wert in Anführungszeichen, je Art getrennt: ""…"" (M, CSV), \"…\", "…", '…', `…`. Offenes Ende zählt mit,
+# weil Belege gekürzt sein können.
+_QUOTED = (r"(?:\"\"" + _CODE + r"(?=[^\s\"])[^\"\r\n]+(?:\"\"|(?=[\r\n])|\Z)"
+           r"|\\{1,3}\"" + _CODE + r"(?=[^\"\\\r\n])[^\"\r\n]+(?:\"|(?=[\r\n])|\Z)"
+           r"|\"" + _CODE + r"(?=[^\"\r\n])(?:[^\"\\\r\n]|\\.|\"\")+(?:\"|(?=[\r\n])|\\?\Z)"
+           r"|'" + _CODE + r"(?=[^'\r\n])(?:[^'\\\r\n]|\\.)+(?:'|(?=[\r\n])|\\?\Z)"
+           r"|`" + _CODE + r"(?=[^`])(?:[^`\\]|\\.)+(?:`|\\?\Z))")
+# Wert in einer Verbindungszeichenfolge: {…} (darin }} für eine Klammer), in Anführungszeichen, sonst bis zum ;
+_VALUE = (r"(?:\{(?!‹)(?:[^}\r\n]|\}\})+(?:\}|(?=[\r\n])|\Z)|" + _QUOTED +
+          r"|(?![\"'`‹{]|\\+[\"'`])(?:[^;\"'`\s]|'(?=\w)|[ \t]{1,3}(?=[^;\"'`\r\n]{1,60};))+)")
+
+
+def _keep_quotes(m) -> str:
+    """Name und Anführungszeichen bleiben, der Wert dazwischen nicht."""
+    v = m.group(2)
+    q = re.match(r"\"\"|\\{1,3}\"|[\"'`{]", v)
+    if not q:
+        return m.group(1) + REDACTED
+    end = "}" if q.group(0) == "{" else q.group(0)
+    return m.group(1) + q.group(0) + REDACTED + (end if v.endswith(end) else "")
+
+
+# (Teiltexte in Kleinbuchstaben, von denen einer vorkommen muss, Muster, Ersatz). Die Vorprüfung spart bei langen Zeilen
+# ohne Treffer (Base64, gebündelter Code) die meisten Muster.
 REDACT_RX = [
-    # ?api_key=… und &sig=… in Adressen
-    (re.compile(r"(?i)([?&;](?:%s|code)=)[^&#\s\"'`<>;]+" % _SECRET_NAME), r"\1" + REDACTED),
-    # "x-functions-key": "…", password = '…', Authorization: `Bearer …`
-    (re.compile(r"(?i)((?:['\"`]?\b(?:%s)\b['\"`]?)\s*[:=,]\s*['\"`])(?:Bearer\s+|Basic\s+)?[^'\"`\s]{6,}(?=['\"`])"
-                % _SECRET_NAME), r"\1" + REDACTED),
-    # Password=…; in Verbindungszeichenfolgen
-    (re.compile(r"(?i)\b((?:password|pwd|accountkey|sharedaccesskey|sharedaccesssignature)\s*=\s*)[^;\s\"'`]{4,}"),
+    # ?api_key=…, &sig=… und ?key=… in Adressen
+    (("=",),
+     re.compile(r"((?:[?&]|&amp;)(?:[\w-]{0,40}(?:%s|%s)|(?i:sig|key|code|authkey))=)(?!‹)[^&#\s\"'`<>;]+" % (_STRONG, _TOKEN)),
      r"\1" + REDACTED),
-    (re.compile(r"(?i)\b(Bearer\s+)[A-Za-z0-9._~+/=-]{16,}"), r"\1" + REDACTED),
-    (re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}"), REDACTED),
-    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*"), REDACTED),
-    (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36}\b"), REDACTED),
-    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), REDACTED),
+    # Password=…; in Verbindungszeichenfolgen
+    (("=",),
+     re.compile(r"(%s\s{0,20}=\s{0,20})(?![=>])(%s)" % (_CONN, _VALUE)), _keep_quotes),
+    # weitere Namen nur dort, wo sie sicher ein Eintrag einer Verbindungszeichenfolge sind: nach einem ;
+    ((";",),
+     re.compile(r"(;\s{0,5}(?:[\w-]{0,40}%s|%s|(?i:sig))\s{0,5}=\s{0,5})(?![=>])(%s)" % (_STRONG, _TOKEN, _VALUE)), _keep_quotes),
+    # "x-functions-key": "…", password = '…', headers["x-api-key"] = "…", Authorization: `Bearer …`
+    (("\"", "'", "`"),
+     re.compile(r"(%s%s?\s{0,20}\]?(?:\s{0,20}:\s{0,5}string)?\s{0,20}[:=]\s{0,20})(%s)" % (_STRONG, _Q, _QUOTED)), _keep_quotes),
+    # headers.set("x-api-key", "…")
+    (("\"", "'", "`"),
+     re.compile(r"(%s%s\s{0,20},\s{0,20}%s%s)(?!‹)[^'\"`\s]{6,}(?=['\"`\\]|\Z)" % (_STRONG, _Q, _Q, _SCHEME)), r"\1" + REDACTED),
+    # token: "…", githubToken = "…" (mit Vorsilbe erst ab 12 Zeichen)
+    (("token", "sig"),
+     re.compile(r"((?<![\w-])(?:%s|[sS](?i:ig))%s?\s{0,20}[:=,]\s{0,20}%s%s)(?!‹)[^'\"`\s]{6,}(?=['\"`\\]|\Z)"
+                % (_TOKEN, _Q, _Q, _SCHEME)), r"\1" + REDACTED),
+    (("token",),
+     re.compile(r"(%s%s?\s{0,20}[:=]\s{0,20}%s)(?!‹)[^'\"`\s]{12,}(?=['\"`\\]|\Z)" % (_TOKEN, _Q, _Q)), r"\1" + REDACTED),
+    # Kopfzeilen als Text: "x-api-key: …", -H "Authorization: Basic …"
+    (("x-api-key", "x-functions-key", "ocp-apim"),
+     re.compile(r"(\b(?:[xX](?i:-api-key|-functions-key)|[oO](?i:cp-apim-subscription-key))\s{0,5}[:=]\s{0,5})(?![\"'`‹\\])[^\s\"'`,;}\\]+"),
+     r"\1" + REDACTED),
+    (("authorization",),
+     re.compile(r"(\b[aA](?i:uthorization)\s{0,5}[:=]\s{0,5}(?i:Bearer|Basic|ApiKey|Digest|Token|SharedAccessSignature)\s{1,5})(?!‹)[^\"'`\r\n,;\\]+"),
+     r"\1" + REDACTED),
+    (("bearer",),
+     re.compile(r"(?i)([\"'`]Bearer\s{1,5})(?!‹)[^\s\"'`\\]{4,}"), r"\1" + REDACTED),
+    (("basic",),
+     re.compile(r"(?i)([\"'`]Basic\s{1,5})(?=[A-Za-z0-9+/]{0,200}[0-9+/=])[A-Za-z0-9+/]{8,}={0,2}"), r"\1" + REDACTED),
+    (("bearer",),
+     re.compile(r"\b([bB](?i:earer)\s{1,5})[A-Za-z0-9._~+/=-]{16,}"), r"\1" + REDACTED),
+    (("eyj",),
+     re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}"), REDACTED),
+    (("-----begin",),
+     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*"), REDACTED),
+    (("gh",),
+     re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36}\b"), REDACTED),
+    (("akia",),
+     re.compile(r"\bAKIA[0-9A-Z]{16}\b"), REDACTED),
     # user:passwort@host
-    (re.compile(r"(?i)(\b[a-z][a-z0-9+.-]*://[^/\s:@\"'`]+:)[^@/\s\"'`]+(?=@)"), r"\1" + REDACTED),
+    (("://",),
+     re.compile(r"(://[^/\s:@\"'`]+:)(?!‹)[^@/\s\"'`]+(?=@)"), r"\1" + REDACTED),
 ]
 
 
+@functools.lru_cache(maxsize=256)
 def redact(text: str) -> str:
     """Zitierte Zeile oder Adresse ohne Geheimnisse: Werte von Schlüsseln, Token und Kennwörtern werden durch
-    ‹entfernt› ersetzt. Läuft über jede Fundstelle, bevor sie in Bericht, JSON, CSV oder Markdown steht."""
+    ‹entfernt› ersetzt. Läuft über jeden Titel und jede Fundstelle, bevor sie in Bericht, JSON, CSV oder Markdown
+    steht. Mehrfach angewendet ändert sich nichts mehr."""
     if not text:
         return text or ""
-    for rx, repl in REDACT_RX:
-        text = rx.sub(repl, text)
+    low = text.lower()
+    for needles, rx, repl in REDACT_RX:
+        if any(n in low for n in needles):
+            text = rx.sub(repl, text)
     return text
+
+
+HARMLESS_PARAMS = {"family", "display", "subset", "v", "ver", "version", "lang"}
+_PARAM = re.compile(r"((?:[?&]|&amp;)([\w.%\[\]-]{1,60})=)([^&#\s\"'<>;]+)")
+
+
+def redact_query(text: str) -> str:
+    """Adresse ohne die Werte ihrer Parameter, außer den üblichen (family, display, v …): Schlüssel in Adressen von
+    CDN- und Kartendiensten heißen bei jedem Anbieter anders."""
+    return _PARAM.sub(lambda m: m.group(0) if m.group(2).lower() in HARMLESS_PARAMS else m.group(1) + REDACTED,
+                      redact(text))
 
 
 STOP_FIELDS = {"id", "key", "sort", "name", "label", "typ", "type", "text", "date", "jahr", "year", "monat",
@@ -301,7 +382,7 @@ def security_hits(files: list[SourceFile]) -> list[Hit]:
             if re.search(r"dangerouslySetInnerHTML|\.(inner|outer)HTML\s*=|insertAdjacentHTML\s*\(|(?<![\w.])eval\s*\(|new\s+Function\s*\(", m):
                 hits.append(Hit(f, no, "html", t))
             if re.search(r"(?<![\w.])fetch\s*\(|\baxios\b|new\s+XMLHttpRequest|new\s+WebSocket\s*\(|navigator\.sendBeacon\s*\(", m):
-                url = re.search(r"https?://([^/'\"`\s]+)", t)
+                url = re.search(r"https?://(?:[^/'\"`\s@]*@)?([^/'\"`\s?#]+)", t)       # ohne nutzer:kennwort@
                 if url:
                     host = url.group(1).lower()
                     if not any(host == h or host.endswith("." + h) for h in ALLOWED_HOSTS):
@@ -378,7 +459,7 @@ def html_externals(app_dir: str, repo_root: str) -> list[tuple[str, int, str]]:
                 with open(p, encoding="utf-8", errors="replace") as fh:
                     for no, line in enumerate(fh, 1):
                         if re.search(r"<script[^>]+src=['\"]https?://|<link[^>]+href=['\"]https?://", line, re.I):
-                            url = re.search(r"https?://([^/'\"]+)", line).group(1)
+                            url = re.search(r"https?://(?:[^/'\"\s@]*@)?([^/'\"\s?#]+)", line).group(1)
                             if not any(url == h or url.endswith("." + h) for h in ALLOWED_HOSTS):
                                 out.append((os.path.relpath(p, repo_root), no, line.strip()))
     return out
