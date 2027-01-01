@@ -3,6 +3,12 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
+## Unveröffentlicht
+
+- **Deneb-Kacheln bleiben Charts.** Nach mehr als 240 gezeichneten Bildern (viele Größen, lange Sitzung) fiel das älteste
+  aus dem Speicher und wurde nie neu gezeichnet: die Kachel zeigte dauerhaft die Skizze, auch nach Rückgängig und im
+  PNG. Jetzt wird es beim nächsten Anzeigen neu gezeichnet. Test: `tests/mockup/deneb.test.js`.
+
 ## v0.17.0 (31.12.2026)
 
 - **Deneb-Kacheln aus „ChartKitchen für Deneb“.** Deneb lässt sich für alle 42 Kachelarten wählen, für die die

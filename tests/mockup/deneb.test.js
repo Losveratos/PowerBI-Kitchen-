@@ -101,6 +101,19 @@ const S = suite('deneb');
     if (shots) await page.screenshot({ path: path.join(shots, 'vollbild.png') });
     await page.keyboard.press('Escape');
 
+    S.section('Bildspeicher');
+    // Ein aus dem Speicher verdrängtes Bild (Grenze 240) wird beim nächsten Anzeigen neu gezeichnet statt Skizze zu bleiben
+    const mem = await page.evaluate(async () => {
+      const v = { kind: 'columns', engine: 'deneb', title: 'A', roles: { category: [{ table: 'F', name: 'Monat', kind: 'column' }], ac: [{ table: 'F', name: 'AC', kind: 'measure' }] } };
+      const c = MK.denebCtx(MK.normVisual(JSON.parse(JSON.stringify(v))), 120, 80), ok = s => /data-dnb-ok/.test(s);
+      const get = w => MK_DENEB.svg(v, c, w, 80, 'mem', () => '<svg data-sk="1"></svg>', true);
+      get(120); await MK_DENEB.flush(); const first = ok(get(120));
+      for (let i = 1; i <= 245; i++) get(120 + i);
+      await MK_DENEB.flush(); const evicted = !ok(get(120));
+      await MK_DENEB.flush(); return { first, evicted, again: ok(get(120)) };
+    });
+    S.ok(mem.first && mem.evicted && mem.again, 'verdrängtes Bild wird neu gezeichnet', JSON.stringify(mem));
+
     S.section('Englisch');
     await page.evaluate(() => { MK.setLang('en'); MK.commit(); });
     await page.waitForTimeout(400);
