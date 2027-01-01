@@ -1,0 +1,52 @@
+name: dataKitchenGantt · Prüfungen
+
+# Lint, Paket und Datumstest. Ohne Browser.
+on:
+  push:
+    paths:
+      - "dataKitchenGantt/**"
+      - ".github/workflows/gantt-tests.yml"
+  pull_request:
+    paths:
+      - "dataKitchenGantt/**"
+      - ".github/workflows/gantt-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gantt-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: Europe/Berlin
+
+jobs:
+  pruefen:
+    name: Lint, Paket, Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: dataKitchenGantt
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: dataKitchenGantt/package-lock.json
+
+      - name: Abhängigkeiten
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Visual paketieren
+        run: npx pbiviz package
+
+      - name: Prüfungen
+        run: npm run test:datum
