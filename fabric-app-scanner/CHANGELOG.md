@@ -1,5 +1,19 @@
 # Änderungen an fabscan
 
+## 0.8.3 (02.01.2027)
+
+### Achtung: geändertes Verhalten
+
+- **`fabscan fetch` speichert keine Rohdaten mehr.** Den Ordner `rohdaten/` mit `scan.json` (Modelle samt DAX und
+  M-Code) und `abfragen.json` (Abfragen im Wortlaut) legt `fetch` nur noch mit `--rohdaten` an. Bisher entstand er bei
+  jedem Lauf. Wer die Dateien weiterverarbeitet, ergänzt den Schalter; Inhalt und Namen sind gleich geblieben,
+  ausführende Nutzer als Pseudonym, Klartext nur mit `--klarnamen`. Bericht und Befunde sind mit und ohne Schalter gleich.
+- **Dasselbe im Notebook:** `scan-<datum>.json` und `abfragen-<datum>.json` unter `OUTPUT_DIR` entstehen nur noch mit
+  `ROHDATEN = True` (Vorgabe `False`). Ein geplantes Notebook muss dafür neu importiert werden; ältere Fassungen
+  speichern weiter.
+- **Alte Rohdaten bleiben liegen.** Findet ein Lauf ohne Schalter noch Dateien aus einem früheren Lauf, löscht er sie
+  nicht, sondern gibt einen Hinweis mit dem Pfad aus.
+
 ## 0.8.2 (31.12.2026)
 
 Enthält alles, was seit 0.8.1 auf `main` gesammelt war, und die offenen Korrekturen aus dem Review vom 12.12.2026.

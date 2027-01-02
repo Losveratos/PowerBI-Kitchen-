@@ -15,7 +15,7 @@ als Bericht in Klartext:
 fabscan liest nur, führt nichts aus und braucht keine Verbindung zu Fabric. Es läuft mit Python ab 3.10 und hat
 keine weiteren Abhängigkeiten.
 
-**Stand 0.8.2** (31.12.2026): Abruf auch ohne Admin-Rechte, Workspace Monitoring über das Monitoring-Item, Lauf über
+**Stand 0.8.3** (02.01.2027): Abruf auch ohne Admin-Rechte, Workspace Monitoring über das Monitoring-Item, Lauf über
 den ganzen Tenant, Ausnahmen mit Begründung, Abdeckung im Bericht, weniger Fehlalarme, `fabscan.json` je App,
 sichtbare feste Filter, Rayfin-Regeln und ein Bericht für Entscheider: Ampel je Thema, Maßnahmenliste, Trend gegen
 den Vorlauf und Pseudonyme für Nutzerkennungen. Was sich je Version
@@ -63,6 +63,7 @@ Weitere Befehle:
 | `fabscan --klarnamen` | Nutzerkennungen im Klartext statt als Pseudonym (auch bei `fetch`) |
 | `fabscan fetch -w WORKSPACE` | Tenant direkt prüfen (Admin-Scanner-API + Workspace Monitoring), ohne Admin-Rechte die eigenen Workspaces |
 | `fabscan fetch --ohne-admin` | gleich im Workspace-Modus prüfen (normale Fabric-API, Modelle per getDefinition) |
+| `fabscan fetch --rohdaten` | Modelle und Abfragen im Wortlaut unter `rohdaten/` speichern (Standard: nicht) |
 | `fabscan notebook` | Fabric-Notebook für den Tenant-Scan schreiben |
 | `fabscan skill` | Skill nach `~/.claude/skills/fabscan` installieren, `--zip datei.zip` für claude.ai |
 
@@ -83,10 +84,13 @@ erscheint die Fehlerspur).
 
 `fabscan fetch` liest die Modelle über die Admin-Scanner-API und die tatsächlich ausgeführten Abfragen aus dem
 Workspace Monitoring. Die Monitoring-Datenbank findet es selbst, alternativ `--monitoring <Abfrage-URI>=<Datenbank>`.
-Ohne `-w` prüft es alle aktiven Workspaces. Ergebnis wie immer in `fabscan-tenant/`, dazu die Rohdaten unter
-`rohdaten/` (Modelle und Abfragen im Wortlaut; ausführende Nutzer dort nur als Pseudonym, außer mit `--klarnamen`,
-Namen und Mailadressen im Text einer Abfrage bleiben stehen). Den Ordner `rohdaten/` nicht mit dem Bericht
-weitergeben. Nur Lesezugriffe.
+Ohne `-w` prüft es alle aktiven Workspaces. Ergebnis wie immer in `fabscan-tenant/`. Nur Lesezugriffe.
+
+Modelle und Abfragen im Wortlaut speichert `fetch` nicht, der Bericht zitiert nur einzelne Fundstellen. Wer sie zum
+Nachprüfen braucht, nimmt `--rohdaten`: Dann entsteht `rohdaten/` mit `scan.json` (Modelle samt DAX und M-Code) und
+`abfragen.json`. Ausführende Nutzer stehen dort nur als Pseudonym, außer mit `--klarnamen`; Namen und Mailadressen im
+Text einer Abfrage bleiben stehen. Den Ordner nicht mit dem Bericht weitergeben. Liegt er noch aus einem früheren Lauf
+da, löscht `fetch` ihn nicht, sondern weist darauf hin.
 
 Findet der Lauf keine Abfragen, steht im Bericht „Nichts geprüft“ statt eines grünen Hakens, und die Hinweise des
 Abrufs (Teilscan, fehlendes Monitoring, Workspaces ohne Zugriff) stehen im Bericht, in `zusammenfassung.md` und in
@@ -109,7 +113,7 @@ Workspace-Modus (oder gleich mit `--ohne-admin`):
 **Oder als Fabric-Notebook,** falls lokal kein Zugang zu den Admin-APIs besteht:
 [`fabscan_tenant.ipynb`](../downloads/fabscan_tenant.ipynb) herunterladen (oder `fabscan notebook`),
 in einen Workspace importieren, ein Lakehouse anhängen, Parameter ausfüllen, alle ausführen. fabscan ist darin
-eingebettet.
+eingebettet. Modelle und Abfragen im Wortlaut speichert auch das Notebook nur auf Wunsch (`ROHDATEN = True`).
 
 - **Grundlagen:** die Modelle aus der Admin-Scanner-API und die tatsächlich ausgeführten DAX-Abfragen aus dem
   Workspace Monitoring.
@@ -363,7 +367,7 @@ Eintrag in den Tenant-Logs steckt, hängt davon ab, was der Client meldet.
 
 ```bash
 cd fabric-app-scanner
-python3 -m unittest discover -s tests          # 224 Tests
+python3 -m unittest discover -s tests          # 228 Tests
 python3 -m fabscan skill --ziel ../.claude/skills/fabscan   # Skill im Repo aktualisieren
 python3 -m fabscan skill --zip ../downloads/fabscan-skill.zip
 python3 -m fabscan notebook -o ../downloads/fabscan_tenant.ipynb

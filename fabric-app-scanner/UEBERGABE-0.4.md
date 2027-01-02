@@ -3,6 +3,18 @@
 Für den Agenten, der fabscan weiterbaut. Stand 19.11.2026, Branch `feat/fabscan-nonadmin-fallback`, PR #56.
 Neueste Version zuerst: 0.8.x, 0.7.0, 0.6.x, dann 0.5.x, darunter unverändert die Übergabe zu 0.4.0.
 
+## 0.8.3 · Rohdaten nur noch mit Schalter
+
+Stand 02.01.2027, Branch `claude/fabscan-083-rohdaten` auf `main`. Entscheidung zur offenen Frage aus 0.8.2.
+
+- `cli.cmd_fetch`: `rohdaten/` (`scan.json`, `abfragen.json`) nur mit `--rohdaten`. Ohne Schalter kein Ordner, auch nicht
+  nach einem Abbruch. Die Schlussausgabe nennt den Pfad oder „nicht gespeichert“.
+- Notebook: Parameter `ROHDATEN = False` für `scan-<datum>.json` und `abfragen-<datum>.json` direkt unter `OUTPUT_DIR`.
+- Liegen Dateien aus früheren Läufen da, kommt ein Hinweis (CLI auf stderr), gelöscht wird nichts.
+- Nichts im Ablauf liest diese Dateien wieder ein. Zum Nachstellen: `fabscan --scan-result scan.json --query-log abfragen.json`.
+
+Tests: 228 (neu drei in `test_fetch.py`, einer in `test_notebook.py`).
+
 ## 0.8.2 · Vertrauen: keine falschen Freisprüche, keine Personen und Geheimnisse im Bericht
 
 Stand 31.12.2026, Branch `claude/fabscan-082-neu-51ad24` auf `main` (mit den Review-Paketen 1 bis 3). Löst PR 139 ab, dessen
@@ -26,7 +38,7 @@ Korrekturen hier auf dem Stand von `main` neu umgesetzt sind. Die Änderungen je
   folgt: `/home/dashboard/details` ist eine Route. In Quellen des Modells (`File.Contents`) gilt jeder.
 - Geheimnisse werden über Namen und Formate erkannt. `const x = "…"` ohne sprechenden Namen bleibt stehen.
 - Rohdaten unverändert: `rohdaten/abfragen.json` wird immer geschrieben, ausführende Nutzer als Pseudonym, Abfragetext
-  im Wortlaut. PR 139 schrieb sie nur auf Schalter; Entscheidung offen.
+  im Wortlaut. PR 139 schrieb sie nur auf Schalter; entschieden in 0.8.3.
 
 Tests: 224 (neu `tests/test_082.py`, 33 Tests, 27 davon mit 0.8.1 rot; der Test für fremde Namen läuft jetzt auch unter
 Windows).
