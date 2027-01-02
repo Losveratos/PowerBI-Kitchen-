@@ -169,8 +169,8 @@ figure.fig.narrow{max-width:380px;}
     <h1 class="doc-title">MockupKitchen <em>byDatenWG</em></h1>
     <p class="dek">MockupKitchen sketches report pages for Power BI and Fabric Apps before anyone builds: in a workshop, on your own computer, without sign-in and without a server. The sketch becomes a machine-readable spec from which Claude Code builds the report or the dwg cli builds the app.</p>
     <div class="meta">
-      <span>Version · <strong>0.17.0</strong></span>
-      <span>Updated · <strong>2026-12-31</strong></span>
+      <span>Version · <strong>0.18.0</strong></span>
+      <span>Updated · <strong>2027-01-02</strong></span>
       <span>Runs in the browser</span>
     </div>
   </header>
@@ -214,7 +214,12 @@ figure.fig.narrow{max-width:380px;}
 <p>You can reopen the dialog at any time in the <em>Zones</em> tab with <strong>Bring up to standards …</strong>, also in Simple mode. Under “Technical details” on the card, <em>Read without standards …</em> reads a folder 1:1, without suggestions.</p>
 <p>Then <strong>◎ Tour</strong> helps: essentials in two minutes or the app tour for Fabric Apps. Help opens with <code>?</code> or F1.</p>
 </section>
-<section class='doc-sec' id='ui'><h2><span class='snum'>04</span>Working with MockupKitchen</h2><div class="feat"><h3>Simple or all options</h3><p><em>Simple</em> shows only the essentials. <em>All options</em> adds TMDL import, the report tab, typography, accessibility, grid per page and tile, drill, field parameters and compare versions. Switching changes nothing in the project.</p></div>
+<section class='doc-sec' id='ui'><h2><span class='snum'>04</span>Working with MockupKitchen</h2><div class="feat"><h3>Room for the page: collapse and expand</h3><ul class="steps">
+<li>Slim rails sit on both sides: <em>Model</em> and <em>Templates</em> on the left, <em>Format</em> on the right. One click opens the area, a second click or «/» collapses it. The page grows or shrinks accordingly.</li>
+<li><strong>⛶ Page only</strong> collapses everything; the second click brings back what was open.</li>
+<li>After reading a project everything is collapsed so that the report is shown large. Clicking a tile opens <em>Format</em>. If you collapse Format yourself, it stays closed.</li>
+<li><strong>More ▾</strong> holds what you need less often: New, Open, load TMDL, Simple or all options.</li></ul></div>
+<div class="feat"><h3>Simple or all options</h3><p><em>Simple</em> shows only the essentials. <em>All options</em> adds TMDL import, the report tab, typography, accessibility, grid per page and tile, drill, field parameters and compare versions. Switching changes nothing in the project.</p></div>
 <div class="feat"><h3>Target</h3><p>The pill at the top left selects <em>Power BI</em>, <em>Fabric App</em> or <em>Wireframe</em>. The target sets the matching frame (burger menu and header for apps) and decides what the export contains. Tiles the target cannot build are marked.</p></div>
 <div class="feat"><h3>Pages and tiles</h3><ul class="steps">
 <li>“+ Page” adds a page, double-click renames, drag sorts. Tab <em>Page</em>: role (navigation, detail, drillthrough), views, question, duplicate.</li>
@@ -320,8 +325,8 @@ figure.fig.narrow{max-width:380px;}
 </ul>
 <div class="notebox">Installation, restart dialogs, limits and bug reports are described in <a href="https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/BETA.md">BETA.md</a> (German), the flow of a session in the <a href="https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/PLAYBOOK.md">playbook</a> (German). Agents run the session with the skill <code>mockup-live</code>. The round trip with the dwg cli (<code>dwg mockup open</code>) is something else: it connects MockupKitchen to an app spec, not to a PBIP.</div>
 </section>
-<section class='doc-sec' id='claude'><h2><span class='snum'>11</span>MockupKitchen with Claude (Claude app)</h2><p>The Claude app is MockupKitchen with a <strong>Claude column</strong> on the right. Claude works on the draft with tools: add pages, place tiles, bind fields, set templates and column formats, stage measures and check the export. Every step can be undone with Ctrl+Z. The app is a preview and runs in Claude (claude.ai or Claude Desktop); it can be installed there as a desktop app.</p>
-<figure class="fig"><img src="doku-assets/mockupkitchen-claude-en.webp" alt="MockupKitchen with the Claude column: chat with tool steps and quick starts" loading="lazy"><figcaption>Claude builds a sales page. Tool steps appear above the answer, the quick starts below.</figcaption></figure>
+<section class='doc-sec' id='claude'><h2><span class='snum'>11</span>MockupKitchen with Claude (Claude app)</h2><p>The Claude app is MockupKitchen with three more areas in the right rail: <strong>Claude</strong>, <strong>Project</strong> and <strong>Deploy</strong>. As with Format, at most one is open at a time. Claude works on the draft with tools: add pages, place tiles, bind fields, set templates and column formats, stage measures and check the export. Every step can be undone with Ctrl+Z. The app is a preview and runs in Claude (claude.ai or Claude Desktop); it can be installed there as a desktop app.</p>
+<figure class="fig"><img src="doku-assets/mockupkitchen-claude-en.webp" alt="MockupKitchen as a Claude app: report in the middle, Claude area on the right" loading="lazy"><figcaption>The rail on the right opens Format, Claude, Project or Deploy. The Claude area holds quick starts and the input field.</figcaption></figure>
 <h3>Quick starts in the chat</h3>
 <div class="tbl-wrap"><table class="ref"><thead><tr><th>Button</th><th>What Claude does</th></tr></thead><tbody>
 <tr><td class="sname">Management overview</td><td>builds an overview page from your model</td></tr>
@@ -345,13 +350,20 @@ figure.fig.narrow{max-width:380px;}
 <li><strong>Fabric app from the workspace:</strong> the workspace only holds the built app. The app looks for the source folder on your computer (<code>rayfin/.deployments.json</code> names workspace and app). If it finds none, you choose it once with “Choose folder”, and the app remembers it.</li>
 <li><strong>Nothing is replaced silently:</strong> if your draft has changes, the app asks before opening. “No” keeps draft and copy as they are.</li>
 </ul>
-<p>⟳ next to the name in the header reads the last opened item again. “Bind something else” and “Unbind” are at the top of the dialog. The <em>Project</em> tab shows the binding and the current project. Your previous state stays reachable with Ctrl+Z.</p>
-<h3>Spec &amp; deploy</h3>
+<p>⟳ next to the name in the header reads the last opened item again. “Bind something else” and “Unbind” are at the top of the dialog. The <em>Project</em> area in the right rail shows the binding and the current project. Your previous state stays reachable with Ctrl+Z.</p>
+<h3>Deploy</h3>
+<p>The <strong>Deploy</strong> button at the top right opens an area with three steps in the installed app: choose the target, check, run.</p>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Target</th><th>What happens</th></tr></thead><tbody>
+<tr><td class="sname">Into my Power BI project</td><td>Writes new pages straight into the opened PBIP on your computer (<code>dwg pbip pages --add-only --register</code>). Existing pages stay, ChartKitchen and P&amp;L Statement are registered if the report lacks them. Nothing changes in the workspace. If the report is open in Power BI Desktop: close it there without saving and open it again.</td></tr>
+<tr><td class="sname">Into a Fabric workspace</td><td>Brings the report or Fabric app into the chosen workspace with your sign-in (<code>dwg deploy</code>). At the end there are buttons to open the report and the app.</td></tr>
+</tbody></table></div>
 <ol class="steps">
-<li>Check of the draft, export as ZIP or <code>mockup-spec.json</code> only, copy the task for Claude Code.</li>
-<li>In the installed app: write the spec to the project folder and run <code>dwg mockup import</code> and <code>dwg check</code>. If dwg reports findings, let Claude fix them with one click.</li>
-<li>Deploy to Fabric: plan first (changes nothing), “Deploy now” only after a plan without problems. Your sign-in to fab and rayfin is used. If the draft comes from an existing project, the deploy runs with <code>--add-only</code>: the existing pages stay untouched.</li>
+<li><strong>Check</strong> changes neither report nor workspace. It puts the spec into the project's <code>mockup/</code> folder, lets dwg translate it and shows the plan: new pages, what stays, what is missing.</li>
+<li>The second button becomes active only after a check without problems. If you change the draft afterwards, check again.</li>
+<li>If dwg reports findings, let Claude fix them with one click.</li>
 </ol>
+<p><strong>New measures</strong> are not created in the model by the deploy. The check names every field the model lacks: create it in Power BI Desktop and save first, then check again. If the draft comes from an existing project, only new pages are added; changes to pages that were read in are not carried over, use <em>Bring up to DatenWG standards</em> for that.</p>
+<p><em>Advanced</em> holds semantic model, app folder, dwg command, export package, <code>mockup-spec.json</code> and the task for Claude Code. The target “Into my Power BI project” needs a dwg cli with <code>dwg pbip plan</code>; if yours is older, the app says so. In the browser there is the export instead of Deploy.</p>
 <div class="notebox"><strong>Privacy in the Claude app:</strong> for each request your text, a compact form of the draft, the model's field names and, if enabled, the page image or your attached image go to Claude under your Claude account. The online tool itself sends nothing.</div>
 </section>
 <section class='doc-sec' id='privacy'><h2><span class='snum'>12</span>Storage and privacy</h2><p>In the online tool everything stays in the browser. Draft and settings live in the page's local storage (<code>mockupkitchen.state.v1</code> and further <code>mockupkitchen.*</code> entries); the tool sends nothing to a server and loads nothing from third-party servers. It reads files only when you choose them. The full list is in the <a href="datenschutz.html#mockupkitchen">privacy policy</a> (German).</p>

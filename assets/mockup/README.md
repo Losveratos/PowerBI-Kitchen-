@@ -1,4 +1,4 @@
-# MockupKitchen (v0.17.0)
+# MockupKitchen (v0.18.0)
 
 MockupKitchen skizziert Berichtsseiten für **Power BI** und **Fabric Apps**, bevor jemand baut: im Workshop, am
 eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude
@@ -46,6 +46,11 @@ Das Angebot zur Tour unten rechts verschwindet von selbst, sobald du eine Kachel
 Die Hilfe öffnet `?` oder F1.
 
 ## Bedienung im Überblick
+
+**Ein- und ausklappen.** Schmale Leisten links (*Modell*, *Vorlagen*) und rechts (*Format*, in der Claude-App dazu
+*Claude*, *Projekt*, *Deploy*): ein Klick klappt den Bereich auf oder ein, rechts ist höchstens einer offen. „Nur Seite“
+klappt alles ein und wieder aus. Nach dem Einlesen ist alles eingeklappt, ein Klick auf eine Kachel öffnet *Format*.
+Selteneres (Neu, Öffnen, TMDL laden, Einfach) steht unter „Mehr“.
 
 **Einfach oder alle Optionen.** Der Schalter oben zeigt im Modus *Einfach* nur das Wesentliche. *Alle Optionen*
 blendet den Rest ein: TMDL laden, Reiter Bericht, Typografie, Barrierefreiheit, Raster je Seite und Kachel, Drill,
@@ -198,6 +203,7 @@ Build (`window.MK*`).
 | `standards.js`, `rayfin-import.js` | Einstieg „Bestehendes Projekt“: Fabric App einlesen, „In Standards bringen“, Vorher und nachher |
 | `studio.js` | Arbeitsbereich „Einrichten“ je Kachel |
 | `stage.js` | Präsentieren als klickbare Bühne |
+| `shell.js` | Leisten links und rechts, Ein- und Ausklappen, „Nur Seite“, Menü „Mehr“ (`window.MK_SHELL`, Ereignis `mk:shell`) |
 | `tour.js` | Essentials- und App-Tour (Texte DE und EN in der Datei) |
 | `catalog.js`, `templates-visuals.js`, `templates-visuals-data.js`, `demo-models-extra.js` | Visual-Katalog, Seitenvorlagen, IBCS-inspired Templates, Demo-Modelle |
 | `tile-options.js` | Template-Schalter und bedingte Formatierung je Spalte im Kachel-Inspector (`window.MK_TILEOPT`) |

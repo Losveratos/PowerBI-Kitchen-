@@ -41,7 +41,7 @@
       'tour.ess.tile.h': 'Kachel einrichten',
       'tour.ess.tile.b': 'Wähle eine Kachel aus. Mit „Visual wählen“ legst du fest, was sie zeigt. „Einrichten“ öffnet den Arbeitsbereich: Felder links, Vorschau in der Mitte, Rollen und Darstellung rechts.',
       'tour.ess.fields.h': 'Felder aus dem Datenmodell',
-      'tour.ess.fields.b': 'Zieh ein Feld auf eine Kachel oder in eine Rolle im Reiter Kachel. Dein eigenes Modell ziehst du als TMDL-Ordner auf die Ablagefläche hier; der Knopf „TMDL laden“ steht unter „Alle Optionen“.',
+      'tour.ess.fields.b': 'Zieh ein Feld auf eine Kachel oder in eine Rolle im Reiter Kachel. Dein eigenes Modell ziehst du als TMDL-Ordner auf die Ablagefläche hier; der Knopf „TMDL laden“ steht im Menü „Mehr“ unter „Alle Optionen“.',
       'tour.ess.design.h': 'Rahmen und Gestaltung',
       'tour.ess.design.b': 'Im Reiter Zonen stellst du Kopfband, Filter, gespeicherte Filter und Fußleiste ein. Im Reiter Design wählst du das Farbschema: Kitchen Basis oder deine Firmenfarben.',
       'tour.ess.present.h': 'Präsentieren',
@@ -49,7 +49,7 @@
       'tour.ess.export.h': 'Export für den Bau',
       'tour.ess.export.b': 'Der Export liefert eine Spec, mit der Claude Code den Bericht oder die App baut.',
       'tour.ess.done.h': 'Das war das Wichtigste',
-      'tour.ess.done.b': 'Beide Touren startest du jederzeit über den Knopf „◎ Tour“ oben. Für das Ziel Fabric App gibt es eine kurze Zusatztour, alles Weitere steht in der Hilfe (?).',
+      'tour.ess.done.b': 'Beide Touren startest du jederzeit über „Mehr“ › „◎ Tour“ oben. Für das Ziel Fabric App gibt es eine kurze Zusatztour, alles Weitere steht in der Hilfe (?).',
 
       'tour.app.intro.h': 'Fabric App: was anders ist',
       'tour.app.intro.b': 'Diese kurze Tour zeigt die Teile, die im Ziel Fabric App dazukommen.',
@@ -63,7 +63,7 @@
       'tour.app.present.h': 'Interaktiv präsentieren',
       'tour.app.present.b': 'Im Präsentieren bedienst du die App wie später in Fabric: Menü öffnen, Seiten wechseln, Filter und Chips ausprobieren.',
       'tour.app.done.h': 'Fertig',
-      'tour.app.done.b': 'Beide Touren startest du jederzeit über den Knopf „◎ Tour“ oben.',
+      'tour.app.done.b': 'Beide Touren startest du jederzeit über „Mehr“ › „◎ Tour“ oben.',
     });
     Object.assign(I.dict.en, {
       'tour.btn': 'Tour',
@@ -96,7 +96,7 @@
       'tour.ess.tile.h': 'Set up a tile',
       'tour.ess.tile.b': 'Select a tile. “Choose a visual” sets what it shows. “Set up” opens the workspace: fields on the left, preview in the middle, roles and display on the right.',
       'tour.ess.fields.h': 'Fields from the data model',
-      'tour.ess.fields.b': 'Drag a field onto a tile or into a role on the Tile tab. Drop your own model as a TMDL folder on the drop area here; the “Load TMDL” button is under “All options”.',
+      'tour.ess.fields.b': 'Drag a field onto a tile or into a role on the Tile tab. Drop your own model as a TMDL folder on the drop area here; the “Load TMDL” button is in the “More” menu under “All options”.',
       'tour.ess.design.h': 'Frame and design',
       'tour.ess.design.b': 'The Zones tab sets header, filters, saved filters and footer. The Design tab sets the color scheme: Kitchen base or your company colors.',
       'tour.ess.present.h': 'Present',
@@ -104,7 +104,7 @@
       'tour.ess.export.h': 'Export for the build',
       'tour.ess.export.b': 'The export creates a spec that Claude Code uses to build the report or the app.',
       'tour.ess.done.h': 'That covers the essentials',
-      'tour.ess.done.b': 'Start either tour any time with the “◎ Tour” button at the top. There is a short extra tour for the Fabric app target, everything else is in the help (?).',
+      'tour.ess.done.b': 'Start either tour any time via “More” › “◎ Tour” at the top. There is a short extra tour for the Fabric app target, everything else is in the help (?).',
 
       'tour.app.intro.h': 'Fabric app: what is different',
       'tour.app.intro.b': 'This short tour shows the parts that come with the Fabric app target.',
@@ -118,7 +118,7 @@
       'tour.app.present.h': 'Present interactively',
       'tour.app.present.b': 'In present mode you use the app as later in Fabric: open the menu, switch pages, try filters and chips.',
       'tour.app.done.h': 'Done',
-      'tour.app.done.b': 'Start either tour any time with the “◎ Tour” button at the top.',
+      'tour.app.done.b': 'Start either tour any time via “More” › “◎ Tour” at the top.',
     });
   }
   function t(key, vars) {
@@ -394,6 +394,8 @@ body.present .mkt-menu{display:none}
     const s = stepOf();
     const my = ++token;
     try { if (s.before) s.before(); } catch (e) { /* Vorbereitung darf scheitern */ }
+    // Ziel in einem eingeklappten Bereich oder im Menü „Mehr“ sichtbar machen (shell.js)
+    try { if (window.MK_SHELL) window.MK_SHELL.reveal(s.target ? s.target() : null); } catch (e) { /* robust */ }
     label();
     els.card.classList.remove('hidden');
     // Vorbereitung kann neu zeichnen lassen: kurz warten, dann Ziel frisch suchen
@@ -440,6 +442,7 @@ body.present .mkt-menu{display:none}
     const had = !!cur;
     cur = null;
     teardown();
+    try { if (had && window.MK_SHELL) window.MK_SHELL.reveal(null); } catch (e) { /* robust */ }
     if (had) {
       const f = (prevFocus && prevFocus.isConnected && prevFocus !== document.body) ? prevFocus : $('#btnTour');
       try { if (f && f.focus) f.focus({ preventScroll: true }); } catch (e) { /* robust */ }
@@ -489,7 +492,7 @@ body.present .mkt-menu{display:none}
       b = document.createElement('button');
       b.type = 'button'; b.className = 'btn hide-present'; b.id = 'btnTour';
       b.innerHTML = '<span class="mkt-ic" aria-hidden="true">◎</span><span class="mkt-lbl"></span>';
-      anchor.parentNode.insertBefore(b, anchor.nextSibling);
+      if (window.MK_SHELL) window.MK_SHELL.toMenu(b); else anchor.parentNode.insertBefore(b, anchor.nextSibling);   // im Menü „Mehr“ (shell.js)
       b.addEventListener('click', () => { if (menuEl) closeMenu(); else openMenu(b); });
     }
     const l = b.querySelector('.mkt-lbl'); if (l) l.textContent = t('tour.btn');

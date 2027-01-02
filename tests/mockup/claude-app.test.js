@@ -80,7 +80,7 @@ function argvOf(line, plat) {
   const out = execSync("__argv() { node -e 'process.stdout.write(JSON.stringify(process.argv.slice(1)))' -- \"$@\"; }; __argv " + line, { shell: '/bin/sh', env: { PATH: process.env.PATH, HOME: '/nirgends' } }).toString();
   return JSON.parse(out);
 }
-const SUBS = new Set(['fabric', 'mockup', 'check', 'deploy', '--help']);
+const SUBS = new Set(['pbip', 'fabric', 'mockup', 'check', 'deploy', '--help']);
 const split = argv => { const i = argv.findIndex(a => SUBS.has(a)); return { prog: argv.slice(0, i), args: argv.slice(i) }; };
 const opt = (args, k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
 
@@ -124,8 +124,7 @@ const STUB = cfg => `(() => {
   sample.limits = async () => ({ tools: true, images: false });
   const downloads = { save: async x => { window.__mk.saved.push(x.filename); } };
   window.claude = { use: async n => ({ desktop, sample, downloads })[n] || null };
-  // Rechtestand beim Laden: aus der Konfiguration oder (für das Neuladen im Test „prompt“) aus sessionStorage
-  try { const p0 = CFG.perm || sessionStorage.getItem('mkTestPerm'); if (p0) window.__mkPerm = p0; } catch (e) { if (CFG.perm) window.__mkPerm = CFG.perm; }
+  if (CFG.perm) window.__mkPerm = CFG.perm;   // Rechtestand beim Laden
   try { localStorage.setItem('mockupkitchen.tour.v1', 'later'); } catch (e) { /* ohne Speicher */ }
 })();`;
 
@@ -144,9 +143,9 @@ const STUB = cfg => `(() => {
 
   const browser = await pw.chromium.launch();
   try {
-    for (const P of [{ plat: 'win32', home: 'C:\\Users\\Max Muster', sep: '\\' }, { plat: 'linux', home: '/home/max', sep: '/' }]) {
-      await runPlatform(browser, file, P);
-    }
+    // beide Plattformen nebeneinander, jede mit eigenem Kontext und eigenem Home
+    const res = await Promise.allSettled([{ plat: 'win32', home: 'C:\\Users\\Max Muster', sep: '\\' }, { plat: 'linux', home: '/home/max', sep: '/' }].map(P => runPlatform(browser, file, P)));
+    res.filter(r => r.status === 'rejected').forEach(r => S.crash(r.reason));
   } catch (e) { S.crash(e); }
   finally { await browser.close(); cleanTmp(); }
   S.done();
@@ -179,7 +178,7 @@ async function runPlatform(browser, file, P) {
   cp(path.join(FIX, 'altbericht', 'Vertrieb.Report'), 'Projekte/OhneModell/Vertrieb.Report'); fs.copyFileSync(path.join(FIX, 'altbericht', 'Vertrieb.pbip'), path.join(real, 'Projekte/OhneModell/Vertrieb.pbip'));
   fs.mkdirSync(path.join(real, 'Projekte/Alt/Alt.Report'), { recursive: true }); fs.writeFileSync(path.join(real, 'Projekte/Alt/Alt.Report/report.json'), '{}');
   // svcMode: was der Plan beim Vergleich mit dem Workspace meldet (none: nicht verglichen, same, changed, error)
-  let savedState = null, pullDelay = 0, svcMode = 'none', repulls = 0, statusMode = 'ok';
+  let savedState = null, pullDelay = 0, svcMode = 'none', repulls = 0, statusMode = 'ok', planMode = 'ok';
 
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'de-DE' });
   const page = await ctx.newPage();
@@ -202,6 +201,11 @@ async function runPlatform(browser, file, P) {
     const { args } = split(argvOf(cmd, P.plat));
     if (args[0] === '--help') return { code: 0, stdout: 'dwg · eine App-Spec für Fabric App und Power BI\n', stderr: '' };
     if (args[0] === 'mockup' && args[1] === 'import') { fs.writeFileSync(toReal(opt(args, '--out')), '{"pages":[]}\n'); return { code: 0, stdout: 'app-spec.json geschrieben', stderr: '' }; }
+    if (args[0] === 'pbip' && args[1] === 'plan') {
+      if (planMode === 'old') return { code: 1, stdout: 'dwg pbip · App-Spec → Power-BI-Projekt (PBIR)\n', stderr: 'Fehler: Unbekannter Befehl: plan\n' };
+      const clash = planMode === 'clash';
+      return { code: clash ? 1 : 0, stdout: JSON.stringify({ ok: !clash, report: opt(args, '--report'), problems: clash ? ['Seite „Überblick“ gibt es im Bericht schon. Andere Seitennamen wählen.'] : [], pages: clash ? [] : [{ name: 'Überblick (Standard)', tiles: 5, state: 'new' }], removed: [], keeps: ['Alt 1'], registers: [{ displayName: 'ChartKitchen byDatenWG', version: '1.63.0.0' }], warnings: ['Theme bleibt.'], addOnly: true }), stderr: '' };
+    }
     if (args[0] === 'check') return { code: 0, stdout: 'dwg check: 0 Fehler', stderr: '' };
     if (args[0] === 'fabric' && args[1] === 'status' && statusMode === 'old') return { code: 1, stdout: 'dwg · eine App-Spec für Fabric App und Power BI\n\n  install | update | doctor\n', stderr: '' };
     if (args[0] === 'fabric' && args[1] === 'status') {
@@ -237,8 +241,9 @@ async function runPlatform(browser, file, P) {
   // dwg deploy über spawn: --plan --json wie deploy.mjs planJson (Ziel, Modell-Workspace, Merkdatei, SERVICE_REPLACE, Vergleich)
   await page.exposeFunction('__mkspawn', async cmd => {
     const { args } = split(argvOf(cmd, P.plat));
+    if (args[0] === 'pbip' && args[1] === 'pages') return { code: 0, stdout: 'Seite „Überblick (Standard)“: 5 Kacheln (x)\n', stderr: '' };
     if (args[0] !== 'deploy') return { code: 2, stdout: '', stderr: 'unbekannt: ' + args.join(' ') };
-    if (args.includes('--yes')) return { code: 0, stdout: 'Fertig: Bericht im Workspace.\n', stderr: '' };
+    if (args.includes('--yes')) return { code: 0, stdout: 'Fertig: Bericht im Workspace.\n  Bericht: https://app.powerbi.com/groups/g1/reports/r1\n  App: https://x.fabricapps.net/\n', stderr: '' };
     const ws = opt(args, '--workspace'), pbip = opt(args, '--pbip'), mArg = opt(args, '--model') || '';
     const cut = mArg.indexOf('/');
     let model = cut > 0 ? mArg.slice(cut + 1) : mArg || null, modelWorkspace = cut > 0 ? mArg.slice(0, cut) : null;
@@ -263,9 +268,17 @@ async function runPlatform(browser, file, P) {
   await page.evaluate(() => { const S = window.MK_STD; if (S && S.open) { const o = S.open; S.open = opts => { window.__mk.std.push(JSON.parse(JSON.stringify(opts || {}))); return o.call(S, opts); }; } });
   const closeDialogs = () => page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => { if (!d.classList.contains('mk-ask')) d.close(); }));
   await page.waitForTimeout(300); await closeDialogs();
-  const tabBtn = name => page.locator('#mkc .tabs button', { hasText: name }).first().click();
+  // Leiste rechts: öffnet den Bereich, ein zweiter Klick schlösse ihn
+  const RAIL = { Claude: '#btnClaude', Projekt: '#btnRailProject', Deploy: '#btnRailDeploy' };
+  const tabBtn = async name => { if ((await page.getAttribute(RAIL[name], 'aria-expanded')) !== 'true') await page.click(RAIL[name]); };
+  const adv = () => page.evaluate(() => { const d = document.querySelector('#mkc details.adv'); if (d) d.open = true; });
+  const idle = () => page.waitForFunction(() => !Array.from(document.querySelectorAll('#mkc button[data-job="1"]')).some(b => b.disabled), null, { timeout: 15000 });
+  // „1 · Prüfen“ und warten, bis der Lauf fertig ist
+  const check = async () => { await page.click('#mkc [data-mkc-check]'); await page.waitForFunction(() => document.querySelector('#mkc .steps li') && !document.querySelector('#mkc .steps li.run'), null, { timeout: 15000 }); await idle(); };
+  const steps = () => page.evaluate(() => Array.from(document.querySelectorAll('#mkc .steps li')).map(l => l.dataset.st + ':' + l.textContent));
+  const goOff = () => page.evaluate(() => document.querySelector('#mkc button[data-job="plan"]').disabled);
   const btn = name => page.locator('#mkc button', { hasText: name }).first();
-  const fill = async (label, v) => { const i = page.locator(`#mkc input[aria-label="${label}"]`).first(); await i.fill(v); await i.dispatchEvent('change'); };
+  const fill = async (label, v) => { await adv(); const i = page.locator(`#mkc input[aria-label="${label}"]`).first(); await i.fill(v); await i.dispatchEvent('change'); };
   // Status: Reiter „Projekt“ (Ergebnis nach dem Öffnen) und, solange offen, die Zeile im Dialog „Bestehendes Projekt“
   const ST = '#mkc p.cur[role=status], dialog#mkx[open] [data-x="st"]';
   const status = () => page.evaluate(q => Array.from(document.querySelectorAll(q)).map(x => x.textContent).join(' | '), ST);
@@ -325,15 +338,61 @@ async function runPlatform(browser, file, P) {
   await page.evaluate(() => { window.__mk.std.pop(); });  // die Zählungen unten (W8) rechnen nur mit dem Öffnen oben
 
   S.section(P.plat + ' · Spec & Deploy (H1, H6, E3)');
-  await tabBtn('Spec & Deploy');
+  await tabBtn('Deploy');
   const ao = await page.$('#mkc [data-mkc-addonly]');
-  S.ok(ao && /nur neue Seiten dazu, vorhandene bleiben unverändert/.test(await ao.textContent()), tag('Hinweis „Bestehendes Projekt“ im Deploy-Bereich (H1)'));
+  S.ok(ao && /nur neue Seiten dazu\..*Eingelesene Seiten bleiben/.test(await ao.textContent()), tag('Hinweis „Bestehendes Projekt“ im Deploy-Bereich (H1)'));
+  const ui = await page.evaluate(() => ({ cards: Array.from(document.querySelectorAll('#mkc [data-mkc-target-card]')).map(c => c.dataset.mkcTargetCard + ':' + c.getAttribute('aria-checked')), go: document.querySelector('#mkc button[data-job="plan"]').disabled, adv: document.querySelector('#mkc details.adv').open,
+    top: document.querySelector('#btnGoDeploy').offsetParent !== null, exp: !!document.querySelector('#mkMore #btnExport') }));
+  S.ok(ui.cards.join() === 'pbip:true,ws:false' && ui.go && !ui.adv && ui.top && ui.exp, tag('zwei Ziele, PBIP vorgewählt, Schritt 2 gesperrt, „Erweitert“ zu, „Deploy“ oben, Export unter „Mehr“'), JSON.stringify(ui));
+
+  S.section(P.plat + ' · Ziel „In mein Power-BI-Projekt“');
+  planMode = 'old'; await check();
+  let sp = await steps();
+  S.ok(/^bad:.*dwg ist zu alt.*git pull/.test(sp[sp.length - 1]) && await goOff(), tag('altes dwg ohne pbip plan: Satz mit git pull, Schritt 2 gesperrt'), JSON.stringify(sp));
+  planMode = 'clash'; await check();
+  S.ok(/Andere Seitennamen wählen/.test(await page.textContent('#mkc [data-mkc-problems]')) && await goOff(), tag('Seitenname schon vergeben: Grund, Schritt 2 gesperrt'));
+  planMode = 'ok'; await check();
+  sp = await steps();
+  const okT = await page.textContent('#mkc [data-mkc-planok]');
+  S.ok(sp.length === 4 && sp.every(x => /^ok:/.test(x)) && /Neu: Überblick \(Standard\)/.test(okT) && /unverändert: Alt 1/.test(okT) && /eingetragen: ChartKitchen/.test(okT), tag('Prüfen: vier Schritte grün, neue, bleibende Seiten und Visual genannt'), JSON.stringify(sp) + okT);
+  await shot(page, P.plat + '-pbip');
+  let M = await mk();
+  const pp = split(argvOf(M.exec.filter(x => / pbip plan /.test(x.cmd)).pop().cmd, P.plat)).args;
+  await page.click('#mkc button[data-job="plan"]'); await page.waitForSelector('#mkc [data-mkc-done="pbip"]', { timeout: 15000 }); await idle();
+  M = await mk();
+  const pw1 = split(argvOf(M.spawned[0].cmd, P.plat)).args;
+  S.ok(M.spawned.length === 1 && pw1.slice(0, 2).join(' ') === 'pbip pages' && pw1.slice(2).join('|') === pp.slice(2, -1).join('|') && pp[pp.length - 1] === '--json' && opt(pw1, '--report') === J(P.home, 'Projekte', 'Vertrieb', 'Vertrieb.Report') && pw1.includes('--add-only') && pw1.includes('--register'),
+    tag('Schreiben: genau die geprüften Angaben, nur neue Seiten, fehlende Visuals eintragen'), M.spawned[0].cmd);
+  await page.locator('#mkc [data-mkc-done] button').click();
+  S.ok((await mk()).shown === J(P.home, 'Projekte', 'Vertrieb', 'Vertrieb.Report') && /Power BI Desktop/.test(await page.textContent('#mkc [data-mkc-done]')), tag('danach „Im Ordner zeigen“ und der Hinweis zum Neuöffnen'));
+  // Entwurf nach der Prüfung geändert: nicht schreiben
+  await check(); await page.evaluate(() => { window.MK.state.name = 'Vertrieb neu'; window.MK.commit(); });
+  await page.click('#mkc button[data-job="plan"]'); await idle();
+  S.ok((await mk()).spawned.length === 1 && /seit der Prüfung geändert/.test((await steps()).join()), tag('Entwurf nach der Prüfung geändert: nichts geschrieben (E3)'), (await steps()).join());
+  await page.evaluate(() => { window.MK.state.name = 'Vertrieb'; window.MK.commit(); });
+  // Vorgemerkte Kennzahl: wird genannt
+  await page.evaluate(() => { const s = window.MK.state; window.__keep = JSON.stringify(s); const l = window.MK.leaves(s.pages[0].layout).find(x => x.visual && Object.keys(x.visual.roles || {}).length); const k = Object.keys(l.visual.roles)[0]; s.newFields.push({ id: 'nf1', name: 'Marge neu', table: 'Kennzahlen', kind: 'measure', isNew: true, type: 'measure' }); l.visual.roles[k] = [{ table: 'Kennzahlen', name: 'Marge neu', kind: 'measure', isNew: true }]; window.MK.syncFieldFlags(); window.MK.commit(); });
+  await check();
+  const lk = await page.evaluate(() => (document.querySelector('#mkc [data-mkc-lack]') || {}).textContent || '');
+  S.ok(/Der Deploy legt das nicht an/.test(lk) && /Kennzahlen\[Marge neu\]/.test(lk) && /^warn:/.test((await steps())[0]), tag('neue Kennzahl: klar benannt, mit Weg'), lk);
+  await shot(page, P.plat + '-neue-kennzahl');
+  await page.evaluate(() => { window.MK.state = JSON.parse(window.__keep); window.MK.commit(); window.__mk.exec.length = 0; window.__mk.spawned.length = 0; });
+
+  S.section(P.plat + ' · Ziel Fabric-Workspace');
+  await adv();
   await btn('Testen').click();
   await waitStatus(/dwg antwortet/);
   S.ok(/dwg antwortet: dwg/.test(await status()), tag('Knopf „Testen“ ruft dwg --help'), await status());
-  await btn('dwg: App-Spec bauen und prüfen').click();
-  await page.waitForFunction(() => window.__mk.exec.filter(x => / check /.test(x.cmd)).length >= 1, null, { timeout: 15000 });
-  let M = await mk();
+  await page.click('#mkc [data-mkc-target-card="ws"]');
+  await check();
+  S.ok(/Workspace angeben/.test((await steps()).join()) && !(await mk()).spawned.length, tag('ohne Workspace: gleich gesagt'));
+  await page.locator('#mkc input[aria-label="Workspace"]').focus();
+  await page.waitForFunction(() => document.querySelectorAll('#mkcWsList option').length, null, { timeout: 5000 });
+  const wl = await page.evaluate(() => Array.from(document.querySelectorAll('#mkcWsList option')).map(o => o.value).join());
+  S.ok(wl === 'Finanzen & Controlling,Vertrieb', tag('Workspaces als Vorschläge, ohne den persönlichen Bereich'), wl);
+  await fill('Workspace', 'Finanzen & Controlling');
+  await check();
+  M = await mk();
   const imp = M.exec.find(x => / import /.test(x.cmd));
   const ia = argvOf(imp.cmd, P.plat); const is = split(ia);
   const proj = J(P.home, 'Projekte', 'Vertrieb');
@@ -342,13 +401,6 @@ async function runPlatform(browser, file, P) {
   S.ok(M.exec.every(x => x.cwd === P.home), tag('Arbeitsordner ist Home, nie der Kundenordner (E10d)'), JSON.stringify(M.exec.map(x => x.cwd)));
   const written = fs.readdirSync(path.join(real, 'Projekte/Vertrieb/mockup'));
   S.ok(written.includes('mockup-spec.json') && written.filter(n => /^pbir-visuals\./.test(n)).length === 3, tag('Spec und pbir-Dateien im Projekt'), written.join(','));
-  const nextLine = await page.evaluate(() => document.querySelectorAll('#mkc pre')[0].textContent);
-  S.ok(/--add-only/.test(nextLine.split('\n').filter(l => / deploy /.test(l)).pop() || ''), tag('nächster Schritt fürs Terminal mit --add-only'));
-
-  await fill('Workspace', 'Finanzen & Controlling');
-  await btn('Deploy-Plan anzeigen').click();
-  await page.waitForFunction(() => window.__mk.spawned.length >= 1 && !document.querySelector('#mkc button[data-job="plan"]').disabled, null, { timeout: 15000 });
-  M = await mk();
   const pl = split(argvOf(M.spawned[0].cmd, P.plat)).args;
   S.ok(opt(pl, '--workspace') === 'Finanzen & Controlling' && opt(pl, '--spec') === J(proj, 'mockup', 'app-spec.json'), tag('Plan: Workspace mit & und Spec-Pfad exakt'), M.spawned[0].cmd);
   S.ok(pl.includes('--add-only') && opt(pl, '--pbip') === proj && pl.includes('--no-app') && pl.slice(-2).join(' ') === '--plan --json', tag('Plan nach Import ohne Rahmen: --add-only, --pbip, --no-app, --plan --json (H1)'), JSON.stringify(pl));
@@ -359,21 +411,22 @@ async function runPlatform(browser, file, P) {
   // E3: app-spec.json ändert sich nach dem Plan → kein --yes
   fs.appendFileSync(path.join(real, 'Projekte/Vertrieb/mockup/app-spec.json'), ' ');
   await page.locator('#mkc button[data-job="plan"]').click();
-  await page.waitForFunction(() => /seit dem Plan geändert/.test(document.querySelectorAll('#mkc pre')[1].textContent), null, { timeout: 5000 }).catch(() => {});
+  await idle();
   M = await mk();
-  S.ok(M.spawned.length === 1 && /seit dem Plan geändert/.test(await page.evaluate(() => document.querySelectorAll('#mkc pre')[1].textContent)), tag('geänderte app-spec.json: kein Deploy, neu planen (E3)'));
-  await btn('Deploy-Plan anzeigen').click();
-  await page.waitForFunction(() => window.__mk.spawned.length >= 2 && !document.querySelector('#mkc button[data-job="plan"]').disabled, null, { timeout: 15000 });
+  S.ok(M.spawned.length === 1 && /seit der Prüfung geändert/.test((await steps()).join()), tag('geänderte app-spec.json: kein Deploy, neu prüfen (E3)'));
+  await check();
   await page.locator('#mkc button[data-job="plan"]').click();
-  await page.waitForFunction(() => window.__mk.spawned.length >= 3, null, { timeout: 15000 });
+  await page.waitForSelector('#mkc [data-mkc-done="ws"]', { timeout: 15000 }); await idle();
+  const ln = await page.evaluate(() => Array.from(document.querySelectorAll('#mkc [data-mkc-done] a')).map(a => a.textContent + '=' + a.href).join(' '));
+  S.ok(ln === 'Bericht öffnen=https://app.powerbi.com/groups/g1/reports/r1 App öffnen=https://x.fabricapps.net/', tag('nach dem Deploy: Links zu Bericht und App'), ln);
+  await shot(page, P.plat + '-fertig');
   M = await mk();
   S.ok(M.spawned[2].cmd === M.spawned[1].cmd.replace(/ --plan --json$/, ' --yes') && / --yes$/.test(M.spawned[2].cmd), tag('Jetzt deployen: genau die Zeile des Plans mit --yes'), M.spawned[2].cmd);
   // H6: % im Workspace
   await fill('Workspace', 'Vertrieb %USERNAME%');
-  await btn('Deploy-Plan anzeigen').click();
-  await page.waitForTimeout(400);
+  await check();
   M = await mk();
-  const dpre = await page.evaluate(() => document.querySelectorAll('#mkc pre')[1].textContent);
+  const dpre = (await steps()).join();
   if (W) S.ok(M.spawned.length === 3 && /Unter Windows lässt sich das nicht sicher/.test(dpre) && /„%“/.test(dpre), tag('% im Workspace abgelehnt, mit Grund (H6)'), dpre.slice(0, 200));
   else S.ok(M.spawned.length === 4 && opt(split(argvOf(M.spawned[3].cmd, P.plat)).args, '--workspace') === 'Vertrieb %USERNAME%', tag('% im Workspace kommt wörtlich an'), M.spawned[3] && M.spawned[3].cmd);
   await fill('Workspace', 'Finanzen & Controlling');
@@ -435,12 +488,12 @@ async function runPlatform(browser, file, P) {
     document.getElementById('btnClaude').click(); await tick();
     return { on, off, again: g(), w: Math.round(document.getElementById('mkc').getBoundingClientRect().width), offerRule: /\.mkt-offer\s*\{[^}]*right\s*:\s*calc\(/.test(css) && /mkc-dock[^{]*\.mkt-offer/.test(css) };
   });
-  S.ok(dv.on === dv.w + 'px' && dv.w === 400 && dv.off === '0px' && dv.again === '400px' && !dv.offerRule, tag('angedockt Panelbreite in px, gelöst 0px, kein CSS-Umweg'), JSON.stringify(dv));
+  S.ok(dv.on === '416px' && dv.w === 360 && dv.off === '0px' && dv.again === '416px' && !dv.offerRule, tag('offen Bereich und Leiste in px, zu 0px, kein CSS-Umweg'), JSON.stringify(dv));
   await page.setViewportSize({ width: 800, height: 900 }); await page.waitForTimeout(150);
   const dvN = await page.evaluate(() => document.documentElement.style.getPropertyValue('--mk-dock-right').trim());
   await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(150);
   const dvW = await page.evaluate(() => document.documentElement.style.getPropertyValue('--mk-dock-right').trim());
-  S.ok(dvN === '0px' && dvW === '400px', tag('unter 901 px liegt das Panel über der Seite: 0px'), JSON.stringify({ dvN, dvW }));
+  S.ok(dvN === '0px' && dvW === '416px', tag('unter 901 px liegt das Panel über der Seite: 0px'), JSON.stringify({ dvN, dvW }));
 
   S.section(P.plat + ' · Hinweise und Fehler beim Öffnen (W8, W9)');
   let std = (await mk()).std;
@@ -484,13 +537,9 @@ async function runPlatform(browser, file, P) {
   const stdApp = (await mk()).std.pop();
   S.ok(stdApp && stdApp.noModel === true && stdApp.hints.some(h => h.code === 'noModel'), tag('Fabric App ohne Modell: noModel an MK_STD.open (W8)'), JSON.stringify(stdApp).slice(0, 300));
   savedState = await page.evaluate(() => { const s = JSON.parse(JSON.stringify(window.MK.state)); s.name = 'DwgApp'; return s; });
-  await tabBtn('Spec & Deploy');
-  await btn('dwg: App-Spec bauen und prüfen').click();
-  const nExec = (await mk()).exec.length;
-  await page.waitForFunction(n => window.__mk.exec.length >= n && / check /.test(window.__mk.exec[window.__mk.exec.length - 1].cmd), nExec, { timeout: 15000 });
-  const nSp = (await mk()).spawned.length;
-  await btn('Deploy-Plan anzeigen').click();
-  await page.waitForFunction(n => window.__mk.spawned.length > n, nSp, { timeout: 15000 });
+  await tabBtn('Deploy');
+  await page.waitForFunction(() => document.querySelector('#mkc [data-mkc-target-card="pbip"]').disabled, null, { timeout: 5000 });
+  await check();
   M = await mk();
   const apl = split(argvOf(M.spawned[M.spawned.length - 1].cmd, P.plat)).args;
   S.ok(opt(apl, '--app') === J(P.home, 'Projekte', 'App') && apl.includes('--no-pbip') && !apl.includes('--pbip') && apl.includes('--add-only'), tag('Fabric App: --app <Ordner> --no-pbip --add-only (E5b, H1)'), JSON.stringify(apl));
@@ -590,18 +639,13 @@ async function runPlatform(browser, file, P) {
   S.ok(await page.evaluate(() => ((window.MK.state.source || {}).fabric || {}).workspace === 'Finanzen & Controlling'), tag('Bericht aus der Bindung wieder offen'));
 
   S.section(P.plat + ' · Modell in anderem Workspace, Plan als JSON');
-  await tabBtn('Spec & Deploy');
+  await tabBtn('Deploy');
   const mLbl = 'Semantikmodell im Workspace (optional)';
   await page.waitForFunction(() => { const m = document.querySelector('#mkc [data-mkc-model]'); return m && !m.hidden; }, null, { timeout: 5000 }).catch(() => {});
   const ml = await page.evaluate(l => { const m = document.querySelector('#mkc [data-mkc-model]'); const i = document.querySelector(`#mkc input[aria-label="${l}"]`); return { t: m && !m.hidden ? m.textContent : '', ph: i ? i.placeholder : '', v: i ? i.value : null }; }, mLbl);
   S.ok(/„Vertrieb“ im Workspace „Zentral“/.test(ml.t) && /^Zentral\/Vertrieb /.test(ml.ph) && ml.v === '', tag('Merkdatei: Modell „Vertrieb“ aus „Zentral“ als Zeile und Platzhalter, Feld leer'), JSON.stringify(ml));
-  const nEx2 = (await mk()).exec.length;
-  await btn('dwg: App-Spec bauen und prüfen').click();
-  await page.waitForFunction(n => window.__mk.exec.slice(n).some(x => / check /.test(x.cmd)), nEx2, { timeout: 15000 });
   const planNow = async () => {
-    const n = (await mk()).spawned.length;
-    await btn('Deploy-Plan anzeigen').click();
-    await page.waitForFunction(k => window.__mk.spawned.length > k && document.querySelector('#mkc [data-mkc-target]') && !document.querySelector('#mkc button[data-mkc-perm]') && !Array.from(document.querySelectorAll('#mkc button[data-job="1"]')).some(b => b.disabled), n, { timeout: 15000 });
+    await check();
     const m = await mk(); const cmd = m.spawned[m.spawned.length - 1].cmd;
     return { cmd, args: split(argvOf(cmd, P.plat)).args, view: await page.evaluate(() => {
       const q = s => document.querySelector('#mkc [data-mkc-plan] ' + s);
@@ -659,7 +703,7 @@ async function runPlatform(browser, file, P) {
   await page.evaluate(() => { window.__mkWriteErr = 'EPERM'; window.__mkPerm = 'denied'; window.__mkManageTo = 'granted'; });
   const saved = await page.evaluate(async () => { await window.MK_CLAUDE.saveFile('probe.txt', 'x'); return window.__mk.saved; });
   S.ok(saved.includes('probe.txt'), tag('EPERM beim Schreiben: weiter über downloads'), JSON.stringify(saved));
-  await tabBtn('Spec & Deploy');
+  await tabBtn('Deploy');
   await page.waitForFunction(() => /Berechtigungen öffnen/.test((document.querySelector('#mkc [data-mkc-perm]') || {}).textContent || ''), null, { timeout: 3000 }).catch(() => {});
   const pbx = await page.evaluate(() => ({ b: (document.querySelector('#mkc [data-mkc-perm]') || {}).textContent, plan: !!document.querySelector('#mkc [data-mkc-plan]') }));
   S.ok(pbx.b === 'Berechtigungen öffnen' && /Vollzugriff wurde abgelehnt\. Speichern geht weiter über Downloads/.test(await status()) && !pbx.plan, tag('danach Kasten mit „Berechtigungen öffnen“ statt Projektaktionen'), JSON.stringify(pbx) + ' ' + (await status()));
@@ -680,7 +724,9 @@ async function runPlatform(browser, file, P) {
   S.ok(sv4.r && /probe4\.txt$/.test(sv4.r) && !sv4.s.includes('probe4.txt'), tag('danach wieder direkt in den Projektordner'), JSON.stringify(sv4));
 
   S.section(P.plat + ' · Vollzugriff „prompt“ (E10)');
-  await page.evaluate(() => sessionStorage.setItem('mkTestPerm', 'prompt'));
+  await tabBtn('Deploy');   // zuletzt offen: beim Neuladen trotzdem kein Zugriff
+  // file:// verliert den Local Storage beim Neuladen gelegentlich: was der Test braucht, setzt ein Startskript
+  await page.addInitScript(p => { window.__mkPerm = 'prompt'; try { localStorage.setItem('mkapp.proj', p); localStorage.setItem('mockupkitchen.shell.v1', '{"l":false,"r":"deploy"}'); localStorage.setItem('mockupkitchen.tour.v1', 'later'); } catch (e) { /* ohne Speicher */ } }, J(P.home, 'Projekte', 'Vertrieb'));
   await page.reload({ waitUntil: 'load' });
   await page.waitForFunction(() => window.MK && window.MK_CLAUDE && document.querySelector('#mkc.on'), null, { timeout: 15000 });
   await page.waitForTimeout(300); await closeDialogs();
@@ -690,11 +736,10 @@ async function runPlatform(browser, file, P) {
   S.ok(!!(await page.$('#mkc [data-mkc-proj]')) && !(await page.$('#mkc [data-mkc-perm]')), tag('„prompt“ gilt als erlaubt: Projektaktionen da'));
   // der Mensch lehnt die Frage beim ersten Zugriff ab
   await page.evaluate(() => { window.__mkDenyAll = true; window.__mkPerm = 'denied'; window.__mkManageTo = 'granted'; });
-  await tabBtn('Spec & Deploy');
-  await btn('Testen').click();
-  await waitStatus(/Ohne Vollzugriff|Home-Ordner unbekannt|dwg antwortet/).catch(() => {});
+  await tabBtn('Deploy');
+  await waitStatus(/Vollzugriff wurde abgelehnt|Home-Ordner unbekannt/).catch(() => {});
   const pst = await status();
-  S.ok(/Ohne Vollzugriff kann die App/.test(pst) && !/Home-Ordner unbekannt/.test(pst), tag('Frage abgelehnt: „Ohne Vollzugriff“ statt „Home-Ordner unbekannt“'), pst);
+  S.ok(/Vollzugriff wurde abgelehnt/.test(pst) && !/Home-Ordner unbekannt/.test(pst), tag('Frage abgelehnt: Kasten zum Erlauben statt „Home-Ordner unbekannt“'), pst);
   await tabBtn('Projekt');
   await page.waitForFunction(() => /Berechtigungen öffnen/.test((document.querySelector('#mkc [data-mkc-perm]') || {}).textContent || ''), null, { timeout: 3000 }).catch(() => {});
   S.ok(!(await page.$('#mkc [data-mkc-proj]')) && !!(await page.$('#mkc [data-mkc-perm]')), tag('danach Projekt-Reiter mit Kasten statt Knöpfen'));

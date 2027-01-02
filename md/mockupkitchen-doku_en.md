@@ -6,7 +6,7 @@ Tool · Documentation
 
 MockupKitchen sketches report pages for Power BI and Fabric Apps before anyone builds: in a workshop, on your own computer, without sign-in and without a server. The sketch becomes a machine-readable spec from which Claude Code builds the report or the dwg cli builds the app.
 
-Version · **0.17.0** · Updated · **2026-12-31** · Runs in the browser
+Version · **0.18.0** · Updated · **2027-01-02** · Runs in the browser
 
 ## Contents
 
@@ -71,6 +71,13 @@ You can reopen the dialog at any time in the *Zones* tab with **Bring up to stan
 Then **◎ Tour** helps: essentials in two minutes or the app tour for Fabric Apps. Help opens with `?` or F1.
 
 ## 04 · Working with MockupKitchen
+
+### Room for the page: collapse and expand
+
+- Slim rails sit on both sides: *Model* and *Templates* on the left, *Format* on the right. One click opens the area, a second click or «/» collapses it. The page grows or shrinks accordingly.
+- **⛶ Page only** collapses everything; the second click brings back what was open.
+- After reading a project everything is collapsed so that the report is shown large. Clicking a tile opens *Format*. If you collapse Format yourself, it stays closed.
+- **More ▾** holds what you need less often: New, Open, load TMDL, Simple or all options.
 
 ### Simple or all options
 
@@ -212,11 +219,11 @@ In live mode MockupKitchen is connected to a **Power BI project (PBIP)** on your
 
 ## 11 · MockupKitchen with Claude (Claude app)
 
-The Claude app is MockupKitchen with a **Claude column** on the right. Claude works on the draft with tools: add pages, place tiles, bind fields, set templates and column formats, stage measures and check the export. Every step can be undone with Ctrl+Z. The app is a preview and runs in Claude (claude.ai or Claude Desktop); it can be installed there as a desktop app.
+The Claude app is MockupKitchen with three more areas in the right rail: **Claude**, **Project** and **Deploy**. As with Format, at most one is open at a time. Claude works on the draft with tools: add pages, place tiles, bind fields, set templates and column formats, stage measures and check the export. Every step can be undone with Ctrl+Z. The app is a preview and runs in Claude (claude.ai or Claude Desktop); it can be installed there as a desktop app.
 
-![MockupKitchen with the Claude column: chat with tool steps and quick starts](../doku-assets/mockupkitchen-claude-en.webp)
+![MockupKitchen as a Claude app: report in the middle, Claude area on the right](../doku-assets/mockupkitchen-claude-en.webp)
 
-*Claude builds a sales page. Tool steps appear above the answer, the quick starts below.*
+*The rail on the right opens Format, Claude, Project or Deploy. The Claude area holds quick starts and the input field.*
 
 ### Quick starts in the chat
 
@@ -245,13 +252,24 @@ Once bound, the dialog shows the reports and Fabric apps of the workspace or the
 - **Fabric app from the workspace:** the workspace only holds the built app. The app looks for the source folder on your computer (`rayfin/.deployments.json` names workspace and app). If it finds none, you choose it once with “Choose folder”, and the app remembers it.
 - **Nothing is replaced silently:** if your draft has changes, the app asks before opening. “No” keeps draft and copy as they are.
 
-⟳ next to the name in the header reads the last opened item again. “Bind something else” and “Unbind” are at the top of the dialog. The *Project* tab shows the binding and the current project. Your previous state stays reachable with Ctrl+Z.
+⟳ next to the name in the header reads the last opened item again. “Bind something else” and “Unbind” are at the top of the dialog. The *Project* area in the right rail shows the binding and the current project. Your previous state stays reachable with Ctrl+Z.
 
-### Spec & deploy
+### Deploy
 
-1. Check of the draft, export as ZIP or `mockup-spec.json` only, copy the task for Claude Code.
-2. In the installed app: write the spec to the project folder and run `dwg mockup import` and `dwg check`. If dwg reports findings, let Claude fix them with one click.
-3. Deploy to Fabric: plan first (changes nothing), “Deploy now” only after a plan without problems. Your sign-in to fab and rayfin is used. If the draft comes from an existing project, the deploy runs with `--add-only`: the existing pages stay untouched.
+The **Deploy** button at the top right opens an area with three steps in the installed app: choose the target, check, run.
+
+| Target | What happens |
+| --- | --- |
+| Into my Power BI project | Writes new pages straight into the opened PBIP on your computer (`dwg pbip pages --add-only --register`). Existing pages stay, ChartKitchen and P&L Statement are registered if the report lacks them. Nothing changes in the workspace. If the report is open in Power BI Desktop: close it there without saving and open it again. |
+| Into a Fabric workspace | Brings the report or Fabric app into the chosen workspace with your sign-in (`dwg deploy`). At the end there are buttons to open the report and the app. |
+
+1. **Check** changes neither report nor workspace. It puts the spec into the project's `mockup/` folder, lets dwg translate it and shows the plan: new pages, what stays, what is missing.
+2. The second button becomes active only after a check without problems. If you change the draft afterwards, check again.
+3. If dwg reports findings, let Claude fix them with one click.
+
+**New measures** are not created in the model by the deploy. The check names every field the model lacks: create it in Power BI Desktop and save first, then check again. If the draft comes from an existing project, only new pages are added; changes to pages that were read in are not carried over, use *Bring up to DatenWG standards* for that.
+
+*Advanced* holds semantic model, app folder, dwg command, export package, `mockup-spec.json` and the task for Claude Code. The target “Into my Power BI project” needs a dwg cli with `dwg pbip plan`; if yours is older, the app says so. In the browser there is the export instead of Deploy.
 
 > **Privacy in the Claude app:** for each request your text, a compact form of the draft, the model's field names and, if enabled, the page image or your attached image go to Claude under your Claude account. The online tool itself sends nothing.
 
