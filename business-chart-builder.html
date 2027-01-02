@@ -241,6 +241,8 @@ dialog::backdrop{background:rgba(28,28,28,.45)}
 #helpBody .help-license{margin-top:16px; padding-top:12px; border-top:1px dashed var(--line2); font-size:11.5px; color:var(--ink2)}
 /* ---------- Export-Optionen (Deneb) ---------- */
 .dlg-opts{border:1px solid var(--line); background:#fafaf8; padding:10px 12px; margin-bottom:10px}
+.dlg-opts.bib{gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; font-size:12.5px}
+.dlg-opts.bib>div{flex:1 1 300px} .dlg-opts.bib p{margin:3px 0 0; color:var(--ink2); line-height:1.5}
 .opt-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:7px}
 .opt-row:last-of-type{margin-bottom:0}
 .opt-lbl{font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink3); width:54px; flex:none}
@@ -273,6 +275,7 @@ footer a:hover{color:var(--ink)}
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="footer"></script>
+<script src="deneb-bibliothek/src/uebergabe.js"></script>
 
 <header>
   <a class="backlink" href="index.html" title="Zurück zur Daten-Knowledge-Hauptseite">← Daten-Knowledge</a>
@@ -315,6 +318,7 @@ footer a:hover{color:var(--ink)}
       <div id="typeBtns"></div>
       <button class="primary-cta" id="btnGuide" type="button" style="width:100%; margin-top:10px" title="Öffnet alle passenden Einstellungen für den gewählten Diagrammtyp (oder die aktive Kachel erneut anklicken)">⚙ Optionen für diesen Typ</button>
       <div id="dataNeed" style="margin-top:10px;font-size:11px;line-height:1.5;color:var(--ink2);border-top:1px solid var(--line);padding-top:8px"></div>
+      <button class="ghost" id="bibLink" type="button" style="display:none; width:100%; margin-top:8px; text-align:left" title="Öffnet die fertige Vorlage der Deneb-Bibliothek mit diesen Daten und Titeln in einem neuen Tab"></button>
     </section>
 
     <section class="panel">
@@ -690,8 +694,11 @@ footer a:hover{color:var(--ink)}
         <div id="dashFields"></div>
       </div>
     </div>
+    <div class="dlg-opts bib" id="bibCard" style="display:none">
+      <div><b id="bibName"></b><p id="bibText"></p></div>
+      <button class="ghost" id="bibOpen" type="button">In der Bibliothek öffnen ↗</button>
+    </div>
     <div class="dlg-opts" id="specOpts" style="display:none">
-      <p style="margin:0 0 10px">Neu: Die <a href="deneb-bibliothek.html" target="_blank" rel="noopener">Deneb-Bibliothek</a> liefert 37 fertige Templates, die sich an jede Kachelgröße anpassen, auch als Vega und HTML.</p>
       <div class="opt-row"><span class="opt-lbl">Ziel</span>
         <button class="chip" id="odDeneb" type="button" title="Fertiges Deneb-Template: in Power BI importieren, Felder zuordnen – Provider, Tooltips und Cross-Filter sind schon gesetzt">Power BI · Deneb-Template ⭐</button>
         <button class="chip" id="odEmbed" type="button" title="Werte sind im Spec eingebettet – läuft sofort im Vega-Editor (vega.github.io/editor) zum Ausprobieren">Vorschau · eingebettet</button>
@@ -5230,6 +5237,7 @@ function renderPreview(){
   $('#endPinsWrap').style.display = (state.type==='columns'||state.type==='varint') ? 'flex' : 'none';
   $('#stack100Wrap').style.display = ((state.type==='stackcol'||state.type==='stackbar') && !state.stackAsMulti) ? 'flex' : 'none';
   const dn=$('#dataNeed'); if(dn) dn.innerHTML = dataNeedHint();
+  zeigeBibLink();
   /* KPI-Stil wird jetzt über die Typ-Kacheln (KPI · IBCS/Status/Trend) gewählt;
      der frühere Inline-Schalter ist ausgeblendet. */
   $('#kpiStyleWrap').style.display = 'none';
@@ -6470,6 +6478,7 @@ $('#btnExport').addEventListener('click', ()=>{
   dlgFile = 'business-chart.html';
   $('#dashPanel').style.display = 'none';
   $('#specOpts').style.display = 'none';
+  zeigeBibKarte(false);
   $('#fieldMap').style.display = 'none';
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
 });
@@ -7050,6 +7059,7 @@ function syncSpecOpts(){
   const isDash = dlgFile.startsWith('dashboard');
   const tmpl = state.vlTemplate;
   $('#specOpts').style.display = 'block';
+  zeigeBibKarte(!isDash);
   $('#odEmbed').classList.toggle('on', !state.vlDeneb);
   $('#odDeneb').classList.toggle('on', !!state.vlDeneb);
   $('#odDeneb').textContent = TT('Power BI · Deneb-Template ⭐');
@@ -7081,6 +7091,7 @@ $('#btnVega').addEventListener('click', async ()=>{
     await regenVegaCode();
     $('#dashPanel').style.display = 'none';
     $('#specOpts').style.display = 'none';
+    zeigeBibKarte(true);
     $('#fieldMap').style.display = 'flex';   /* Feld-Mapping (Vorab-Benennung der Spalten) */
     renderFieldMap();
     $('#dlgPreview').style.display = 'none';
@@ -7134,6 +7145,40 @@ $('#dlgEditor').addEventListener('click', ()=>{
   if(spec) openInVegaEditor(spec, 'vega-lite');
   else alert(TT('Für diesen Typ ist kein Vega-Lite-Spec verfügbar (nur SVG/PNG).'));
 });
+/* Brücke zur Deneb-Bibliothek (deneb-bibliothek/src/uebergabe.js): passende Vorlage
+   nennen und mit Daten, Titeln und Optionen in einem neuen Tab öffnen. Fehlt die Datei
+   (Builder als Einzeldatei gespeichert), bleiben Karte und Link ausgeblendet. */
+function bibPaket(){ try{ return window.CKU ? window.CKU.zurBibliothek(serialize()) : null; }catch(err){ return null; } }
+function zeigeBibLink(){
+  const b=$('#bibLink'); if(!b) return;
+  const p=bibPaket();
+  b.style.display = p ? '' : 'none';
+  if(p) b.textContent = TT('Fertige Deneb-Vorlage:')+' '+p.name+' ↗';
+}
+function zeigeBibKarte(an){
+  const p = an ? bibPaket() : null;
+  $('#bibCard').style.display = p ? 'flex' : 'none';
+  if(!p) return;
+  $('#bibName').textContent = TT('Fertige Vorlage in der Deneb-Bibliothek:')+' '+p.name;
+  $('#bibText').textContent = p.grund || (TT('Passt sich jeder Kachelgröße an, auch als Vega und HTML. Daten, Titel und Einheit gehen mit.')+
+    (p.hinweise.length ? ' '+TT('Nicht übernommen:')+' '+p.hinweise.join(', ')+'.' : ''));
+}
+async function oeffneBib(){
+  const p = bibPaket(); if(!p) return;
+  const w = window.open('', '_blank');
+  if(!w){ alert(TT('Der Browser hat den neuen Tab blockiert. Bitte Pop-ups für diese Seite erlauben.')); return; }
+  try{ w.opener = null; }catch(err){}
+  let hash = '#'+p.id;
+  if(!p.grund){
+    try{
+      const d = await window.CKU.packe(p);
+      if(d.length<=window.CKU.GRENZE) hash += '&d='+d; else alert(window.CKU.text('gross', state.uiLang));
+    }catch(err){ /* ohne Daten öffnen */ }
+  }
+  w.location.replace(new URL('deneb-bibliothek.html'+(p.sprache==='en'?'?lang=en':'')+hash, location.href));
+}
+$('#bibLink').addEventListener('click', oeffneBib);
+$('#bibOpen').addEventListener('click', oeffneBib);
 function regenSpecDlg(){
   if(dlgFile.startsWith('dashboard')) regenDash();
   else regenVegaCode();   /* Spec-Dialog: Vega-Lite, Vega oder Deneb-Template */
@@ -7183,7 +7228,7 @@ $('#btnSvg').addEventListener('click', async ()=>{
     flash($('#btnSvg'),'Kopiert ✓');
   }catch(err){
     $('#dlgCode').value = svg; dlgFile='ibcs-chart.svg';
-    $('#specOpts').style.display='none'; $('#dashPanel').style.display='none'; $('#fieldMap').style.display='none';
+    zeigeBibKarte(false); $('#specOpts').style.display='none'; $('#dashPanel').style.display='none'; $('#fieldMap').style.display='none';
     $('#dlgPreview').style.display='none'; $('#dlgEditor').style.display='none';
     if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
   }
@@ -10536,7 +10581,10 @@ function wizRecommend(a){
  ['Power BI · Deneb-Template ⭐','Power BI · Deneb template ⭐'],
  ['Power BI · Deneb-dataset','Power BI · Deneb dataset'],
  ['Vorschau · eingebettet','Preview · embedded'],
- ['Neu: Die','New: the'],['Deneb-Bibliothek','Deneb library'],['liefert 37 fertige Templates, die sich an jede Kachelgröße anpassen, auch als Vega und HTML.','has 37 ready-made templates that adapt to any tile size, also as Vega and HTML.'],
+ ['Fertige Deneb-Vorlage:','Ready-made Deneb template:'],['Fertige Vorlage in der Deneb-Bibliothek:','Ready-made template in the Deneb library:'],['In der Bibliothek öffnen ↗','Open in the library ↗'],
+ ['Passt sich jeder Kachelgröße an, auch als Vega und HTML. Daten, Titel und Einheit gehen mit.','Adapts to any tile size, also as Vega and HTML. Data, titles and unit are carried over.'],['Nicht übernommen:','Not taken over:'],
+ ['Öffnet die fertige Vorlage der Deneb-Bibliothek mit diesen Daten und Titeln in einem neuen Tab','Opens the ready-made template of the Deneb library with this data and these titles in a new tab'],
+ ['Der Browser hat den neuen Tab blockiert. Bitte Pop-ups für diese Seite erlauben.','The browser blocked the new tab. Please allow pop-ups for this page.'],
  ['Ziel','Target'],['Felder im Import','fields on import'],
  ['Fertiges Deneb-Template: in Power BI importieren, Felder zuordnen – Provider, Tooltips und Cross-Filter sind schon gesetzt','Ready-made Deneb template: import in Power BI, map fields – provider, tooltips and cross-filter are already set'],
  ['Werte sind im Spec eingebettet – läuft sofort im Vega-Editor (vega.github.io/editor) zum Ausprobieren','Values are embedded in the spec – runs straight away in the Vega editor (vega.github.io/editor) for testing'],
@@ -10855,6 +10903,7 @@ $('#btnReport').addEventListener('click', ()=>{
   dlgFile = 'berichtsseite.html';
   $('#dashPanel').style.display = 'none';
   $('#specOpts').style.display = 'none';
+  zeigeBibKarte(false);
   $('#fieldMap').style.display = 'none';
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
 });

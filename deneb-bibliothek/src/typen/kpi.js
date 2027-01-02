@@ -73,7 +73,7 @@ function verlauf(c,o){
   c.schrift({name:'perioden', wenn:s+'(datum._i === 1 || datum._i === datum._n || (datum._i === datum._lm && datum._lm*datum._sl > ckF*6 && (datum._n-datum._lm)*datum._sl > ckF*5 && min(datum._lm, datum._n-datum._lm)*datum._sl > min(length(datum._k)*ckF*0.86, (width-2*ckP)*0.45)+ckF*0.6))', align:E("datum._i === 1 ? 'left' : datum._i === datum._n ? 'right' : 'center'"), x:"datum._i === 1 ? ckP : datum._i === datum._n ? width-ckP : datum._x", y:'height-ckP-ckF*0.5', text:'datum._k', breite:'(width-2*ckP)*0.3', farbe:F.leise, groesse:'ckF*0.95'});
   c.legende=['AC'].concat(c.hat('fc')?['FC']:[],ref?[ref]:[]);
 }
-CKD.typ('kpi-verlauf',{gruppe:'kpi', name:{de:'KPI mit Verlauf',en:'KPI with trend'}, info:{de:'Letzter Istwert groß, darunter der Verlauf mit Referenzmarken. Auf Wunsch kumuliert (ckKumuliert).',en:'Latest actual in large type, trend with reference marks below. Optionally cumulative (ckKumuliert).'}, titelMin:1, vorgabe:{referenz:'PL'}, felder:Z.zeitFelder, beispiel:Z.zeitDaten, titel:T(U[0],U[1],o=>'2026 AC, FC, '+o.referenz), bau:verlauf});
+CKD.typ('kpi-verlauf',{gruppe:'kpi', name:{de:'KPI mit Verlauf',en:'KPI with trend'}, info:{de:'Letzter Istwert groß, darunter der Verlauf mit Referenzmarken. Auf Wunsch kumuliert (ckKumuliert).',en:'Latest actual in large type, trend with reference marks below. Optionally cumulative (ckKumuliert).'}, titelMin:1, vorgabe:{referenz:'PL'}, felder:Z.zeitFelder, beispiel:Z.zeitDaten, titel:T(U[0],U[1],o=>'2026 AC, FC'+(o.referenz?', '+o.referenz:'')), bau:verlauf});
 
 /* --- Statusliste: viele Kennzahlen mit eigener Einheit, vergleichbar über Δ% --- */
 function status(c,o){

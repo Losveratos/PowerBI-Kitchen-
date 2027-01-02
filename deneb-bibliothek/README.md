@@ -29,12 +29,20 @@ Zum Ausprobieren: [`deneb-bibliothek.html`](../deneb-bibliothek.html).
   „Elemente ohne Daten anzeigen“ ist am Feld eingeschaltet (`regeln` prüft das).
 - Texte in Deutsch und Englisch. Notation nach dem Skill `ibcs-charts`, IBCS nur als Bezug nennen.
 
+## Übergabe an den Chart-Builder
+
+`src/uebergabe.js` verbindet Galerie und `business-chart-builder.html` in beide Richtungen: `zurBibliothek(cfg)` und
+`zumBuilder(id, felder, optionen, zeilen)`. Die Daten stehen gepackt im Link (`#typ&d=…` und `#s=…`). Die Datei gehört
+nicht zu den Vorlagen. Wer im Builder einen Diagrammtyp ergänzt oder hier einen Typ umbenennt, pflegt dort die
+Zuordnung, `test/uebergabe.js` prüft Namen, Werte und Vorzeichen.
+
 ## Prüfen
 
 ```
 node deneb-bibliothek/build.js
 node deneb-bibliothek/test/pruefen.js schema|regeln|zahlen|formate|raender|flaechen [--typ a,b]
 node deneb-bibliothek/test/klick.js [--typ a,b]
+node deneb-bibliothek/test/uebergabe.js
 node deneb-bibliothek/test/pbip.js ZIELORDNER [de|en]
 ```
 

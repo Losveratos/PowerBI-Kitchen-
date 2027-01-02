@@ -43,6 +43,9 @@ jobs:
           git add -A deneb-bibliothek
           git diff --cached --exit-code --stat
 
+      - name: Übergabe an den Chart-Builder
+        run: node deneb-bibliothek/test/uebergabe.js
+
   browser:
     name: Browser (${{ matrix.teil }})
     runs-on: ubuntu-latest
