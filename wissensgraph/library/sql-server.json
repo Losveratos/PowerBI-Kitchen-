@@ -3,28 +3,37 @@
  "name": "SQL Server",
  "typ": "tool",
  "slug": "sql-server",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql-server.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql-server.json",
- "dokumente_gesamt": 13,
+ "dokumente_gesamt": 15,
  "kernaussagen_gesamt": 7,
- "mit_kernaussagen": 5,
+ "mit_kernaussagen": 6,
  "aliase": [
   "T-SQL",
   "MSSQL"
  ],
- "einordnung": "Im SSIS-Datenfluss wird über eine Quelle eine SQL-Datenbank verbunden und darüber ausgewählt, welche Tabelle und Spalten geladen werden. (Stand 2025-12) Brian Bønk beschäftigt sich seit vier oder fünf Jahren mit Echtzeitanalysen, seine Datenkarriere begann jedoch vor 25 Jahren mit seinem ersten SQL Server. (Stand 2025-09) Ein Tabular-Modell im SQL Server der Standard Edition ist auf 16 GB Arbeitsspeicher begrenzt, was bei Überschreitung ein Enterprise-Lizenzthema auslöst. (Stand 2026-01)",
+ "einordnung": "Im SSIS-Datenfluss wird über eine Quelle eine SQL-Datenbank verbunden und darüber ausgewählt, welche Tabelle und Spalten geladen werden. (Stand 2025-12) Ein Tabular-Modell im SQL Server der Standard Edition ist auf 16 GB Arbeitsspeicher begrenzt, was bei Überschreitung ein Enterprise-Lizenzthema auslöst. (Stand 2026-01) Ein selbstgeschriebenes Python-Skript exportiert SQL-Server-Tabellen als Delta-Parquet-Dateien direkt in den OneLake-Speicher, wo sie sofort als Tabelle über den SQL-Endpunkt verfügbar sind. (Stand 2025-07)",
  "nachbarn": [
+  {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 17,
+   "beleg": "hat einen Akzent Anders als \"SQL\" Server.",
+   "datei": "warehouse.md"
+  },
   {
    "id": "tool:sql",
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 38,
+   "gemeinsame_segmente": 53,
    "beleg": "",
    "datei": "sql.md"
   },
@@ -33,27 +42,36 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 17,
+   "gemeinsame_segmente": 22,
    "beleg": "",
    "datei": "microsoft-fabric.md"
-  },
-  {
-   "id": "tool:warehouse",
-   "name": "Warehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 15,
-   "beleg": "",
-   "datei": "warehouse.md"
   },
   {
    "id": "tool:lakehouse",
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
+   "gemeinsame_segmente": 16,
    "beleg": "",
    "datei": "lakehouse.md"
+  },
+  {
+   "id": "tool:power-bi",
+   "name": "Power BI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 16,
+   "beleg": "",
+   "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:onelake",
+   "name": "OneLake",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 14,
+   "beleg": "",
+   "datei": "onelake.md"
   },
   {
    "id": "tool:azure",
@@ -65,22 +83,31 @@
    "datei": "azure.md"
   },
   {
-   "id": "tool:power-bi",
-   "name": "Power BI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 12,
-   "beleg": "",
-   "datei": "power-bi.md"
-  },
-  {
-   "id": "tool:onelake",
-   "name": "OneLake",
+   "id": "tool:data-pipeline",
+   "name": "Data Pipeline",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 10,
    "beleg": "",
-   "datei": "onelake.md"
+   "datei": "data-pipeline.md"
+  },
+  {
+   "id": "tool:power-query",
+   "name": "Power Query",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "power-query.md"
+  },
+  {
+   "id": "tool:spark",
+   "name": "Spark",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "spark.md"
   },
   {
    "id": "topic:echtzeit",
@@ -92,70 +119,52 @@
    "datei": "echtzeit.md"
   },
   {
-   "id": "tool:delta-lake",
-   "name": "Delta Lake",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
-   "beleg": "",
-   "datei": "delta-lake.md"
-  },
-  {
-   "id": "tool:data-pipeline",
-   "name": "Data Pipeline",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
-   "beleg": "",
-   "datei": "data-pipeline.md"
-  },
-  {
-   "id": "tool:spark",
-   "name": "Spark",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
-   "beleg": "",
-   "datei": "spark.md"
-  },
-  {
-   "id": "topic:lizenzen",
-   "name": "Lizenzen",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
-   "beleg": "",
-   "datei": "lizenzen.md"
-  },
-  {
-   "id": "tool:sql-endpoint",
-   "name": "SQL Endpoint",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "sql-endpoint.md"
-  },
-  {
    "id": "topic:performance",
    "name": "Performance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 8,
    "beleg": "",
    "datei": "performance.md"
   },
   {
-   "id": "tool:power-query",
-   "name": "Power Query",
+   "id": "tool:delta-lake",
+   "name": "Delta Lake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 8,
    "beleg": "",
-   "datei": "power-query.md"
+   "datei": "delta-lake.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "reporting.md"
+  },
+  {
+   "id": "tool:dataflow",
+   "name": "Dataflow",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "dataflow.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1201,
+   "zeit": "20:01",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1201s",
+   "aussage": "Das Fabric Warehouse nutzt einen anderen SQL-Dialekt als SQL Server, sodass selbst einfache Anweisungen dort scheitern können."
+  },
   {
    "typ": "Fakt",
    "dokument": "Denken in Tabellen",
@@ -175,22 +184,13 @@
    "aussage": "Im SSIS-Datenfluss wird über eine Quelle eine SQL-Datenbank verbunden und darüber ausgewählt, welche Tabelle und Spalten geladen werden."
   },
   {
-   "typ": "Fakt",
+   "typ": "Meinung",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 44,
-   "zeit": "00:44",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=44s",
-   "aussage": "Brian Bønk beschäftigt sich seit vier oder fünf Jahren mit Echtzeitanalysen, seine Datenkarriere begann jedoch vor 25 Jahren mit seinem ersten SQL Server."
-  },
-  {
-   "typ": "Empfehlung",
-   "dokument": "Why Passion Beats Niche",
-   "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1947,
-   "zeit": "32:27",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1947s",
-   "aussage": "Brian Bønk wünscht sich für Real Time Intelligence eine KQL-Funktion mit Streaming-Unterstützung, vergleichbar mit einer gespeicherten Prozedur in SQL Server."
+   "sekunde": 207,
+   "zeit": "03:27",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=207s",
+   "aussage": "Laut Brian Bønk ermöglicht die Kusto-Engine mit wenigen Codezeilen Auswertungen, die im SQL Server ohne Add-ons nicht möglich waren, etwa multivariate Aggregationen und Ausreißererkennung."
   },
   {
    "typ": "Fakt",
@@ -272,11 +272,36 @@
    ]
   },
   {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.097,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "10:59",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=659s",
+     "sekunde": 659
+    },
+    {
+     "label": "17:11",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1031s",
+     "sekunde": 1031
+    },
+    {
+     "label": "20:36",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1236s",
+     "sekunde": 1236
+    }
+   ]
+  },
+  {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.093,
+   "anteil": 0.095,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
@@ -291,7 +316,7 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20das%20Warehouse%20exklusiv%20kann",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20ist%20das%3F",
      "sekunde": null
     }
    ]
@@ -332,26 +357,11 @@
    ]
   },
   {
-   "id": "yt:9wl_PLvgvyc",
-   "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
-   "datum": "2025-08-01",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 0.043,
-   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
-   "sprungmarken": [
-    {
-     "label": "33:13",
-     "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1993s",
-     "sekunde": 1993
-    }
-   ]
-  },
-  {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.039,
+   "anteil": 0.046,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
@@ -372,10 +382,40 @@
    ]
   },
   {
+   "id": "yt:9wl_PLvgvyc",
+   "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "datum": "2025-08-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.043,
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
+   "sprungmarken": [
+    {
+     "label": "33:13",
+     "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1993s",
+     "sekunde": 1993
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "19:44",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1184s",
+     "sekunde": 1184
+    }
+   ]
+  },
+  {
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.032,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -390,7 +430,7 @@
    "id": "yt:d3HdhRe_nK8",
    "titel": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8",
    "sprungmarken": [
@@ -420,7 +460,7 @@
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.023,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [

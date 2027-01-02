@@ -3,16 +3,16 @@
  "name": "Projektmanagement",
  "typ": "thema",
  "slug": "projektmanagement",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/projektmanagement.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/projektmanagement.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/projektmanagement.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/projektmanagement.json",
- "dokumente_gesamt": 12,
- "kernaussagen_gesamt": 18,
- "mit_kernaussagen": 5,
+ "dokumente_gesamt": 15,
+ "kernaussagen_gesamt": 51,
+ "mit_kernaussagen": 16,
  "aliase": [
   "Scrum",
   "agil",
@@ -21,16 +21,34 @@
   "Projekte",
   "Sprint"
  ],
- "einordnung": "Nach Erfahrung eines Sprechers ist in rund 80 Prozent der Fälle, in denen angeblich nur noch die Validierung fehlt, tatsächlich die Definition of Ready nicht erfüllt. (Stand 2026-03) In manchen Organisationskulturen wird praktisch jede Anforderung aus dem Fachbereich automatisch als Prio 1 eingestuft. (Stand 2025-11) In der Praxis wurden eingestellte Data Scientisten oft für Automatisierung beziehungsweise Data Engineering statt für Machine-Learning-Modelle eingesetzt, was sie unglücklich machte, dem Unternehmen aber half. (Stand 2025-11)",
+ "einordnung": "Praktischen Anwendern fehlt oft die Zeit, Prototypen anzusehen und Feedback zu geben. (Stand 2026-03) In agilen Projekten müssen bereits im Betrieb befindliche Funktionen aus früheren Sprints nachgetestet werden, per Impactanalyse oder automatisierten Regressionstests. (Stand 2026-04) Der wesentliche Unterschied zum nicht regulierten DevOps ist das Tracing: Testfälle und Testergebnisse müssen Anforderungen zugeordnet werden. (Stand 2026-04)",
  "nachbarn": [
   {
    "id": "topic:ki",
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 18,
+   "gemeinsame_segmente": 31,
    "beleg": "",
    "datei": "ki.md"
+  },
+  {
+   "id": "tool:power-bi",
+   "name": "Power BI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 15,
+   "beleg": "",
+   "datei": "power-bi.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 14,
+   "beleg": "",
+   "datei": "reporting.md"
   },
   {
    "id": "tool:microsoft-fabric",
@@ -42,24 +60,6 @@
    "datei": "microsoft-fabric.md"
   },
   {
-   "id": "tool:power-bi",
-   "name": "Power BI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
-   "beleg": "",
-   "datei": "power-bi.md"
-  },
-  {
-   "id": "topic:reporting",
-   "name": "Reporting",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
-   "beleg": "",
-   "datei": "reporting.md"
-  },
-  {
    "id": "topic:schulung",
    "name": "Schulung",
    "kantentyp": "ko-vorkommen",
@@ -67,6 +67,51 @@
    "gemeinsame_segmente": 9,
    "beleg": "",
    "datei": "schulung.md"
+  },
+  {
+   "id": "topic:planung",
+   "name": "Planung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "planung.md"
+  },
+  {
+   "id": "tool:git",
+   "name": "Git",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "git.md"
+  },
+  {
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "visualisierung.md"
+  },
+  {
+   "id": "topic:open-source",
+   "name": "Open Source",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "open-source.md"
+  },
+  {
+   "id": "topic:performance",
+   "name": "Performance",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "performance.md"
   },
   {
    "id": "tool:excel",
@@ -87,56 +132,20 @@
    "datei": "sap.md"
   },
   {
-   "id": "topic:planung",
-   "name": "Planung",
+   "id": "topic:lizenzen",
+   "name": "Lizenzen",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 5,
    "beleg": "",
-   "datei": "planung.md"
-  },
-  {
-   "id": "tool:sql",
-   "name": "SQL",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "sql.md"
-  },
-  {
-   "id": "tool:warehouse",
-   "name": "Warehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "warehouse.md"
-  },
-  {
-   "id": "topic:migration",
-   "name": "Migration",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "migration.md"
-  },
-  {
-   "id": "topic:strategie",
-   "name": "Strategie",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "strategie.md"
+   "datei": "lizenzen.md"
   },
   {
    "id": "topic:community",
    "name": "Community",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
    "datei": "community.md"
   },
@@ -145,101 +154,335 @@
    "name": "Sicherheit",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
    "datei": "sicherheit.md"
-  },
-  {
-   "id": "tool:lakehouse",
-   "name": "Lakehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "lakehouse.md"
   }
  ],
  "kernaussagen": [
   {
    "typ": "Meinung",
-   "dokument": "GxP Talk - Validierung vs. Agilität",
-   "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 867,
-   "zeit": "14:27",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=867s",
-   "aussage": "Häufige kleine Änderungen sind nur dann wirklich agil, wenn sie mit einem schnellen Feedback-Loop verbunden sind, der zeigt, ob man auf dem richtigen Weg ist."
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 2683,
+   "zeit": "44:43",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=2683s",
+   "aussage": "Rund 70 Prozent des Veranstaltungsaufwands entfallen laut Gespräch auf Außenkommunikation und Rückfragen, weshalb sich eine Verkleinerung kaum proportional auszahlt."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 566,
+   "zeit": "09:26",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=566s",
+   "aussage": "KI wird häufig genutzt, um Lücken zu schließen, wenn zu Beginn die Anforderungen nicht sauber erarbeitet wurden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 589,
+   "zeit": "09:49",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=589s",
+   "aussage": "Die Anforderung gibt den Test Case schon vor; KI kann dann zum Ausformulieren genutzt werden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 1282,
+   "zeit": "21:22",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1282s",
+   "aussage": "Team Happiness gilt laut der Runde als starker Indikator für gute Softwarequalität."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 2076,
+   "zeit": "34:36",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=2076s",
+   "aussage": "KI-Einsatz läuft gut, wenn das Problem verstanden wurde, also klar ist, was erreicht werden soll."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 2250,
+   "zeit": "37:30",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=2250s",
+   "aussage": "Gute Beratung arbeitet die wirklichen Anforderungen heraus und fragt nach dem eigentlichen Schmerz, der gelöst werden soll."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 309,
+   "zeit": "05:09",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=309s",
+   "aussage": "Der Dashboard Creation Cycle soll helfen, nicht auf der weißen Leinwand zu starten, sondern vorab fachlich abgestimmte Ideen für das Dashboard zu haben."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 705,
+   "zeit": "11:45",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=705s",
+   "aussage": "Die Herkunft der Daten, etwa aus CRM oder ERP, ist oft nicht so einfach wie angenommen und sollte früh im Projekt geklärt und transparent gemacht werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 851,
+   "zeit": "14:11",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=851s",
+   "aussage": "Missverständnisse zwischen IT und Business entstehen oft, weil Kennzahldefinitionen vorab nur locker besprochen wurden und erst bei der ersten Darstellung auffallen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 951,
+   "zeit": "15:51",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=951s",
+   "aussage": "Wer am Anfang ein sauberes Requirement definiert und umsetzt, hat damit nach Ansicht im Gespräch schon fast die Dokumentation beisammen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 1118,
+   "zeit": "18:38",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1118s",
+   "aussage": "Als Beispielfall für das Raster wird durchgespielt, eine Precon bei unter vier Teilnehmern abzusagen, wobei Handlungsoptionen und Bewertungskriterien ausgefüllt werden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 1588,
+   "zeit": "26:28",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1588s",
+   "aussage": "Wer eine Anforderung erhält, trifft meist auf jemanden, der schon im Solution Space ist, und sollte sie zum Problem Space zurückführen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
+   "dokument_id": "yt:oh-3_65IQ2Q",
+   "sekunde": 2035,
+   "zeit": "33:55",
+   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=2035s",
+   "aussage": "Ein funktionierender MVP dient als Briefing für Profis und ist ein besseres Requirement als viele Tickets."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 1611,
+   "zeit": "26:51",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=1611s",
+   "aussage": "Das Gantt-Visual zeigt neben dem Ist-Plan immer auch einen Basisplan und färbt Abweichungen rot ein."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 2101,
+   "zeit": "35:01",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2101s",
+   "aussage": "Start- und Endtermine von Projekten sind nicht additiv und werden im Gantt-Visual nicht aggregiert."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Testing im GxP-Umfeld",
+   "dokument_id": "yt:B0_sSJQVG8w",
+   "sekunde": 112,
+   "zeit": "01:52",
+   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=112s",
+   "aussage": "Entwicklungssprints auf maximal drei Items zu reduzieren, wird als wirksamer Hebel genannt, der sich unmittelbar auf das Testen auswirkt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "GxP Talk - Testing im GxP-Umfeld",
+   "dokument_id": "yt:B0_sSJQVG8w",
+   "sekunde": 352,
+   "zeit": "05:52",
+   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=352s",
+   "aussage": "In agilen Projekten müssen bereits im Betrieb befindliche Funktionen aus früheren Sprints nachgetestet werden, per Impactanalyse oder automatisierten Regressionstests."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Testing im GxP-Umfeld",
+   "dokument_id": "yt:B0_sSJQVG8w",
+   "sekunde": 746,
+   "zeit": "12:26",
+   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=746s",
+   "aussage": "Offene Defekte und Incidents sollten ordentlich gelistet und bei jeder neuen Projektplanung mitbetrachtet werden, damit sie nicht jahrelang mitgeschleppt werden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Testing im GxP-Umfeld",
+   "dokument_id": "yt:B0_sSJQVG8w",
+   "sekunde": 1099,
+   "zeit": "18:19",
+   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=1099s",
+   "aussage": "Vorgeschlagen wird, Testen nicht als Projektmeilenstein, sondern als über Jahre zu managendes Asset mit Lebenszyklus zu sehen, etwa indem langlebige Testfälle automatisch ins Automatisierungs-Backlog wandern."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "GxP Talk - Testing im GxP-Umfeld",
+   "dokument_id": "yt:B0_sSJQVG8w",
+   "sekunde": 1234,
+   "zeit": "20:34",
+   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=1234s",
+   "aussage": "Der wesentliche Unterschied zum nicht regulierten DevOps ist das Tracing: Testfälle und Testergebnisse müssen Anforderungen zugeordnet werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Testing im GxP-Umfeld",
+   "dokument_id": "yt:B0_sSJQVG8w",
+   "sekunde": 2239,
+   "zeit": "37:19",
+   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=2239s",
+   "aussage": "Es entsteht ein Teufelskreis: Wer ständig testet, hat keine Zeit für ordentliche Anforderungen, und unordentliche Anforderungen machen das Testen aufwendig."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "GxP Talk - Testing im GxP-Umfeld",
+   "dokument_id": "yt:B0_sSJQVG8w",
+   "sekunde": 2324,
+   "zeit": "38:44",
+   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=2324s",
+   "aussage": "In einem geschilderten Konzern wurde von monatlichen auf maximal zwei Major Releases pro Jahr umgestellt, weil Regressionstests und Fehleranalysen bei tausenden Nutzern zu aufwendig wurden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Testing im GxP-Umfeld",
+   "dokument_id": "yt:B0_sSJQVG8w",
+   "sekunde": 2601,
+   "zeit": "43:21",
+   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=2601s",
+   "aussage": "Zu viel und schlecht getestet wird, wenn Anforderungen und Risiken unklar sind; sind beide klar, lässt sich auf das wirklich Schiefgehende fokussieren."
   },
   {
    "typ": "Meinung",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 1193,
-   "zeit": "19:53",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1193s",
-   "aussage": "Projekte werden vor allem dann langsam, wenn unklar ist, wer eine Entscheidung treffen darf, während klar zugewiesene Entscheidungsverantwortlichkeiten die Geschwindigkeit erhöhen."
+   "sekunde": 550,
+   "zeit": "09:10",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=550s",
+   "aussage": "Bei der Digitalisierung von GxP-Prozessen wird laut Aussage im Video oft nur das Papier digitalisiert, etwa die Traceability-Matrix, statt den Prozess zu hinterfragen."
   },
   {
    "typ": "Empfehlung",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 1557,
-   "zeit": "25:57",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1557s",
-   "aussage": "Eine zusätzliche Sandbox-Umgebung neben der Entwicklungsumgebung hilft, frühes Nutzerfeedback zum Solution Design einzuholen, bevor ein Prozess final umgesetzt wird."
-  },
-  {
-   "typ": "Warnung",
-   "dokument": "GxP Talk - Validierung vs. Agilität",
-   "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 1933,
-   "zeit": "32:13",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1933s",
-   "aussage": "Externe Dienstleister behandeln Änderungswünsche an bestehenden Reporting-Lösungen häufig pauschal als aufwandserhöhenden Change Request, ohne den tatsächlichen Mehraufwand zu hinterfragen."
-  },
-  {
-   "typ": "Warnung",
-   "dokument": "GxP Talk - Validierung vs. Agilität",
-   "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 2210,
-   "zeit": "36:50",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=2210s",
-   "aussage": "Wenn ein Dienstleister den benötigten internen Ressourcenaufwand bei der Lieferantenauswahl nicht von sich aus transparent anspricht, gilt das als Warnsignal."
+   "sekunde": 631,
+   "zeit": "10:31",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=631s",
+   "aussage": "Empfohlen wird, keinen unsinnigen Prozess zu digitalisieren, sondern zuerst aufzuräumen und zu prüfen, was fachlich gefordert ist."
   },
   {
    "typ": "Meinung",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 2452,
-   "zeit": "40:52",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=2452s",
-   "aussage": "Die Definition of Ready gilt als Schlüsselkriterium dafür, ob Agilität und GXP-Anforderungen zusammenpassen, weil dem Lieferanten vorab klar sein muss, was genau geliefert werden soll."
+   "sekunde": 896,
+   "zeit": "14:56",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=896s",
+   "aussage": "Agilität bedeutet laut einem Beitrag einen schnellen Feedback-Loop; kleine Inkremente allein sind nicht agil."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 1050,
+   "zeit": "17:30",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1050s",
+   "aussage": "In GxP-Projekten zeigt sich laut einer Teilnehmerin keine Angst vor Veränderung, sondern ein Bewusstsein für die Verantwortung."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 1196,
+   "zeit": "19:56",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1196s",
+   "aussage": "Entscheidungen werden schneller, wenn Verantwortliche innerhalb ihrer Verantwortlichkeit entscheiden dürfen und diese Entscheidungen gültig sind."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 1614,
+   "zeit": "26:54",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1614s",
+   "aussage": "Neben einer Entwicklungsumgebung hat sich bei einem Projekt eine Sandbox-Umgebung bewährt, in der Nutzer früh Feedback zum Solution Design geben."
   },
   {
    "typ": "Fakt",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 2457,
-   "zeit": "40:57",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=2457s",
-   "aussage": "Nach Erfahrung eines Sprechers ist in rund 80 Prozent der Fälle, in denen angeblich nur noch die Validierung fehlt, tatsächlich die Definition of Ready nicht erfüllt."
-  },
-  {
-   "typ": "Meinung",
-   "dokument": "GxP Talk - Validierung vs. Agilität",
-   "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 3132,
-   "zeit": "52:12",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=3132s",
-   "aussage": "Ein zentrales Fazit der Diskussion ist, dass der größte Hemmschuh für mehr Agilität in GXP-Projekten eher in der Organisation, insbesondere in der Verfügbarkeit des Fachbereichs, liegt als in der Technologie."
+   "sekunde": 1673,
+   "zeit": "27:53",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1673s",
+   "aussage": "Praktischen Anwendern fehlt oft die Zeit, Prototypen anzusehen und Feedback zu geben."
   },
   {
    "typ": "Empfehlung",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 2275,
+   "zeit": "37:55",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=2275s",
+   "aussage": "Bei der Lieferantenauswahl gilt es als Red Flag, wenn der Lieferant den Aufwand auf Kundenseite nicht von sich aus anspricht."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 2442,
+   "zeit": "40:42",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=2442s",
+   "aussage": "Für Agilität in GxP wird die Definition of Ready als Schlüsselkriterium genannt: Dem Lieferanten muss klar sein, was er liefern muss."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 2457,
+   "zeit": "40:57",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=2457s",
+   "aussage": "Nach Erfahrung eines Teilnehmers ist in rund 80 Prozent der Diskussionsfälle die Definition of Ready nicht erfüllt, bevor es um die Validierung geht."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 2553,
+   "zeit": "42:33",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=2553s",
+   "aussage": "Vor dem Einholen von Requirements müssen die fachlichen Verantwortlichkeiten geklärt sein."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 2854,
+   "zeit": "47:34",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=2854s",
+   "aussage": "In Workshops soll jemand mitwirken, der das Backend des Zieltools kennt, damit Anforderungen gegen den Standard challenged werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
    "sekunde": 3177,
    "zeit": "52:57",
    "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=3177s",
-   "aussage": "Schlagartige Einführungen neuer Tools oder Prozesse blockieren nach Einschätzung eines Sprechers die Akzeptanz, weshalb graduelle, adaptive Veränderungsschritte empfohlen werden."
+   "aussage": "Einer der Wünsche lautet, Veränderungen graduell statt schlagartig einzuführen, weil zu schlagartige Veränderungen die Akzeptanz blockieren."
   },
   {
    "typ": "Empfehlung",
@@ -248,7 +491,7 @@
    "sekunde": 3376,
    "zeit": "56:16",
    "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=3376s",
-   "aussage": "Ein festes Zeitbudget von 10 bis 20 Prozent pro Mitarbeiter für die Mitwirkung an Projekten wird vorgeschlagen, damit Wissen aktiv aufgebaut wird, statt nur passiv empfangen zu werden."
+   "aussage": "Gewünscht wird ein festes Zeitbudget von 10 bis 20 Prozent für Mitarbeitende, um in Projekten mitzuwirken und Wissen aufzubauen."
   },
   {
    "typ": "Warnung",
@@ -275,16 +518,34 @@
    "sekunde": 1218,
    "zeit": "20:18",
    "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1218s",
-   "aussage": "In manchen Organisationskulturen wird praktisch jede Anforderung aus dem Fachbereich automatisch als Prio 1 eingestuft."
+   "aussage": "Fachbereiche kennen in der Praxis oft nur Priorität 1 für ihre Anforderungen, sodass Anforderungen gemeinsam sortiert werden müssen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 1223,
+   "zeit": "20:23",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1223s",
+   "aussage": "Ein Canvas, der nach Entscheidung und Impact einer gewünschten Kennzahl fragt, kann helfen, die Dringlichkeit von Anforderungen realistisch einzuordnen."
   },
   {
    "typ": "Fakt",
-   "dokument": "Datenmodellierung ist Governance",
-   "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 2375,
-   "zeit": "39:35",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=2375s",
-   "aussage": "In der Praxis wurden eingestellte Data Scientisten oft für Automatisierung beziehungsweise Data Engineering statt für Machine-Learning-Modelle eingesetzt, was sie unglücklich machte, dem Unternehmen aber half."
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 242,
+   "zeit": "04:02",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=242s",
+   "aussage": "Beim ERP-Wechsel wurde jeder Prozess neu betrachtet, um aus altem System und Standardsoftware den besten Mix zu finden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 474,
+   "zeit": "07:54",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=474s",
+   "aussage": "Prozessautomatisierung soll vom Gesamtprozess ausgehen und nicht nur einzelne Systeme verbessern."
   },
   {
    "typ": "Fakt",
@@ -312,6 +573,42 @@
    "zeit": "08:14",
    "url": "https://www.youtube.com/watch?v=XxPFAQfLyuA&t=494s",
    "aussage": "Die Dashboard- bzw. Tech-Challenge für Fabric ist auf drei Monate angelegt, damit danach klar ist, wer mitmacht und was der Output ist."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 2020,
+   "zeit": "33:40",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=2020s",
+   "aussage": "Der Oktober als Termin wurde bewusst gewählt, um den Endjahresstress bei der Planung zu vermeiden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 86,
+   "zeit": "01:26",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=86s",
+   "aussage": "Ein Fabric-Projekt lässt sich mit einem kleineren Anwendungsfall statt mit einem großen Enterprise-Lakehouse beginnen, weil das weniger Aufwand bedeutet."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 1075,
+   "zeit": "17:55",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=1075s",
+   "aussage": "Man sollte klein und agil mit dem wichtigsten Bericht und wenigen Kennzahlen starten und in kurzen Abständen Feedback einholen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 385,
+   "zeit": "06:25",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=385s",
+   "aussage": "Bei der Einführung soll man nicht mit einem riesigen Projekt starten, sondern mit kleinen, durchdachten Use Cases und später ausbauen."
   },
   {
    "typ": "Meinung",
@@ -400,10 +697,35 @@
    ]
   },
   {
+   "id": "page:whitepaper-ki-entwicklung-roi",
+   "titel": "Zehn Tage bis zum marktfähigen Stand (Langfassung)",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.326,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Symmetrie-Check%3A%20Kostenhebel%20mit%20vergleichbarem%20Leistungsumfang",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=11%20%C2%B7%20%C3%9Cbertragbarkeit%20%E2%80%94%20und%20Grenzen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Begriffe%20%26%20Pr%C3%A4missen%20%E2%80%94%20was%20Sie%20zum%20Lesen%20brauchen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.231,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -453,7 +775,7 @@
    "id": "yt:d3HdhRe_nK8",
    "titel": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.147,
    "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8",
    "sprungmarken": [
@@ -478,7 +800,7 @@
    "id": "yt:iB4vHRvaErE",
    "titel": "Mensch bleiben, wenn Power BI geht",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.067,
    "url": "https://www.youtube.com/watch?v=iB4vHRvaErE",
    "sprungmarken": [
@@ -540,6 +862,26 @@
    ]
   },
   {
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.047,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
+   "sprungmarken": [
+    {
+     "label": "08:08",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=488s",
+     "sekunde": 488
+    },
+    {
+     "label": "11:20",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=680s",
+     "sekunde": 680
+    }
+   ]
+  },
+  {
    "id": "yt:rrCi0lnGrCg",
    "titel": "Mythos Data Vault und richtig große Modelle",
    "datum": "2025-07-01",
@@ -551,6 +893,21 @@
      "label": "30:58",
      "url": "https://www.youtube.com/watch?v=rrCi0lnGrCg&t=1858s",
      "sekunde": 1858
+    }
+   ]
+  },
+  {
+   "id": "yt:8emp-Fwo9fU",
+   "titel": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.037,
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU",
+   "sprungmarken": [
+    {
+     "label": "21:06",
+     "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1266s",
+     "sekunde": 1266
     }
    ]
   },
@@ -573,7 +930,7 @@
    "id": "yt:uxYFqwe_Wiw",
    "titel": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.018,
    "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw",
    "sprungmarken": [

@@ -2,10 +2,10 @@
 id: "tool:analysis-services"
 name: "Analysis Services"
 typ: tool
-stand: "2026-09-15"
-build: "20260915-2009"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 3
+dokumente: 4
 kernaussagen: 3
 mit_kernaussagen: 2
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/analysis-services.html"
@@ -29,7 +29,21 @@ SSAS, Tabular
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Power BI](power-bi.md) | Power BI setzt-voraus Analysis Services | automatisch extrahiert, Quellenstelle vorhanden | „diese Analyse Services drin sind und die Microsoft im Kontext von Power BI so stark verheiratet hat, dass es eben bedient werden muss“ (Denken in Tabellen, 2026-01) | 3 |
+| [Power BI](power-bi.md) | Power BI setzt-voraus Analysis Services | automatisch extrahiert, Quellenstelle vorhanden | „diese Analyse Services drin sind und die Microsoft im Kontext von Power BI so stark verheiratet hat, dass es eben bedient werden muss“ (Denken in Tabellen, 2026-01) | 13 |
+| [Tabular Editor](tabular-editor.md) | Analysis Services und Tabular Editor im selben Segment | Heuristik, gezählt |  | 18 |
+| [DAX](dax.md) | Analysis Services und DAX im selben Segment | Heuristik, gezählt |  | 13 |
+| [Performance](performance.md) | Analysis Services und Performance im selben Segment | Heuristik, gezählt |  | 9 |
+| [Power BI Desktop](power-bi-desktop.md) | Analysis Services und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 9 |
+| [Reporting](reporting.md) | Analysis Services und Reporting im selben Segment | Heuristik, gezählt |  | 8 |
+| [TMDL](tmdl.md) | Analysis Services und TMDL im selben Segment | Heuristik, gezählt |  | 7 |
+| [Visualisierung](visualisierung.md) | Analysis Services und Visualisierung im selben Segment | Heuristik, gezählt |  | 7 |
+| [Row-Level Security](row-level-security.md) | Analysis Services und Row-Level Security im selben Segment | Heuristik, gezählt |  | 5 |
+| [DAX Studio](dax-studio.md) | Analysis Services und DAX Studio im selben Segment | Heuristik, gezählt |  | 5 |
+| [GitHub](github.md) | Analysis Services und GitHub im selben Segment | Heuristik, gezählt |  | 5 |
+| [Refresh](refresh.md) | Analysis Services und Refresh im selben Segment | Heuristik, gezählt |  | 5 |
+| [Datenmodellierung](datenmodellierung.md) | Analysis Services und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 4 |
+| [Lizenzen](lizenzen.md) | Analysis Services und Lizenzen im selben Segment | Heuristik, gezählt |  | 4 |
+| [Sicherheit](sicherheit.md) | Analysis Services und Sicherheit im selben Segment | Heuristik, gezählt |  | 4 |
 
 ## Kernaussagen
 
@@ -46,7 +60,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [03:20](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=200s) · [31:45](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=1905s) |
-| [10 Jahre BI für alle? Was Power BI wirklich verändert hat](https://www.youtube.com/watch?v=9wl_PLvgvyc) | 2025-08-01 | nur-zeitstempel | [11:07](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=667s) |
+| [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=OLS-Einrichtung%20%C2%B7%20Weg%201%3A%20TMDL%20view%20%28ohne%20Zusatz-Tool%29) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=TE2%20vs.%20TE3) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Community%20%C2%B7%20SQLBI%20%26%20Tools) |
+| [10 Jahre BI für alle? Was Power BI wirklich verändert hat](https://www.youtube.com/watch?v=9wl_PLvgvyc) | 2025-08-01 | kernaussagen+zeitstempel | [11:07](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=667s) |
 | [BI Thinkers Talk nr.75](https://www.youtube.com/watch?v=BQdSo6ZnmKY) | 2026-04-01 | kernaussagen+zeitstempel | [42:55](https://www.youtube.com/watch?v=BQdSo6ZnmKY&t=2575s) |
 
 ## Hinweise
