@@ -64,7 +64,7 @@ const SHOT_FOR = {
 
 // Was willst du? -> Art
 const KIND = {
-  story: 'Story', talk: 'Talk', post: 'Post', whitepaper: 'Post', werkzeug: 'Werkzeug',
+  story: 'Story', talk: 'Talk', post: 'Post', whitepaper: 'Post', werkzeug: 'Werkzeug', sandbox: 'Sandbox',
   doku: 'Doku', event: 'Event',
 };
 // Einsteiger-Guides sind Lernstoff, keine Produktdoku: bleiben im Format Lernen
@@ -109,7 +109,7 @@ function teaserOf(desc) {
 }
 // Lesbare Art fuer die statische Liste; Thema nur, wenn es etwas Neues sagt.
 const KIND_DE = { Story: 'Datenstory', Folge: 'Podcast-Folge', Short: 'Short', Talk: 'Talk', Visual: 'Visual',
-  Werkzeug: 'Werkzeug', Post: 'Beitrag', Doku: 'Doku', Lernen: 'Lernen', Event: 'Event' };
+  Werkzeug: 'Werkzeug', Sandbox: 'Sandbox', Post: 'Beitrag', Doku: 'Doku', Lernen: 'Lernen', Event: 'Event' };
 const kindLine = i => [KIND_DE[i.kind] || i.kind, i.topic && !(i.topic === 'Datenstorys' && i.kind === 'Story') && i.topic !== 'Event' ? i.topic : null].filter(Boolean).join(' · ');
 
 const items = [];
@@ -155,6 +155,7 @@ posts.forEach(p => {
     tags: (p.eyebrow || '').split(/\s*·\s*/).filter(t => t && t.length < 28),
     url: url.replace(/^\.\//, ''),
     img: shot && hasShot(shot) ? `${OUT}/shots/${shot}.webp` : null,
+    ...(p.also === 'werkzeug' ? { tool: true } : {}), // auch unter Tools zeigen (Werkzeugkette, Schnellstart der Visuals)
     boost: +p.boost || 0, // optional in beitraege.html: Aufmacher-Bonus fuer den Score (neue Hauptthemen)
   });
 });
@@ -174,7 +175,7 @@ const noImg = items.filter(i => !i.img);
 if (noImg.length) console.warn('Ohne Bild (erscheinen als Text, ggf. render_start_shots.py / fetch_start_thumbs.py laufen lassen):', noImg.map(i => i.id).join(', '));
 
 // Wichtigkeit: neuer ist wichtiger; Stories, Talks und Gast-Folgen wiegen mehr; mit Bild mehr.
-const WEIGHT = { Story: 34, Talk: 30, Visual: 24, Werkzeug: 22, Post: 20, Folge: 14, Doku: 10, Lernen: 8, Event: 6, Short: 2 };
+const WEIGHT = { Story: 34, Talk: 30, Visual: 24, Werkzeug: 22, Sandbox: 22, Post: 20, Folge: 14, Doku: 10, Lernen: 8, Event: 6, Short: 2 };
 const newest = items.reduce((m, i) => (i.date > m ? i.date : m), '0');
 const days = d => (Date.parse(newest) - Date.parse(d)) / 864e5;
 for (const i of items) {
