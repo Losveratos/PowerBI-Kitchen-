@@ -128,6 +128,13 @@ export interface BuildOptions {
      * of that combined series), plfy ← PL (stocks: the PL stand at the end).
      */
     fyFromSeries?: { fcfy?: boolean; plfy?: boolean };
+    /**
+     * 1.13 row ids and names the visual knows from the whole data although this
+     * model has no row for them (a column category, a cross-highlight or a
+     * slicer without data for the account). A formula reads such a reference as
+     * blank; a name that is not in here stays an "unknown reference".
+     */
+    knownRefs?: ReadonlySet<string>;
 }
 
 export interface Variance {
@@ -165,6 +172,8 @@ export interface LevelInputRow {
     neutral?: boolean;
     values: Partial<Record<Scenario, number | null>>;
     month: string | null;
+    /** 1.13 column-category value when FY scalars add up over the categories (see aggregateMonthly) */
+    fyKey?: string | null;
     comment: string | null;
     index: number;
 }
@@ -317,16 +326,20 @@ export function sortMonths(keys: string[], mode: PeriodSort = "auto", years = tr
  * returns is the order every series index in the model is built against.
  */
 export function aggregateMonthly(
-    rows: (InputRow & { month: string | null })[], sort: PeriodSort = "auto"
+    rows: (InputRow & { month: string | null; fyKey?: string | null })[], sort: PeriodSort = "auto"
 ): { rows: InputRow[]; months: string[] } {
     const months = sortMonths(
         [...new Set(rows.map(r => r.month).filter((m): m is string => m != null))], sort);
     const byId = new Map<string, InputRow>();
+    // 1.13 an FY scalar repeats per month, so the first value wins, but once per
+    // column category (fyKey): the total of DE and AT is the sum of both outlooks
+    const fySeen = new Set<string>();
     for (const r of rows) {
         let t = byId.get(r.id);
         if (!t) {
             t = { ...r, values: {}, series: {}, srcIdx: [] };
             delete (t as { month?: string | null }).month;
+            delete (t as { fyKey?: string | null }).fyKey;
             byId.set(r.id, t);
         }
         // every source row of this account stays addressable — the selection id
@@ -338,7 +351,12 @@ export function aggregateMonthly(
             const v = r.values[s];
             if (v == null) { continue; }
             if (FY_SCENARIOS.includes(s)) {
-                if (t.values[s] == null) { t.values[s] = v; }
+                if (r.fyKey == null) {
+                    if (t.values[s] == null) { t.values[s] = v; }
+                    continue;
+                }
+                const k = s + LEVEL_SEP + r.id + LEVEL_SEP + r.fyKey;
+                if (!fySeen.has(k)) { fySeen.add(k); t.values[s] = (t.values[s] ?? 0) + v; }
                 continue;
             }
             t.values[s] = (t.values[s] ?? 0) + v;
@@ -413,7 +431,7 @@ export function rowsFromLevels(
     rows: LevelInputRow[], sort: PeriodSort = "auto", thereofNames?: ReadonlySet<string>
 ): { rows: InputRow[]; months: string[] } {
     const synth = new Map<string, InputRow>();
-    const leaves: (InputRow & { month: string | null })[] = [];
+    const leaves: (InputRow & { month: string | null; fyKey?: string | null })[] = [];
     /** 1.11 path id of a leaf whose own id differs from it (account bound): davon rows below it attach to it */
     const leafAt = new Map<string, string>();
 
@@ -454,6 +472,7 @@ export function rowsFromLevels(
             displayInvert: r.displayInvert, varianceInvert: r.varianceInvert,
             values: { ...r.values }, comment: r.comment,
             month: r.month, index: r.index,
+            ...(r.fyKey != null ? { fyKey: r.fyKey } : {}),
             // 1.7 the stock / flow tokens travel only when the cell carried one —
             // a row without a token stays shaped exactly as before
             ...(r.stock ? { stock: r.stock } : {}), ...(r.flow ? { flow: true } : {}),
@@ -754,7 +773,14 @@ export function buildModel(rows: InputRow[], orphanLabel: string, months: string
     const resolve = resolverOf(byId);
     // 1.7 stock classification first: the roll-up below reads it
     classifyStock(byId, resolve, stockMode);
-    computeValues(roots, byId, warnings, months, resolve, opts.fyFromSeries ?? {});
+    // 1.13 known accounts that have no row here; a name that is present (or ambiguous) is not "absent"
+    let absent: Set<string> | undefined;
+    if (opts.knownRefs && opts.knownRefs.size > 0) {
+        const present = new Set<string>();
+        for (const n of byId.values()) { present.add(n.row.id); present.add(n.row.name); }
+        absent = new Set([...opts.knownRefs].filter(k => !present.has(k)));
+    }
+    computeValues(roots, byId, warnings, months, resolve, opts.fyFromSeries ?? {}, absent);
     const model: PnlModel = { roots, byId, maxDepth, months, warnings };
     if (stockMode !== "auto") { model.stockMode = stockMode; }
     return model;
@@ -773,6 +799,9 @@ function resolverOf(byId: Map<string, PnlNode>): (id: string) => PnlNode | undef
 
 /** parsed FormulaDef per node (computeValues fills it; windowValue reads it) */
 const AST_OF = new WeakMap<PnlNode, Ast>();
+
+/** 1.13 references without a row in this model that the visual knows from the whole data (BuildOptions.knownRefs) */
+const KNOWN_OF = new WeakMap<PnlNode, ReadonlySet<string>>();
 
 /** the [refs] of a formula in reading order (unresolvable ones skipped) */
 function astRefs(ast: Ast, resolve: (id: string) => PnlNode | undefined, out: PnlNode[] = []): PnlNode[] {
@@ -957,7 +986,7 @@ function seriesBounds(byId: Map<string, PnlNode>, n: number): { first: Record<st
 }
 
 function computeValues(roots: PnlNode[], byId: Map<string, PnlNode>, warnings: string[], months: string[],
-    resolve: (id: string) => PnlNode | undefined, fy: { fcfy?: boolean; plfy?: boolean }): void {
+    resolve: (id: string) => PnlNode | undefined, fy: { fcfy?: boolean; plfy?: boolean }, known?: ReadonlySet<string>): void {
     const bounds = seriesBounds(byId, months.length);
     // 1.7 the AC&FC series of the FY fallback: AC up to the last actuals month, FC after it
     const lastAc = bounds.last.ac;
@@ -1078,6 +1107,7 @@ function computeValues(roots: PnlNode[], byId: Map<string, PnlNode>, warnings: s
             try {
                 const ast = parseFormula(def);
                 AST_OF.set(node, ast);
+                if (known) { KNOWN_OF.set(node, known); }
                 for (const s of SCENARIOS) {
                     node.computed[s] = evalAst(ast, resolve, evalNode, node, n => n.computed[s]);
                     if (node.error) { break; }
@@ -1171,6 +1201,38 @@ function parseFormula(src: string): Ast {
     return ast;
 }
 
+/** the expression reads at least one row (a bare number next to a blank stays blank: 1 − [margin]) */
+function hasRef(ast: Ast): boolean {
+    switch (ast.kind) {
+        case "num": return false;
+        case "ref": return true;
+        case "neg": return hasRef(ast.arg);
+        case "bin": return hasRef(ast.left) || hasRef(ast.right);
+    }
+}
+
+/**
+ * 1.13 may a blank result of this summand be read as 0? Amounts yes. Not a
+ * ratio (a division or a KPI row: blank can mean "÷ 0", not "nothing posted")
+ * and not a stock (a missing stand is unknown, not zero).
+ */
+function blankSummand(ast: Ast, resolve: (id: string) => PnlNode | undefined, seen: Set<PnlNode> = new Set()): boolean {
+    switch (ast.kind) {
+        case "num": return true;
+        case "neg": return blankSummand(ast.arg, resolve, seen);
+        case "bin": return ast.op !== "/" && blankSummand(ast.left, resolve, seen) && blankSummand(ast.right, resolve, seen);
+        case "ref": {
+            const n = resolve(ast.id);
+            if (!n) { return true; } // a known account without data (an unknown one is an error already)
+            if (n.row.rowType === "kpi" || stockish(n)) { return false; }
+            if (n.row.rowType !== "formula" || seen.has(n)) { return true; }
+            seen.add(n);
+            const inner = AST_OF.get(n);
+            return !inner || blankSummand(inner, resolve, seen);
+        }
+    }
+}
+
 function evalAst(
     ast: Ast, resolve: (id: string) => PnlNode | undefined,
     evalNode: (n: PnlNode) => void, owner: PnlNode,
@@ -1184,7 +1246,11 @@ function evalAst(
         }
         case "ref": {
             const target = resolve(ast.id);
-            if (!target) { owner.error = `unknown reference [${ast.id}]`; return null; }
+            if (!target) {
+                // 1.13 a known account without data in this selection is blank, no error
+                if (!KNOWN_OF.get(owner)?.has(ast.id)) { owner.error = `unknown reference [${ast.id}]`; }
+                return null;
+            }
             evalNode(target);
             if (target.error) {
                 // any error in a referenced row poisons the consumer visibly —
@@ -1197,7 +1263,15 @@ function evalAst(
         case "bin": {
             const l = evalAst(ast.left, resolve, evalNode, owner, read);
             const r = evalAst(ast.right, resolve, evalNode, owner, read);
-            if (l == null || r == null) { return null; }
+            if (l == null || r == null) {
+                // 1.13 a blank summand counts as 0, like in a subtotal: an account posted
+                // in February only must not take January and March out of the EBIT
+                if (l != null && ast.op === "+" && blankSummand(ast.right, resolve) && hasRef(ast.left)) { return l; }
+                if (l != null && ast.op === "-" && blankSummand(ast.right, resolve) && hasRef(ast.left)) { return l; }
+                if (r != null && ast.op === "+" && blankSummand(ast.left, resolve) && hasRef(ast.right)) { return r; }
+                if (r != null && ast.op === "-" && blankSummand(ast.left, resolve) && hasRef(ast.right)) { return -r; }
+                return null;
+            }
             switch (ast.op) {
                 case "+": return l + r;
                 case "-": return l - r;
@@ -1559,6 +1633,42 @@ export function displayValue(node: PnlNode, s: Scenario): number | null {
     const v = node.computed[s];
     if (v == null) { return null; }
     return node.row.displayInvert ? -v : v;
+}
+
+/** 1.13 cost side per node (a model never changes after its build) */
+const COST_SIDE = new WeakMap<PnlNode, boolean>();
+
+/**
+ * 1.13 a row made of costs only: an account with SignConvention −1 and a
+ * negative value, or a total / formula whose parts all are. Its share of
+ * revenue is a cost ratio and reads positive, whatever sign the amount shows.
+ */
+export function costSide(node: PnlNode, resolve: (id: string) => PnlNode | undefined): boolean {
+    const hit = COST_SIDE.get(node);
+    if (hit !== undefined) { return hit; }
+    COST_SIDE.set(node, false); // cycle guard
+    const v = node.computed.ac;
+    const t = node.row.rowType;
+    let cost: boolean;
+    if (t === "kpi" || t === "separator" || (v != null && v > 0)) {
+        cost = false;
+    } else {
+        const parts = t === "formula" ? formulaOperands(node, resolve).map(o => o.child) : node.children.filter(contributes);
+        cost = parts.length > 0 ? parts.every(p => costSide(p, resolve)) : t !== "formula" && node.row.sign < 0;
+    }
+    COST_SIDE.set(node, cost);
+    return cost;
+}
+
+/**
+ * 1.13 share of the revenue base with its sign: a loss of 200 on 1 000 reads
+ * −20 %, not 20 % (until 1.12 every share was absolute). `v` and `base` are
+ * display values; cost rows keep their positive ratio (costSide).
+ */
+export function shareOfBase(v: number | null | undefined, base: number | null | undefined, cost: boolean): number | null {
+    if (v == null || base == null || base === 0) { return null; }
+    const p = v / Math.abs(base);
+    return cost && p < 0 ? -p : p;
 }
 
 /**

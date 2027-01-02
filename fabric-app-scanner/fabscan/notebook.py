@@ -63,7 +63,8 @@ Daten, unbekannte Konnektoren, externe Quellen. Ohne Abruf bis zur Lakehouse-Tab
 - Für die Abfragen: **Workspace Monitoring** in den Workspaces mit den Modellen (Workspace-Einstellungen →
   Monitoring, legt ein Monitoring-Item mit Eventhouse und KQL-Datenbank an, Datensammlung einschalten).
   Ohne Monitoring zeigt der Bericht nur die Modell-Übersicht.
-- Ein Lakehouse als Standard an das Notebook hängen (dort landen Bericht und Rohdaten).
+- Ein Lakehouse als Standard an das Notebook hängen (dort landet der Bericht; Modelle und Abfragen im
+  Wortlaut nur mit `ROHDATEN = True`).
 
 **So geht's:** Parameter in der nächsten Zelle ausfüllen, dann *Alle ausführen*. Danach lässt sich das Notebook
 planen (z. B. wöchentlich).
@@ -94,6 +95,7 @@ REPORT_TITLE = "Tenant-Prüfbericht Fabric Apps"
 WRITE_DELTA = True                 # Befunde zusätzlich als Tabelle fabscan_findings (für Power BI)
 AUSNAHMEN = "/lakehouse/default/Files/fabscan/fabscan-ausnahmen.json"   # begründet akzeptierte Befunde (optional)
 KLARNAMEN = False                  # True = Nutzerkennungen im Klartext statt als Pseudonym
+ROHDATEN = False                   # True = Modelle und Abfragen im Wortlaut speichern (scan-<datum>.json, abfragen-<datum>.json)
 TREND = True                       # Vergleich mit dem letzten Lauf unter OUTPUT_DIR und verlauf.json
 HERKUNFT_ONLINE = True             # Herkunft hinter der Lakehouse-Tabelle: Dataflows und Shortcuts nachladen (nur lesend)
 SEVERITY = {}                      # Schwere je Regel anders als die Vorgabe, z. B. {"LIN-SRC-PERSONAL": "warn"}
@@ -186,8 +188,9 @@ elif not MONITORING:
     for n in _f.notes:
         print("Hinweis:", n)
 
-with open(f"{OUTPUT_DIR}/scan-{stamp}.json", "w", encoding="utf-8") as fh:
-    json.dump(scan_results, fh, ensure_ascii=False, default=str)
+if ROHDATEN:
+    with open(f"{OUTPUT_DIR}/scan-{stamp}.json", "w", encoding="utf-8") as fh:
+        json.dump(scan_results, fh, ensure_ascii=False, default=str)
 
 models = scanapi.load_scan(scan_results)
 print(f"{len(models)} Semantikmodelle, {sum(m.measure_count for m in models)} Measures")
@@ -247,8 +250,16 @@ for _cluster, _dbs in _by_cluster.items():
 entries = querylog.load_log(log_rows)
 for path in QUERY_LOG_FILES:
     entries += querylog.load_log(path)
-with open(f"{OUTPUT_DIR}/abfragen-{stamp}.json", "w", encoding="utf-8") as fh:
-    json.dump(querylog.pseudonymize_rows(log_rows, KLARNAMEN), fh, ensure_ascii=False, default=str)
+if ROHDATEN:
+    with open(f"{OUTPUT_DIR}/abfragen-{stamp}.json", "w", encoding="utf-8") as fh:
+        json.dump(querylog.pseudonymize_rows(log_rows, KLARNAMEN), fh, ensure_ascii=False, default=str)
+    print(f"Rohdaten: {OUTPUT_DIR}/scan-{stamp}.json und abfragen-{stamp}.json (im Wortlaut, nicht mit dem Bericht weitergeben)")
+else:
+    print("Rohdaten: nicht gespeichert (mit ROHDATEN = True)")
+    _old = [n for n in sorted(os.listdir(OUTPUT_DIR)) if n.startswith(("scan-", "abfragen-")) and n.endswith(".json")]
+    if _old:
+        print(f"Hinweis: In {OUTPUT_DIR} liegen noch Modelle und Abfragetexte aus früheren Läufen ({len(_old)} Dateien, "
+              f"{_old[0]} …). fabscan löscht sie nicht; wer sie nicht mehr braucht, entfernt sie von Hand.")
 print(f"{sum(e.count for e in entries)} Ausführungen gelesen")
 if not MONITORING and not QUERY_LOG_FILES:
     print("Kein Workspace Monitoring angegeben: Der Bericht zeigt nur die Modell-Übersicht.")
@@ -271,6 +282,7 @@ if HERKUNFT_ONLINE:
     _cat.loader = fsfetch.herkunft_loader(fsfetch.Fetcher(_NotebookAuth(), request=globals().get("FABSCAN_HTTP") or fsfetch.http,
                                                           admin=False))
 herkunft_block = herkunft.pruefen(apps, _cat, KLARNAMEN)
+herkunft.pseudonymize(apps, KLARNAMEN)
 for n in _cat.notes:
     print("Hinweis:", n)
 _sev, _sev_warns = config.parse_severity(SEVERITY, "SEVERITY")
@@ -283,7 +295,7 @@ _rules, _warns = ausnahmen.load(AUSNAHMEN)
 for w in _warns:
     print("Hinweis Ausnahmen:", w)
 aus_info = ausnahmen.apply(apps, _rules)
-aus_info.update({"datei": AUSNAHMEN if _rules or _warns else "", "warnungen": _warns})
+aus_info.update({"datei": config.short_path(AUSNAHMEN) if _rules or _warns else "", "warnungen": _warns})
 _mon = globals().get("_f")
 coverage = tenant.coverage(models, apps, workspaces=len(ids),
                            workspaces_monitoring=len(_mon.monitored_ws & {w.lower() for w in ids}) if _mon else None,
@@ -314,7 +326,7 @@ if WRITE_DELTA and apps:
     rows = export.rows(apps, SCOPE, run_date=stamp)      # Datenvertrag wie befunde.csv
     if rows:
         (spark.createDataFrame(pd.DataFrame(rows)).write.mode("append")
-         .option("mergeSchema", "true").saveAsTable("fabscan_findings"))      # Datenvertrag 3: neue Spalten
+         .option("mergeSchema", "true").saveAsTable("fabscan_findings"))      # Datenvertrag 4: neue Spalten
         print(f"{len(rows)} Befunde in fabscan_findings geschrieben")
 """
 

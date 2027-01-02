@@ -16,6 +16,7 @@
     "test:scale": "node test/build.js && node test/scale.js",
     "test:notation": "node test/build.js && node test/scale.js notation.html",
     "test:export": "node test/build.js && node test/export-cases.js",
+    "test:fix": "node test/build.js && node test/fix-cases.js",
     "guide": "node test/gen-agent-guide.js",
     "guide:check": "node test/gen-agent-guide.js --check"
   },

@@ -18,6 +18,9 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
 - **Claude-App: neues Ziel „In mein Power-BI-Projekt“.** Schreibt neue Seiten direkt in die geöffnete PBIP, vorhandene
   bleiben, fehlende Visuals (ChartKitchen, P&L Statement) werden eingetragen. Braucht dwg mit `dwg pbip plan` und
   `pbip pages --register`; bei älterem dwg sagt die App, was zu tun ist.
+- **Deneb-Kacheln bleiben Charts.** Nach mehr als 240 gezeichneten Bildern (viele Größen, lange Sitzung) fiel das älteste
+  aus dem Speicher und wurde nie neu gezeichnet: die Kachel zeigte dauerhaft die Skizze, auch nach Rückgängig und im
+  PNG. Jetzt wird es beim nächsten Anzeigen neu gezeichnet. Test: `tests/mockup/deneb.test.js`.
 
 ## v0.17.0 (31.12.2026)
 

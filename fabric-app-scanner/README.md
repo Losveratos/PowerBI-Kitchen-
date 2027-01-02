@@ -15,12 +15,12 @@ als Bericht in Klartext:
 fabscan liest nur, führt nichts aus und braucht keine Verbindung zu Fabric. Es läuft mit Python ab 3.10 und hat
 keine weiteren Abhängigkeiten.
 
-**Stand 0.7.0** (25.11.2026): Abruf auch ohne Admin-Rechte, Workspace Monitoring über das Monitoring-Item, Lauf über
+**Stand 0.8.3** (02.01.2027): Abruf auch ohne Admin-Rechte, Workspace Monitoring über das Monitoring-Item, Lauf über
 den ganzen Tenant, Ausnahmen mit Begründung, Abdeckung im Bericht, weniger Fehlalarme, `fabscan.json` je App,
 sichtbare feste Filter, Rayfin-Regeln und ein Bericht für Entscheider: Ampel je Thema, Maßnahmenliste, Trend gegen
 den Vorlauf und Pseudonyme für Nutzerkennungen. Was sich je Version
-geändert hat, steht in [UEBERGABE-0.4.md](UEBERGABE-0.4.md); Recherche und Roadmap liegen unter
-[recherche/](recherche/00-ueberblick.md).
+geändert hat, steht im [CHANGELOG.md](CHANGELOG.md) und in [UEBERGABE-0.4.md](UEBERGABE-0.4.md); Recherche und Roadmap
+liegen unter [recherche/](recherche/00-ueberblick.md).
 
 ## Drei Wege, es zu nutzen
 
@@ -63,6 +63,7 @@ Weitere Befehle:
 | `fabscan --klarnamen` | Nutzerkennungen im Klartext statt als Pseudonym (auch bei `fetch`) |
 | `fabscan fetch -w WORKSPACE` | Tenant direkt prüfen (Admin-Scanner-API + Workspace Monitoring), ohne Admin-Rechte die eigenen Workspaces |
 | `fabscan fetch --ohne-admin` | gleich im Workspace-Modus prüfen (normale Fabric-API, Modelle per getDefinition) |
+| `fabscan fetch --rohdaten` | Modelle und Abfragen im Wortlaut unter `rohdaten/` speichern (Standard: nicht) |
 | `fabscan notebook` | Fabric-Notebook für den Tenant-Scan schreiben |
 | `fabscan skill` | Skill nach `~/.claude/skills/fabscan` installieren, `--zip datei.zip` für claude.ai |
 
@@ -83,9 +84,13 @@ erscheint die Fehlerspur).
 
 `fabscan fetch` liest die Modelle über die Admin-Scanner-API und die tatsächlich ausgeführten Abfragen aus dem
 Workspace Monitoring. Die Monitoring-Datenbank findet es selbst, alternativ `--monitoring <Abfrage-URI>=<Datenbank>`.
-Ohne `-w` prüft es alle aktiven Workspaces. Ergebnis wie immer in `fabscan-tenant/`, dazu die Rohdaten unter
-`rohdaten/` (Modelle und Abfragen im Wortlaut; Nutzerkennungen dort ebenfalls nur als Pseudonym, außer mit
-`--klarnamen`). Den Ordner `rohdaten/` nicht mit dem Bericht weitergeben. Nur Lesezugriffe.
+Ohne `-w` prüft es alle aktiven Workspaces. Ergebnis wie immer in `fabscan-tenant/`. Nur Lesezugriffe.
+
+Modelle und Abfragen im Wortlaut speichert `fetch` nicht, der Bericht zitiert nur einzelne Fundstellen. Wer sie zum
+Nachprüfen braucht, nimmt `--rohdaten`: Dann entsteht `rohdaten/` mit `scan.json` (Modelle samt DAX und M-Code) und
+`abfragen.json`. Ausführende Nutzer stehen dort nur als Pseudonym, außer mit `--klarnamen`; Namen und Mailadressen im
+Text einer Abfrage bleiben stehen. Den Ordner nicht mit dem Bericht weitergeben. Liegt er noch aus einem früheren Lauf
+da, löscht `fetch` ihn nicht, sondern weist darauf hin.
 
 Findet der Lauf keine Abfragen, steht im Bericht „Nichts geprüft“ statt eines grünen Hakens, und die Hinweise des
 Abrufs (Teilscan, fehlendes Monitoring, Workspaces ohne Zugriff) stehen im Bericht, in `zusammenfassung.md` und in
@@ -108,7 +113,7 @@ Workspace-Modus (oder gleich mit `--ohne-admin`):
 **Oder als Fabric-Notebook,** falls lokal kein Zugang zu den Admin-APIs besteht:
 [`fabscan_tenant.ipynb`](../downloads/fabscan_tenant.ipynb) herunterladen (oder `fabscan notebook`),
 in einen Workspace importieren, ein Lakehouse anhängen, Parameter ausfüllen, alle ausführen. fabscan ist darin
-eingebettet.
+eingebettet. Modelle und Abfragen im Wortlaut speichert auch das Notebook nur auf Wunsch (`ROHDATEN = True`).
 
 - **Grundlagen:** die Modelle aus der Admin-Scanner-API und die tatsächlich ausgeführten DAX-Abfragen aus dem
   Workspace Monitoring.
@@ -277,7 +282,9 @@ wurde. Standard ist die `befunde.json` im Ausgabeordner, also einfach immer in d
 nimmt den jüngsten Lauf unter `OUTPUT_DIR` und führt `verlauf.json` dort fort (Parameter `TREND`).
 
 **Nutzerkennungen** erscheinen nur als Pseudonym „Kennung-<12 Zeichen>“ (HMAC-SHA-256 mit einem geheimen Salz),
-auch in Pfaden (`C:\Users\<name>\`, `/Users/<name>/`, Freigaben, OneDrive) und bei Mailadressen in Quelladressen.
+auch in Pfaden (`C:\Users\<name>\`, `/Users/<name>/`, `\\server\home$\<name>\`), bei persönlichem OneDrive
+(`/personal/<konto>/`, `cid=…`) und bei Mailadressen in Quelladressen und Abfragetexten. Das gilt für Titel, Erklärung und
+Belege jeder Regel. Befund-IDs hängen nicht vom Salz ab.
 Das Salz entsteht beim ersten Lauf zufällig in `~/.config/fabscan/pseudonym-salz` (anderer Ort:
 `FABSCAN_PSEUDONYM_SALZ_DATEI`; das Notebook legt es unter `OUTPUT_DIR/.pseudonym-salz` ab). Kennungen sind damit
 über Läufe gleich, solange das Salz dasselbe ist; in CI das Salz als Geheimnis in `FABSCAN_PSEUDONYM_SALZ` setzen.
@@ -285,8 +292,10 @@ Es ist ein Pseudonym, keine Anonymisierung: wer das Salz kennt, kann Kennungen z
 (App-IDs, `app@…`) bleiben lesbar. Klartext nur mit `--klarnamen` bzw. im Notebook `KLARNAMEN = True`.
 
 **Geheimnisse** (Schlüssel, Token, Kennwörter in Adressen, Headern und Verbindungszeichenfolgen) ersetzt fabscan in
-jeder zitierten Zeile und Quelladresse durch „‹entfernt›“, in allen vier Ausgabedateien. `befunde.csv` ist UTF-8 mit
-BOM; Zellen, die Excel als Formel lesen würde, beginnen mit `'`.
+jedem Titel, jeder zitierten Zeile und Quelladresse durch „‹entfernt›“, in allen vier Ausgabedateien. Bei Skripten von
+fremden Servern (`SEC-CDN`) fallen alle Werte in der Adresse weg, außer üblichen wie `family` oder `v`. Erkannt werden
+Muster: Ein Kennwort unter einem unüblichen Namen bleibt stehen, den Bericht vor der Weitergabe ansehen.
+`befunde.csv` ist UTF-8 mit BOM; Zellen, die Excel als Formel lesen würde, beginnen mit `'`.
 
 ## Ausnahmen: Befunde bewusst akzeptieren
 
@@ -337,15 +346,15 @@ statt `begruendung`, meldet fabscan als Hinweis mit Vorschlag; sie wirken nicht.
 | `LIN-SRC-PERSONAL` | ✗ | Modell liest aus persönlichem OneDrive (einstellbar über `severity`) |
 | `LIN-SRC-LOCAL`, `LIN-SRC-EMBEDDED` | ⚠ | Modell liest lokale Dateien bzw. enthält eingegebene Daten |
 | `LIN-SRC-UNKNOWN`, `LIN-SRC-EXTERNAL`, `LIN-SRC-GEN1` | ℹ | Herkunft nicht erkennbar (auch: Workspace ohne Zugriff), Quelle außerhalb von Fabric, Dataflow Gen1 im Weg |
-| `SEC-AUTH` | ✗/⚠/ℹ | Repo: App-Identität statt angemeldeter Nutzer; bei `application` ist das der Besitzer des App-Items. Tenant: Service Principal, ⚠ nur auf einem Modell mit RLS (RLS filtert Service Principals nicht), sonst ℹ |
+| `SEC-AUTH` | ✗/⚠/ℹ | Repo: App-Identität statt angemeldeter Nutzer; bei `application` ist das der Besitzer des App-Items. Tenant: Service Principal, ⚠ nur auf einem Modell mit RLS (mindestens eine Rolle mit Filterausdruck; RLS filtert Service Principals nicht), sonst ℹ |
 | `SEC-ANON` | ✗/⚠ | `@role('anonymous', …)` an einer Entität: Daten ohne Anmeldung erreichbar. ✗ an einer Konnektor-Entität (Daten aus Fabric), sonst ⚠ (eigener Titel bei update, delete, `*`). Wirkt nur mit dem Tenant-Schalter für anonymen Zugriff, den fabscan im Repo nicht sieht |
 | `SEC-BUILD` | ℹ | Delegierter Semantikmodell-Connector: jeder App-Nutzer braucht Build, und Build gilt auch für Excel, XMLA und REST |
 | `SEC-SECRET`, `SEC-TRACKED` | ✗ | Geheimnis im Code, `.env` o. Ä. im Repo |
 | `SEC-HIDDEN` | ⚠/ℹ | ausgeblendetes Feld abgefragt (⚠ bei vertraulich klingendem Namen); Sortier- und Schlüsselspalten zählen nicht |
-| `SEC-NO-RLS` | ℹ | Modell ohne Rollen |
+| `SEC-NO-RLS` | ℹ | Modell ohne Rollen oder nur mit Rollen ohne Filterausdruck |
 | `SEC-CDN`, `SEC-EXTERNAL`, `SEC-STORAGE`, `SEC-HTML`, `SEC-CLIENT-RLS` | ⚠ | fremde Server, Browser-Speicher, HTML-Injektion, Nutzerfilter im Browser |
 | `QRY-SHADOW` | ✗ | `DEFINE MEASURE` überschreibt ein Modell-Measure |
-| `QRY-OVERRIDE`, `QRY-HARDCODED`, `QRY-REPLACE` | ⚠ | Filter aufgehoben, feste Filterwerte, Textersetzung in Abfragen. `QRY-HARDCODED` ist ℹ, wenn der Filter in `fabscan.json` als sichtbar gemeldet ist |
+| `QRY-OVERRIDE`, `QRY-HARDCODED`, `QRY-REPLACE` | ⚠ | Filter aufgehoben (`ALL`, `REMOVEFILTERS` …, nicht `KEEPFILTERS`), feste Filterwerte, Textersetzung in Abfragen. `QRY-HARDCODED` ist ℹ, wenn der Filter in `fabscan.json` als sichtbar gemeldet ist |
 | `DEV-TRANSFORM`, `DEV-NAME` | ⚠ | Runden/Bereinigen in der Abfrage, Modell-Kennzahl nachgerechnet |
 
 ## Grenzen
@@ -358,7 +367,7 @@ Eintrag in den Tenant-Logs steckt, hängt davon ab, was der Client meldet.
 
 ```bash
 cd fabric-app-scanner
-python3 -m unittest discover -s tests          # 191 Tests
+python3 -m unittest discover -s tests          # 228 Tests
 python3 -m fabscan skill --ziel ../.claude/skills/fabscan   # Skill im Repo aktualisieren
 python3 -m fabscan skill --zip ../downloads/fabscan-skill.zip
 python3 -m fabscan notebook -o ../downloads/fabscan_tenant.ipynb

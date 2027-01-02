@@ -23,8 +23,9 @@ import json
 import os
 import posixpath
 import re
+from collections import Counter
 
-from . import config
+from . import config, herkunft
 
 FILE_NAME = "fabscan-ausnahmen.json"
 TOP_KEYS = ("ausnahmen",)
@@ -45,9 +46,10 @@ def finding_id(app, f) -> str:
     """Gleich über Läufe hinweg, solange Client, Ort, Modell, Regel und Titel gleich bleiben. Zählwörter im Titel
     zählen nicht, damit „3 MDX-Abfragen“ und „5 MDX-Abfragen“ derselbe Befund sind; Ziffern in Hostnamen, Feldnamen
     und Adressen bleiben. Der Ort ist der Pfad ab der Git-Wurzel (sonst ab dem geprüften Ordner) mit Schrägstrichen,
-    damit Windows, Linux und ein anderer Startordner dieselbe ID ergeben."""
+    damit Windows, Linux und ein anderer Startordner dieselbe ID ergeben. Personen im Titel (C:\\Users\\<name>) zählen
+    als fester Platzhalter: Die ID ist mit jedem Salz und mit --klarnamen gleich."""
     model = app.meta.get("model") or ", ".join(sorted(b.model.name for b in app.bindings if b.model))
-    title = _COUNT.sub("#", f.title)
+    title = _COUNT.sub("#", herkunft.neutral(f.title))
     path = _slash(posixpath.join(str(app.meta.get("git_prefix") or "").replace("\\", "/"), _slash(app.path)))
     key = "|".join([app.origin, app.name, path, model, f.rule, title]).lower()
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
@@ -56,10 +58,15 @@ def finding_id(app, f) -> str:
 def stand(f) -> str:
     """Kurzer Abdruck der Fundstellen eines Befunds (Datei und zitierte Zeile, ohne Zeilennummer). Eine Ausnahme per
     id gilt für genau diesen Stand: Kommt eine Fundstelle dazu oder ändert sich eine, zählt der Befund wieder.
-    Leer bei Befunden ohne Fundstellen (Tenant-Clients)."""
-    occ = sorted((_slash(o[0]), re.sub(r"\s+", " ", str(o[2] or "")).strip()) for o in (f.occurrences or []) if o[0])
+    Leer bei Befunden ohne Fundstellen (Tenant-Clients). Wie die ID unabhängig vom Salz. Teilen sich mehrere Befunde
+    eine ID (gleicher Pfad bei zwei Personen), gehört ihre Zahl zum Stand: Eine zweite Person fällt nicht unter die
+    Ausnahme der ersten."""
+    occ = sorted((_slash(o[0]), re.sub(r"\s+", " ", herkunft.neutral(str(o[2] or ""))).strip())
+                 for o in (f.occurrences or []) if o[0])
     if not occ:
         return ""
+    if f.same_id > 1:
+        occ.append(("", str(f.same_id)))
     return hashlib.sha1(repr(occ).encode("utf-8")).hexdigest()[:6]
 
 
@@ -137,6 +144,9 @@ def apply(apps, rules: list[dict], today: str | None = None) -> dict:
         keep = []
         for f in a.findings:
             f.id = finding_id(a, f)
+        count = Counter(f.id for f in a.findings)
+        for f in a.findings:
+            f.same_id = count[f.id]
             old = by_id.get(f.id)
             if old is not None and stand(f) and str(old["id"]).strip().lower() != exception_id(f):
                 changed[old["_nr"]] = exception_id(f)

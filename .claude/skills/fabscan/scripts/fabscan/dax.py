@@ -10,11 +10,14 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-# Funktionen, die den Filterkontext des Modells übersteuern
+# Funktionen, die den Filterkontext des Modells übersteuern. KEEPFILTERS gehört nicht dazu: Es schränkt nur
+# zusätzlich ein und hebt nichts auf.
 FILTER_OVERRIDES = {
     "REMOVEFILTERS", "ALL", "ALLEXCEPT", "ALLSELECTED", "ALLNOBLANKROW",
-    "ALLCROSSFILTERED", "KEEPFILTERS", "CROSSFILTER", "USERELATIONSHIP",
+    "ALLCROSSFILTERED", "CROSSFILTER", "USERELATIONSHIP",
 }
+# Steht für ${…} aus Template-Literalen (tsscan.inline_queries): Der Wert ist erst zur Laufzeit bekannt
+PLACEHOLDER = "__X__"
 # Funktionen, die Ergebnisse abschneiden oder stichprobenhaft liefern
 TRUNCATING = {"TOPN", "TOPNSKIP", "SAMPLE"}
 # Funktionen, die gelieferte Werte gegenüber dem Modell verändern
@@ -39,8 +42,9 @@ _BREF = re.compile(r"\[((?:[^\]]|\]\])+)\]")
 _FUNC = re.compile(r"(?<![\w\.'\]])([A-Za-z][A-Za-z0-9\.]*)\s*\(")
 KEYWORDS = {"BY", "ORDER", "RETURN", "EVALUATE", "IN", "VAR", "ASC", "DESC", "AND", "OR", "NOT",
             "DEFINE", "MEASURE", "START", "AT", "COLUMN", "TABLE"}
-_DEFINE_ENTRY = re.compile(
-    r"(?:^[ \t]*|\bDEFINE[ \t]+)(MEASURE|VAR|COLUMN|TABLE|FUNCTION)\s+(.+?)\s*=", re.IGNORECASE | re.MULTILINE)
+_DEFINE_ENTRY = re.compile(r"(MEASURE|VAR|COLUMN|TABLE|FUNCTION)\s+(.+?)\s*=", re.IGNORECASE)
+_VAR_HEAD = re.compile(r"VAR\s+[^\W\d]\w*\s*=", re.IGNORECASE)
+_TOKEN = re.compile(r"'(?:[^']|'')*'?|\[(?:[^\]]|\]\])*\]?|\"[^\"]*\"?|[^\W\d]\w*|\d[\w.]*|\S")
 
 
 def unquote_table(name: str) -> str:
@@ -171,6 +175,64 @@ class Define:
     line: int
 
 
+def expr_end(masked: str, start: int, end: int) -> int:
+    """Ende des Ausdrucks, der bei start beginnt (hinter dem „=“). VAR … RETURN gehört dazu, auch verschachtelt und
+    über mehrere Zeilen. Schluss ist beim nächsten Eintrag (MEASURE, COLUMN …, oder VAR nach einem fertigen Ausdruck),
+    bei einem RETURN, Komma oder einer Klammer, die nicht zu diesem Ausdruck gehören, und bei EVALUATE."""
+    pos, depth, pending, empty = start, 0, 0, True     # pending: begonnene VAR-Blöcke, deren RETURN noch fehlt
+    while True:
+        t = _TOKEN.search(masked, pos, end)
+        if t is None:
+            return end
+        pos, tok = t.end(), t.group(0)
+        if tok in "({":
+            depth, empty = depth + 1, False
+            continue
+        if tok in ")}":
+            if depth == 0:
+                return t.start()
+            depth -= 1
+            continue
+        if depth:
+            continue
+        word = tok.upper()
+        if tok == ",":
+            return t.start()
+        if word == "VAR" and (head := _VAR_HEAD.match(masked, t.start(), end)):
+            if empty:
+                pending += 1
+            elif not pending:
+                return t.start()
+            pos, empty = head.end(), True
+        elif word == "RETURN":
+            if not pending:
+                return t.start()
+            pending, empty = pending - 1, True
+        elif tok in "+-*/^&|<>=":                       # auch „=>“ vor dem Rumpf einer FUNCTION: danach kommt noch etwas
+            empty = True
+        elif word in ("EVALUATE", "DEFINE") or (word in ("MEASURE", "COLUMN", "TABLE", "FUNCTION")
+                                                and _DEFINE_ENTRY.match(masked, t.start(), end)):
+            return t.start()
+        else:
+            empty = False
+
+
+def define_entries(masked: str, start: int, end: int) -> list[tuple[re.Match, int]]:
+    """Einträge des DEFINE-Blocks ab start (hinter DEFINE): (Kopf, Ende des Ausdrucks)."""
+    out, pos = [], start
+    while True:
+        t = _TOKEN.search(masked, pos, end)
+        if t is None:
+            return out
+        head = _DEFINE_ENTRY.match(masked, t.start(), end)
+        if head is None:
+            pos = t.end()
+            continue
+        stop = expr_end(masked, head.end(), end)
+        out.append((head, stop))
+        pos = max(stop, head.end())
+
+
 @dataclass
 class Query:
     source: str          # Datei (relativ)
@@ -186,6 +248,7 @@ class Query:
     vars: dict = field(default_factory=dict)
     define_end: int = 0
     tvars: set = field(default_factory=set)   # Namen, die als Tabelle verwendet werden können (VAR, DEFINE TABLE)
+    open_measure: bool = False                # ein ${…}-Platzhalter steht dort, wo ein Measure stehen kann
 
     def defined(self, table: str | None, name: str) -> bool:
         return any(d.name.lower() == name.lower() and (table is None or (d.table or "").lower() == table.lower())
@@ -224,18 +287,21 @@ def parse(text: str, source: str, line0: int = 1) -> Query:
             continue
         q.refs.append(Ref(None, r.group(1).replace("]]", "]"), r.start(), line_of(text, r.start())))
 
+    # Verweise mit ${…}-Platzhalter: Tabelle oder Feld steht erst zur Laufzeit fest. Sie werden nicht gegen das Modell
+    # geprüft und zählen nicht in die Abdeckung; QRY-RUNTIME meldet die Stelle.
+    q.open_measure = any(r.table is None and PLACEHOLDER in r.name for r in q.refs)
+    q.refs = [r for r in q.refs if PLACEHOLDER not in r.name and PLACEHOLDER not in (r.table or "")]
+
     # DEFINE-Block: Einträge bis zum ersten EVALUATE
     dm = re.search(r"\bDEFINE\b", m, re.IGNORECASE)
     if dm:
         ev = re.search(r"\bEVALUATE\b", m[dm.end():], re.IGNORECASE)
         block_end = dm.end() + ev.start() if ev else len(m)
         q.define_end = block_end
-        entries = [e for e in _DEFINE_ENTRY.finditer(m, dm.start(), block_end)]
-        for idx, e in enumerate(entries):
+        for e, stop in define_entries(m, dm.end(), block_end):
             kind = e.group(1).upper()
             head = text[e.start(2):e.end(2)].strip()
-            nxt = entries[idx + 1].start() if idx + 1 < len(entries) else block_end
-            expr = text[e.end():nxt].strip()
+            expr = text[e.end():stop].strip()
             qr = _QREF.match(m[e.start(2):e.end(2)].strip())
             if qr and kind in ("MEASURE", "COLUMN"):
                 d = Define(kind, unquote_table(qr.group(1)), qr.group(2), expr, line_of(text, e.start()))
@@ -247,11 +313,10 @@ def parse(text: str, source: str, line0: int = 1) -> Query:
                 q.tvars.add(d.name.lower())
     # VAR auch außerhalb von DEFINE (innerhalb von Ausdrücken): Name → Ausdruck
     vstarts = [v for v in re.finditer(r"\bVAR\s+([A-Za-z_][\w]*)\s*=", m, re.IGNORECASE)]
-    for idx, v in enumerate(vstarts):
+    for v in vstarts:
         q.aliases.add(v.group(1).lower())
         q.tvars.add(v.group(1).lower())
-        stop = re.compile(r"\b(VAR|RETURN|EVALUATE|MEASURE|DEFINE)\b", re.IGNORECASE).search(m, v.end())
-        q.vars[v.group(1).lower()] = text[v.end():stop.start() if stop else len(m)].strip()
+        q.vars[v.group(1).lower()] = text[v.end():expr_end(m, v.end(), len(m))].strip()
 
     # Projektionen: "alias", Ausdruck
     for c in q.calls:
@@ -272,6 +337,8 @@ def parse(text: str, source: str, line0: int = 1) -> Query:
             expr = text[b0:b1].strip()
             funcs = [f.group(1).upper() for f in _FUNC.finditer(expr_m)]
             kind = _classify(expr_m, funcs)
+            if PLACEHOLDER in expr_m and kind in ("column", "measure"):
+                kind, q.open_measure = "runtime", True       # „Wert“, [${measure}]: erst zur Laufzeit bekannt
             if kind == "computed" and re.fullmatch(r"[A-Za-z_]\w*", expr_m) and expr_m.lower() in q.vars:
                 kind = "variable"
                 expr = f"{expr}  ← VAR {expr} = {q.vars[expr_m.lower()]}"

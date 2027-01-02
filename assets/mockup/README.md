@@ -165,8 +165,8 @@ vollständige Liste der Einträge steht in [`datenschutz.html`](../../datenschut
 
 - **Skizzen, keine echten Visuals.** Die Kacheln zeigen Skizzen mit Beispielwerten; gebaut wird danach.
 - **Bau für Power BI:** Der Skill nutzt die `pbir`-CLI, die nur für nicht-kommerzielle Nutzung lizenziert ist; für
-  kommerziellen Einsatz braucht es eine eigene Lizenzklärung. Die Tabular-Editor-CLI `te` ist eine Preview und läuft
-  bis 31.12.2026.
+  kommerziellen Einsatz braucht es eine eigene Lizenzklärung. Die Tabular-Editor-CLI `te` ist eine Preview mit
+  Ablaufdatum: Fassungen bis 31.12.2026 laufen nicht mehr, die aktuelle bis 28.02.2027 (`te --version` prüfen).
 - **Live-Modus** (`?live=1`, siehe Kapitel Live-Modus der Doku und `mockup-live/BETA.md`): Beta, nur in Chromium-Browsern (Chrome, Edge), weil er
   Projektordner über die File System Access API öffnet.
 - **Bildschirm:** ab 1280 px Breite; auf dem Handy erscheint ein Hinweis.

@@ -11,7 +11,7 @@ Fallen. Menschen lesen besser [README.md](README.md) und
 Geometrie und Notation des Mega-Tables: [SPEC-MEGATABLE.md](SPEC-MEGATABLE.md).
 Vorbild dieser Datei: `../ibcsInspiredChartDeck/AGENT-GUIDE.md` (ChartKitchen).
 
-Stand: **1.12.0.0** (04.12.2026). Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
+Stand: **1.13.0.0** (22.12.2026). Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
 
 ## Steckbrief
 
@@ -19,7 +19,7 @@ Stand: **1.12.0.0** (04.12.2026). Bei Versionssprüngen: CHANGELOG.md zuerst les
 | --- | --- |
 | GUID | `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358` |
 | visual.json `visualType` | GUID wie oben (Import ersetzt ältere Version automatisch) |
-| Paket | `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.12.0.0.pbiviz` |
+| Paket | `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.13.0.0.pbiviz` |
 | API | `powerbi-visuals-api` 5.11 |
 | Datenfenster | `dataReductionAlgorithm window 30000` Zeilen; weitere Segmente lädt das Visual per `fetchMoreData` nach (Ladebalken + „≈" an Summen, bis alles da ist) |
 | Fähigkeiten | Tooltips (default + canvas) · Tastaturfokus · Landing Page · Multi-Visual-Selektion · `supportsHighlight: true` (1.7: nur der Sankey zeigt eine Markierung anderer Visuals im Gesamt, alle anderen Ansichten verhalten sich wie gefiltert — Falle 22) |
@@ -49,7 +49,7 @@ Interne Rollennamen für PBIR (`projections`) — je Rolle max. 1 Feld, `levels`
 | `filterInfo` | Measure (Text) | Filterkontext-Text für die Filter-Fußzeile (`titleBlock.filterFooter`) — Berichtsfilter sind für Custom Visuals unsichtbar |
 | `reportMonth` | Measure (Text oder Zahl) | **1.9** Berichtsmonat, z. B. `SELECTEDVALUE` einer eigenen Monatstabelle (getrennter Slicer, die Periodenachse behält alle Monate). Gebunden und nicht leer gewinnt die Rolle vor `columns.reportMonth`; der erste nicht leere Wert zählt. Aufgelöst wie `reportMonthFixed` (Periodenschlüssel `2026-11`, Monatsname, `1..12`, dazu `202611`, `20261130`, `11.2026`). Ein Datums-Measure lässt die Rolle nicht zu (`requiredTypes` kennt kein Datum): `FORMAT ( …, "yyyy-MM" )` oder `YEAR ( … ) * 100 + MONTH ( … )` liefern. Kein Treffer: Rückfall auf den Standard-Berichtsmonat plus Hinweis (Falle 31). Wie bei `filterInfo` muss das Measure für Konto/Periode-Kombinationen ohne Fakten BLANK liefern (Wächter-Muster unten), sonst entstehen Geisterzeilen und zusätzliche Perioden |
 | `scaleMax` / `scaleVarMax` | Measure (Zahl) | **1.10** Skalen-Maximum für Werte bzw. Δ (K1, gleiche Namen und Bedeutung wie ChartKitchen 1.60). Gebunden mit einem Wert über 0 gewinnt der **größte** Wert der Abfrage vor `numbers.fixedMax` bzw. `fixedVarMax` (auch wenn er kleiner ist), leer oder ≤ 0 ohne Wirkung. Nicht im Fingerprint: ein Slicer, der den Wert ändert, zeichnet neu, ohne das Modell neu zu bauen (Auswahl bleibt). DAX-Muster und Fallen in Falle 35 |
-| `fcFy` / `plFy` | Measure | FY-Ausblick: AC&FC Gesamtjahr / PL Gesamtjahr (Skalar, auf jeder Monatszeile wiederholt — das Visual nimmt den ersten Wert). Schaltet den FY-Block frei (Mega `blockKind = fy`, 12G). **1.7:** für Bestände ist der Wert der Endstand (Dezember), für Anfangsbestände der Stand am Jahresanfang — nie die Summe. Ohne gebundene FY-Rollen nimmt ein Modell **mit Beständen** den FY-Ausblick aus den Monatsreihen (Bestand: FC- bzw. PL-Endstand; Fluss: AC bis zum Ist-Monat + FC-Rest bzw. Σ PL) und bietet den FY-Block an |
+| `fcFy` / `plFy` | Measure | FY-Ausblick: AC&FC Gesamtjahr / PL Gesamtjahr (Skalar, auf jeder Monatszeile wiederholt — das Visual nimmt den ersten Wert, ab 1.13 je Spalten-Kategorie einen und summiert sie). Schaltet den FY-Block frei (Mega `blockKind = fy`, 12G). **1.7:** für Bestände ist der Wert der Endstand (Dezember), für Anfangsbestände der Stand am Jahresanfang — nie die Summe. Ohne gebundene FY-Rollen nimmt ein Modell **mit Beständen** den FY-Ausblick aus den Monatsreihen (Bestand: FC- bzw. PL-Endstand; Fluss: AC bis zum Ist-Monat + FC-Rest bzw. Σ PL) und bietet den FY-Block an |
 
 Reihenfolge = Feldliste seit 1.2 (Ebenen → Schlüssel → AC · PY · PL · FC → Periode → Spalten-Kategorie → Spezialrollen → Filter-Info → 1.9 Berichtsmonat → 1.10 Skalen-Rollen → FY). Das Visual liest jede Spalte über ihre **Rolle**, nie über die Position.
 
@@ -104,7 +104,11 @@ Ansicht, sondern ein Template der Tabelle — `viewTable` gilt für beide.
 - Ab 150 sichtbaren Zeilen zeichnet der Mega-Table nur das Fenster um den Viewport
   (+30 Zeilen Puffer); Export zeichnet immer alles.
 
-## Settings-Referenz (aus Settings-Modell + capabilities.json generiert, 1.12.0.0)
+## Settings-Referenz (aus Settings-Modell + capabilities.json generiert, 1.13.0.0)
+
+**Neu in 1.13** (Prüfung 12/2026, 22.12.2026): keine neue Eigenschaft, keine neue Rolle. Leere Summanden zählen in
+Formeln als 0, der FY-Skalar summiert über die Spalten-Kategorie, % vom Umsatz trägt das Vorzeichen, bekannte Konten ohne
+Daten sind leer statt Fehler, der Klick auf eine Summe wählt nur ihre Bestandteile. Details in Falle 43.
 
 **Neu in 1.12** (UX-Review, 04.12.2026): keine neue Eigenschaft, keine neue Rolle. Hinweisstreifen im
 Bearbeitungsmodus, solange `signConvention` ungebunden ist, und der Leerzustand „Keine Daten für die aktuelle
@@ -1405,6 +1409,18 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       Hub und ohne Landing-Karte; eine offene Start-Ebene schließt sich. Nichts gebunden oder nur ein Teil
       gebunden: Hub bzw. Landing-Karte wie bisher. `emptyState.title` / `body` gewinnen weiter. Test:
       `npm run test:signhint`.
+43. **Rechenregeln ab 1.13:**
+    - **Leere Werte in Formeln:** `+` und `−` lesen eine leere Seite als 0, wenn die andere Seite einen Wert aus einer Zeile
+      hat. Beide leer → leer. Nicht als 0 zählen Kennzahlen (`kpi`), Divisionen und Bestände (`blankSummand`); `*` und `/`
+      mit einer leeren Seite bleiben leer. Kein `COALESCE(…, 0)` im Measure nötig.
+    - **Bekannte Konten:** `BuildOptions.knownRefs` trägt IDs und eindeutige Namen aus früheren Abfragen (`learnRefs`,
+      Neustart bei anderem Konto- oder Ebenenfeld). Fehlt ein Konto schon beim ersten Laden, steht weiter „unknown
+      reference“: dann die Dimension mit „Elemente ohne Daten anzeigen“ liefern.
+    - **% vom Umsatz:** Verluste negativ. Positiv bleibt der Anteil nur bei reinen Kostenzeilen (`signConvention` −1 oder
+      eine Summe daraus, `costSide`). Kosten, die negativ geliefert und ohne Rechenvorzeichen gezeigt werden, haben jetzt
+      einen negativen Anteil: Rechenvorzeichen binden.
+    - **Fingerprint:** `columnHash` liest jeden Wert an seiner Stelle. Rollen, die ein Slicer ändert (`reportMonth`,
+      `filterInfo`, `scaleMax`, `scaleVarMax`), bleiben ausgenommen, sonst ginge die Auswahl verloren.
 
 ## Verwandte Dateien
 

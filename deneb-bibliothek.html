@@ -16,73 +16,82 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fonts/geist/geist.css">
 <link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="assets/css/kitchen.css">
 <style>
-/* Werkzeugseite: nur Geist und JetBrains Mono, keine Serifen */
-:root{--bg:#FAFAF7;--card:#fff;--soft:#F1F0EA;--line:#E4E2DA;--line2:#B5B2A6;--ink:#0F1E2E;--ink2:#364353;--muted:#5C6675;--accent:#B24F25;--accent-d:#8F3E1B;--sans:"Geist","Segoe UI",system-ui,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink2);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-main{max-width:1320px;margin:0 auto;padding:64px 20px 72px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;color:var(--ink)}
-h2{font-size:24px;margin:0 0 12px;color:var(--ink);letter-spacing:-.01em}
-h3{font-size:17px;margin:0;color:var(--ink)}
-p{margin:0 0 12px}a{color:var(--accent)}
-.vor{max-width:74ch;font-size:18px}
-.wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 40px}
-.wege>div{background:var(--card);padding:18px 20px}.wege h3{margin-bottom:6px}.wege p{font-size:14.5px;margin:0}
-.leiste{position:sticky;top:0;z-index:20;background:var(--bg);border-block:1px solid var(--line);padding:10px 0;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-label.f{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:var(--muted)}
-select,input[type=text],input[type=search],textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:4px;padding:7px 9px;min-width:0}
-input[type=search]{width:170px}
-button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:4px;padding:8px 12px}
-button:hover{border-color:var(--ink)}
-button.haupt{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;width:100%;padding:11px 14px}
-button.haupt:hover{background:var(--accent-d);border-color:var(--accent-d)}
+/* Kitchen-Stil: Farben und Schriften aus kitchen.css, hier nur Werkzeug-eigenes. Elementregeln gelten nur in main und dialog (nicht in der Navigation) */
+main.k-wrap{padding-top:8px;padding-bottom:72px;color:var(--k-ink-2)}
+:is(main,dialog) h2{font-size:24px;margin:0 0 12px;color:var(--k-ink);letter-spacing:-.01em}
+:is(main,dialog) h3{font-size:17px;margin:0;color:var(--k-ink)}
+:is(main,dialog) p{margin:0 0 12px}:is(main,dialog) a{color:var(--k-accent)}
+.wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--k-rule);border:1px solid var(--k-rule);margin:28px 0 40px}
+.wege>div{background:var(--k-paper);padding:18px 20px}.wege h3{margin-bottom:6px}.wege p{font-size:14.5px;margin:0}
+.leiste{position:sticky;top:0;z-index:20;background:var(--k-paper);border-block:1px solid var(--k-rule);padding:10px 0;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+label.f{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:var(--k-mute)}
+:is(main,dialog) :is(select,input[type=text],input[type=search],textarea){font:inherit;font-size:14px;color:var(--k-ink);background:var(--k-paper);border:1px solid var(--k-rule-strong);border-radius:var(--k-radius-sm);padding:7px 9px;min-width:0}
+#suche{width:170px}
+:is(main,dialog) button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--k-rule-strong);background:var(--k-paper);color:var(--k-ink);border-radius:var(--k-radius-sm);padding:8px 12px}
+:is(main,dialog) button:hover{border-color:var(--k-ink)}
+:is(main,dialog) button.haupt{background:var(--k-accent);border-color:var(--k-accent);color:#fff;font-weight:600;width:100%;padding:11px 14px}
+:is(main,dialog) button.haupt:hover{background:var(--k-accent-deep);border-color:var(--k-accent-deep)}
 :is(button,select,input,textarea,a):focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
-.gruppen{display:flex;flex-wrap:wrap;gap:6px}.gruppen button{padding:6px 11px}.gruppen button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gruppen{display:flex;flex-wrap:wrap;gap:6px}.gruppen button{padding:6px 11px}.gruppen button[aria-pressed=true]{background:var(--k-ink);color:#fff;border-color:var(--k-ink)}
 .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:22px}
-.karte{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.karte{background:var(--k-paper);border:1px solid var(--k-rule);display:flex;flex-direction:column;min-width:0}
 .karte[hidden]{display:none}
-.bild{height:240px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:#fff;overflow:hidden;position:relative;display:block;cursor:zoom-in}
+.bild{height:240px;width:100%;border:0;border-bottom:1px solid var(--k-rule);border-radius:0;padding:0;background:#fff;overflow:hidden;position:relative;display:block;cursor:zoom-in}
 .bild svg{display:block}
 .txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
 .txt p{font-size:14.5px;margin:0}
-.felder{font:12px/1.5 var(--mono);color:var(--muted)}
+.felder{font:12px/1.5 var(--k-mono);color:var(--k-mute)}
 .kn{margin-top:auto;display:grid;gap:8px}.kn .neben{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.kn .neben button{padding:7px 4px;font-size:13px}
 /* Seite dahinter sperren: ihre Scrollleiste läge sonst über der Leiste der Einstellungen */
 html:has(dialog[open]){overflow:hidden}
-dialog{width:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink2)}
+dialog{width:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--k-paper);color:var(--k-ink-2)}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
-.dkopf{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+.dkopf{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--k-rule);background:var(--k-paper)}
 .dkoerper{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
-.buehne{padding:18px 20px;overflow:auto;background:var(--soft);min-width:0}
-.groessen{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center;font-size:13px;color:var(--muted)}
-#gross{background:#fff;border:1px solid var(--line2);width:900px;height:506px;max-width:100%;resize:both;overflow:hidden;min-width:120px;min-height:70px;position:relative}
-.seite{overflow-y:scroll;overscroll-behavior:contain;min-height:0;padding:18px 20px;border-left:1px solid var(--line);background:var(--card);display:grid;gap:14px;align-content:start}
-.seite label.z{display:grid;gap:4px;font-size:13.5px;color:var(--muted)}.seite label.z>*{width:100%}
+.buehne{padding:18px 20px;overflow:auto;background:var(--k-paper-2);min-width:0}
+.groessen{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center;font-size:13px;color:var(--k-mute)}
+#gross{background:#fff;border:1px solid var(--k-rule-strong);width:900px;height:506px;max-width:100%;resize:both;overflow:hidden;min-width:120px;min-height:70px;position:relative}
+.seite{overflow-y:scroll;overscroll-behavior:contain;min-height:0;padding:18px 20px;border-left:1px solid var(--k-rule);background:var(--k-paper);display:grid;gap:14px;align-content:start}
+.seite label.z{display:grid;gap:4px;font-size:13.5px;color:var(--k-mute)}.seite label.z>*{width:100%}
 :is(.seite,.buehne,dialog)::-webkit-scrollbar{width:14px;height:14px}
-:is(.seite,.buehne,dialog)::-webkit-scrollbar-track{background:var(--soft)}
-:is(.seite,.buehne,dialog)::-webkit-scrollbar-thumb{background:#7C7A70;border:3px solid var(--soft);border-radius:8px;min-height:44px}
-:is(.seite,.buehne,dialog)::-webkit-scrollbar-thumb:hover{background:var(--ink)}
-@supports not selector(::-webkit-scrollbar){.seite,.buehne,dialog{scrollbar-color:#7C7A70 var(--soft)}}
+:is(.seite,.buehne,dialog)::-webkit-scrollbar-track{background:var(--k-paper-2)}
+:is(.seite,.buehne,dialog)::-webkit-scrollbar-thumb{background:#7C7A70;border:3px solid var(--k-paper-2);border-radius:8px;min-height:44px}
+:is(.seite,.buehne,dialog)::-webkit-scrollbar-thumb:hover{background:var(--k-ink)}
+@supports not selector(::-webkit-scrollbar){.seite,.buehne,dialog{scrollbar-color:#7C7A70 var(--k-paper-2)}}
 .paar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-textarea{font:12.5px/1.45 var(--mono);min-height:150px;resize:vertical;white-space:pre;overflow:auto}
+#daten{font:12.5px/1.45 var(--k-mono);min-height:150px;resize:vertical;white-space:pre;overflow:auto}
 #meldung{font-size:13.5px;min-height:1.4em;margin:0}#meldung.fehler{color:#B02A20}
 #tip{position:fixed;z-index:99;pointer-events:none;background:#262626;color:#fff;font:12px/1.45 Arial,sans-serif;padding:6px 9px;border-radius:3px;white-space:nowrap;margin:0;border:0;inset:auto}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:4px;font-size:14px;z-index:98;margin:0;border:0}
-.unten{margin-top:52px;display:grid;gap:28px;max-width:84ch}.unten li{margin-bottom:7px}
-table.pl{border-collapse:collapse;width:100%;font-size:14.5px}table.pl :is(th,td){text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.tabrahmen{overflow-x:auto}code{font:.88em var(--mono);background:var(--soft);padding:1px 4px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--k-ink);color:#fff;padding:10px 18px;border-radius:var(--k-radius-sm);font-size:14px;z-index:98;margin:0;border:0}
+.unten{margin-top:52px;display:grid;gap:28px;max-width:84ch}.unten li{margin-bottom:7px}.unten ol{padding-left:22px}
+table.pl{border-collapse:collapse;width:100%;font-size:14.5px}table.pl :is(th,td){text-align:left;padding:8px 10px;border-bottom:1px solid var(--k-rule);vertical-align:top}
+.tabrahmen{overflow-x:auto}code{font:.88em var(--k-mono);background:var(--k-paper-2);padding:1px 4px}
 [data-l]{display:none}html[lang=de] [data-l=de],html[lang=en] [data-l=en]{display:revert}
-@media(max-width:900px){dialog[open]{display:block;overflow-y:scroll}.dkoerper{display:block}.seite{overflow:visible;border-left:0;border-top:1px solid var(--line)}.dkopf{position:sticky;top:0;z-index:3}.leiste{position:static}}
+@media(max-width:900px){dialog[open]{display:block;overflow-y:scroll}.dkoerper{display:block}.seite{overflow:visible;border-left:0;border-top:1px solid var(--k-rule)}.dkopf{position:sticky;top:0;z-index:3}.leiste{position:static}}
 </style>
 <!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"https://datenwgknowledgekitchen.com/deneb-bibliothek.html","name":"ChartKitchen für Deneb · 62 Business-Charts für Deneb, Vega-Lite, Vega und HTML","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"62 Business-Charts als fertige Deneb-2-Templates, dazu Vega-Lite, reines Vega und eigenständige HTML-Dateien. Sie passen sich jeder Kachelgröße an, eigene Daten lassen sich direkt einfügen.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/tool-deneb-bibliothek.webp","applicationCategory":"BusinessApplication","operatingSystem":"Webbrowser","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
 </head>
-<body>
-<script src="assets/js/site-chrome.js" data-chrome="mini"></script>
-<main>
+<body class="k" style="--k-rc:var(--k-r-visual)">
+<script>if(new URLSearchParams(location.search).get('lang')==='en')document.documentElement.lang='en';</script>
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<header class="k-mast k-mast--product"><div class="k-wrap">
 <div data-l="de">
+<span class="k-eyebrow">Deneb · Vega-Lite · Vega · HTML</span>
 <h1>ChartKitchen für Deneb</h1>
-<p class="vor"><span class="anzahl">62</span> Business-Charts, die Sie direkt in Deneb importieren. Jeder Typ rechnet seine Positionen aus der Kachelgröße und passt deshalb in die KPI-Kachel wie auf die ganze Seite. Dieselbe Quelle liefert auch Vega-Lite, reines Vega und eine eigenständige HTML-Datei.</p>
+<p class="k-dek"><span class="anzahl">62</span> Business-Charts, die Sie direkt in Deneb importieren. Jeder Typ rechnet seine Positionen aus der Kachelgröße und passt deshalb in die KPI-Kachel wie auf die ganze Seite. Dieselbe Quelle liefert auch Vega-Lite, reines Vega und eine eigenständige HTML-Datei.</p>
+<div class="k-actions"><a class="k-btn k-btn--primary" href="deneb-bibliothek-doku.html">Anleitung</a></div>
+</div>
+<div data-l="en">
+<span class="k-eyebrow">Deneb · Vega-Lite · Vega · HTML</span>
+<h1>ChartKitchen for Deneb</h1>
+<p class="k-dek"><span class="anzahl">62</span> business charts you import straight into Deneb. Every type computes its positions from the tile size, so it fits a KPI tile as well as a full page. The same source also gives you Vega-Lite, plain Vega and a self-contained HTML file.</p>
+<div class="k-actions"><a class="k-btn k-btn--primary" href="deneb-bibliothek-doku_en.html">Guide</a></div>
+</div>
+</div></header>
+<main id="inhalt" class="k-wrap">
+<div data-l="de">
 <div class="wege">
 <div><h3>Deneb</h3><p>Template laden, in Deneb „Neu aus Vorlage“ wählen, Felder zuordnen. Für Deneb 2.0 und neuer.</p></div>
 <div><h3>Vega-Lite</h3><p>Datei mit Beispieldaten, für jeden Host mit Vega-Lite 6. Daten unter <code>data.values</code> tauschen.</p></div>
@@ -91,8 +100,6 @@ table.pl{border-collapse:collapse;width:100%;font-size:14.5px}table.pl :is(th,td
 </div>
 </div>
 <div data-l="en">
-<h1>ChartKitchen for Deneb</h1>
-<p class="vor"><span class="anzahl">62</span> business charts you import straight into Deneb. Every type computes its positions from the tile size, so it fits a KPI tile as well as a full page. The same source also gives you Vega-Lite, plain Vega and a self-contained HTML file.</p>
 <div class="wege">
 <div><h3>Deneb</h3><p>Download the template, choose “New from template” in Deneb, assign your fields. For Deneb 2.0 and later.</p></div>
 <div><h3>Vega-Lite</h3><p>File with sample data for any host with Vega-Lite 6. Replace the rows in <code>data.values</code>.</p></div>
@@ -236,7 +243,7 @@ function sprache(){ document.documentElement.lang=sp; $('#sprache').value=sp; co
   const f=form.elements; f.hoeherIstBesser.options[0].text=t('gut'); f.hoeherIstBesser.options[1].text=t('schlecht'); f.einheit.options[0].text=t('auto'); f.nachkomma.options[0].text=t('auto');
   $('#gruppen').replaceChildren(...['alle','zeit','struktur','serien','kpi','weitere'].map(g=>{ const b=el('button',{type:'button',textContent:t(g),on:()=>{ gruppe=g; filtern(); }}); b.dataset.g=g; return b; }));
   $('#groessen').replaceChildren(t('gross')+':',...G.map(([w,h])=>el('button',{type:'button',textContent:w+' × '+h,on:()=>{ $('#gross').style.maxWidth='none'; $('#gross').style.width=w+'px'; $('#gross').style.height=h+'px'; }}))); document.querySelectorAll('.anzahl').forEach(e=>e.textContent=CKD.REIHE.length); karten(); }
-$('#sprache').addEventListener('change',e=>{ sp=e.target.value; const u=new URL(location); sp==='en'?u.searchParams.set('lang','en'):u.searchParams.delete('lang'); history.replaceState(null,'',u); sprache(); });
+$('#sprache').addEventListener('change',e=>{ const u=new URL(location); e.target.value==='en'?u.searchParams.set('lang','en'):u.searchParams.delete('lang'); location.assign(u); /* neu laden, damit auch Navigation und Fußzeile wechseln */ });
 $('#referenz').addEventListener('change',karten); $('#palette').addEventListener('change',karten); $('#suche').addEventListener('input',filtern);
 sprache(); const h=location.hash.slice(1); if(CKD.TYPEN[h]) oeffne(h);
 })();

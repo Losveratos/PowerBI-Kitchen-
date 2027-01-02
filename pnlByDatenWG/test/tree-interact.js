@@ -2475,8 +2475,11 @@ function tidyChecks(geom, tag) {
 
     // (d) labels: name, value and the %-of-revenue bracket, never clipped
     check("every node label reads value (xx.x%)",
-        sk.nodes.filter(n => n.val !== "–").every(n => /\(\d+(\.\d)?%\)$/.test(n.val)),
-        sk.nodes.map(n => n.val).filter(v => !/\(\d+(\.\d)?%\)$/.test(v)).join(" | "));
+        sk.nodes.filter(n => n.val !== "–").every(n => /\(−?\d+(\.\d)?%\)$/.test(n.val)),
+        sk.nodes.map(n => n.val).filter(v => !/\(−?\d+(\.\d)?%\)$/.test(v)).join(" | "));
+    // 1.13: the financial result is a loss, its share carries the minus
+    check("a negative node reads a negative share", sk.nodes.some(n => /^−.*\(−\d/.test(n.val))
+        && sk.nodes.every(n => !/\(−/.test(n.val) || /^−/.test(n.val)), sk.nodes.map(n => n.val).join(" | "));
     check("Net revenue is the 100 % basis, Gross profit its share",
         /\(100\.0%\)$/.test(nr.val) && /^1\s?201 \(71\.3%\)$/.test(gp.val), nr.val + " / " + gp.val);
     check("the Sankey clips no label", sk.clipped.length === 0, sk.clipped.join(", "));

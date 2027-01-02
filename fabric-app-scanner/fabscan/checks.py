@@ -33,6 +33,7 @@ class Finding:
     advice: str = ""
     occurrences: list = field(default_factory=list)   # [(file, line, evidence)]
     id: str = ""                  # stabile Befund-ID (ausnahmen.finding_id)
+    same_id: int = 1              # so viele Befunde teilen sich die ID (gleicher Pfad, verschiedene Personen)
     status: str = "offen"         # offen | akzeptiert | abgelaufen
     exception: dict | None = None
     default: str = ""             # Vorgabe-Schwere, wenn severity in fabscan.json sie geändert hat
@@ -89,13 +90,15 @@ def _resolve(q: dax.Query, m: Model) -> tuple[int, int]:
             continue
         if r.table.lower() in q.tvars:
             continue
-        tot += 1
         t = m.table(r.table)
-        if t and (r.name.lower() in t.columns or r.name.lower() in t.measures):
-            ok += 1
+        known = bool(t and (r.name.lower() in t.columns or r.name.lower() in t.measures))
+        if not known and q.defined(r.table, r.name):
+            continue                                 # in der Abfrage definiert: sagt nichts über das Modell
+        tot += 1
+        ok += known
     if not q.refs:                                   # EVALUATE <Tabelle>: der Tabellenname ist der einzige Bezug
         hit = _BARE.search(dax.mask(q.text).strip())
-        if hit:
+        if hit and dax.PLACEHOLDER not in hit.group(1):
             tot += 1
             ok += m.table(dax.unquote_table(hit.group(1))) is not None
     return ok, tot
@@ -204,9 +207,14 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
                     ", ".join(local), os.path.relpath(rf.path, repo_root),
                     advice="Für Produktion getrennte Konfiguration ohne localhost, sonst unkritisch.")
     for b in sm_bind:
-        if b.model is not None and not b.model.roles and not getattr(b.model, "roles_unknown", False):
-            app.add("security", "info", "SEC-NO-RLS", f"Modell „{b.model.name}“ hat keine Rollen (RLS)",
-                    "Delegierter Zugriff schützt nur, wenn das Modell Zeilen nach Nutzer einschränkt. Ohne Rollen sieht jeder mit Lesezugriff alles.",
+        if b.model is not None and not b.model.rls_roles() and not getattr(b.model, "roles_unknown", False):
+            empty = sorted(b.model.roles)          # Rollen ohne Filterausdruck schränken keine Zeile ein
+            app.add("security", "info", "SEC-NO-RLS",
+                    f"Modell „{b.model.name}“ hat keine Rollen (RLS)" if not empty else
+                    f"Modell „{b.model.name}“ hat nur Rollen ohne Filter (keine RLS)",
+                    "Delegierter Zugriff schützt nur, wenn das Modell Zeilen nach Nutzer einschränkt. Ohne Rollen "
+                    + (f"mit Filterausdruck (hier nur: {', '.join(empty[:5])}{' …' if len(empty) > 5 else ''}) " if empty else "")
+                    + "sieht jeder mit Lesezugriff alles.",
                     b.model.path, advice="Gewollt bei Demo- oder Gesamtdaten; sonst Rollen im Modell anlegen, nicht in der App.")
 
     # ---------- Sicherheit: anonyme Datenrolle (@role('anonymous', …) an Entitäten)
@@ -258,10 +266,10 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
             app.add("security", "fail", "SEC-SECRET", f"Mögliches Geheimnis im Code: {h.evidence}", "", f, ln, "(nicht angezeigt)",
                     "Entfernen, Schlüssel rotieren, aus der Git-Historie tilgen.")
     for rel, ln, ev in (tsscan.html_externals(app_dir, repo_root) if app_dir else []):
-        host = re.search(r"https?://([^/'\"]+)", ev).group(1)
+        host = re.search(r"https?://(?:[^/'\"\s@]*@)?([^/'\"\s?#]+)", ev).group(1)
         app.add("security", "warn", "SEC-CDN", "Ressourcen von fremden Servern beim Seitenaufruf",
                 "Beim Öffnen der App gehen IP-Adresse und Browserdaten an Dritte (z. B. Google Fonts), Datenschutz und Verfügbarkeit hängen daran.",
-                rel, ln, f"{host}: {ev}", "Schriften und Skripte lokal ausliefern (im Bundle).")
+                rel, ln, tsscan.redact_query(f"{host}: {ev}"), "Schriften und Skripte lokal ausliefern (im Bundle).")
     tracked = tsscan.tracked_files(repo_root, app_dir) if app_dir else []
     for t in tracked:
         base = os.path.basename(t)
@@ -333,8 +341,8 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
             for r in q.refs:
                 if r.table is not None and r.table.lower() in q.tvars:
                     continue
-                if r.pos < q.define_end and q.defined(r.table, r.name):
-                    continue  # Kopf eines DEFINE MEASURE/COLUMN
+                if q.defined(r.table, r.name) and (r.pos < q.define_end or r.table is None or m.table(r.table) is not None):
+                    continue  # in der Abfrage definiert: Kopf eines DEFINE oder Verwendung in EVALUATE
                 if r.table is not None:
                     t = m.table(r.table)
                     f, ln = _loc(q, r.line)
@@ -458,7 +466,9 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
                         if r.table and (t := m.table(r.table)) is not None and r.name.lower() in t.columns
                         and not q.defined(r.table, r.name)]
             bare = [q for q in b.queries if _bare_table(q, m)]
-            if not used_measures and (raw_projs or col_refs or bare) and not aggs:
+            # Ein ${…}-Platzhalter kann ein Measure sein: dann ist „kein einziges Measure“ nicht belegt
+            open_measure = any(q.open_measure for q in b.queries)
+            if not used_measures and not open_measure and (raw_projs or col_refs or bare) and not aggs:
                 app.add("calc", "warn", "CALC-RAW", f"Abfragen liefern Rohzeilen, kein einziges Measure ({m.measure_count} im Modell)",
                         "Summen, Quoten und Abweichungen entstehen damit in der App. Die Kennzahlen-Logik des Modells wird umgangen.",
                         b.queries[0].source, 0,

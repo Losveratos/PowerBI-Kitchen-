@@ -10,8 +10,14 @@ Setting-Beschreibungen stehen in [src/settings.ts](src/settings.ts).
 **Property-Referenz wird generiert: `npm run guide`** (Prüfung: `npm run guide:check`) — die Tabellen
 im Abschnitt „Settings-Referenz“ nie von Hand ändern, sondern `settings.ts`/`capabilities.json` anpassen.
 
-Stand: **1.62.0.0** (04.12.2026): UX-Review 12/2026, genaue Zahl in Tooltip und aria-label, Leerzustand „Keine Daten für die aktuelle Auswahl“ bei gebundenen Feldern ohne Zeilen (siehe „Neu in 1.62“); davor **1.61.0.0** (29.11.2026): Welle 5 aus dem Best-in-Class-Abgleich, neutrale Abweichung und Farbpresets, Zahlen- und Zeitstil, Ausreißer-Kappung, Titel-Paket (siehe „Neu in 1.61“); davor **1.60.0.0** (28.11.2026): Welle 3 aus dem Template-Prüfstand, Skalen-Marken, gemeinsamer Maßstab, Formatstring-Dezimalen, Small Multiples, Stapel, Deckel 5.000 Kategorien, Namen ohne „IBCS“ (siehe „Neu in 1.60“); davor **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
+Stand: **1.63.0.0** (22.12.2026): Korrekturen aus der Prüfung 12/2026, niedrige Säulen-Panels, Abweichungsbrücke mit einseitigen Kategorien, `acFcSplit` mit negativen Werten, schnelle Matrix (siehe „Neu in 1.63“); davor **1.62.0.0** (04.12.2026): UX-Review 12/2026, genaue Zahl in Tooltip und aria-label, Leerzustand „Keine Daten für die aktuelle Auswahl“ bei gebundenen Feldern ohne Zeilen (siehe „Neu in 1.62“); davor **1.61.0.0** (29.11.2026): Welle 5 aus dem Best-in-Class-Abgleich, neutrale Abweichung und Farbpresets, Zahlen- und Zeitstil, Ausreißer-Kappung, Titel-Paket (siehe „Neu in 1.61“); davor **1.60.0.0** (28.11.2026): Welle 3 aus dem Template-Prüfstand, Skalen-Marken, gemeinsamer Maßstab, Formatstring-Dezimalen, Small Multiples, Stapel, Deckel 5.000 Kategorien, Namen ohne „IBCS“ (siehe „Neu in 1.60“); davor **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
 Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
+
+**Neu in 1.63 (Prüfung 12/2026, 22.12.2026):** keine neue Property. `makePanelScale` gibt in Säulen-Panels unter
+`PANEL_MIN_PLOT` (4 px Zeichenhöhe) Beschriftungsplatz an die Marken ab, die Skala kippt nicht mehr. `buildWaterfall` und
+`buildCascade` rechnen jeden Schritt über `bridgeDelta` (nur Ist = +Wert, nur Basis = −Basis). `chart.acFcSplit` rechnet
+mit Vorzeichen, `fcPart` kann negativ sein (auf `!== 0` prüfen, nie auf `> 0`); verschiedene Vorzeichen von Ist und FC
+ergeben eine durchgehend schraffierte Säule. Tests: `npm run test:fix` (`test/fix-cases.js`).
 
 **Neu in 1.62 (UX-Review 12/2026, 04.12.2026):** keine neue Property. Tooltips und aria-labels nennen Werte über
 `cfg.fmtTip` (`makeTipFormatter`) im Format der Measure ohne Anzeigeeinheit; die Beschriftung bleibt. Ist Actual oder
@@ -1433,7 +1439,7 @@ PBIR: `visual.json → objects.<objekt>.properties.<property>`. Enums als String
 
 <!-- gen:properties:start -->
 Generiert von `test/gen-agent-guide.js` (`npm run guide`) aus `capabilities.json` und
-`src/settings.ts`, Paketstand **1.62.0.0**. Nicht von Hand ändern — Korrekturen gehören in
+`src/settings.ts`, Paketstand **1.63.0.0**. Nicht von Hand ändern — Korrekturen gehören in
 `settings.ts`/`capabilities.json` (bzw. in die handgeschriebenen Abschnitte außerhalb dieses Blocks).
 Beschreibungen sind die deutschen Pane-Tooltips, in Tabellen auf ganze Sätze bis ca. 220 Zeichen
 gekürzt (`…` = gekürzt, Volltext in `src/settings.ts`). Enum-Labels stammen aus der
@@ -1974,7 +1980,7 @@ Das Wichtigste, was die gekürzten Tabellenbeschreibungen oben nicht tragen:
 
 - **`chart.template`:** Mapping Vorlage → Properties und die PBIR-Regeln (`template` ± `templateApplied`)
   stehen unter „Neu in 1.49“ und in Falle 9. Re-Apply per Hub-Galerie (ab 1.50) oder ↺-Chip.
-- **`chart.acFcSplit`:** `full` = Säule max(AC, FC), `rest` = AC + FC. Die falsche Wahl zählt den
+- **`chart.acFcSplit`:** `full` = Säule max(AC, FC), bei Kosten das betragsgrößere (ab 1.63), `rest` = AC + FC. Die falsche Wahl zählt den
   angebrochenen Monat doppelt — muss zur FC-Measure-Definition passen (Falle 4).
 - **`chart.topN`:** wirkt in allen Struktur-Modi (Bars, Kategorie-Brücke, Tabelle, Dumbbell, KPI-Karten),
   nicht nur in `bars`.

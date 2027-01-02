@@ -161,13 +161,13 @@ td code { white-space: nowrap; }
   td:first-child { white-space: normal; }
 }
 </style>
-<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","url":"https://datenwgknowledgekitchen.com/fabscan.html","name":"fabscan","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"fabscan prüft Fabric Apps und die Abfragen auf Semantikmodelle: rechnet die App selbst, liest sie an der Zeilensicherheit vorbei, ist der Datenweg vollständig. Nur lesend, auch ohne Admin-Rechte, mit Ampel je Thema, Maßnahmen und Trend. Als CLI, Claude-Skill und Fabric-Notebook.","image":"https://datenwgknowledgekitchen.com/assets/start/covers/p-fabscan.webp","alternateName":"fabscan · Governance-Prüfung für Fabric Apps","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux (Python 3.10+), Microsoft Fabric","softwareVersion":"0.8.1","downloadUrl":["https://datenwgknowledgekitchen.com/downloads/fabscan-skill.zip","https://datenwgknowledgekitchen.com/downloads/fabscan_tenant.ipynb"],"codeRepository":"https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"author":{"@id":"https://datenwgknowledgekitchen.com/#org"}}</script><!--seo-ld:end-->
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","url":"https://datenwgknowledgekitchen.com/fabscan.html","name":"fabscan","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"fabscan prüft Fabric Apps und die Abfragen auf Semantikmodelle: rechnet die App selbst, liest sie an der Zeilensicherheit vorbei, ist der Datenweg vollständig. Nur lesend, auch ohne Admin-Rechte, mit Ampel je Thema, Maßnahmen und Trend. Als CLI, Claude-Skill und Fabric-Notebook.","image":"https://datenwgknowledgekitchen.com/assets/start/covers/p-fabscan.webp","alternateName":"fabscan · Governance-Prüfung für Fabric Apps","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux (Python 3.10+), Microsoft Fabric","softwareVersion":"0.8.3","downloadUrl":["https://datenwgknowledgekitchen.com/downloads/fabscan-skill.zip","https://datenwgknowledgekitchen.com/downloads/fabscan_tenant.ipynb"],"codeRepository":"https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"author":{"@id":"https://datenwgknowledgekitchen.com/#org"}}</script><!--seo-ld:end-->
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="mini"></script>
 <main>
   <header class="intro">
-    <div class="eyebrow-row"><div class="eyebrow">Werkzeug · Version 0.8.1 · Stand 01.12.2026</div><a class="lang-switch" href="fabscan_en.html" hreflang="en" lang="en">EN</a></div>
+    <div class="eyebrow-row"><div class="eyebrow">Werkzeug · Version 0.8.3 · Stand 02.01.2027</div><a class="lang-switch" href="fabscan_en.html" hreflang="en" lang="en">EN</a></div>
     <h1>fabscan<small>Governance-Prüfung für Fabric Apps</small></h1>
     <p class="lead">Rechnet die Fabric App mit den Kennzahlen des Semantikmodells oder mit eigener Logik? Sieht jeder nur, was er sehen darf? Kommt alles aus dem Modell, und woher kommt das Modell? fabscan liest App-Code, Modelle und die tatsächlich ausgeführten Abfragen und schreibt das Ergebnis als Bericht in Klartext: Ampel je Thema, Maßnahmen mit Verantwortlichen, Trend seit dem letzten Lauf.</p>
     <div class="cta">
@@ -234,7 +234,7 @@ td code { white-space: nowrap; }
 
         <a href="#regeln" aria-label="fabscan prüft, Regeln">
         <rect x="330" y="56" width="280" height="384" class="n-hub"/>
-        <text x="350" y="90" class="t-big">fabscan 0.8.1</text>
+        <text x="350" y="90" class="t-big">fabscan 0.8.3</text>
         <text x="350" y="112" class="t-sub">nur lesend · Python ab 3.10</text>
         <line x1="350" y1="128" x2="590" y2="128" class="sep"/>
         <text x="350" y="150" class="t-sec">REGELN</text>
@@ -428,6 +428,7 @@ fabscan fetch -w "Mein Workspace" --days 14</code></pre>
           <tr><td><code>fabscan fetch --monitoring URI=DATENBANK</code></td><td>Monitoring-Datenbank von Hand angeben statt sie suchen zu lassen</td></tr>
           <tr><td><code>fabscan fetch --herkunft-offline</code></td><td>Herkunft nur aus den Modellen, ohne Dataflows und Shortcuts nachzuladen</td></tr>
           <tr><td><code>fabscan fetch --include-reports</code></td><td>auch Abfragen aus Power-BI-Berichten prüfen (Standard: ausgenommen)</td></tr>
+          <tr><td><code>fabscan fetch --rohdaten</code></td><td>Modelle und Abfragen im Wortlaut unter <code>rohdaten/</code> speichern (Standard: nicht)</td></tr>
           <tr><td><code>fabscan --scan-result scan.json --query-log logs.csv</code></td><td>mit exportierten Dateien, ganz ohne Verbindung</td></tr>
           <tr><td><code>fabscan notebook</code></td><td>Fabric-Notebook für den Tenant-Scan schreiben</td></tr>
           <tr><td><code>fabscan skill</code></td><td>Skill nach <code>~/.claude/skills/fabscan</code>, mit <code>--zip datei.zip</code> für claude.ai</td></tr>
@@ -457,7 +458,7 @@ fabscan fetch -w "Mein Workspace" --days 14</code></pre>
       <p>Je App oder Client bekommt jedes Thema einen von vier Zuständen. Ein gefundener Befund geht vor „nicht prüfbar“. Hinweise und bewusst akzeptierte Befunde färben nicht.</p></div>
     <div class="themes">
       <div class="theme"><b>Eine Zahl</b><p><em>Rechnet die App selbst oder verändert sie Kennzahlen?</em> Kritisch, wenn sie ein Measure überschreibt oder eine Modell-Kennzahl anders nachrechnet.</p></div>
-      <div class="theme"><b>Zeilensicherheit</b><p><em>Sieht jeder nur, was er sehen darf?</em> Kritisch bei App-Identität am Modell oder einem Service Principal auf einem Modell mit RLS, denn RLS filtert Service Principals nicht.</p></div>
+      <div class="theme"><b>Zeilensicherheit</b><p><em>Sieht jeder nur, was er sehen darf?</em> Kritisch bei App-Identität am Modell oder einem Service Principal auf einem Modell mit RLS (Rollen mit Filter), denn RLS filtert Service Principals nicht.</p></div>
       <div class="theme"><b>Datenweg</b><p><em>Kommt alles aus dem Modell, und woher kommt das Modell?</em> Kritisch, wenn Felder oder Tabellen fehlen, die App mit eigener Identität am Modell vorbei liest oder das Modell aus einem persönlichen OneDrive liest. Grau, wenn die Herkunft nicht erkennbar ist.</p></div>
       <div class="theme"><b>Abfluss</b><p><em>Gehen Daten ohne Anmeldung, an fremde Server oder in den Browser?</em> Kritisch bei Geheimnissen im Code oder einer anonymen Datenrolle.</p></div>
       <div class="theme"><b>Zuordnung</b><p><em>Wie sicher ist, wer der Client ist?</em> Nie kritisch, im Tenant aber immer mindestens gelb, weil der Client seinen Namen selbst meldet.</p></div>
@@ -541,7 +542,8 @@ fabscan fetch -w "Mein Workspace" --days 14</code></pre>
     <div class="grid">
       <div class="tile"><h3>Maßnahmenliste</h3><p>Bündelt kritische und zu prüfende Befunde je Regel über alle Apps zu einer Zeile: was los ist, nächster Schritt, wer handelt, grober Aufwand, betroffene Apps, Status.</p></div>
       <div class="tile"><h3>Trend</h3><p>„3 neu, 5 behoben, 12 unverändert, 2 bewusst akzeptiert“, dazu neue und verschwundene Apps oder Clients. Behoben zählt nur, wenn die App wieder geprüft wurde.</p></div>
-      <div class="tile"><h3>Pseudonyme</h3><p>Wo Nutzerkennungen erscheinen, dann als „Kennung-“ mit acht Zeichen, gleich über Läufe. Ebenso Pfade mit Nutzernamen und OneDrive-Adressen in der Herkunft. Technische Identitäten bleiben lesbar. Klartext nur mit <code>--klarnamen</code>.</p></div>
+      <div class="tile"><h3>Pseudonyme</h3><p>Nutzerkennungen erscheinen als „Kennung-“ mit zwölf Zeichen, gebildet mit einem geheimen Salz je Installation und damit gleich über Läufe. Das gilt auch für Nutzernamen in Pfaden, persönliches OneDrive und Mailadressen in Abfragen. Es ist ein Pseudonym, keine Anonymisierung. Technische Identitäten bleiben lesbar. Klartext nur mit <code>--klarnamen</code>.</p></div>
+      <div class="tile"><h3>Geheimnisse und Rohdaten</h3><p>Kennwörter, Schlüssel und Token in zitierten Zeilen und Adressen ersetzt fabscan durch „‹entfernt›“, in allen Ausgabedateien. Erkannt werden übliche Namen und Formate, deshalb den Bericht vor der Weitergabe ansehen. Modelle und Abfragen im Wortlaut speichert der Tenant-Lauf nur mit <code>--rohdaten</code>, im Notebook mit <code>ROHDATEN = True</code>. Diese Dateien bleiben beim Team.</p></div>
     </div>
   </section>
 
@@ -603,34 +605,34 @@ fabscan fetch -w "Mein Workspace" --days 14</code></pre>
   </section>
 
   <section class="sec" id="download" aria-labelledby="download-h">
-    <div class="sec-head"><span class="num">Download</span><h2 id="download-h">Version 0.8.1 holen</h2>
-      <p>Beide Dateien enthalten fabscan 0.8.1 vom 01.12.2026. Keine Telemetrie, nichts wird nachgeladen. Netzzugriffe gibt es nur im Tenant-Modus und mit <code>--herkunft</code>, lesend auf die Fabric-APIs des eigenen Tenants.</p></div>
+    <div class="sec-head"><span class="num">Download</span><h2 id="download-h">Version 0.8.3 holen</h2>
+      <p>Beide Dateien enthalten fabscan 0.8.3 vom 02.01.2027. Keine Telemetrie, nichts wird nachgeladen. Netzzugriffe gibt es nur im Tenant-Modus und mit <code>--herkunft</code>, lesend auf die Fabric-APIs des eigenen Tenants.</p></div>
     <div class="dl">
       <article class="card own">
-        <div class="card-top"><h3>Skill für Claude</h3><span class="chip">0.8.1 · ZIP · 125 KB</span></div>
+        <div class="card-top"><h3>Skill für Claude</h3><span class="chip">0.8.3 · ZIP · 147 KB</span></div>
         <ol>
           <li>In claude.ai <em>Einstellungen → Skills</em> öffnen, Code-Ausführung einschalten.</li>
           <li><code>fabscan-skill.zip</code> hochladen.</li>
           <li>App-Repo als ZIP in den Chat legen und <em>„Prüf meine Fabric Apps“</em> schreiben.</li>
         </ol>
         <p class="meta">Für Claude Code: Ordner <code>fabscan/</code> aus dem ZIP nach <code>.claude/skills/</code> kopieren.</p>
-        <a class="btn primary" href="downloads/fabscan-skill.zip" download>fabscan-skill.zip <small>125 KB</small></a>
+        <a class="btn primary" href="downloads/fabscan-skill.zip" download>fabscan-skill.zip <small>147 KB</small></a>
       </article>
       <article class="card own">
-        <div class="card-top"><h3>Notebook für den Tenant</h3><span class="chip">0.8.1 · ipynb · 170 KB</span></div>
+        <div class="card-top"><h3>Notebook für den Tenant</h3><span class="chip">0.8.3 · ipynb · 200 KB</span></div>
         <ol>
           <li>In einen Fabric-Workspace importieren und ein Lakehouse als Standard anhängen.</li>
           <li>Parameter ausfüllen: <code>WORKSPACES</code> (leer heißt alle), <code>DAYS</code>, bei Bedarf <code>MONITORING</code>, <code>AUSNAHMEN</code> und <code>SEVERITY</code>. <code>HERKUNFT_ONLINE</code> lädt Dataflows und Shortcuts nach (Standard an).</li>
-          <li><em>Alle ausführen</em>. Bericht und Rohdaten landen unter <code>Files/fabscan</code>, die Befunde in der Tabelle <code>fabscan_findings</code>.</li>
+          <li><em>Alle ausführen</em>. Der Bericht landet unter <code>Files/fabscan</code>, die Befunde in der Tabelle <code>fabscan_findings</code>.</li>
         </ol>
         <p class="meta">Mit Admin-Rechten über den ganzen Tenant, ohne Admin-Rechte über die eigenen Workspaces. Lässt sich wöchentlich planen.</p>
-        <a class="btn primary" href="downloads/fabscan_tenant.ipynb" download>fabscan_tenant.ipynb <small>170 KB</small></a>
+        <a class="btn primary" href="downloads/fabscan_tenant.ipynb" download>fabscan_tenant.ipynb <small>200 KB</small></a>
       </article>
       <article class="card">
         <div class="card-top"><h3>Kommandozeile</h3><span class="chip">Python ab 3.10</span></div>
 <pre><code>pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory=fabric-app-scanner"
 fabscan --version</code></pre>
-        <p>Keine weiteren Abhängigkeiten. Im Repo dazu ein Beispiel für GitHub Actions und 154 Tests.</p>
+        <p>Keine weiteren Abhängigkeiten. Im Repo dazu ein Beispiel für GitHub Actions und 228 Tests.</p>
         <a class="btn" href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner">fabric-app-scanner auf GitHub</a>
       </article>
     </div>

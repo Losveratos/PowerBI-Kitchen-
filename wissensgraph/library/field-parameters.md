@@ -2,12 +2,12 @@
 id: "tool:field-parameters"
 name: "Field Parameters"
 typ: tool
-stand: "2026-09-15"
-build: "20260915-2009"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 12
-kernaussagen: 25
-mit_kernaussagen: 7
+dokumente: 16
+kernaussagen: 32
+mit_kernaussagen: 11
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/field-parameters.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/field-parameters.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/field-parameters.md"
@@ -29,14 +29,20 @@ Feldparameter, Field Parameter
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [DAX](dax.md) | Field Parameters setzt-voraus DAX | automatisch extrahiert, Quellenstelle vorhanden | „In diesem Fall wird jetzt eine Parametertabelle angelegt... die ist per DAX erstellt“ (Field Parameter (Feldparameter) in Power BI richtig nutzen - „Werte des ausgewählten Felds anzeigen“, 2026-02) | 5 |
+| [DAX](dax.md) | Field Parameters setzt-voraus DAX | automatisch extrahiert, Quellenstelle vorhanden | „In diesem Fall wird jetzt eine Parametertabelle angelegt... die ist per DAX erstellt“ (Field Parameter (Feldparameter) in Power BI richtig nutzen - „Werte des ausgewählten Felds anzeigen“, 2026-02) | 4 |
 | [Row-Level Security](row-level-security.md) | Row-Level Security setzt-voraus Field Parameters | automatisch extrahiert, Quellenstelle vorhanden | „nutzt dann hier die Field Parameter, um das ganze Thema zu umgehen“ (BI Thinkers Talk nr.64, 2025-07) | 0 |
-| [Visualisierung](visualisierung.md) | Field Parameters und Visualisierung im selben Segment | Heuristik, gezählt |  | 10 |
-| [Power BI](power-bi.md) | Field Parameters und Power BI im selben Segment | Heuristik, gezählt |  | 9 |
-| [Reporting](reporting.md) | Field Parameters und Reporting im selben Segment | Heuristik, gezählt |  | 8 |
-| [Power BI Desktop](power-bi-desktop.md) | Field Parameters und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 4 |
-| [Drillthrough](drillthrough.md) | Field Parameters und Drillthrough im selben Segment | Heuristik, gezählt |  | 4 |
-| [Bookmarks](bookmarks.md) | Field Parameters und Bookmarks im selben Segment | Heuristik, gezählt |  | 4 |
+| [Visualisierung](visualisierung.md) | Field Parameters und Visualisierung im selben Segment | Heuristik, gezählt |  | 15 |
+| [Reporting](reporting.md) | Field Parameters und Reporting im selben Segment | Heuristik, gezählt |  | 14 |
+| [Power BI](power-bi.md) | Field Parameters und Power BI im selben Segment | Heuristik, gezählt |  | 11 |
+| [Drillthrough](drillthrough.md) | Field Parameters und Drillthrough im selben Segment | Heuristik, gezählt |  | 8 |
+| [Bookmarks](bookmarks.md) | Field Parameters und Bookmarks im selben Segment | Heuristik, gezählt |  | 8 |
+| [Copilot](copilot.md) | Field Parameters und Copilot im selben Segment | Heuristik, gezählt |  | 4 |
+| [TMDL](tmdl.md) | Field Parameters und TMDL im selben Segment | Heuristik, gezählt |  | 4 |
+| [Daten-WG](daten-wg.md) | Field Parameters und Daten-WG im selben Segment | Heuristik, gezählt |  | 4 |
+| [Calculation Groups](calculation-groups.md) | Field Parameters und Calculation Groups im selben Segment | Heuristik, gezählt |  | 3 |
+| [Tabular Editor](tabular-editor.md) | Field Parameters und Tabular Editor im selben Segment | Heuristik, gezählt |  | 3 |
+| [Performance](performance.md) | Field Parameters und Performance im selben Segment | Heuristik, gezählt |  | 3 |
+| [Translytical Task Flows](translytical-task-flows.md) | Field Parameters und Translytical Task Flows im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
 
@@ -67,7 +73,14 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Fakt | Power BI Update Januar 2026 | 2026-01 | 02:13 | auf die Sekunde | Field Parameters behalten jetzt eine aufgeklappte zweite Ebene bei, wenn zwischen Parametern gewechselt wird. | [▶](https://www.youtube.com/watch?v=TAM5AAZqh7k&t=133s) |
 | Meinung | Power BI Update Januar 2026 | 2026-01 | 03:19 | Abschnittsanfang | Artur König hält die Field-Parameter- und Quicktipp-Updates für die produktivsten Neuerungen dieses Monats. | [▶](https://www.youtube.com/watch?v=TAM5AAZqh7k&t=199s) |
 | Meinung | Denken in Tabellen | 2026-01 | 23:40 | Abschnittsanfang | Bei einem Ist-Budget-Vergleich mit unterschiedlicher Granularität von Kunde und Produkt sowie täglicher und monatlicher Frequenz wird eine flache Tabelle mit Field Parameters schnell unübersichtlich, während ein Sternschema die Zusammenführung vereinfacht. | [▶](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=1420s) |
+| Meinung | BI Thinkers Talk nr.69 | 2025-11 | 41:36 | auf die Sekunde | Gewünscht wird, Parametertabellen direkt im Report anlegen zu können, ohne das zentrale Datenmodell dafür zu erweitern. | [▶](https://www.youtube.com/watch?v=r416vanitYw&t=2496s) |
+| Warnung | BI Thinkers Talk nr.68 | 2025-10 | 27:08 | auf die Sekunde | Ein per TMDL duplizierter zweiter Field Parameter in derselben Parametertabelle funktionierte nicht, weil die Extended Properties offenbar nur auf einer Spalte zulässig sind. | [▶](https://www.youtube.com/watch?v=VD1N68Fhoco&t=1628s) |
+| Empfehlung | BI Thinkers Talk nr.68 | 2025-10 | 29:49 | auf die Sekunde | Als Workaround für zwei gleichzeitig zu steuernde Field Parameters wird eine übergeordnete Tabelle im Snowflake-Stil vorgeschlagen, die beide filtert. | [▶](https://www.youtube.com/watch?v=VD1N68Fhoco&t=1789s) |
+| Meinung | BI Thinkers Talk nr.68 | 2025-10 | 35:39 | auf die Sekunde | Field Parameters gelten als Komfortfeature; wo sie unbequem werden, weicht man ohnehin auf klassische Switch-Measures aus. | [▶](https://www.youtube.com/watch?v=VD1N68Fhoco&t=2139s) |
+| Meinung | Power BI Deep Dive: DAX UDF + TMDL | 2025-10 | 43:29 | auf die Sekunde | Eine UDF mit Binning-Logik lässt sich auf jede Spalte und jeden Wert anwenden und ist damit flexibler als Field Parameters, die vorab definiert werden müssen. | [▶](https://www.youtube.com/watch?v=0FPA1k5YiTs&t=2609s) |
 | Meinung | 10 Jahre Power BI | 2025-07 | 42:41 | auf die Sekunde | Mehrere Teilnehmer nennen Field Parameters als eines der wirkungsvollsten neuen Power-BI-Features, weil sie ein einzelnes Visual für verschiedene Kennzahlen und Achsen mehrfach nutzbar machen. | [▶](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=2561s) |
+| Fakt | BI Thinkers Talk nr.63 | 2025-06 | 32:36 | auf die Sekunde | Ein eigenes Measure "Top pro X" liefert nur für die ersten Einträge einen Wert und dient als Filter über nicht leere Werte. | [▶](https://www.youtube.com/watch?v=9VX4-lLa0EI&t=1956s) |
+| Empfehlung | BI Thinkers Talk nr.63 | 2025-06 | 56:09 | auf die Sekunde | Ein Eintrag im Feldparameter lässt sich per Rollenfilter ausblenden, was als eleganter Fallback für OLS dient. | [▶](https://www.youtube.com/watch?v=9VX4-lLa0EI&t=3369s) |
 | Fakt | Fabric & Power BI Quarterly · 2025 Q4 |  | 01:20 | auf die Sekunde | Field Parameters wurden im Juli 2025 als GA (General Availability) für Power BI angekündigt. | [▶](https://www.youtube.com/watch?v=9TsHkV8sIRo&t=80s) |
 
 ## Dokumente
@@ -79,13 +92,17 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Power BI Update Juli 2025](https://www.youtube.com/watch?v=TkxwcAyBGUM) | 2025-07-01 | nur-zeitstempel | [04:27](https://www.youtube.com/watch?v=TkxwcAyBGUM&t=267s) |
 | [Field Parameter (Feldparameter) in Power BI richtig nutzen - „Werte des ausgewählten Felds anzeigen“](https://www.youtube.com/watch?v=v8dvnqqa7f8) | 2026-02-01 | kernaussagen+zeitstempel | [00:30](https://www.youtube.com/watch?v=v8dvnqqa7f8&t=30s) |
 | [TMDL Magie: Multi Parameter Tabelle - Feldparameter Next Level! \| Power BI Tutorial](https://www.youtube.com/watch?v=sShNdgnHjr4) | 2025-10-01 | nur-zeitstempel | [00:01](https://www.youtube.com/watch?v=sShNdgnHjr4&t=1s) |
-| [BI Thinkers Talk nr.68](https://www.youtube.com/watch?v=VD1N68Fhoco) | 2025-10-01 | nur-zeitstempel | [24:03](https://www.youtube.com/watch?v=VD1N68Fhoco&t=1443s) · [27:20](https://www.youtube.com/watch?v=VD1N68Fhoco&t=1640s) · [29:09](https://www.youtube.com/watch?v=VD1N68Fhoco&t=1749s) |
+| [BI Thinkers Talk nr.68](https://www.youtube.com/watch?v=VD1N68Fhoco) | 2025-10-01 | kernaussagen+zeitstempel | [24:03](https://www.youtube.com/watch?v=VD1N68Fhoco&t=1443s) · [27:20](https://www.youtube.com/watch?v=VD1N68Fhoco&t=1640s) · [29:09](https://www.youtube.com/watch?v=VD1N68Fhoco&t=1749s) |
 | [BI Thinkers Talk n.73](https://www.youtube.com/watch?v=pOJpXxsfUt0) | 2026-02-01 | kernaussagen+zeitstempel | [24:12](https://www.youtube.com/watch?v=pOJpXxsfUt0&t=1452s) · [59:01](https://www.youtube.com/watch?v=pOJpXxsfUt0&t=3541s) |
 | [10 Jahre Power BI](https://www.youtube.com/watch?v=ZaDd1uxeLbI) | 2025-07-01 | kernaussagen+zeitstempel | [42:37](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=2557s) · [47:19](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=2839s) · [1:11:57](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=4317s) |
 | [BI Thinkers Talk nr.64](https://www.youtube.com/watch?v=4VVNDNusq4U) | 2025-07-01 | kernaussagen+zeitstempel | [01:45](https://www.youtube.com/watch?v=4VVNDNusq4U&t=105s) · [03:20](https://www.youtube.com/watch?v=4VVNDNusq4U&t=200s) |
-| [Power BI von A bis Z — Einsteiger-Guide (End-to-End)](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-08-31 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=07%20%C2%B7%20Interaktivit%C3%A4t%20%2A%C2%B7%20UX%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Bookmark%20Navigator) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Field%20Parameters%20f%C3%BCr%20Dimensionen) |
-| [Power BI Deep Dive: DAX UDF + TMDL](https://www.youtube.com/watch?v=0FPA1k5YiTs) | 2025-10-01 | nur-zeitstempel | [42:41](https://www.youtube.com/watch?v=0FPA1k5YiTs&t=2561s) |
-| [BI Thinkers Talk nr.63](https://www.youtube.com/watch?v=9VX4-lLa0EI) | 2025-06-01 | nur-zeitstempel | [29:33](https://www.youtube.com/watch?v=9VX4-lLa0EI&t=1773s) |
+| [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Slicer%3A%20was%20sich%20im%20November%202026%20ge%C3%A4ndert%20hat) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Neu%20seit%202025%2F26) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Interaktivit%C3%A4t%20konkret) |
+| [MockupKitchen byDatenWG: Dokumentation](https://datenwgknowledgekitchen.com/mockupkitchen-doku.html) | 2026-12-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#:~:text=Einfach%20oder%20alle%20Optionen) |
+| [MockupKitchen byDatenWG — Documentation](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html) | 2026-12-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=Simple%20or%20all%20options) |
+| [Power BI Deep Dive: DAX UDF + TMDL](https://www.youtube.com/watch?v=0FPA1k5YiTs) | 2025-10-01 | kernaussagen+zeitstempel | [42:41](https://www.youtube.com/watch?v=0FPA1k5YiTs&t=2561s) |
+| [BI Thinkers Talk nr.63](https://www.youtube.com/watch?v=9VX4-lLa0EI) | 2025-06-01 | kernaussagen+zeitstempel | [29:33](https://www.youtube.com/watch?v=9VX4-lLa0EI&t=1773s) |
+| [BI Thinkers Talk nr.83](https://www.youtube.com/watch?v=sR9tv-X0Pd0) | 2026-10-01 | kernaussagen+zeitstempel | [07:57](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=477s) |
+| [Power BI Update Oktober 2026](https://www.youtube.com/watch?v=n2j_NJVb-GE) | 2026-10-01 | nur-metadaten | — |
 
 ## Hinweise
 

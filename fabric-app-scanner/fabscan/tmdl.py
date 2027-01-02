@@ -59,6 +59,11 @@ class Model:
     problems: list = field(default_factory=list)
     workspace_id: str = ""
 
+    def rls_roles(self) -> list[str]:
+        """Rollen, die Zeilen einschränken: mindestens eine tablePermission mit Filterausdruck. Eine Rolle nur mit
+        modelPermission (oder nur mit Objekt-Sicherheit) ist keine Zeilensicherheit. Einzige Zählung für Befunde und Bericht."""
+        return [r for r, perms in self.roles.items() if any(str(f or "").strip() for _t, f in perms or [])]
+
     def add_helper(self, table: str, column: str) -> None:
         if table and column:
             self.helper_columns.add((table.lower(), column.lower()))
@@ -240,14 +245,27 @@ def _parse_relationships(path: str, model: Model) -> None:
                 model.add_helper(*split_column_ref(m.group(2)))
 
 
+_ROLE_PROP = re.compile(r"(?:columnPermission|annotation|extendedProperty)\s|metadataPermission\s*:")
+
+
 def _parse_roles(folder: str, rel_base: str, model: Model) -> None:
     for fn in sorted(os.listdir(folder)):
         if not fn.endswith(".tmdl"):
             continue
         role = None
+        perm_indent = None                       # offene tablePermission: ihr Filter kann in den Folgezeilen stehen
         with open(os.path.join(folder, fn), encoding="utf-8-sig", errors="replace") as fh:
             for raw in fh:
                 s = raw.strip()
+                indent = len(raw) - len(raw.lstrip())
+                if perm_indent is not None and s:
+                    if indent > perm_indent and not _ROLE_PROP.match(s):
+                        if not s.startswith("```"):
+                            table, expr = model.roles[role][-1]
+                            model.roles[role][-1] = (table, (expr + "\n" + s).strip())
+                        continue
+                    if indent <= perm_indent:
+                        perm_indent = None
                 m = re.match(r"^role\s+(.+)$", s)
                 if m:
                     role = unquote_table(m.group(1))
@@ -255,7 +273,8 @@ def _parse_roles(folder: str, rel_base: str, model: Model) -> None:
                     continue
                 m = re.match(r"^tablePermission\s+('(?:[^']|'')+'|\S+)\s*=\s*(.*)$", s)
                 if m and role:
-                    model.roles[role].append((unquote_table(m.group(1)), m.group(2)))
+                    model.roles[role].append((unquote_table(m.group(1)), m.group(2).strip("`").strip()))
+                    perm_indent = indent
 
 
 def _parse_bim(path: str, model: Model) -> None:

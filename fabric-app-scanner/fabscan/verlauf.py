@@ -10,7 +10,7 @@ import datetime as _dt
 import json
 import os
 
-from . import themen
+from . import config, themen
 
 HISTORY_FILE = "verlauf.json"
 HISTORY_MAX = 52
@@ -53,7 +53,8 @@ def compare(apps, previous: dict | None, run_date: str | None = None) -> dict:
     cur = {}                       # id → (client, open?)
     for a in apps:
         for f in a.findings + a.accepted:
-            cur[f.id] = (a.name, _open(f.severity, f.status))
+            # zwei Personen, gleicher Pfad: eine ID. Offen, solange einer der Befunde offen ist
+            cur[f.id] = (a.name, _open(f.severity, f.status) or cur.get(f.id, ("", False))[1])
     if not previous:
         return {"previous": None, "first_seen": {i: today for i in cur}}
     rows = previous["findings"]
@@ -64,7 +65,7 @@ def compare(apps, previous: dict | None, run_date: str | None = None) -> dict:
         fid = r.get("finding_id")
         if not fid:
             continue
-        prev[fid] = (r.get("client", ""), _open(r.get("severity", ""), r.get("status", "")))
+        prev[fid] = (r.get("client", ""), _open(r.get("severity", ""), r.get("status", "")) or prev.get(fid, ("", False))[1])
         seen[fid] = r.get("first_seen") or r.get("run_date") or prev_date
     first_seen = {i: seen.get(i, today) for i in cur}
     cur_clients = {a.name for a in apps}
@@ -77,7 +78,7 @@ def compare(apps, previous: dict | None, run_date: str | None = None) -> dict:
     fixed = [i for i in open_prev - open_now if i not in accepted_ids and prev[i][0] in cur_clients]
     newly_accepted = [i for i in open_prev if i in accepted_ids]
     return {
-        "previous": {"date": prev_date, "path": previous.get("_path", ""), "run_id": previous.get("run_id", ""),
+        "previous": {"date": prev_date, "path": config.short_path(previous.get("_path", "")), "run_id": previous.get("run_id", ""),
                      "clients": len(prev_clients), "coverage": previous.get("coverage")},
         "first_seen": first_seen,
         "neu": len(open_now - open_prev),

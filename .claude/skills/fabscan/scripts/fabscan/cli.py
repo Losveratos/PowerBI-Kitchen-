@@ -131,6 +131,7 @@ def cmd_scan(argv) -> int:
         print(f"Herkunft: {err}", file=sys.stderr)
         return 2
     her = herkunft.pruefen(apps, cat, a.klarnamen)
+    herkunft.pseudonymize(apps, a.klarnamen)
     for n in cat.notes:
         print(f"Hinweis {n}", file=sys.stderr)
     settings = _severity(apps, cfg.severity, app_sev)
@@ -252,7 +253,7 @@ def _apply_ausnahmen(apps, path: str, *folders: str) -> dict:
     except (OSError, ValueError) as err:
         raise ValueError(f"Ausnahmen-Datei {path} nicht lesbar: {err}") from None
     info = ausnahmen.apply(apps, rules)
-    info.update({"datei": path, "warnungen": warns})
+    info.update({"datei": config.short_path(path, *folders), "warnungen": warns})
     for w in warns:
         print(f"Hinweis Ausnahmen: {w}", file=sys.stderr)
     return info
@@ -313,6 +314,8 @@ def cmd_fetch(argv, fetcher=None) -> int:
                     help="ohne Trend und ohne verlauf.json")
     ap.add_argument("--klarnamen", action="store_true",
                     help="Nutzerkennungen im Klartext (Standard: Pseudonym, App-IDs bleiben)")
+    ap.add_argument("--rohdaten", action="store_true",
+                    help="Modelle und Abfragen im Wortlaut unter rohdaten/ im Ausgabeordner speichern (Standard: nicht)")
     ap.add_argument("--config", help=f"{config.FILE_NAME} mit severity (Standard: {config.FILE_NAME} im aktuellen Ordner)")
     ap.add_argument("--herkunft-offline", dest="herkunft_offline", action="store_true",
                     help="Herkunft nur aus den Modellen, ohne Dataflows und Shortcuts nachzuladen")
@@ -340,9 +343,10 @@ def cmd_fetch(argv, fetcher=None) -> int:
         ids = f.workspaces(a.workspace)
         print(f"2 · Modelle ({f.source})")
         results = f.scan(ids)
-        os.makedirs(raw, exist_ok=True)
-        with open(os.path.join(raw, "scan.json"), "w", encoding="utf-8") as fh:
-            json.dump(results, fh, ensure_ascii=False, default=str)
+        if a.rohdaten:
+            os.makedirs(raw, exist_ok=True)
+            with open(os.path.join(raw, "scan.json"), "w", encoding="utf-8") as fh:
+                json.dump(results, fh, ensure_ascii=False, default=str)
         models = scanapi.load_scan(results)
         print(f"  {len(models)} Semantikmodelle, {sum(m.measure_count for m in models)} Measures")
         if models and not any(m.tables for m in models) and f.mode == "admin":
@@ -353,9 +357,10 @@ def cmd_fetch(argv, fetcher=None) -> int:
         rows, counts = f.logs_all(mons, a.days, a.include_reports, a.log_table)
         for label, n in counts:
             print(f"  {label}: {n} verschiedene Abfragen")
-        with open(os.path.join(raw, "abfragen.json"), "w", encoding="utf-8") as fh:
-            # wie der Bericht: Nutzerkennungen nur als Pseudonym, Klartext allein mit --klarnamen
-            json.dump(querylog.pseudonymize_rows(rows, a.klarnamen), fh, ensure_ascii=False, default=str)
+        if a.rohdaten:
+            with open(os.path.join(raw, "abfragen.json"), "w", encoding="utf-8") as fh:
+                # wie der Bericht: Nutzerkennungen nur als Pseudonym, Klartext allein mit --klarnamen
+                json.dump(querylog.pseudonymize_rows(rows, a.klarnamen), fh, ensure_ascii=False, default=str)
     except fetch.FetchError as e:
         print(f"\nAbbruch: {e}", file=sys.stderr)
         return 2
@@ -363,6 +368,7 @@ def cmd_fetch(argv, fetcher=None) -> int:
     log_apps = tenant.scan_tenant(models, querylog.clients(entries, include_reports=a.include_reports), a.klarnamen)
     cat = _catalog(a, f.tenant_id(), online=None if a.herkunft_offline else f)
     her = herkunft.pruefen(log_apps, cat, a.klarnamen)
+    herkunft.pseudonymize(log_apps, a.klarnamen)
     f.notes += [n for n in cat.notes if n not in f.notes]
     settings = _severity(log_apps, cfg.severity)
     scope = "Tenant" if f.mode == "admin" else "Workspaces"
@@ -392,10 +398,15 @@ def cmd_fetch(argv, fetcher=None) -> int:
           "Das ist kein Ergebnis „alles in Ordnung“.")
     for n in f.notes:
         print(f"\nHinweis: {n}")
+    saved = (f"{raw} (Modelle und Abfragen im Wortlaut, nicht mit dem Bericht weitergeben)" if a.rohdaten
+             else "nicht gespeichert (mit --rohdaten)")
     print(f"\nBericht:          {paths['html']}\nZusammenfassung:  {paths['md']}\n"
           f"Daten:            {paths['json']} · {paths['csv']}\n"
-          f"Rohdaten:         {raw} (Modelle und Abfragen im Wortlaut, nicht mit dem Bericht weitergeben)\n"
+          f"Rohdaten:         {saved}\n"
           f"Angemeldet über:  {f.auth.method or '–'}")
+    if not a.rohdaten and os.path.isdir(raw) and os.listdir(raw):
+        print(f"Hinweis: In {raw} liegen noch Modelle und Abfragetexte aus einem früheren Lauf. fabscan löscht sie nicht; "
+              "wer sie nicht mehr braucht, entfernt den Ordner von Hand.", file=sys.stderr)
     _report_ausnahmen(extra["ausnahmen"])
     return _fail_code(log_apps, a.fail_on, a.fail_unchecked)
 

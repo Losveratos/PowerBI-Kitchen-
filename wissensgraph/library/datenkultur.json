@@ -3,23 +3,32 @@
  "name": "Datenkultur",
  "typ": "thema",
  "slug": "datenkultur",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenkultur.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenkultur.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/datenkultur.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/datenkultur.json",
- "dokumente_gesamt": 9,
- "kernaussagen_gesamt": 15,
- "mit_kernaussagen": 9,
+ "dokumente_gesamt": 10,
+ "kernaussagen_gesamt": 51,
+ "mit_kernaussagen": 20,
  "aliase": [
   "Data Culture",
   "Data Literacy",
   "Datenkompetenz"
  ],
- "einordnung": "In manchen Organisationskulturen wird praktisch jede Anforderung aus dem Fachbereich automatisch als Prio 1 eingestuft. (Stand 2025-11) In der Praxis wurden eingestellte Data Scientisten oft für Automatisierung beziehungsweise Data Engineering statt für Machine-Learning-Modelle eingesetzt, was sie unglücklich machte, dem Unternehmen aber half. (Stand 2025-11) Julia empfiehlt, gezielt in Schulung und kulturellen Wandel der Belegschaft zu investieren, damit KI-Initiativen nicht zu Frust unter den Mitarbeitenden führen. (Stand 2026-05)",
+ "einordnung": "Weil sich das Tool auf wenige KPIs konzentriert, sind die benötigten Daten sehr schlank und die Datenaufbereitung bleibt einfach. (Stand 2026-08) Kunden können mit dem Tool asynchron kommentieren, sodass das gemeinsame Meeting bereits vorbereitet ist. (Stand 2026-08) Team Happiness gilt laut der Runde als starker Indikator für gute Softwarequalität. (Stand 2026-10)",
  "nachbarn": [
+  {
+   "id": "topic:datenmodellierung",
+   "name": "Datenmodellierung",
+   "kantentyp": "setzt-voraus",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 0,
+   "beleg": "die Organisation hat einen großen Einfluss auf mein Datenmodell",
+   "datei": "datenmodellierung.md"
+  },
   {
    "id": "topic:ki",
    "name": "KI",
@@ -28,17 +37,53 @@
    "gemeinsame_segmente": 3,
    "beleg": "",
    "datei": "ki.md"
+  },
+  {
+   "id": "topic:schulung",
+   "name": "Schulung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "schulung.md"
   }
  ],
  "kernaussagen": [
   {
+   "typ": "Fakt",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 1282,
+   "zeit": "21:22",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1282s",
+   "aussage": "Team Happiness gilt laut der Runde als starker Indikator für gute Softwarequalität."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 3207,
+   "zeit": "53:27",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=3207s",
+   "aussage": "Ein mitlaufendes Transkript in Workshops kann dazu führen, dass Teilnehmende weniger offen reden und sich selbst zensieren."
+  },
+  {
    "typ": "Meinung",
    "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
    "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 200,
-   "zeit": "03:20",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=200s",
-   "aussage": "Datenentscheidungen sollen nachvollziehbar bleiben, weshalb bewusst vermieden wird, Analysen als Blackbox darzustellen, aus der man sich zurückzieht."
+   "sekunde": 698,
+   "zeit": "11:38",
+   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=698s",
+   "aussage": "Die Visualisierung lenkt die Teamarbeit auf Evidenzen, also besondere Erfolge und Schmerzpunkte, statt auf das allgemeine Ganze."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
+   "dokument_id": "yt:oh-3_65IQ2Q",
+   "sekunde": 795,
+   "zeit": "13:15",
+   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=795s",
+   "aussage": "Gasber sieht KI als massive Führungsaufgabe: Teams mit Daten sollten aus ihren Silos geholt und zu einer gemeinsamen Datensicht geführt werden."
   },
   {
    "typ": "Meinung",
@@ -50,6 +95,60 @@
    "aussage": "Dataflows eignen sich weiterhin gut fuer Citizen Developer, weil Fachbereiche dadurch ueber Tabellen, Quellen und Transformationen mit dem Datenteam kommunizieren lernen."
   },
   {
+   "typ": "Fakt",
+   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
+   "dokument_id": "yt:oh-3_65IQ2Q",
+   "sekunde": 1066,
+   "zeit": "17:46",
+   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1066s",
+   "aussage": "Weil sich das Tool auf wenige KPIs konzentriert, sind die benötigten Daten sehr schlank und die Datenaufbereitung bleibt einfach."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
+   "dokument_id": "yt:oh-3_65IQ2Q",
+   "sekunde": 1340,
+   "zeit": "22:20",
+   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1340s",
+   "aussage": "Kunden können mit dem Tool asynchron kommentieren, sodass das gemeinsame Meeting bereits vorbereitet ist."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
+   "dokument_id": "yt:oh-3_65IQ2Q",
+   "sekunde": 2767,
+   "zeit": "46:07",
+   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=2767s",
+   "aussage": "Konzerne sollten ihre guten Mitarbeiter bei KI-Experimenten mitnehmen und nicht zu restriktiv sein, sonst verlieren sie sie."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 351,
+   "zeit": "05:51",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=351s",
+   "aussage": "Ein Kernproblem im Rebuild-Cycle ist, dass neue Anforderungen des Fachbereichs zu lange dauern und der Fachbereich sich dann mit Excel selbst hilft."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 195,
+   "zeit": "03:15",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=195s",
+   "aussage": "Daten sind nicht objektiv, weil schon Erhebung, Verarbeitung und Darstellung Interpretation enthalten; deshalb braucht es Kontext durch Visualisierung und Erklärung."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 363,
+   "zeit": "06:03",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=363s",
+   "aussage": "Daten sollen laut Keil nicht die Lösung liefern, sondern Ideen, Input und Inspiration für das Gespräch."
+  },
+  {
    "typ": "Empfehlung",
    "dokument": "GxP Talk - KI im regulierten Umfeld?",
    "dokument_id": "yt:XtH4JqTwaqM",
@@ -57,6 +156,60 @@
    "zeit": "42:11",
    "url": "https://www.youtube.com/watch?v=XtH4JqTwaqM&t=2531s",
    "aussage": "Julia empfiehlt, gezielt in Schulung und kulturellen Wandel der Belegschaft zu investieren, damit KI-Initiativen nicht zu Frust unter den Mitarbeitenden führen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 478,
+   "zeit": "07:58",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=478s",
+   "aussage": "Wer KI-Projekte angeht, darf die Grundlagen und Pflichtaufgaben davor nicht vergessen; KI macht aus einer Exceltabelle keinen Innovationssprung."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 1050,
+   "zeit": "17:30",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1050s",
+   "aussage": "In GxP-Projekten zeigt sich laut einer Teilnehmerin keine Angst vor Veränderung, sondern ein Bewusstsein für die Verantwortung."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 1673,
+   "zeit": "27:53",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1673s",
+   "aussage": "Praktischen Anwendern fehlt oft die Zeit, Prototypen anzusehen und Feedback zu geben."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 2978,
+   "zeit": "49:38",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=2978s",
+   "aussage": "Fehlende Transparenz und Dokumentation werden als technische Schulden betrachtet, nicht nur schlechter Code."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 3177,
+   "zeit": "52:57",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=3177s",
+   "aussage": "Einer der Wünsche lautet, Veränderungen graduell statt schlagartig einzuführen, weil zu schlagartige Veränderungen die Akzeptanz blockieren."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 3376,
+   "zeit": "56:16",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=3376s",
+   "aussage": "Gewünscht wird ein festes Zeitbudget von 10 bis 20 Prozent für Mitarbeitende, um in Projekten mitzuwirken und Wissen aufzubauen."
   },
   {
    "typ": "Meinung",
@@ -68,13 +221,31 @@
    "aussage": "Ob Fachbereiche selbst Datenmodelle bauen oder diese Aufgabe delegieren, hängt laut Ulrik stark von der Unternehmenskultur und der technischen Affinität der Beteiligten ab."
   },
   {
+   "typ": "Empfehlung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 781,
+   "zeit": "13:01",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=781s",
+   "aussage": "Wenn jemand die Ownership für eine Kunden- oder Artikeldimension als Datenprodukt übernimmt, muss er sie aufbereiten, bereitstellen und dokumentieren."
+  },
+  {
    "typ": "Meinung",
    "dokument": "Datenmodellierung ist Governance",
    "dokument_id": "yt:lH_-A8NAQ-k",
    "sekunde": 993,
    "zeit": "16:33",
    "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=993s",
-   "aussage": "Laut einem Zitat von Lars Schreiber gehören die Daten nicht der IT, sondern dem Fachbereich."
+   "aussage": "Datenverantwortung liegt laut dem zitierten Standpunkt bei den Fachbereichen, nicht bei der IT."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 1192,
+   "zeit": "19:52",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1192s",
+   "aussage": "In hierarchischen Organisationen wird Anforderungen der obersten Person kaum widersprochen, weil die Frage durch ihr Stellen schon beantwortet wirkt."
   },
   {
    "typ": "Fakt",
@@ -83,25 +254,43 @@
    "sekunde": 1218,
    "zeit": "20:18",
    "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1218s",
-   "aussage": "In manchen Organisationskulturen wird praktisch jede Anforderung aus dem Fachbereich automatisch als Prio 1 eingestuft."
+   "aussage": "Fachbereiche kennen in der Praxis oft nur Priorität 1 für ihre Anforderungen, sodass Anforderungen gemeinsam sortiert werden müssen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 1223,
+   "zeit": "20:23",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1223s",
+   "aussage": "Ein Canvas, der nach Entscheidung und Impact einer gewünschten Kennzahl fragt, kann helfen, die Dringlichkeit von Anforderungen realistisch einzuordnen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 1442,
+   "zeit": "24:02",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=1442s",
+   "aussage": "Wenn mehr Menschen mit Daten arbeiten, verlagert sich die Aufgabe auf Orchestrierung und Leitplanken, damit alle die richtigen Schlüsse ziehen."
   },
   {
    "typ": "Meinung",
    "dokument": "Datenmodellierung ist Governance",
    "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 1434,
-   "zeit": "23:54",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1434s",
-   "aussage": "Datenprozesse müssen vom Business selbst entdeckt und genutzt werden, sonst wirkt es schnell so, als wolle die IT dem Business etwas vorschreiben."
+   "sekunde": 1554,
+   "zeit": "25:54",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1554s",
+   "aussage": "Informationen werden auf dem Weg ins C-Level oft gefiltert, weil Kritik nicht nach oben getragen wird."
   },
   {
    "typ": "Meinung",
    "dokument": "Datenmodellierung ist Governance",
    "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 1737,
-   "zeit": "28:57",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1737s",
-   "aussage": "Um relevant zu bleiben, muss sich Business Intelligence dringend mit Organisationsthemen statt nur mit Technik befassen."
+   "sekunde": 1681,
+   "zeit": "28:01",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1681s",
+   "aussage": "Dezentralisierung wird als Weg vorgeschlagen: Wer Verantwortung für einzelne Datenprodukte bei einzelnen Personen belässt, spart Entscheidungsrunden mit vielen Beteiligten."
   },
   {
    "typ": "Meinung",
@@ -110,25 +299,106 @@
    "sekunde": 1793,
    "zeit": "29:53",
    "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1793s",
-   "aussage": "Die Organisation und ihre Denkweise haben einen großen Einfluss darauf, wie ein Datenmodell aufgebaut wird, etwa ob es eine zentrale Kundendimension oder ein zentrales Data Warehouse gibt."
+   "aussage": "Die Organisation und ihr Mindset beeinflussen das Datenmodell, zum Beispiel ob es eine zentrale Kundendimension oder ein zentrales Data Warehouse gibt."
   },
   {
    "typ": "Meinung",
    "dokument": "Datenmodellierung ist Governance",
    "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 2161,
-   "zeit": "36:01",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=2161s",
-   "aussage": "Fachanwender und Führungskräfte steigen bei technischen Erklärungen zu ETL, Tools und KI häufig schon nach wenigen Sätzen aus dem Gespräch aus."
+   "sekunde": 1837,
+   "zeit": "30:37",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1837s",
+   "aussage": "Die Forderung, immer Realtime-Daten zu haben, wird als Hype hinterfragt; oft reichen vortagesaktuelle Daten für Entscheidungen."
   },
   {
-   "typ": "Fakt",
+   "typ": "Empfehlung",
    "dokument": "Datenmodellierung ist Governance",
    "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 2375,
-   "zeit": "39:35",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=2375s",
-   "aussage": "In der Praxis wurden eingestellte Data Scientisten oft für Automatisierung beziehungsweise Data Engineering statt für Machine-Learning-Modelle eingesetzt, was sie unglücklich machte, dem Unternehmen aber half."
+   "sekunde": 2176,
+   "zeit": "36:16",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=2176s",
+   "aussage": "Eine einfachere gemeinsame Sprache zwischen Fachanwendern, BI und IT würde viele Missverständnisse früh verhindern."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 2353,
+   "zeit": "39:13",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=2353s",
+   "aussage": "Gesparte Arbeitszeit durch KI soll nach Stefan Werner für kontinuierliche Weiterbildung genutzt werden, und er würde das von Mitarbeitenden erwarten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 2544,
+   "zeit": "42:24",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=2544s",
+   "aussage": "Datenmodellierung ist oft gar nicht so technisch, sondern ein Kommunikations- und Organisationsthema."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 2725,
+   "zeit": "45:25",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=2725s",
+   "aussage": "KI- und Digitalisierungsprojekte scheitern laut Stefan Werner häufig am inneren Widerstand der Beschäftigten, die für sich keinen Mehrwert sehen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 133,
+   "zeit": "02:13",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=133s",
+   "aussage": "Für Alexander Arvidsson geht es bei Daten und Power BI nicht um das Werkzeug, sondern um die Menschen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 286,
+   "zeit": "04:46",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=286s",
+   "aussage": "Daten erzählen laut Alexander Arvidsson keine Geschichte, die der Erzähler nicht erzählen wollte."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 810,
+   "zeit": "13:30",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=810s",
+   "aussage": "Der Wunsch nach Tabellen statt Grafiken hängt für Alexander Arvidsson mit fehlendem Vertrauen in die Daten zusammen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1932,
+   "zeit": "32:12",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1932s",
+   "aussage": "Governance bedeutet Befähigung; wird sie als Hindernis erlebt, wurde sie nach Alexander Arvidssons Ansicht falsch implementiert."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 1247,
+   "zeit": "20:47",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1247s",
+   "aussage": "Es soll keine Trennung mehr zwischen IT und Fachabteilungen geben, beide Bereiche müssen enger verzahnt zusammenarbeiten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 1725,
+   "zeit": "28:45",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1725s",
+   "aussage": "Self-Service braucht neben dem Werkzeug auch eine Selbstbedienungskultur, die in der Organisation tatsächlich gelebt wird."
   },
   {
    "typ": "Meinung",
@@ -159,12 +429,84 @@
   },
   {
    "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 663,
+   "zeit": "11:03",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=663s",
+   "aussage": "IT und Fachbereich sollten an einen Tisch geholt werden, um Vorurteile abzubauen und gemeinsame Ziele zu klären."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 690,
+   "zeit": "11:30",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=690s",
+   "aussage": "Hürden abbauen heißt, Mitarbeitenden die Daten in dem Umfang bereitzustellen, den sie brauchen, damit sie nicht aufwendige Umwege bauen müssen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 1889,
+   "zeit": "31:29",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=1889s",
+   "aussage": "Fabric kann Data Mesh unterstützen, aber nur wenn das Know-how in den Fachbereichen vorhanden ist und nicht umgekehrt erst die Plattform eingeführt wird."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 536,
+   "zeit": "08:56",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=536s",
+   "aussage": "Für Power BI im Unternehmen wird ein Sponsor aus dem Top-Management empfohlen, der die Sache fördert und Rückendeckung gibt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 660,
+   "zeit": "11:00",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=660s",
+   "aussage": "Die interne Power-BI-Community trifft sich im Moment alle zwei Wochen, um unternehmensweite Themen wie KPIs zu besprechen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 732,
+   "zeit": "12:12",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=732s",
+   "aussage": "Zum Start einer Community braucht es mindestens zwei Personen, die für das Thema brennen; langfristig soll sie sich selbst tragen und den Aufwand senken."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 1032,
+   "zeit": "17:12",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=1032s",
+   "aussage": "Ohne praktische Anwendung stirbt das Thema; nur konstantes Üben macht besser, vergleichbar mit der Fitnessstudio-Mitgliedschaft."
+  },
+  {
+   "typ": "Empfehlung",
    "dokument": "Microsoft Power BI Einführung | Florian Wiefel | Hans-Ulrik Harnisch | M365 Summit Mai 2022",
    "dokument_id": "yt:Z8vpSSOmG24",
    "sekunde": 2101,
    "zeit": "35:01",
    "url": "https://www.youtube.com/watch?v=Z8vpSSOmG24&t=2101s",
    "aussage": "Bevor ein Bericht gebaut wird, soll zunächst geklärt werden, warum ein Nutzer ihn braucht und was er damit erreichen will."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 400,
+   "zeit": "06:40",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=400s",
+   "aussage": "Dass Fachbereiche kuratierte Tabellen per Link selbst weiterverarbeiten können, bringt sie laut Genz auf Fabric."
   }
  ],
  "dokumente": [
@@ -294,10 +636,25 @@
    ]
   },
   {
+   "id": "page:power-bi-on-claude",
+   "titel": "Power BI on Claude",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.024,
+   "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Die%20Daten-WG",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:AX7b8_aNekw",
    "titel": "Daten-WG 2026 Lineup",
    "datum": "2026-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=AX7b8_aNekw",
    "sprungmarken": [

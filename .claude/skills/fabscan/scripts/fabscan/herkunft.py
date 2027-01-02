@@ -87,10 +87,21 @@ def new_cont(kind, **kw):
     return c
 
 
+# Zeichenketten zuerst (auch #"Name", "" als Escape), damit // in einer Adresse kein Kommentar ist
+RE_M_COMMENT = re.compile(r'"[^"]*(?:""[^"]*)*(?:"|\Z)|//[^\n]*|/\*.*?(?:\*/|\Z)', re.S)
+
+
+def mask_m_comments(text: str) -> str:
+    """Kommentare im M-Code durch Leerzeichen ersetzen (Länge und Zeilen bleiben). Auskommentierter Code ist keine
+    Quelle und kein Verweis."""
+    return RE_M_COMMENT.sub(lambda m: m.group(0) if m.group(0)[0] == '"' else re.sub(r"[^\n]", " ", m.group(0)), text or "")
+
+
 def process_chunk(text, params, start=None):
-    """Liest einen Codeblock (eine Abfrage, Partition oder Expression).
+    """Liest einen Codeblock (eine Abfrage, Partition oder Expression), Kommentare zählen nicht.
     Rückgabe: (refs, letzter Container, braucht_vererbung)
     refs: ("table", cont, schema, table) | ("item", cont) | ("dataflow", id, ws) | ("source", func, a1, a2)"""
+    text = mask_m_comments(text)
     events = [(m.start(), "call", m) for m in RE_CALL.finditer(text)]
     for name, rx in RE_NAVS:
         events += [(m.start(), name, m) for m in rx.finditer(text)]
@@ -225,7 +236,8 @@ RE_OLD_TARGET = re.compile(r"\[\s*Target\s*=\s*(#\"(?:[^\"]|\"\")+\"|[A-Za-z_][\
 
 def parse_mashup(doc):
     """M-Section-Dokument eines Dataflows → (inputs, outputs) als Listen von refs."""
-    matches = list(RE_SHARED.finditer(doc or ""))
+    doc = mask_m_comments(doc)
+    matches = list(RE_SHARED.finditer(doc))
     if not matches:
         return [], []
     header = doc[:matches[0].start()]
@@ -288,7 +300,6 @@ M_LIBRARY = {
 }
 RE_FUNC = re.compile(r"(?<![\w.#\"])([A-Z][A-Za-z0-9_]*(?:\.[A-Z][A-Za-z0-9_]*)+)\s*\(")
 RE_STRING = re.compile(r'"(?:[^"]|"")*"')
-RE_COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
 RE_EMBEDDED = re.compile(r"Binary\.FromText\s*\(|Json\.Document\s*\(\s*Binary\.Decompress|Table\.FromRows\s*\(\s*Json\.Document")
 RE_TABLE_ROWS = re.compile(r"#table\s*\((?:[^{]*?\{[^}]*\}|\s*type\s+table\s*\[[^\]]*\])\s*,\s*\{\s*\{")
 EMPTY_ENTER_DATA = ("i44FAA==",)          # „Daten eingeben“ ohne Zeilen (typisch für Kennzahlen-Tabellen)
@@ -296,8 +307,8 @@ EMPTY_ENTER_DATA = ("i44FAA==",)          # „Daten eingeben“ ohne Zeilen (ty
 
 def classify_m(text: str) -> tuple[str, str]:
     """M-Code ohne erkannte Quelle einordnen: (art, detail). art: eingebettet | unbekannt | erzeugt."""
-    raw = text or ""
-    masked = RE_STRING.sub('""', RE_COMMENT.sub("", raw))
+    raw = mask_m_comments(text)
+    masked = RE_STRING.sub('""', raw)
     unknown = []
     for f in RE_FUNC.findall(masked):
         if f.split(".")[0] not in M_LIBRARY and f not in unknown:
@@ -596,6 +607,9 @@ class Graph:
         """tables: {Tabelle: [{"name", "kind", "body", "entityName", "schemaName", "expressionSource"}]}."""
         self.add_node(art, name, "SemanticModel", ws_id)
         self.ctx.update(art=art, name=name, ws=(ws_id or "").lower() or None)
+        expressions = {k: mask_m_comments(v) for k, v in expressions.items()}
+        tables = {t: [dict(p, body=mask_m_comments(p["body"])) if p["kind"] == "m" else p for p in plist]
+                  for t, plist in tables.items()}
         params = find_params(expressions)
         chunks = dict(expressions)
         for t, plist in tables.items():
@@ -764,7 +778,7 @@ def analyse(model, catalog: Catalog | None = None, item_id: str = "") -> ModelOr
         before = len(cat.loaded) + len(cat.denied)
         g = Graph(cat)
         g.add_shortcuts(cat.shortcuts)
-        for d in cat.docs.values():
+        for d in list(cat.docs.values()):       # add_mashup kann Workspaces nachladen und cat.docs dabei erweitern
             g.add_mashup(d)
         tnodes = g.add_model(art, model.name, ws, getattr(model, "expressions", {}) or {}, parts)
         if not cat.loader:
@@ -854,27 +868,109 @@ def source_rule(node: dict) -> str:
     return "LIN-SRC-EXTERNAL"
 
 
-# Name bis zum nächsten Pfadtrenner (auch mit Leerzeichen): Laufwerk, UNC-Freigabe, macOS und Linux
-RE_USER_PATH = re.compile(r"(?i)((?:[A-Za-z]:|\\\\[^\\/\"'\r\n]+)?[\\/]+(?:Users|Benutzer|home|Dokumente und Einstellungen|"
-                          r"Documents and Settings)[\\/]+)([^\\/\"'<>|\r\n]+)")
-RE_MAIL = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-RE_PERSONAL_ACC = re.compile(r"(?i)(/personal/)([^/?#\"'\s]+)")
-RE_LIVE_CID = re.compile(r"(?i)(d\.docs\.live\.net/)([0-9a-f]{8,})")
+# ---------------------------------------------------------------- Personen in Pfaden, Adressen und Texten
+
+_HOME = (r"users?|benutzer|homes?|homedirs?|homedrives?|profiles?|userhomes?|"
+         r"Dokumente und Einstellungen|Documents and Settings")
+# Ordner mit Nutzernamen und der Name danach, bis zum nächsten Trenner (auch mit Leerzeichen). Ob es ein Dateipfad ist
+# und keine Adresse wie /users/me oder /home/dashboard, entscheidet _is_home am Text davor.
+RE_HOME = re.compile(r"(?i)(?<=[\\/])((%s)(\$?)[\\/]+)(?!(?:%s)\$?[\\/])((?:(?! · )[^\\/\"'`<>|\r\n])+)" % (_HOME, _HOME))
+RE_SP_PERSONAL = re.compile(r"(?i)(sharepoint\.[a-z]{2,6}(?:@SSL)?(?:[\\/]DavWWWRoot)?(?:[\\/]|%2F)+personal(?:[\\/]|%2F)+)"
+                            r"([^\\/?#%&\"'`\s<>]+)")
+RE_PERSONAL_ACC = re.compile(r"(?i)((?:[\\/]|%2F)personal(?:[\\/]|%2F)+)([a-z0-9]+(?:_[a-z0-9]+){2,})")    # max_firma_de
+RE_LIVE_CID = re.compile(r"(?i)(docs\.live\.net(?:@SSL)?(?:[\\/]DavWWWRoot)?[\\/]+)([0-9a-f]{8,})")
+RE_ONEDRIVE = re.compile(r"(?i)onedrive\.live\.com[^\s\"'`<>]*")
+RE_ONEDRIVE_ID = re.compile(r"(?i)((?:[?&;/]|%26|%3F)(?:cid|resid|id)(?:=|%3D))([0-9a-f]{8,})")
+_NOT_TLD = "png|jpe?g|gif|svg|webp|ico|js|mjs|cjs|jsx|ts|tsx|css|scss|json|html?|md|map|woff2?|ttf|pdf|zip"
+RE_MAIL = re.compile(r"(?i)(?<![\w.+-])(?!git@)([\w.+-]+(?:#EXT#)?)(?:@|%%40)"
+                     r"((?!\d+\.\d)[\w-]+(?:\.[\w-]+)*\.(?!(?:%s)\b)[a-z]{2,24})(?![\w-])" % _NOT_TLD)
+_LOCAL_CALL = re.compile(r"(?i)(?:File|Folder)\.\w+(?:\(\s*[\"']?|:\s*)$")
+_DRIVE = re.compile(r"(?i)(?:(?<![a-z0-9])[a-z]:|(?:^|[\s\"'`(=])(?:/mnt)?/[a-z])(?:[\\/]+[^\\/\"'`<>|\r\n]+)*[\\/]*$")
+_UNC = re.compile(r"(?:^|[^:\w/])//[^/\s.]+(?:/[^/\"'\r\n]+)*/?$")
+_KNOWN_DIR = re.compile(r"[\\/]+(?:Documents|Dokumente|Desktop|Downloads|Library|OneDrive|\.\w)|[^\s\"'`<>]*\.[A-Za-z0-9]{2,5}(?![\w/])")
+_NOBODY = {"public", "default", "all users", "default user"}
+
+
+def _is_home(m) -> bool:
+    text, word, share, name = m.string, m.group(2), m.group(3), m.group(4)
+    sep, low = text[m.start() - 1], word.lower()
+    before, after = text[max(0, m.start() - 300):m.start() - 1], text[m.end():m.end() + 300]
+    if not name.strip() or name.strip().lower() in _NOBODY or re.match(r"[%${<:‹]", name):
+        return False
+    is_users = low in ("user", "users", "benutzer") or " " in low
+    more = after[:1] in ("\\", "/")
+    if not more and not is_users and re.search(r"\.[A-Za-z0-9]{2,5}$", name.strip()):
+        return False                                    # \\server\home\plan.xlsx: Datei, kein Name
+    if low.startswith("profile") and not share and "\\\\" not in before:
+        return False                                    # C:\app\profiles\dev
+    if _LOCAL_CALL.search(before) or _LOCAL_CALL.search(before + sep):
+        return True
+    if sep == "\\":
+        return True
+    if _DRIVE.search(before) or before.endswith("file://"):
+        return True
+    if _UNC.search(before) or (share and before.startswith("//")):
+        return True
+    # macOS und Linux: am Anfang des Pfads, mit Dokumentordner oder Datei dahinter. /home/dashboard/details ist eine Route.
+    return word in ("Users", "home") and more and (not before or before[-1] in " \t\n\"'`(=,;[") \
+        and bool(_KNOWN_DIR.match(after))
+
+
+def persons(text: str, repl) -> str:
+    """Jede Stelle, die eine Person nennt, durch repl(kennung) ersetzen: Heimatordner (C:\\Users\\<name>\\,
+    \\\\server\\home$\\<name>\\), persönliches OneDrive (…/personal/<konto>/, cid=…), E-Mail-Adressen."""
+    if not text:
+        return text or ""
+
+    def sub(m):
+        return m.group(1) + repl(m.group(2))
+
+    def home(m):
+        if not _is_home(m):
+            return m.group(0)
+        name = m.group(4)
+        core = name.strip()
+        return m.group(1) + repl(core) + name[len(name.rstrip()):]
+    low = text.lower()
+    if "live." in low:
+        text = RE_ONEDRIVE.sub(lambda m: RE_ONEDRIVE_ID.sub(sub, m.group(0)), RE_LIVE_CID.sub(sub, text))
+    if "personal" in low:
+        text = RE_PERSONAL_ACC.sub(sub, RE_SP_PERSONAL.sub(sub, text))
+    text = RE_HOME.sub(home, text)
+    if "@" in low or "%40" in low:
+        text = RE_MAIL.sub(lambda m: repl(m.group(1) + "@" + m.group(2)), text)
+    return text
 
 
 def pseudo(text: str, klarnamen: bool = False) -> str:
-    """Nutzerkennungen in Pfaden und Adressen als Pseudonym (wie Nutzer aus den Logs): C:\\Users\\<name>\\,
-    …-my.sharepoint.com/personal/<konto>/, d.docs.live.net/<cid>/."""
+    """Nutzerkennungen in Pfaden, Adressen und Texten als Pseudonym (wie Nutzer aus den Logs), siehe persons."""
     from .tsscan import redact
     text = redact(text or "")                           # Schlüssel in Adressen nie zeigen, auch nicht mit Klarnamen
     if klarnamen or not text:
         return text
     from .querylog import kennung
+    return persons(text, kennung)
 
-    def sub(m):
-        return m.group(1) + kennung(m.group(2))
-    text = RE_LIVE_CID.sub(sub, RE_PERSONAL_ACC.sub(sub, RE_USER_PATH.sub(sub, text)))
-    return RE_MAIL.sub(lambda m: kennung(m.group(0)), text)
+
+PERSON = "Person"
+
+
+def neutral(text: str) -> str:
+    """Text für Befund-ID und Stand: Personen und Pseudonyme als fester Platzhalter. Damit hängt beides weder vom Salz
+    noch von --klarnamen ab. Technische Identitäten bleiben: Ein anderer Service Principal ist ein anderer Stand."""
+    from .querylog import is_service_principal
+    from .tsscan import redact
+    return persons(re.sub(r"Kennung-[0-9a-f]{12}(?![0-9a-f])", PERSON, redact(text or "")),
+                   lambda u: u if is_service_principal(u) else PERSON)
+
+
+def pseudonymize(apps, klarnamen: bool = False) -> None:
+    """Letzter Schritt vor Befund-ID und Ausgabe, für alle Regeln: kein Geheimnis und (außer mit --klarnamen) keine
+    Person in Titel, Erklärung, Hinweis und Belegen. Dateipfade der Fundstellen bleiben: sie sind relativ zum Repo."""
+    for a in apps:
+        for f in a.findings + a.accepted:
+            f.title, f.detail, f.evidence, f.advice = (pseudo(x, klarnamen) for x in (f.title, f.detail, f.evidence, f.advice))
+            f.occurrences = [(o[0], o[1], pseudo(str(o[2] or ""), klarnamen), *o[3:]) for o in f.occurrences or []]
 
 
 # ================================================================ Befunde und Datenvertrag
