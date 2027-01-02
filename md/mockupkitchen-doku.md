@@ -6,7 +6,7 @@ Werkzeug · Dokumentation
 
 MockupKitchen skizziert Berichtsseiten für Power BI und Fabric Apps, bevor jemand baut: im Workshop, am eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude Code den Bericht oder die dwg cli die App baut.
 
-Version · **0.17.0** · Stand · **2026-12-31** · Läuft im Browser
+Version · **0.18.0** · Stand · **2027-01-02** · Läuft im Browser
 
 ## Inhalt
 
@@ -71,6 +71,13 @@ Den Dialog öffnest du jederzeit wieder im Reiter *Zonen* mit **In Standards bri
 Danach hilft **◎ Tour**: Essentials in zwei Minuten oder die App-Tour für Fabric Apps. Die Hilfe öffnet `?` oder F1.
 
 ## 04 · Bedienung im Überblick
+
+### Platz für die Seite: ein- und ausklappen
+
+- Links und rechts stehen schmale Leisten: *Modell* und *Vorlagen* links, *Format* rechts. Ein Klick klappt den Bereich auf, ein zweiter Klick oder «/» klappt ihn ein. Die Seite wird dabei größer oder kleiner.
+- **⛶ Nur Seite** klappt alles ein und beim zweiten Klick wieder so auf, wie es war.
+- Nach dem Einlesen eines Projekts ist alles eingeklappt, damit der Bericht groß zu sehen ist. Ein Klick auf eine Kachel öffnet *Format*. Klappst du Format selbst ein, bleibt es zu.
+- **Mehr ▾** enthält, was seltener gebraucht wird: Neu, Öffnen, TMDL laden, Einfach oder alle Optionen.
 
 ### Einfach oder alle Optionen
 
@@ -212,11 +219,11 @@ Im Live-Modus ist MockupKitchen mit einem **Power-BI-Projekt (PBIP)** auf deinem
 
 ## 11 · MockupKitchen mit Claude (Claude-App)
 
-Die Claude-App ist MockupKitchen mit einer **Claude-Spalte** rechts. Claude arbeitet mit Werkzeugen direkt am Entwurf: Seiten anlegen, Kacheln setzen, Felder binden, Templates und Spaltenformate setzen, Kennzahlen vormerken und den Export prüfen. Jeder Schritt ist mit Strg+Z umkehrbar. Die App ist eine Vorschau und läuft in Claude (claude.ai oder Claude Desktop); dort lässt sie sich als Desktop-App installieren.
+Die Claude-App ist MockupKitchen mit drei weiteren Bereichen in der rechten Leiste: **Claude**, **Projekt** und **Deploy**. Wie bei Format ist immer höchstens einer offen. Claude arbeitet mit Werkzeugen direkt am Entwurf: Seiten anlegen, Kacheln setzen, Felder binden, Templates und Spaltenformate setzen, Kennzahlen vormerken und den Export prüfen. Jeder Schritt ist mit Strg+Z umkehrbar. Die App ist eine Vorschau und läuft in Claude (claude.ai oder Claude Desktop); dort lässt sie sich als Desktop-App installieren.
 
-![MockupKitchen mit Claude-Spalte: Chat mit Werkzeugschritten und Schnellstarts](../doku-assets/mockupkitchen-claude-de.webp)
+![MockupKitchen als Claude-App: Bericht in der Mitte, Bereich Claude rechts](../doku-assets/mockupkitchen-claude-de.webp)
 
-*Claude baut eine Vertriebsseite. Die Werkzeugschritte stehen über der Antwort, darunter die Schnellstarts.*
+*Die Leiste rechts öffnet Format, Claude, Projekt oder Deploy. Im Bereich Claude stehen Schnellstarts und das Eingabefeld.*
 
 ### Schnellstarts im Chat
 
@@ -245,13 +252,24 @@ Gebunden zeigt der Dialog die Berichte und Fabric Apps des Workspace bzw. die Pr
 - **Fabric App aus dem Workspace:** Im Workspace liegt die App nur gebaut. Die App sucht den Quellordner auf deinem Rechner (`rayfin/.deployments.json` nennt Workspace und App). Findet sie keinen, wählst du ihn einmal mit „Ordner wählen“, die App merkt sich die Zuordnung.
 - **Nichts wird still ersetzt:** Hat dein Entwurf Änderungen, fragt die App vor dem Öffnen. „Nein“ lässt Entwurf und Kopie, wie sie sind.
 
-⟳ neben dem Namen in der Kopfleiste liest das zuletzt Geöffnete neu. „Anderes binden“ und „Bindung lösen“ stehen oben im Dialog. Der Reiter *Projekt* zeigt Bindung und aktuelles Projekt. Der bisherige Stand bleibt mit Strg+Z erreichbar.
+⟳ neben dem Namen in der Kopfleiste liest das zuletzt Geöffnete neu. „Anderes binden“ und „Bindung lösen“ stehen oben im Dialog. Der Bereich *Projekt* in der rechten Leiste zeigt Bindung und aktuelles Projekt. Der bisherige Stand bleibt mit Strg+Z erreichbar.
 
-### Spec & Deploy
+### Deploy
 
-1. Prüfung des Entwurfs, Export als ZIP oder nur `mockup-spec.json`, Auftrag für Claude Code kopieren.
-2. In der installierten App: Spec in den Projektordner schreiben und `dwg mockup import` sowie `dwg check` ausführen. Meldet dwg Befunde, lässt du sie mit einem Klick von Claude beheben.
-3. Deploy nach Fabric: zuerst der Plan (ändert nichts), „Jetzt deployen“ erst nach einem Plan ohne Probleme. Es gilt deine Anmeldung bei fab und rayfin. Kommt der Entwurf aus einem bestehenden Projekt, läuft der Deploy mit `--add-only`: Die vorhandenen Seiten bleiben unberührt.
+Der Knopf **Deploy** oben rechts öffnet in der installierten App einen Bereich mit drei Schritten: Ziel wählen, prüfen, ausführen.
+
+| Ziel | Was passiert |
+| --- | --- |
+| In mein Power-BI-Projekt | Schreibt neue Seiten direkt in die geöffnete PBIP auf deinem Rechner (`dwg pbip pages --add-only --register`). Vorhandene Seiten bleiben, ChartKitchen und P&L Statement werden eingetragen, falls sie im Bericht fehlen. Im Workspace ändert sich nichts. Ist der Bericht in Power BI Desktop offen: dort schließen, ohne zu speichern, und neu öffnen. |
+| In einen Fabric-Workspace | Bringt Bericht oder Fabric App mit deiner Anmeldung in den gewählten Workspace (`dwg deploy`). Am Ende stehen Knöpfe zum Öffnen von Bericht und App. |
+
+1. **Prüfen** ändert weder Bericht noch Workspace. Es legt die Spec in den Ordner `mockup/` des Projekts, lässt dwg übersetzen und zeigt den Plan: neue Seiten, was bleibt, was fehlt.
+2. Der zweite Knopf wird erst nach einer Prüfung ohne Probleme aktiv. Änderst du danach den Entwurf, prüfst du neu.
+3. Meldet dwg Befunde, lässt du sie mit einem Klick von Claude beheben.
+
+**Neue Kennzahlen** legt der Deploy nicht im Modell an. Die Prüfung nennt jedes Feld, das dem Modell fehlt: zuerst in Power BI Desktop anlegen und speichern, dann neu prüfen. Kommt der Entwurf aus einem bestehenden Projekt, kommen nur neue Seiten dazu; Änderungen an eingelesenen Seiten überträgt der Deploy nicht, dafür gibt es *In DatenWG-Standards bringen*.
+
+Unter *Erweitert* stehen Semantikmodell, App-Ordner, dwg-Befehl, Export-Paket, `mockup-spec.json` und der Auftrag für Claude Code. Das Ziel „In mein Power-BI-Projekt“ braucht eine dwg cli mit `dwg pbip plan`; ist sie älter, sagt die App das. Im Browser gibt es statt Deploy den Export.
 
 > **Datenschutz in der Claude-App:** Für jede Anfrage gehen dein Text, der Entwurf in Kurzform, die Feldnamen des Modells und auf Wunsch das Seitenbild oder dein angehängtes Bild an Claude, unter deinem Claude-Konto. Das Online-Tool selbst überträgt nichts.
 
