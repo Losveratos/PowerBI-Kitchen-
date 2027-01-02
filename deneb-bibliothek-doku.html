@@ -238,11 +238,19 @@ PY = CALCULATE ( [AC], SAMEPERIODLASTYEAR ( 'Kalender'[Datum] ) )</pre>
 <tr><td class="sname">Titel, Zeile 1 bis 3</td><td>Wer, was, wann. Zeile 2 steht fett.</td></tr>
 <tr><td class="sname">Botschaft</td><td>Ein Satz über dem Titel, zum Beispiel „Operatives Ergebnis unter Plan“.</td></tr>
 <tr><td class="sname">Höhere Werte sind</td><td>Gut oder schlecht. Bestimmt die Farbe der Abweichungen, wichtig bei Kosten.</td></tr>
-<tr><td class="sname">Referenz</td><td>PY, PL oder BU (Budget). Ändert Darstellung und Beschriftung.</td></tr>
+<tr><td class="sname">Referenz</td><td>PY, PL, BU (Budget) oder ohne. Ändert Darstellung und Beschriftung. Eigene Daten bleiben beim Wechsel stehen.</td></tr>
+<tr><td class="sname">Achsen, Köpfe</td><td>Nur bei Streudiagrammen und Tornado: die Beschriftung der Achsen oder der beiden Seiten.</td></tr>
 <tr><td class="sname">Einheit, Nachkommastellen</td><td>Automatisch oder fest vorgegeben.</td></tr>
 <tr><td class="sname">Daten</td><td>Eigene Zahlen aus Excel einfügen. Die erste Zeile enthält die Feldnamen.</td></tr>
 </tbody></table></div>
 <p>Zur Wahl stehen drei Farbpaare für gut und schlecht: Teal und Rot, Grün und Rot, Blau und Orange. Das letzte ist für Menschen mit Farbfehlsichtigkeit am besten zu unterscheiden.</p>
+<h3 id="chart-builder">Hand in Hand mit dem Chart-Builder</h3>
+<p>Im <a href="business-chart-builder.html">Chart-Builder</a> klickst du dir ein Chart zusammen und trägst Zahlen ein. Die Bibliothek macht daraus eine Vorlage, die sich an jede Kachelgröße anpasst.</p>
+<ul>
+<li><strong>Vom Builder in die Bibliothek:</strong> Unter den Diagrammtypen und im Exportdialog steht das passende Chart. Ein Klick öffnet es mit deinen Daten, Titeln, Referenz und Einheit. Der Exportdialog sagt, was nicht mitkommt, zum Beispiel Markierungen und Kommentare.</li>
+<li><strong>Von der Bibliothek in den Builder:</strong> Im Dialog unten auf „Im Chart-Builder weiterbearbeiten“ klicken. Den Knopf gibt es bei den Charts, die auch der Builder kennt.</li>
+</ul>
+<p>Die Daten stehen dabei im Link hinter dem # und gehen nicht an einen Server. Wer den Link weitergibt, gibt auch die Zahlen weiter. Sehr große Tabellen passen nicht in einen Link, die fügst du direkt ein.</p>
 </section>
 <section class='doc-sec' id='code'><h2><span class='snum'>05</span>Einstellungen im Code</h2><p>Nach dem Import stehen alle Einstellungen oben im Deneb-Editor unter <code>params</code>. Ändere dort den Wert hinter <code>value</code>, den Rest des Codes kannst du in Ruhe lassen. Diese gibt es in jedem Chart:</p>
 <div class="tbl-wrap"><table class="ref"><thead><tr><th>Name</th><th>Wirkung</th><th>Vorgabe</th></tr></thead><tbody>

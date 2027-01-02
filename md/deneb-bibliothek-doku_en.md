@@ -88,11 +88,21 @@ The bar at the top filters by group and search term and switches reference, colo
 | Title, lines 1 to 3 | Who, what, when. Line 2 is bold. |
 | Message | One sentence above the title, for example “Operating result below plan”. |
 | Higher values are | Good or bad. Sets the variance colours, which matters for costs. |
-| Reference | PY, PL or BU (budget). Changes appearance and labels. |
+| Reference | PY, PL, BU (budget) or none. Changes appearance and labels. Your own data stays when you switch. |
+| Axes, headers | Scatter charts and tornado only: the labels of the axes or of the two sides. |
 | Unit, decimals | Automatic or fixed. |
 | Data | Paste your own numbers from Excel. The first row holds the field names. |
 
 There are three colour pairs for good and bad: teal and red, green and red, blue and orange. The last one is the easiest to tell apart for people with colour vision deficiency.
+
+### Hand in hand with the Chart Builder
+
+In the [Chart Builder](../business-chart-builder.html) you put a chart together and enter numbers. The library turns it into a template that adapts to any tile size.
+
+- **From the builder to the library:** the matching chart is named below the chart types and in the export dialog. One click opens it with your data, titles, reference and unit. The export dialog lists what does not come along, for example highlights and comments.
+- **From the library to the builder:** click “Continue in the Chart Builder” at the bottom of the dialog. The button is there for charts the builder also knows.
+
+The data sits in the link after the # and is not sent to a server. Anyone you give the link to also gets the numbers. Very large tables do not fit into a link, paste those directly.
 
 ## 05 · Settings in the code
 

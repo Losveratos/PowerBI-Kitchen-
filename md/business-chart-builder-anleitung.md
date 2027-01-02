@@ -72,7 +72,9 @@ Der Button `✓ IBCS-Check` prüft deine Konfiguration gegen die wichtigsten IBC
 2. **Vega / Vega-Lite** — zum Ausprobieren im Vega-Editor.
 3. **PNG / SVG / HTML** — für Folien, Doku, Web (SVG = gestochen scharf).
 
-Sie wollen nichts zusammenklicken? In der [Deneb-Bibliothek](../deneb-bibliothek.html) liegen fertige Charts als Deneb-Vorlage, Vega-Lite, Vega und HTML.
+**Fertige Vorlage zu deinem Chart:** Unter den Diagrammtypen und im Exportdialog nennt der Builder das passende Chart aus der [Deneb-Bibliothek](../deneb-bibliothek.html). Ein Klick öffnet es in einem neuen Tab mit deinen Daten, Titeln, Referenz und Einheit. Diese Vorlage passt sich jeder Kachelgröße an und liegt auch als Vega-Lite, Vega und HTML vor. Umgekehrt geht es auch: „Im Chart-Builder weiterbearbeiten“ holt ein Chart aus der Bibliothek hierher.
+
+**Welcher Export wann?** Die Vorlage des Builders behält, was du von Hand eingestellt hast, etwa Hervorhebungen und das FC-Flag je Zeile. Die Vorlage der Bibliothek passt besser, wenn das Visual in verschiedenen Kachelgrößen funktionieren soll.
 
 > **Warum Deneb?** Mit Deneb bringst du **beliebige** Charts nach Power BI — pixelgenau, in IBCS-orientierter Notation, datengetrieben — ganz ohne ein Custom-Visual zu programmieren. Genau das Spec-Schreiben nimmt dir dieser Builder ab: ein Klick, Felder zuordnen, fertig. Das ist der eigentliche Hebel.
 

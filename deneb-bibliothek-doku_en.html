@@ -238,11 +238,19 @@ PY = CALCULATE ( [AC], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )</pre>
 <tr><td class="sname">Title, lines 1 to 3</td><td>Who, what, when. Line 2 is bold.</td></tr>
 <tr><td class="sname">Message</td><td>One sentence above the title, for example “Operating result below plan”.</td></tr>
 <tr><td class="sname">Higher values are</td><td>Good or bad. Sets the variance colours, which matters for costs.</td></tr>
-<tr><td class="sname">Reference</td><td>PY, PL or BU (budget). Changes appearance and labels.</td></tr>
+<tr><td class="sname">Reference</td><td>PY, PL, BU (budget) or none. Changes appearance and labels. Your own data stays when you switch.</td></tr>
+<tr><td class="sname">Axes, headers</td><td>Scatter charts and tornado only: the labels of the axes or of the two sides.</td></tr>
 <tr><td class="sname">Unit, decimals</td><td>Automatic or fixed.</td></tr>
 <tr><td class="sname">Data</td><td>Paste your own numbers from Excel. The first row holds the field names.</td></tr>
 </tbody></table></div>
 <p>There are three colour pairs for good and bad: teal and red, green and red, blue and orange. The last one is the easiest to tell apart for people with colour vision deficiency.</p>
+<h3 id="chart-builder">Hand in hand with the Chart Builder</h3>
+<p>In the <a href="business-chart-builder.html">Chart Builder</a> you put a chart together and enter numbers. The library turns it into a template that adapts to any tile size.</p>
+<ul>
+<li><strong>From the builder to the library:</strong> the matching chart is named below the chart types and in the export dialog. One click opens it with your data, titles, reference and unit. The export dialog lists what does not come along, for example highlights and comments.</li>
+<li><strong>From the library to the builder:</strong> click “Continue in the Chart Builder” at the bottom of the dialog. The button is there for charts the builder also knows.</li>
+</ul>
+<p>The data sits in the link after the # and is not sent to a server. Anyone you give the link to also gets the numbers. Very large tables do not fit into a link, paste those directly.</p>
 </section>
 <section class='doc-sec' id='code'><h2><span class='snum'>05</span>Settings in the code</h2><p>After the import, all settings are at the top of the Deneb editor under <code>params</code>. Change what follows <code>value</code> and leave the rest of the code alone. The parameter names are German. These exist in every chart:</p>
 <div class="tbl-wrap"><table class="ref"><thead><tr><th>Name</th><th>Effect</th><th>Default</th></tr></thead><tbody>

@@ -88,11 +88,21 @@ Die Leiste oben filtert nach Gruppe und Suchbegriff und stellt Referenz, Farben 
 | Titel, Zeile 1 bis 3 | Wer, was, wann. Zeile 2 steht fett. |
 | Botschaft | Ein Satz über dem Titel, zum Beispiel „Operatives Ergebnis unter Plan“. |
 | Höhere Werte sind | Gut oder schlecht. Bestimmt die Farbe der Abweichungen, wichtig bei Kosten. |
-| Referenz | PY, PL oder BU (Budget). Ändert Darstellung und Beschriftung. |
+| Referenz | PY, PL, BU (Budget) oder ohne. Ändert Darstellung und Beschriftung. Eigene Daten bleiben beim Wechsel stehen. |
+| Achsen, Köpfe | Nur bei Streudiagrammen und Tornado: die Beschriftung der Achsen oder der beiden Seiten. |
 | Einheit, Nachkommastellen | Automatisch oder fest vorgegeben. |
 | Daten | Eigene Zahlen aus Excel einfügen. Die erste Zeile enthält die Feldnamen. |
 
 Zur Wahl stehen drei Farbpaare für gut und schlecht: Teal und Rot, Grün und Rot, Blau und Orange. Das letzte ist für Menschen mit Farbfehlsichtigkeit am besten zu unterscheiden.
+
+### Hand in Hand mit dem Chart-Builder
+
+Im [Chart-Builder](../business-chart-builder.html) klickst du dir ein Chart zusammen und trägst Zahlen ein. Die Bibliothek macht daraus eine Vorlage, die sich an jede Kachelgröße anpasst.
+
+- **Vom Builder in die Bibliothek:** Unter den Diagrammtypen und im Exportdialog steht das passende Chart. Ein Klick öffnet es mit deinen Daten, Titeln, Referenz und Einheit. Der Exportdialog sagt, was nicht mitkommt, zum Beispiel Markierungen und Kommentare.
+- **Von der Bibliothek in den Builder:** Im Dialog unten auf „Im Chart-Builder weiterbearbeiten“ klicken. Den Knopf gibt es bei den Charts, die auch der Builder kennt.
+
+Die Daten stehen dabei im Link hinter dem # und gehen nicht an einen Server. Wer den Link weitergibt, gibt auch die Zahlen weiter. Sehr große Tabellen passen nicht in einen Link, die fügst du direkt ein.
 
 ## 05 · Einstellungen im Code
 
