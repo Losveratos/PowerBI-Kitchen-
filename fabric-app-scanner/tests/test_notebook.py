@@ -1,4 +1,5 @@
 """Führt das Fabric-Notebook lokal aus, mit Attrappen für sempy, Spark und notebookutils."""
+import io
 import json
 import os
 import shutil
@@ -7,6 +8,7 @@ import tempfile
 import types
 import unittest
 from collections import defaultdict
+from contextlib import redirect_stdout
 
 HERE = os.path.dirname(__file__)
 FIX = os.path.join(HERE, "fixtures", "tenant")
@@ -102,7 +104,7 @@ class Notebook(unittest.TestCase):
         self.assertIn("parameters", cells[1]["metadata"].get("tags", []))
         self.assertTrue(cells[2]["metadata"]["jupyter"]["source_hidden"])
 
-    def _run(self, admin_ok=True, monitoring=True):
+    def _run(self, admin_ok=True, monitoring=True, params=""):
         log = []
         with open(os.path.join(FIX, "scan_result.json"), encoding="utf-8") as fh:
             scan = json.load(fh)
@@ -137,7 +139,7 @@ class Notebook(unittest.TestCase):
                     continue
                 src = "".join(cell["source"])
                 if "parameters" in cell["metadata"].get("tags", []):
-                    src += f"\nOUTPUT_DIR = {self.tmp!r}\n"
+                    src += f"\nOUTPUT_DIR = {self.tmp!r}\n{params}\n"
                     if monitoring:
                         src += "MONITORING = [{'cluster': 'https://x.kusto.fabric.microsoft.com', 'database': 'Monitoring'}]\n"
                 exec(compile(src, "notebook", "exec"), ns)
@@ -158,6 +160,35 @@ class Notebook(unittest.TestCase):
         self.assertEqual(ns["SCOPE"], "Tenant")
         self.assertFalse(fake.calls)                       # Admin-Weg: keine Aufrufe der normalen API
         self._assert_report(ns, log, shown)
+
+    def _raw_files(self):
+        return sorted(n for n in os.listdir(self.tmp) if n.startswith(("scan-", "abfragen-")))
+
+    def test_raw_data_only_with_parameter(self):
+        self.assertIn("ROHDATEN = False", "".join(self.nb["cells"][1]["source"]))        # Vorgabe: aus
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self._run()
+        self.assertEqual(self._raw_files(), [])
+        self.assertIn("Rohdaten: nicht gespeichert (mit ROHDATEN = True)", out.getvalue())
+        self.assertNotIn("früheren Läufen", out.getvalue())
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            ns, *_ = self._run(params="ROHDATEN = True")
+        self.assertEqual(self._raw_files(), [f"abfragen-{ns['stamp']}.json", f"scan-{ns['stamp']}.json"])
+        self.assertNotIn("nicht gespeichert", out.getvalue())
+        with open(os.path.join(self.tmp, f"abfragen-{ns['stamp']}.json"), encoding="utf-8") as fh:
+            raw = fh.read()
+        self.assertNotIn("@contoso.com", raw)
+        self.assertIn("Kennung-", raw)
+
+        before = self._raw_files()
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self._run()
+        self.assertEqual(self._raw_files(), before)                                      # alte Dateien bleiben liegen
+        self.assertIn("früheren Läufen", out.getvalue())
 
     def test_without_admin_uses_own_workspaces(self):
         ns, log, shown, fake = self._run(admin_ok=False, monitoring=False)

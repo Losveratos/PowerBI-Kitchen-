@@ -166,7 +166,7 @@ USER_FIELDS = ("ExecutingUser", "User", "executingUser", "user")
 
 
 def pseudonymize_rows(rows: list, klarnamen: bool = False) -> list:
-    """Kopie der Log-Zeilen für rohdaten/abfragen.json: Nutzerkennungen als Pseudonym, wie im Bericht."""
+    """Kopie der Log-Zeilen für rohdaten/abfragen.json (nur mit --rohdaten): Nutzerkennungen als Pseudonym, wie im Bericht."""
     if klarnamen:
         return rows
     return [{k: (kennung(str(v)) if k in USER_FIELDS and v else v) for k, v in r.items()} if isinstance(r, dict) else r

@@ -164,11 +164,14 @@ class Fetch(unittest.TestCase):
 
     def test_full_run(self):
         fake = FakeFabric()
-        rc, out, err, _ = self.run_fetch(fake, [])
+        rc, out, err, _ = self.run_fetch(fake, ["--rohdaten"])
         self.assertEqual(rc, 0, err)
         base = os.path.join(self.tmp, "out")
         self.assertEqual(sorted(os.listdir(base)), ["befunde.csv", "befunde.json", "bericht.html", "rohdaten", "verlauf.json", "zusammenfassung.md"])
         self.assertEqual(sorted(os.listdir(os.path.join(base, "rohdaten"))), ["abfragen.json", "scan.json"])
+        self.assertIn(os.path.join(base, "rohdaten"), out)
+        self.assertNotIn("nicht gespeichert", out)
+        self.assertNotIn("früheren Lauf", err)
         self.assertIn("Notebook Export", out)
         self.assertIn("Monitoring KQL database: 8 verschiedene Abfragen", out)
         self.assertGreaterEqual(fake.polls, 2)                                       # Scan-Status abgewartet
@@ -176,6 +179,52 @@ class Fetch(unittest.TestCase):
             html = fh.read()
         self.assertIn("Modelle im Tenant", html)
         self.assertIn("Der Client", html)
+
+    def test_raw_data_only_with_switch(self):
+        """Ohne --rohdaten weder Ordner noch Datei, der Bericht ist derselbe; gilt mit und ohne Admin-Rechte."""
+        for admin in (True, False):
+            with self.subTest(admin=admin):
+                shutil.rmtree(os.path.join(self.tmp, "out"), ignore_errors=True)
+                rc, out, err, _ = self.run_fetch(FakeFabric(admin=admin), [])
+                self.assertEqual(rc, 0, err)
+                base = os.path.join(self.tmp, "out")
+                self.assertEqual(sorted(os.listdir(base)),
+                                 ["befunde.csv", "befunde.json", "bericht.html", "verlauf.json", "zusammenfassung.md"])
+                self.assertIn("Rohdaten:         nicht gespeichert (mit --rohdaten)", out)
+                self.assertNotIn(os.path.join(base, "rohdaten"), out + err)
+                self.assertNotIn("früheren Lauf", err)
+                self.assertIn("Notebook Export", out)
+
+    def test_old_raw_data_is_kept_and_reported(self):
+        rc, out, err, _ = self.run_fetch(FakeFabric(), ["--rohdaten"])
+        self.assertEqual(rc, 0, err)
+        raw = os.path.join(self.tmp, "out", "rohdaten")
+
+        def content():
+            found = {}
+            for n in sorted(os.listdir(raw)):
+                with open(os.path.join(raw, n), "rb") as fh:
+                    found[n] = fh.read()
+            return found
+        before = content()
+        rc, out, err, _ = self.run_fetch(FakeFabric(), [])
+        self.assertEqual(rc, 0, err)
+        self.assertEqual(content(), before)                                           # nichts gelöscht, nichts überschrieben
+        self.assertIn("nicht gespeichert (mit --rohdaten)", out)
+        self.assertIn(raw, err)
+        self.assertIn("früheren Lauf", err)
+        for n in before:
+            os.remove(os.path.join(raw, n))
+        rc, out, err, _ = self.run_fetch(FakeFabric(), [])
+        self.assertNotIn("früheren Lauf", err)                                        # leerer Ordner: nichts zu melden
+
+    def test_abort_leaves_no_raw_data(self):
+        """Scheitert der Abruf nach dem Scan, bleibt ohne Schalter auch kein halber Ordner liegen."""
+        fake = FakeFabric()
+        with mock.patch.object(fetch.Fetcher, "logs_all", side_effect=fetch.FetchError("Logs nicht lesbar")):
+            rc, out, err, _ = self.run_fetch(fake, [])
+        self.assertEqual(rc, 2)
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "out", "rohdaten")))
 
     def test_workspace_by_name_and_manual_monitoring(self):
         fake = FakeFabric()
@@ -210,13 +259,13 @@ class Fetch(unittest.TestCase):
 
     def test_workspace_by_id_falls_back_without_admin(self):
         """-w <GUID> braucht vorher keinen Admin-Aufruf: das 403 kommt erst beim Scan und darf nicht abbrechen."""
-        rc, out, err, f = self.run_fetch(FakeFabric(admin=False), ["-w", WS])
+        rc, out, err, f = self.run_fetch(FakeFabric(admin=False), ["-w", WS, "--rohdaten"])
         self.assertEqual(rc, 0, err)
         self.assertEqual(f.mode, "workspace")
         self.assertEqual(self._scan_json()[0]["source"], "getDefinition")
 
     def test_notes_reach_the_report_and_raw_data_is_pseudonymous(self):
-        rc, out, err, f = self.run_fetch(FakeFabric(admin=False), [])
+        rc, out, err, f = self.run_fetch(FakeFabric(admin=False), ["--rohdaten"])
         self.assertEqual(rc, 0, err)
         self.assertTrue(f.notes)
         base = os.path.join(self.tmp, "out")
@@ -229,7 +278,7 @@ class Fetch(unittest.TestCase):
             raw = fh.read()
         self.assertNotIn("@contoso.com", raw)
         self.assertIn("Kennung-", raw)
-        rc, out, err, f = self.run_fetch(FakeFabric(admin=False), ["--klarnamen"])
+        rc, out, err, f = self.run_fetch(FakeFabric(admin=False), ["--rohdaten", "--klarnamen"])
         with open(os.path.join(base, "rohdaten", "abfragen.json"), encoding="utf-8") as fh:
             self.assertIn("@contoso.com", fh.read())
 
@@ -239,7 +288,7 @@ class Fetch(unittest.TestCase):
 
     def test_no_admin_falls_back_to_workspace_mode(self):
         fake = FakeFabric(admin=False)
-        rc, out, err, f = self.run_fetch(fake, [])
+        rc, out, err, f = self.run_fetch(fake, ["--rohdaten"])
         self.assertEqual(rc, 0, err)
         self.assertEqual(f.mode, "workspace")
         self.assertIn("2 · Modelle (Workspace-Modus, getDefinition)", out)
@@ -270,7 +319,7 @@ class Fetch(unittest.TestCase):
 
     def test_get_definition_long_running(self):
         fake = FakeFabric(admin=False, lro=True)
-        rc, _, err, _ = self.run_fetch(fake, ["-w", "Finance"])
+        rc, _, err, _ = self.run_fetch(fake, ["-w", "Finance", "--rohdaten"])
         self.assertEqual(rc, 0, err)
         urls = [u for _, u, _ in fake.calls]
         self.assertIn(f"{fetch.FABRIC}/operations/op-1/result", urls)
@@ -285,7 +334,7 @@ class Fetch(unittest.TestCase):
 
     def test_model_without_access_is_reported(self):
         fake = FakeFabric(admin=False, denied_models=["66666666-7777-8888-9999-000000000000"])
-        rc, out, err, _ = self.run_fetch(fake, [])
+        rc, out, err, _ = self.run_fetch(fake, ["--rohdaten"])
         self.assertEqual(rc, 0, err)
         ds = {d["name"]: d for d in self._scan_json()[0]["workspaces"][0]["datasets"]}
         self.assertIn("403", ds["Vertrieb"]["schemaRetrievalError"])
@@ -296,7 +345,7 @@ class Fetch(unittest.TestCase):
         """getDefinition 403 (nur Leserecht): Namen über INFO.VIEW, Rollen unbekannt statt „keine RLS“."""
         vid = "66666666-7777-8888-9999-000000000000"
         fake = FakeFabric(admin=False, denied_models=[vid], info_models=[vid])
-        rc, out, err, _ = self.run_fetch(fake, [])
+        rc, out, err, _ = self.run_fetch(fake, ["--rohdaten"])
         self.assertEqual(rc, 0, err)
         ds = {d["name"]: d for d in self._scan_json()[0]["workspaces"][0]["datasets"]}
         v = ds["Vertrieb"]

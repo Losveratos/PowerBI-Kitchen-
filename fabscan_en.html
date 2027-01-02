@@ -161,13 +161,13 @@ td code { white-space: nowrap; }
   td:first-child { white-space: normal; }
 }
 </style>
-<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","url":"https://datenwgknowledgekitchen.com/fabscan_en.html","name":"fabscan","inLanguage":"en","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"fabscan checks Fabric Apps and the queries against semantic models: does the app calculate on its own, does it read past row-level security, is the data path complete. Read-only, also without admin rights, with a traffic light per topic, actions and trend. As a CLI, Claude skill and Fabric notebook.","image":"https://datenwgknowledgekitchen.com/assets/start/covers/p-fabscan.webp","alternateName":"fabscan · Governance checks for Fabric Apps","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux (Python 3.10+), Microsoft Fabric","softwareVersion":"0.8.2","downloadUrl":["https://datenwgknowledgekitchen.com/downloads/fabscan-skill.zip","https://datenwgknowledgekitchen.com/downloads/fabscan_tenant.ipynb"],"codeRepository":"https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"author":{"@id":"https://datenwgknowledgekitchen.com/#org"}}</script><!--seo-ld:end-->
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","url":"https://datenwgknowledgekitchen.com/fabscan_en.html","name":"fabscan","inLanguage":"en","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"fabscan checks Fabric Apps and the queries against semantic models: does the app calculate on its own, does it read past row-level security, is the data path complete. Read-only, also without admin rights, with a traffic light per topic, actions and trend. As a CLI, Claude skill and Fabric notebook.","image":"https://datenwgknowledgekitchen.com/assets/start/covers/p-fabscan.webp","alternateName":"fabscan · Governance checks for Fabric Apps","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux (Python 3.10+), Microsoft Fabric","softwareVersion":"0.8.3","downloadUrl":["https://datenwgknowledgekitchen.com/downloads/fabscan-skill.zip","https://datenwgknowledgekitchen.com/downloads/fabscan_tenant.ipynb"],"codeRepository":"https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"author":{"@id":"https://datenwgknowledgekitchen.com/#org"}}</script><!--seo-ld:end-->
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="mini"></script>
 <main>
   <header class="intro">
-    <div class="eyebrow-row"><div class="eyebrow">Tool · Version 0.8.2 · As of 31 Dec 2026</div><a class="lang-switch" href="fabscan.html" hreflang="de" lang="de">DE</a></div>
+    <div class="eyebrow-row"><div class="eyebrow">Tool · Version 0.8.3 · As of 2 Jan 2027</div><a class="lang-switch" href="fabscan.html" hreflang="de" lang="de">DE</a></div>
     <h1>fabscan<small>Governance checks for Fabric Apps</small></h1>
     <p class="lead">Does the Fabric App use the measures of the semantic model or its own logic? Does everyone see only what they are allowed to see? Does everything come from the model, and where does the model come from? fabscan reads app code, models and the queries that were actually executed, and writes the result as a plain-language report: a traffic light per topic, actions with owners, and the trend since the last run.</p>
     <div class="cta">
@@ -234,7 +234,7 @@ td code { white-space: nowrap; }
 
         <a href="#rules" aria-label="fabscan checks, rules">
         <rect x="330" y="56" width="280" height="384" class="n-hub"/>
-        <text x="350" y="90" class="t-big">fabscan 0.8.2</text>
+        <text x="350" y="90" class="t-big">fabscan 0.8.3</text>
         <text x="350" y="112" class="t-sub">read-only · Python 3.10+</text>
         <line x1="350" y1="128" x2="590" y2="128" class="sep"/>
         <text x="350" y="150" class="t-sec">RULES</text>
@@ -428,6 +428,7 @@ fabscan fetch -w "My workspace" --days 14</code></pre>
           <tr><td><code>fabscan fetch --monitoring URI=DATABASE</code></td><td>name the monitoring database instead of letting fabscan search for it</td></tr>
           <tr><td><code>fabscan fetch --herkunft-offline</code></td><td>origin from the models only, without loading dataflows and shortcuts</td></tr>
           <tr><td><code>fabscan fetch --include-reports</code></td><td>also check queries from Power BI reports (default: excluded)</td></tr>
+          <tr><td><code>fabscan fetch --rohdaten</code></td><td>save models and queries verbatim under <code>rohdaten/</code> (default: not saved)</td></tr>
           <tr><td><code>fabscan --scan-result scan.json --query-log logs.csv</code></td><td>with exported files, no connection at all</td></tr>
           <tr><td><code>fabscan notebook</code></td><td>write the Fabric notebook for the tenant scan</td></tr>
           <tr><td><code>fabscan skill</code></td><td>install the skill to <code>~/.claude/skills/fabscan</code>, with <code>--zip file.zip</code> for claude.ai</td></tr>
@@ -542,7 +543,7 @@ fabscan fetch -w "My workspace" --days 14</code></pre>
       <div class="tile"><h3>Action list</h3><p>Groups critical and review findings per rule across all apps into one row: what is wrong, next step, who acts, rough effort, affected apps, status.</p></div>
       <div class="tile"><h3>Trend</h3><p>“3 new, 5 fixed, 12 unchanged, 2 deliberately accepted”, plus new and vanished apps or clients. Fixed only counts if the app was checked again.</p></div>
       <div class="tile"><h3>Pseudonyms</h3><p>User IDs show as “Kennung-” plus twelve characters, built with a secret salt per installation and therefore stable across runs. The same goes for user names in paths, personal OneDrive and email addresses in queries. This is a pseudonym, not anonymization. Technical identities stay readable. Clear text only with <code>--klarnamen</code>.</p></div>
-      <div class="tile"><h3>Secrets</h3><p>fabscan replaces passwords, keys and tokens in quoted lines and addresses with “‹entfernt›” (removed), in all output files. It recognizes common names and formats, so look through the report before you pass it on. The raw data from <code>fabscan fetch</code> contains queries verbatim and stays with the team.</p></div>
+      <div class="tile"><h3>Secrets and raw data</h3><p>fabscan replaces passwords, keys and tokens in quoted lines and addresses with “‹entfernt›” (removed), in all output files. It recognizes common names and formats, so look through the report before you pass it on. The tenant run saves models and queries verbatim only with <code>--rohdaten</code>, in the notebook with <code>ROHDATEN = True</code>. Keep these files within the team.</p></div>
     </div>
   </section>
 
@@ -604,34 +605,34 @@ fabscan fetch -w "My workspace" --days 14</code></pre>
   </section>
 
   <section class="sec" id="download" aria-labelledby="download-h">
-    <div class="sec-head"><span class="num">Download</span><h2 id="download-h">Get version 0.8.2</h2>
-      <p>Both files contain fabscan 0.8.2 from 31 Dec 2026. No telemetry, nothing is loaded from elsewhere. Network access happens only in tenant mode and with <code>--herkunft</code>, read-only, to the Fabric APIs of your own tenant.</p></div>
+    <div class="sec-head"><span class="num">Download</span><h2 id="download-h">Get version 0.8.3</h2>
+      <p>Both files contain fabscan 0.8.3 from 2 Jan 2027. No telemetry, nothing is loaded from elsewhere. Network access happens only in tenant mode and with <code>--herkunft</code>, read-only, to the Fabric APIs of your own tenant.</p></div>
     <div class="dl">
       <article class="card own">
-        <div class="card-top"><h3>Skill for Claude</h3><span class="chip">0.8.2 · ZIP · 146 KB</span></div>
+        <div class="card-top"><h3>Skill for Claude</h3><span class="chip">0.8.3 · ZIP · 147 KB</span></div>
         <ol>
           <li>In claude.ai open <em>Settings → Skills</em> and switch on code execution.</li>
           <li>Upload <code>fabscan-skill.zip</code>.</li>
           <li>Drop the app repository into the chat as a ZIP and write <em>“Check my Fabric Apps”</em>.</li>
         </ol>
         <p class="meta">For Claude Code: copy the folder <code>fabscan/</code> from the ZIP to <code>.claude/skills/</code>.</p>
-        <a class="btn primary" href="downloads/fabscan-skill.zip" download>fabscan-skill.zip <small>146 KB</small></a>
+        <a class="btn primary" href="downloads/fabscan-skill.zip" download>fabscan-skill.zip <small>147 KB</small></a>
       </article>
       <article class="card own">
-        <div class="card-top"><h3>Notebook for the tenant</h3><span class="chip">0.8.2 · ipynb · 198 KB</span></div>
+        <div class="card-top"><h3>Notebook for the tenant</h3><span class="chip">0.8.3 · ipynb · 200 KB</span></div>
         <ol>
           <li>Import it into a Fabric workspace and attach a lakehouse as default.</li>
           <li>Fill in the parameters: <code>WORKSPACES</code> (empty means all), <code>DAYS</code>, if needed <code>MONITORING</code>, <code>AUSNAHMEN</code> and <code>SEVERITY</code>. <code>HERKUNFT_ONLINE</code> loads dataflows and shortcuts (on by default).</li>
-          <li><em>Run all</em>. Report and raw data land in <code>Files/fabscan</code>, the findings in the table <code>fabscan_findings</code>.</li>
+          <li><em>Run all</em>. The report lands in <code>Files/fabscan</code>, the findings in the table <code>fabscan_findings</code>.</li>
         </ol>
         <p class="meta">With admin rights the whole tenant, without them your own workspaces. Can be scheduled weekly.</p>
-        <a class="btn primary" href="downloads/fabscan_tenant.ipynb" download>fabscan_tenant.ipynb <small>198 KB</small></a>
+        <a class="btn primary" href="downloads/fabscan_tenant.ipynb" download>fabscan_tenant.ipynb <small>200 KB</small></a>
       </article>
       <article class="card">
         <div class="card-top"><h3>Command line</h3><span class="chip">Python 3.10+</span></div>
 <pre><code>pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory=fabric-app-scanner"
 fabscan --version</code></pre>
-        <p>No further dependencies. The repository also has a GitHub Actions example and 224 tests.</p>
+        <p>No further dependencies. The repository also has a GitHub Actions example and 228 tests.</p>
         <a class="btn" href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner">fabric-app-scanner on GitHub</a>
       </article>
     </div>
