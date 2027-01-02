@@ -77,7 +77,7 @@ die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.202
   `assets/start/shots/story-zweite-erde-en.webp`, `md/zweite-erde-story_en.md` (von Hand, auch in `llms.txt` und `llms-full.txt`).
   Zweitprüfung des Englischen am 02.12.2026.
 - **Talk-Repo „one-model-three-stacks“**: Staging auf dem Arbeitsbranch, wartet auf das GitHub-Repo.
-- **Wohlstandsatlas** (`wohlstandsatlas.html`, Spielwiese): `wohlstandsatlas.html`, `wohlstandsatlas/atlas-data.js`
+- **Wohlstandsatlas** (`wohlstandsatlas.html`, Sandbox): `wohlstandsatlas.html`, `wohlstandsatlas/atlas-data.js`
   (~5 MB) und `wohlstandsatlas/wohlstandsatlas-einheiten.csv` sind **generiert**, nicht von Hand ändern; die
   Datenpipeline liegt noch außerhalb des Repos. Bibliotheken lokal: `assets/js/vendor/d3-7.9.0.min.js`,
   `topojson-client-3.1.0.min.js`.

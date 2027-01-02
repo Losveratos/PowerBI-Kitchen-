@@ -67,7 +67,7 @@
     ['Daten-Imperium', 'daten-imperium.html', 'Retro-Lernspiel mit DAX, Fabric & Co.']
   ];
   var WERKZEUGE = [
-    ['Fabric Apps & Berichte bauen', [
+    ['Berichte und Apps bauen', [
       ['→ Werkzeugkette (Überblick)', 'fabric-app-werkzeugkette.html'],
       ['MockupKitchen', 'mockup-kitchen.html'],
       ['dwg cli', 'dwg-cli.html'],
@@ -75,24 +75,31 @@
       ['P&L-Visual', 'pnl-schnellstart.html'],
       ['fabscan', 'fabscan.html']
     ]],
-    ['Weitere Werkzeuge', [
+    ['Charts und Entscheidungen', [
       ['Deneb-Bibliothek', 'deneb-bibliothek.html'],
       ['Chart-Builder', 'business-chart-builder.html'],
-      ['P&L-Treiberbaum', 'pnl-treiberbaum-demo.html'],
       ['Visual-Standards-Rechner', 'visual-standards-rechner.html'],
-      ['IBCS-Trainer', 'ibcs-trainer.html']
+      ['P&L-Treiberbaum', 'pnl-treiberbaum-demo.html']
     ]],
-    ['Spielwiese', [
+    ['Lernen und Nachschlagen', [
+      ['KitchenCoach', 'kitchencoach.html'],
+      ['IBCS-Trainer', 'ibcs-trainer.html'],
+      ['Library', 'wissensgraph/']
+    ]],
+    ['Sandbox', [
+      ['Talkshow-Explorer', 'talkshow-explorer.html'],
       ['Wohlstandsatlas', 'wohlstandsatlas.html'],
       ['Länder-Indikatoren-Explorer', 'laender-indikatoren-explorer.html'],
       ['KI-CO₂-Simulator', 'ki-co2-simulator.html'],
+      ['Fermi-Simulation', 'fermi_paradox_en.html'],
+      ['Daten-Imperium', 'daten-imperium.html'],
       ['Daten-WG-Spiel', 'daten-wg-game.html']
     ]]
   ];
   var FOOTER = [
     ['Folgen', [['Alle Folgen', 'folgen.html#folgen'], ['Start hier', 'start-hier.html'], ['Suche', 'folgen.html#suche'], ['Library', 'wissensgraph/']]],
     ['Lernen', LERNEN.map(function (l) { return [l[0], l[1]]; })],
-    ['Werkzeuge', [['Fabric-App-Werkzeugkette', 'fabric-app-werkzeugkette.html'], ['MockupKitchen', 'mockup-kitchen.html'], ['dwg cli', 'dwg-cli.html'], ['fabscan', 'fabscan.html'], ['Deneb-Bibliothek', 'deneb-bibliothek.html'], ['Chart-Builder', 'business-chart-builder.html'], ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'], ['P&L-Visual', 'pnl-schnellstart.html'], ['Visual-Standards-Rechner', 'visual-standards-rechner.html'], ['Alle Werkzeuge', 'beitraege.html#werkzeuge']]],
+    ['Werkzeuge', [['Fabric-App-Werkzeugkette', 'fabric-app-werkzeugkette.html'], ['MockupKitchen', 'mockup-kitchen.html'], ['dwg cli', 'dwg-cli.html'], ['fabscan', 'fabscan.html'], ['Deneb-Bibliothek', 'deneb-bibliothek.html'], ['Chart-Builder', 'business-chart-builder.html'], ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'], ['P&L-Visual', 'pnl-schnellstart.html'], ['Visual-Standards-Rechner', 'visual-standards-rechner.html'], ['Alle Werkzeuge', 'beitraege.html#werkzeuge'], ['Sandbox', 'beitraege.html#sandbox']]],
     ['Beiträge', [['Alle Beiträge', 'beitraege.html'], ['Posts', 'beitraege.html#posts'], ['Visual Stories', 'beitraege.html#stories'], ['Whitepaper', 'beitraege.html#whitepaper'], ['Talks', 'beitraege.html#talks'], ['Doku und Anleitungen', 'dokumentation.html'], ['Blog', 'blog/']]],
     ['Event-Rückblick', [['Agenda 2026', 'daten-wg-agenda.html'], ['Sponsoren', 'daten-wg-sponsoren.html'], ['Spiel', 'daten-wg-game.html']]],
     ['Abonnieren', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['LinkedIn', 'https://de.linkedin.com/in/michael-tenner-5b885970'], ['Skool-Community', 'https://www.skool.com/daten-wg-3203/about'], ['daten-wg.com', 'https://daten-wg.com']]],
@@ -195,6 +202,9 @@
     '.caret{transition:transform .15s ease;}' +
     '.panel{position:absolute;top:calc(100% + 6px);left:0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(10,10,10,.14),0 6px 16px rgba(10,10,10,.08);padding:10px;min-width:300px;z-index:2;}' +
     '.panel.wide{display:grid;grid-template-columns:repeat(3,minmax(190px,1fr));gap:4px 10px;min-width:640px;}' +
+    // vier Gruppen in drei Spalten: Bauen | Charts + Lernen | Sandbox
+    '.panel.wide{grid-template-rows:auto 1fr;}.panel.wide>div:nth-child(1){grid-area:1/1/3/2;}.panel.wide>div:nth-child(2){grid-area:1/2;}.panel.wide>div:nth-child(3){grid-area:2/2;}.panel.wide>div:nth-child(4){grid-area:1/3/3/4;}' +
+    '.panel .more{display:flex;gap:4px;}' +
     '.panel a{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--ink);}' +
     '.panel a:hover,.panel a:focus-visible{background:var(--soft);}' +
     '.panel a small{display:block;font-size:12px;color:var(--mute);margin-top:1px;}' +
@@ -384,7 +394,7 @@
     }).join('');
     var werkPanel = WERKZEUGE.map(function (g) {
       return '<div><p class="gh">' + esc(g[0]) + '</p>' + g[1].map(function (l) { return a(l[0], l[1]); }).join('') + '</div>';
-    }).join('') + '<div class="more">' + a('Alle Werkzeuge →', 'beitraege.html#werkzeuge') + '</div>';
+    }).join('') + '<div class="more">' + a('Alle Werkzeuge →', 'beitraege.html#werkzeuge') + a('Alles in der Sandbox →', 'beitraege.html#sandbox') + '</div>';
 
     var html =
       '<style>' + BASE_CSS + NAV_CSS + '</style>' +
@@ -417,7 +427,7 @@
           '<li class="sh-item"><button class="sh-acc' + (werkOn ? ' on' : '') + '" type="button" aria-expanded="false" aria-controls="kc-s-werk">Werkzeuge' + CARET + '</button>' +
             '<div class="sh-sub" id="kc-s-werk" hidden>' + WERKZEUGE.map(function (g) {
               return '<p class="gh">' + esc(g[0]) + '</p>' + g[1].map(function (l) { return a(l[0], l[1]); }).join('');
-            }).join('') + '<div class="more">' + a('Alle Werkzeuge →', 'beitraege.html#werkzeuge') + '</div></div></li>' +
+            }).join('') + '<div class="more">' + a('Alle Werkzeuge →', 'beitraege.html#werkzeuge') + a('Alles in der Sandbox →', 'beitraege.html#sandbox') + '</div></div></li>' +
           '<li class="sh-item">' + a('Doku', 'dokumentation.html', 'sh-link' + (section === 'doku' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Beiträge', 'beitraege.html', 'sh-link' + (section === 'beitraege' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Library', 'wissensgraph/', 'sh-link' + (section === 'library' ? ' on' : '')) + '</li>' +
