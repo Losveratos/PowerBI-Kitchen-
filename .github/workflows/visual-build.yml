@@ -8,6 +8,7 @@ on:
   pull_request:
     paths:
       - "ibcsInspiredChartDeck/**"
+      - ".github/workflows/visual-build.yml"
   workflow_dispatch:
 
 jobs:
@@ -39,6 +40,20 @@ jobs:
           npm i -D playwright
           npx playwright install --with-deps chromium
           npm run test:render
+
+      - name: Fix cases (one test per fixed calculation or scale error)
+        run: npm run test:fix
+
+      - name: Scale and notation cases
+        run: |
+          npm run test:scale
+          npm run test:notation
+
+      - name: Export cases
+        run: npm run test:export
+
+      - name: AGENT-GUIDE matches the capabilities
+        run: npm run guide:check
 
       - name: Upload pbiviz package
         uses: actions/upload-artifact@v4

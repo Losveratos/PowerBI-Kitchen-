@@ -14,8 +14,8 @@ _Stand: 2026-12-01 · Was als Nächstes kommt. Was **ist**, steht in [`STATUS.md
 
 | Produkt | Backlog | Offen | Stand |
 | --- | --- | --- | --- |
-| ChartKitchen 1.61.0.0 | [`ibcsInspiredChartDeck/BACKLOG.md`](ibcsInspiredChartDeck/BACKLOG.md) | 88 Punkte (Checkboxen) | 29.11.2026 |
-| P&L Statement 1.12.0.0 | [`pnlByDatenWG/BACKLOG.md`](pnlByDatenWG/BACKLOG.md) | Abschnitte „Nach 1.10“, „Nach 1.11“, „Nach 1.12“ | 04.12.2026 |
+| ChartKitchen 1.63.0.0 | [`ibcsInspiredChartDeck/BACKLOG.md`](ibcsInspiredChartDeck/BACKLOG.md) | 94 Punkte (Checkboxen), zuletzt „Nach 1.63“ | 22.12.2026 |
+| P&L Statement 1.13.0.0 | [`pnlByDatenWG/BACKLOG.md`](pnlByDatenWG/BACKLOG.md) | Abschnitte „Nach 1.10“ bis „Nach 1.13“ | 22.12.2026 |
 | MockupKitchen 0.17.0 | [`assets/mockup/PLAN-1.0.md`](assets/mockup/PLAN-1.0.md) | Weg zu 1.0, eine offene Entscheidung | 01.12.2026 |
 | MockupKitchen Live-Modus | [`mockup-live/PLAN-V2.md`](mockup-live/PLAN-V2.md) | Agent-Modus v2 | 03.10.2026 |
 | ChartKitchen für Deneb | [`deneb-bibliothek/README.md`](deneb-bibliothek/README.md) | Vega-Visual von Microsoft testen, sobald die Preview da ist (Roadmap Q1 2027); danach das geplante HTML-Visual | 29.12.2026 |

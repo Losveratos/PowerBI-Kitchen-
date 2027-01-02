@@ -8,8 +8,8 @@ Das Repo hinter **[datenwgknowledgekitchen.com](https://www.datenwgknowledgekitc
 
 | Bereich | Ordner/Dateien | Kurz |
 | --- | --- | --- |
-| **ChartKitchen byDatenWG** | `ibcsInspiredChartDeck/` | Custom Visual (derzeit 1.62.0.0) mit 14 IBCS-inspirierten Chart-Modi (Säulen, Balken, Linien, Waterfall/Brücke, GuV, Tabelle/Matrix, KPI-Karten, Scatter/Bubble, Bestand & Fluss …) und den Vorlagen C01–C25, mit denen sich alle 62 Referenzblätter der IBCS-Vorlagen nachbauen lassen. Quellcode, Tests, `dist/*.pbiviz`, CHANGELOG |
-| **P&L Statement byDatenWG** | `pnlByDatenWG/` | Custom Visual für GuV/P&L (derzeit 1.12.0.0): Mega-Table mit IBCS-Templates T01A–12H, Treiberbaum mit ROI-Baum, Sankey, Bilanz und Cashflow, klassische Tabelle |
+| **ChartKitchen byDatenWG** | `ibcsInspiredChartDeck/` | Custom Visual (derzeit 1.63.0.0) mit 14 IBCS-inspirierten Chart-Modi (Säulen, Balken, Linien, Waterfall/Brücke, GuV, Tabelle/Matrix, KPI-Karten, Scatter/Bubble, Bestand & Fluss …) und den Vorlagen C01–C25, mit denen sich alle 62 Referenzblätter der IBCS-Vorlagen nachbauen lassen. Quellcode, Tests, `dist/*.pbiviz`, CHANGELOG |
+| **P&L Statement byDatenWG** | `pnlByDatenWG/` | Custom Visual für GuV/P&L (derzeit 1.13.0.0): Mega-Table mit IBCS-Templates T01A–12H, Treiberbaum mit ROI-Baum, Sankey, Bilanz und Cashflow, klassische Tabelle |
 | **dataKitchenGantt** | `dataKitchenGantt/` | Custom Visual: Gantt-/Projektplan |
 | **fabscan** | `fabric-app-scanner/` | Governance-Prüfung (derzeit 0.8.2, Seite `fabscan.html`) für Fabric Apps und den Tenant, auch ohne Admin-Rechte: Berechnungen in der App, Lineage, Sicherheit, veränderte Abfragen, Abweichungen zum Modell. CLI (`pip install`), Skill für Claude (`.claude/skills/fabscan/`, ZIP in `downloads/`), Fabric-Notebook für den Tenant-Scan |
 | **MockupKitchen & Co** | `mockup-kitchen.html`, `deneb-bibliothek.html`, `business-chart-builder.html` | Browser-Werkzeuge: Report-Mockups skizzieren, fertige Business-Charts für Deneb, Vega-Lite, Vega und HTML laden (Quellen in `deneb-bibliothek/`), Charts selbst zusammenklicken |

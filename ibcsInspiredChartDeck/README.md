@@ -14,7 +14,7 @@ in **einem** Visual löst:
 > DAX-Fallen, komplette Property-Referenz fürs PBIR-Authoring (inkl.
 > persistierter Zustände), Modus-Matrix und bekannte Stolperfallen.
 
-## Stand 1.62.0.0 (04.12.2026)
+## Stand 1.63.0.0 (22.12.2026)
 
 - **25 Vorlagen C01 bis C25** (ohne C11) im Start-Hub, nach Zweck gruppiert. Damit lassen sich alle 62
   Referenzblätter der IBCS-Vorlagen nachbauen; Abweichungen vom Blatt stehen in der Doku.
@@ -51,9 +51,12 @@ in **einem** Visual löst:
 - **Neu in 1.62** (UX-Review): Tooltip und aria-label nennen die genaue Zahl im Format der Measure (die Beschriftung
   bleibt gerundet), und bei gebundenen Feldern ohne Zeilen steht „Keine Daten für die aktuelle Auswahl“ statt der
   Startseite, im Lese- und Bearbeitungsmodus.
+- **Neu in 1.63** (Korrekturen): Δ-Nadeln in kleinen Kacheln zeigen in die richtige Richtung, die Abweichungsbrücke geht
+  auch mit neuen und entfallenen Kategorien auf, Ist plus Forecast im selben Monat stimmt bei Kosten, große Matrizen mit
+  Σ-Zeile zeichnen deutlich schneller.
 - **23 Feldrollen**, 14 Chart-Modi, vier Sprachen (de · en · es · ja).
 - Vollständige Liste: [CHANGELOG.md](CHANGELOG.md), Property-Namen: [AGENT-GUIDE.md](AGENT-GUIDE.md)
-  („Neu in 1.56“ bis „Neu in 1.62“), Bedienung: [Doku](../chartkitchen-doku.html).
+  („Neu in 1.56“ bis „Neu in 1.63“), Bedienung: [Doku](../chartkitchen-doku.html).
 
 ## Features
 

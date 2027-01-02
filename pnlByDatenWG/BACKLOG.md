@@ -106,6 +106,18 @@ Produktverantwortlichen (29.10.2026): Farbsemantik des Sankey bleibt vorerst, wi
   FR/IT-Übersetzung (Punkt 12; der Formatbereich des P&L ist schon vollständig in vier Sprachen),
   Notations-Selbsttest im Prüfstand (Punkt 13) offen.
 
+## Nach 1.13 (Prüfung 22.12.2026)
+Erledigt in 1.13: P1, P2, P3, P6, P7, P9, dazu T2 (`i18n-test.js` vergleicht ohne Zeilenenden; siehe CHANGELOG). Offen, in vorgeschlagener Reihenfolge:
+- **P4 Perioden falsch sortiert:** `202601`, `01.2026`, `01/2026` und `Jan-25` liest die Achse nicht, der Berichtsmonat
+  zum Teil schon. Ein Periodenleser für beide, dazu ein Hinweis bei unlesbaren Werten.
+- **P5 Tagesdaten:** Der Monatsblock zeigt nur den letzten Tag (YTD stimmt).
+- **P8 Gleiche Konto-ID in zwei Pfaden** wird ohne Warnung zusammengelegt, Zwischensummen falsch.
+- **P11 Δ in Prozentpunkten ignoriert `displayInvert`:** zusammen mit PL-3 entscheiden.
+- **P10, P12:** Rechtsklick übergibt nur die erste Datenzeile; Auswahl in Visual und Power BI laufen auseinander. Beides
+  in Power BI prüfen.
+- **P13, P14 (niedrig):** eingeklappte Zeilen gehen unter einem Filter verloren; ⚡ im Formatbereich wirkt nicht mehr,
+  wenn die Leiste denselben Zustand vorher geschrieben hat.
+
 ## Nach 1.12 (UX-Review 03.12.2026)
 - **PL-1 Mindestschrift bei „Ganze Kachel nutzen“:** GuV-Templates in schmalen App-Kacheln mit 10 px Zahlen und
   8,5 px Margenzeilen; Grundschrift 12 px anheben, darunter scrollen, freie Breite nutzen (Paket 2).

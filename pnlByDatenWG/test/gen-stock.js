@@ -325,7 +325,7 @@ for (const [k, v] of Object.entries(OPEN.cur)) {
 
 if (process.argv.includes("--check")) {
     const stale = Object.entries(outputs).filter(([f, c]) => !fs.existsSync(path.join(ROOT, f))
-        || fs.readFileSync(path.join(ROOT, f), "utf8") !== c).map(([f]) => f);
+        || fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r\n/g, "\n") !== c.replace(/\r\n/g, "\n")).map(([f]) => f);
     if (stale.length) { console.error("stale: " + stale.join(", ") + " — run node test/gen-stock.js"); process.exit(1); }
     console.log("stock fixtures up to date");
 } else {

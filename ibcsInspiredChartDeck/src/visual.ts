@@ -88,6 +88,8 @@ const MULT_MIN_COL_W = 110;
 type MultColsFloor = { fix: number; want: number; shown: number; w: number };
 /** 1.52 IBCS slot width for absolute values (ISO 24896: 2/3 of the category width) */
 const SLOT_ABS = 2 / 3;
+/** 1.63: below this drawing height (px) a column panel shrinks its label room instead (makePanelScale) */
+const PANEL_MIN_PLOT = 4;
 /** 1.52 round magnification factors for variance panels that would be unreadably
  *  small on the base scale — always shown as "×f" plus a scale band (IBCS CH 4.3/4.5) */
 const ZOOM_FACTORS = [2, 4, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
@@ -3521,14 +3523,17 @@ export class Visual implements IVisual {
             const isFc = ac == null && fc != null;
             // AC+FC im selben Monat (Beta-Wunsch): der laufende Monat ist halb
             // geschlossen — AC-Sockel solide, FC-Anteil schraffiert obendrauf.
-            // "full": FC ist die Vollmonatsprognose → Aufstockung max(0, FC−AC);
+            // "full": FC ist die Vollmonatsprognose → aufgestockt wird, was FC in
+            // Richtung des Istwerts weiter reicht (oder wenn FC das Vorzeichen dreht);
             // "rest": FC ist der Restmonat → additiv. value wird der Gesamtwert,
             // damit Σ, Skalen und Δ konsistent mit dem Gezeigten rechnen.
+            // 1.63: mit Vorzeichen, sonst fehlte der FC-Teil bei negativen Kosten.
             let value = ac != null ? ac : fc;
             let fcPart: number | null = null;
             if (acFcSplit !== "off" && ac != null && fc != null) {
-                const part = acFcSplit === "full" ? Math.max(0, fc - ac) : Math.max(0, fc);
-                if (part > 0) { fcPart = part; value = ac + part; }
+                const part = acFcSplit !== "full" ? fc
+                    : (ac * fc < 0 || Math.abs(fc) > Math.abs(ac)) ? fc - ac : 0;
+                if (part !== 0) { fcPart = part; value = acFcSplit === "full" ? fc : ac + part; }
             }
             const fcPrev = byRole["prevForecast"] ? byRole["prevForecast"][i] : null;
             const basis = basisMode === "plan" ? pl : basisMode === "fcrev" ? fcPrev : py;
@@ -9679,9 +9684,12 @@ export class Visual implements IVisual {
             segs.push({ label: cfg.basisLabel, from: 0, to: basisSum, kind: "anchor", basisAnchor: true });
             let cum = basisSum;
             for (const p of pts) {
-                if (p.varAbs == null) { continue; }
-                segs.push({ label: p.cat, from: cum, to: cum + p.varAbs, kind: "delta", good: good(p.varAbs, p), hatched: p.isFc, p });
-                cum += p.varAbs;
+                // 1.63: a point with only one side moves the bridge too, else the steps do
+                // not end at the closing column (new category +value, dropped one −basis)
+                const d = this.bridgeDelta(p);
+                if (d == null) { continue; }
+                segs.push({ label: p.cat, from: cum, to: cum + d, kind: "delta", good: good(d, p), hatched: p.isFc, p });
+                cum += d;
             }
             segs.push({ label: cfg.hasFc ? `${cfg.scenL.ac}/${cfg.scenL.fc}` : cfg.scenL.ac, from: 0, to: valueSum, kind: "anchor", hatched: cfg.hasFc });
         } else {
@@ -13702,13 +13710,16 @@ export class Visual implements IVisual {
             && !topAggs.some(a => isSum(a) || isResult(a))
             && totalBase.length > 1;
         // Σ-row cell per block — shared by the Δ mini-bar domain and the row renderer
+        // 1.63: the summed rows are listed once, not again per row and block
+        const totalNodes = root.order
+            .map(l => root.kids.get(l) as RNode)
+            .filter(nd => {
+                const a2 = aggFor(nd);
+                return !isPct(a2) && !isSkip(a2) && !isResult(a2) && !isSum(a2);
+            });
         const totalCellAt = (bi: number): DataPoint | null => {
-            const base = totalBase
-                .map((_, ti2) => cellFor(
-                    (root.kids.get(root.order.filter(l => {
-                        const a2 = aggFor(root.kids.get(l) as RNode);
-                        return !isPct(a2) && !isSkip(a2) && !isResult(a2) && !isSum(a2);
-                    })[ti2]) as RNode)?.pts ?? null, "Σ", shownBlocks[bi]))
+            const base = totalNodes
+                .map(nd => cellFor(nd.pts, "Σ", shownBlocks[bi]))
                 .filter(Boolean) as DataPoint[];
             // B11T2 review (M1): across the top-level rows: the last row only when the
             // top level is time, else the sum (accounts, regions)
@@ -19723,10 +19734,15 @@ export class Visual implements IVisual {
                     : { "class": "icd-cat", "data-icd": `stack-seg-${kind}` }, gCat) as SVGGElement;
                 const fcRaw = p.fcPart ?? 0;
                 const fcScaled = norm ? (rawPos[i] > 0 ? fcRaw * 100 / rawPos[i] : 0) : fcRaw;
-                const fcP = kind === "ac" && fcScaled > 0 && v > 0 && v - fcScaled >= 0 ? fcScaled : 0;
-                const splitFc = fcP > 0;
+                const fcP = kind === "ac" && fcScaled * v > 0 && Math.abs(fcScaled) <= Math.abs(v) ? fcScaled : 0;
+                const splitFc = fcP !== 0;
+                // 1.63: AC and FC of opposite sign cannot be split, the segment is a forecast mix
+                const fcMix = kind === "ac" && !splitFc && fcScaled !== 0;
                 if (kind === "ac") {
-                    if (fcP > 0) {
+                    if (fcMix) {
+                        this.drawBar(g, pos(i), bw, capV(from), capV(to), scale, orientation,
+                            { fill: `url(#${this.stackHatch(cfg, si, shade(si))})`, stroke: cfg.colors.ac, "stroke-width": 1 });
+                    } else if (splitFc) {
                         // acFcSplit: solid AC socket + hatched FC part inside the segment
                         this.drawBar(g, pos(i), bw, capV(from), capV(to - fcP), scale, orientation,
                             { fill: shade(si), ...(cfg.hc ? { stroke: cfg.ink, "stroke-width": 1 } : {}) });
@@ -22999,7 +23015,14 @@ export class Visual implements IVisual {
                                 ...(lo ? { "data-icd": "line-pt", "data-shape": "circle", "data-scen": p.isFc ? "fc" : "ac", "data-v": p.value } : {})
                             }, g);
                         }
-                    } else if (p.fcPart != null && p.fcPart > 0) {
+                    } else if (p.fcPart != null && p.fcPart * (p.value - p.fcPart) < 0) {
+                        // 1.63: AC and FC of opposite sign: one hatched column (like the year column)
+                        this.drawBar(g, pos + acShift, barW, 0, capV(p.value), mainScale, orientation,
+                            { fill: `url(#${cfg.patId})`, stroke: cfg.colors.ac, "stroke-width": 1 });
+                        if (cfg.capMax != null && p.value > cfg.capMax) {
+                            this.drawCapMarker(g, pos + acShift, barW, mainScale, orientation, cfg);
+                        }
+                    } else if (p.fcPart != null && p.fcPart !== 0) {
                         // AC+FC-Splitsäule: solider AC-Sockel, schraffierter FC-Aufsatz
                         // (IBCS-Notation) — Trennkante zwischen beiden Segmenten
                         const acEnd = capV(p.value - p.fcPart);
@@ -24177,6 +24200,12 @@ export class Visual implements IVisual {
         return [...main, ...rest];
     }
 
+    /** step of a variance bridge: the Δ, or the one side that exists (null = neither) */
+    private bridgeDelta(p: DataPoint): number | null {
+        if (p.varAbs != null) { return p.varAbs; }
+        return p.value != null || p.basis != null ? (p.value ?? 0) - (p.basis ?? 0) : null;
+    }
+
     /**
      * waterfall-bridge cascade: running "from"/"to" per point, starting at the sum of all
      * basis values and stepping by each point's own variance — mirrors buildWaterfall's
@@ -24189,9 +24218,7 @@ export class Visual implements IVisual {
         for (const p of pts) {
             // points with only one side still move the bridge (new category: Δ = value,
             // discontinued: Δ = −basis) — the end anchor stays the true AC/FC total
-            const delta = p.varAbs != null
-                ? p.varAbs
-                : (p.value != null || p.basis != null) ? (p.value ?? 0) - (p.basis ?? 0) : null;
+            const delta = this.bridgeDelta(p);
             if (delta == null) { from.push(null); to.push(null); continue; }
             from.push(cum);
             cum += delta;
@@ -26751,9 +26778,16 @@ export class Visual implements IVisual {
         const mxp = (bothEnds || mx > 0) ? mx + span * padFrac : mx;
         const pp = this.sidePads(labelPad, orientation);
         if (orientation === "columns") {
-            const top = rect.y + ((bothEnds || mx > 0) ? pp.hi + 12 : 12);
-            const bottom = rect.y + rect.h - ((bothEnds || mn < 0) ? pp.lo : 2);
-            return linearScale(mnp, mxp, bottom, top);
+            let hi = (bothEnds || mx > 0) ? pp.hi + 12 : 12;
+            let lo = (bothEnds || mn < 0) ? pp.lo : 2;
+            // 1.63: a low panel (small tile, many small multiples) gives the label room back
+            // to the marks. Without this the pads outgrew the panel, the scale turned upside
+            // down and a positive Δ pointed downwards
+            if (rect.h - hi - lo < PANEL_MIN_PLOT) {
+                const f = (rect.h - Math.min(24, rect.h / 3)) / (hi + lo);
+                if (f < 1) { lo *= f; hi *= f; }
+            }
+            return linearScale(mnp, mxp, rect.y + rect.h - lo, rect.y + hi);
         } else {
             let lo = (bothEnds || mn < 0) ? pp.lo : 4;
             let hi = (bothEnds || mx > 0) ? pp.hi : 4;
@@ -26777,9 +26811,10 @@ export class Visual implements IVisual {
         labelPad: number, stubPx: number): Scale {
         const mx = Math.max(domain[1], cutAt);
         const mxp = mx + (mx - cutAt) * 0.02;
-        const top = rect.y + labelPad + 12;
         const bottom = rect.y + rect.h - 2;
         const stubTop = bottom - stubPx;
+        // 1.63: never above the cut: a low panel keeps a third for the part over it
+        const top = Math.min(rect.y + labelPad + 12, rect.y + (stubTop - rect.y) * 2 / 3);
         const lower = linearScale(0, cutAt, bottom, stubTop);
         const upper = linearScale(cutAt, mxp, stubTop, top);
         return (v: number) => v <= cutAt ? lower(v) : upper(v);
@@ -27375,7 +27410,7 @@ export class Visual implements IVisual {
             }
             add(this.locStr("Role_Forecast", "Forecast (FC)"), p.fc);
             // Splitsäule: Gesamtwert (AC-Sockel + FC-Aufsatz) als eigene Zeile
-            if (p.fcPart != null && p.fcPart > 0 && p.value != null) {
+            if (p.fcPart != null && p.fcPart !== 0 && p.value != null) {
                 out.push({
                     displayName: `${cfg.scenL.ac}+${cfg.scenL.fc}`,
                     value: `${cfg.fmtTip.format(p.value)} (${cfg.scenL.fc}-Anteil ${cfg.fmtTip.format(p.fcPart)})`

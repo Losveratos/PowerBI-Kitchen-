@@ -486,3 +486,18 @@ Persona-Vorlagen/Share-Code auf die Builder-UX ein.
       erscheint nur, wenn PY UND PL gebunden sind; eine gesperrte Hälfte mit
       Grund („PL nicht gebunden") wäre selbsterklärender, ändert aber
       Bestandsbilder.
+
+## Nach 1.63 (Prüfung 22.12.2026)
+
+Erledigt in 1.63: C1, C5, C7, L1 (siehe CHANGELOG). Offen, in vorgeschlagener Reihenfolge:
+
+- [ ] **C2 YTD und QTD ohne Neustart** (M): Der Monat kommt aus dem Beschriftungstext. „Mrz 26“, „2025 · Q1“ und
+      Datumsfelder auf Spanisch und Japanisch schalten den Neustart ab, Tagesachsen starten an jedem Januartag neu.
+- [ ] **C3 Datumswerte unter Monatsebene fallen zusammen** (M): Vier Wochen im Januar werden eine Säule, der Stapel
+      behält je Reihe nur den ersten Wert. Mit C2 lösen: Schlüssel und Beschriftung trennen.
+- [ ] **C6 GuV-Modus schneidet Zeilen ab** (M), ohne Scrollen und ohne Hinweis.
+- [ ] **C4 Zwei Regeln für ΔΣ** (M): Der Kopf summiert nur Paare, die Tabelle rechnet Σ Ist minus Σ Basis. Entscheidung offen.
+- [ ] **C8 bis C12** (S bis M): Forecast in Summenkacheln als Ist, Tooltip von Margenzeilen, Kommentar geht beim
+      Neuzeichnen verloren, Klick auf ein Stapelsegment filtert die ganze Säule, Lesezeichen ohne Rückmeldung.
+- [ ] **L2 bis L6**: Balken zeichnen auch unlesbare Zeilen, jedes Update liest alle Daten neu, Kulturdaten sind die
+      Hälfte des Codes, 1.000er-Datenfenster, kein Performance-Test.

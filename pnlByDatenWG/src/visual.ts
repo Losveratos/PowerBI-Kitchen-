@@ -38,7 +38,7 @@ import {
     syntheticTotal, TOTAL_ID, parsePeriod, displayVariance, sumSafeRound, varianceOf, relDelta, roundShown, sortMonths,
     FormulaOp, InputRow, LevelInputRow, PeriodSort, PnlModel, PnlNode, Scenario,
     isExceptionVariance, ExceptionRule, markedShare, stackPairs, sameShape, mergeNodes,
-    unpostedActualMonths, dropActuals,
+    unpostedActualMonths, dropActuals, contributes, costSide, shareOfBase,
 } from "./engine";
 import {
     layoutMega, paintMega, megaActive, activeRefs, setMegaPalette, buildColumns, MEGA_PRESETS, parseAmount, niceFactor, MEGA_PP,
@@ -1246,9 +1246,11 @@ export class Visual implements IVisual {
     }
 
     /**
-     * Cheap content fingerprint of the data view: column identity + row count +
-     * first/last category value + measure checksums. Equal fingerprint ⇒ reuse
-     * the parsed model (resize, format-pane edits, repeated updates).
+     * Content fingerprint of the data view: column identity + row count + a hash
+     * over every value at its position. Equal fingerprint ⇒ reuse the parsed
+     * model (resize, format-pane edits, repeated updates). 1.13: until 1.12 only
+     * the first and last category value and the sum of each measure counted, so
+     * a rebooking with an unchanged total kept the old statement on screen.
      */
     private fingerprint(dataView: DataView): string {
         const cat = dataView.categorical;
@@ -1265,7 +1267,7 @@ export class Visual implements IVisual {
         for (const c of cat.categories ?? []) {
             const v = c.values;
             parts.push((c.source.queryName ?? c.source.displayName ?? "") + "#" + v.length
-                + "#" + String(v[0] ?? "") + "#" + String(v[v.length - 1] ?? ""));
+                + "#" + this.columnHash(v));
         }
         for (const m of cat.values ?? []) {
             // 1.9 the report-month and filter-info measures are no model data: a slicer that
@@ -1275,28 +1277,53 @@ export class Visual implements IVisual {
             // 1.10 the scale roles (K1) follow the slicers the same way: a new maximum redraws, never rebuilds
             if (rl && (rl["reportMonth"] || rl["filterInfo"] || rl["scaleMax"] || rl["scaleVarMax"])) { continue; }
             const v = m.values;
-            let sum = 0; let cnt = 0;
-            for (let i = 0; i < v.length; i++) {
-                const x = v[i];
-                if (typeof x === "number") { sum += x; cnt++; }
-            }
             parts.push((m.source.queryName ?? m.source.displayName ?? "") + "#" + v.length
-                + "#" + sum.toString() + "#" + cnt);
+                + "#" + this.columnHash(v));
             // 1.7 cross-highlight: a marked part (or a different one) is new data —
             // only present while another visual marks something, so a report
             // without highlights keeps its fingerprint
             const h = (m as DataViewValueColumn).highlights;
             if (Array.isArray(h)) {
-                let hs = 0; let hc = 0;
-                for (let i = 0; i < h.length; i++) {
-                    const x = h[i];
-                    if (typeof x === "number") { hs += x; hc++; }
-                }
-                parts.push("hl#" + h.length + "#" + hs.toString() + "#" + hc);
+                parts.push("hl#" + h.length + "#" + this.columnHash(h));
             }
         }
         return parts.join("|");
     }
+
+    /** scratch for columnHash: a double as its two 32-bit halves */
+    private static readonly F64 = new Float64Array(1);
+    private static readonly U32 = new Uint32Array(Visual.F64.buffer);
+
+    /** text → number for columnHash: a lookup per cell instead of a walk over its characters */
+    private readonly textIds = new Map<string, number>();
+
+    /** 1.13 order-sensitive 64-bit hash (two 32-bit lanes) over all values of a column, with their types */
+    private columnHash(vals: ArrayLike<unknown>): string {
+        const f64 = Visual.F64; const u32 = Visual.U32; const ids = this.textIds;
+        // ids of texts no longer in use would pile up over many selections; a new start costs one rebuild
+        if (ids.size > 1000000) { ids.clear(); this.textEpoch++; }
+        let a = 0x811c9dc5 ^ this.textEpoch; let b = 0x9e3779b9;
+        for (let i = 0; i < vals.length; i++) {
+            const x = vals[i];
+            let k: number; let lo = 0; let hi = 0;
+            if (typeof x === "number") {
+                k = 2; f64[0] = x; lo = u32[0]; hi = u32[1];
+            } else if (x == null) {
+                k = 1;
+            } else if (x instanceof Date) {
+                k = 3; f64[0] = x.getTime(); lo = u32[0]; hi = u32[1];
+            } else {
+                const s = typeof x === "string" ? x : String(x);
+                let id = ids.get(s);
+                if (id === undefined) { id = ids.size + 1; ids.set(s, id); }
+                k = 4; lo = id;
+            }
+            a = Math.imul(a ^ lo ^ k, 0x01000193); a ^= a >>> 15; a = Math.imul(a ^ hi, 0x01000193); a ^= a >>> 13;
+            b = Math.imul(b ^ hi ^ k, 0x5bd1e995); b ^= b >>> 13; b = Math.imul(b ^ lo, 0x5bd1e995); b ^= b >>> 15;
+        }
+        return (a >>> 0).toString(36) + "." + (b >>> 0).toString(36);
+    }
+    private textEpoch = 0;
 
     public getFormattingModel(): powerbi.visuals.FormattingModel {
         if (this.settings) { applyPaneGates(this.settings, this.paneContext()); }
@@ -1345,6 +1372,31 @@ export class Visual implements IVisual {
     }
 
     /**
+     * 1.13 the accounts a formula may name: ids and unique names of the whole
+     * data view plus those of earlier selections (a slicer drops accounts without
+     * data). A column category, a cross-highlight or a slicer without the account
+     * then reads it as blank; a name never seen stays an "unknown reference".
+     * Other fields in the account or level role start over.
+     */
+    private learnRefs(dataView: DataView, rows: InputRow[]): ReadonlySet<string> {
+        const sig = (dataView.categorical?.categories ?? [])
+            .filter(c => ["account", "accountName", "levels", "parent"].some(r => c.source.roles?.[r]))
+            .map(c => c.source.queryName ?? c.source.displayName ?? "").join("|");
+        if (sig !== this.refSig) { this.refSig = sig; this.refOwner.clear(); this.knownRefs.clear(); }
+        for (const r of rows) {
+            this.knownRefs.add(r.id);
+            const o = this.refOwner.get(r.name);
+            if (o === undefined) { this.refOwner.set(r.name, r.id); this.knownRefs.add(r.name); }
+            else if (o !== r.id && r.name !== r.id) { this.refOwner.set(r.name, null); this.knownRefs.delete(r.name); }
+        }
+        return this.knownRefs;
+    }
+    private refSig = "";
+    /** row name → the one id that carries it, null = ambiguous */
+    private readonly refOwner = new Map<string, string | null>();
+    private readonly knownRefs = new Set<string>();
+
+    /**
      * The models of one data view: statement.stockMode + the FY fallback from
      * the series (1.7), the main model, the column-category models and the
      * bound-scenario flags. 1.7 cross-highlight: when another visual marks a
@@ -1355,7 +1407,8 @@ export class Visual implements IVisual {
      * differ. Without highlights this is exactly the build before 1.7.
      */
     private buildModels(dataView: DataView, parsed: { rows: InputRow[]; months: string[]; has: Record<Scenario, boolean> }): void {
-        const opts = this.buildOptions(parsed.rows, parsed.has);
+        const knownRefs = this.learnRefs(dataView, parsed.rows);
+        const opts: BuildOptions = { ...this.buildOptions(parsed.rows, parsed.has), knownRefs };
         const full = buildModel(parsed.rows, this.tr("UI_NotAssigned"), parsed.months, opts);
         this.model = full;
         this.hlFull = null; this.hlWhole = null; this.hlPart = null; this.hlFilter = null; this.hlShown = null;
@@ -1392,7 +1445,7 @@ export class Visual implements IVisual {
             const keep = this.hlFilterRows(dataView);
             const filt = keep.size > 0 ? this.parseRows(dataView, keep, true) : null;
             if (filt && filt.rows.length > 0) {
-                const fo = this.buildOptions(filt.rows, filt.has);
+                const fo: BuildOptions = { ...this.buildOptions(filt.rows, filt.has), knownRefs };
                 const fm = buildModel(filt.rows, this.tr("UI_NotAssigned"), filt.months, fo);
                 const keepCats = this.catModels;
                 this.buildCatModels(dataView, filt.months, fo, true, keep);
@@ -1546,6 +1599,7 @@ export class Visual implements IVisual {
             return t === "" ? null : t;
         };
         const sortMode = this.periodSortMode();
+        const fyKey = this.fyKeys(cat.categories);
 
         const n = (idCol ?? levelCols[0]).values.length;
         const has: Record<Scenario, boolean> = {
@@ -1618,6 +1672,7 @@ export class Visual implements IVisual {
                     rowType: "account", formulaDef: null, sign: 1, displayInvert: false, varianceInvert: false, comment: null,
                     values: values(i),
                     month: periodKey(i),
+                    ...(fyKey ? { fyKey: fyKey(i) } : {}),
                     index: i,
                 } as LevelInputRow, i));
             }
@@ -1626,7 +1681,7 @@ export class Visual implements IVisual {
         }
         if (!idCol) { return null; }
 
-        const raw: (InputRow & { month: string | null })[] = [];
+        const raw: (InputRow & { month: string | null; fyKey?: string | null })[] = [];
         for (let i = 0; i < n; i++) {
             if (only && !only.has(i)) { continue; }
             const id = key(idCol, i);
@@ -1639,11 +1694,32 @@ export class Visual implements IVisual {
                 rowType: "account", formulaDef: null, sign: 1, displayInvert: false, varianceInvert: false, comment: null,
                 values: values(i),
                 month: periodKey(i),
+                ...(fyKey ? { fyKey: fyKey(i) } : {}),
                 index: i,
-            } as InputRow & { month: string | null }, i));
+            } as InputRow & { month: string | null; fyKey?: string | null }, i));
         }
         const agg = aggregateMonthly(raw, sortMode);
         return { rows: this.applyThereofList(this.trimUnposted(agg.rows, agg.months, only, marked)), months: agg.months, rowCount: n, has };
+    }
+
+    /**
+     * 1.13 FY scalars repeat per month (first value wins) but add up over the
+     * column categories (DE + AT). Not over periods in that role (months,
+     * years): there the scalar repeats again, and first wins as before.
+     */
+    private fyKeys(cats: DataViewCategoryColumn[]): ((i: number) => string) | null {
+        const col = cats.find(c => c.source.roles && c.source.roles["colCategory"]);
+        if (!col) { return null; }
+        const seen = new Set<unknown>();
+        let periods = true;
+        for (const v of col.values) {
+            if (seen.has(v)) { continue; }
+            seen.add(v);
+            if (v instanceof Date || v == null) { continue; }
+            if (parsePeriod(String(v)) == null) { periods = false; break; }
+        }
+        if (periods) { return null; }
+        return (i: number): string => String(col.values[i] ?? "").trim();
     }
 
     /**
@@ -1859,8 +1935,11 @@ export class Visual implements IVisual {
                 }
             }
             // the virtual total root carries the model roots as its children
-            // (see engine.syntheticTotal), so this walk covers it too
-            for (const c of n.children) {
+            // (see engine.syntheticTotal), so this walk covers it too.
+            // 1.13 only the rows that make up the total: a KPI below "Opex" (Staff ÷
+            // Revenue) would otherwise put Revenue into the page filter as well
+            const parts = n.children.filter(contributes);
+            for (const c of parts.length > 0 ? parts : n.children) {
                 if (c.row.rowType === "separator") { continue; }
                 if (!walk(c)) { return false; }
             }
@@ -2690,6 +2769,12 @@ export class Visual implements IVisual {
             if (t != null) { return t; }
         }
         return null;
+    }
+
+    /** 1.13 share of the revenue base with its sign (engine.shareOfBase); the main model decides what is a cost row */
+    private revShare(node: PnlNode, v: number | null | undefined, base: number | null | undefined): number | null {
+        const main = this.model?.byId.get(node.row.id) ?? node;
+        return shareOfBase(v, base, costSide(main, this.resolver()));
     }
 
     /** block-aware displayed value: MTD reads the last month *with* AC data */
@@ -7208,10 +7293,10 @@ export class Visual implements IVisual {
                 cell.style.cssText += `color:${C.soft};font-variant-numeric:tabular-nums;`;
                 // 1.9 a shifted report month: the share of the block's own window
                 const shiftedPct = this.rmShifted() && c.block !== "fy";
-                const base = shiftedPct && revBase ? this.blockDisplay(revBase, c.block ?? "ytd", "ac") : revBase?.computed.ac;
-                const v = shiftedPct ? this.blockDisplay(node, c.block ?? "ytd", "ac") : node.computed.ac;
-                cell.textContent = !isRatio && base != null && base !== 0 && v != null
-                    ? fmt.pct(Math.abs(v / base)) : "";
+                const base = shiftedPct && revBase ? this.blockDisplay(revBase, c.block ?? "ytd", "ac") : revBase ? displayValue(revBase, "ac") : null;
+                const v = shiftedPct ? this.blockDisplay(node, c.block ?? "ytd", "ac") : displayValue(node, "ac");
+                const share = isRatio ? null : this.revShare(node, v, base);
+                cell.textContent = share != null ? fmt.pct(share) : "";
             } else {
                 const v0 = this.blockVariance(node, c.block ?? "ytd", c.ref!, c.minuend!);
                 // 1.11 a neutral row: Δ elements in the neutral colour
@@ -11321,7 +11406,7 @@ export class Visual implements IVisual {
             if (n.d == null || n.d === 0) { return "–"; }
             // 1.7 cross-highlight: "marked of whole" — the share is the filled bar
             if (hlOn) { return this.tr("UI_HlOf", n.md == null ? "–" : this.treeNum(n.md, fmt), this.treeNum(n.d, fmt)); }
-            const pct = baseV > 0 ? " (" + fmt.pct(Math.abs(n.v) / baseV) + ")" : "";
+            const pct = baseV > 0 ? " (" + fmt.pct(this.revShare(n.node, n.d ?? n.v, baseV) ?? 0) + ")" : "";
             return this.treeNum(n.d, fmt) + pct;
         };
         const chevOf = (n: SkNode): string => {
@@ -11546,7 +11631,7 @@ export class Visual implements IVisual {
                 tipParts[1] = this.tr("UI_HlMarked", n.md == null ? "–" : this.treeNum(n.md, fmt),
                     (n.d == null ? "–" : this.treeNum(n.d, fmt)) + (unit ? " " + unit : ""), fmt.pct(share));
             }
-            if (!zero && baseV > 0) { tipParts.push(fmt.pct(Math.abs(n.v) / baseV)); }
+            if (!zero && baseV > 0) { tipParts.push(fmt.pct(this.revShare(n.node, n.d ?? n.v, baseV) ?? 0)); }
             if (va && va.delta != null) {
                 tipParts.push(`Δ${refUp} ${this.treeNum(va.delta, fmt)}`
                     + ` (${va.deltaPct != null ? fmt.pct(va.deltaPct, true) : this.relNa()})`);
@@ -12345,7 +12430,7 @@ export class Visual implements IVisual {
                 const n = look(r);
                 if (!n) { return null; }
                 const v = rawC(n, key, cm, t.min); const b = rawC(rb, key, cm, t.min);
-                return v == null || b == null || b === 0 ? null : Math.abs(v / b);
+                return this.revShare(n, v != null && n.row.displayInvert ? -v : v, b);
             } : undefined,
         });
         const rawC = (n: PnlNode, key: BlockKey, cm: PnlModel | undefined, s: MegaScen): number | null => {

@@ -1,5 +1,41 @@
 # Changelog — P&L Statement byDatenWG
 
+## 1.13.0.0 (2026-12-22): Rechnen mit leeren Konten, FY-Ausblick, Verluste in % vom Umsatz
+
+Korrekturen aus der Prüfung vom 22.12.2026. Keine neue Eigenschaft, keine neue Rolle. Die Zahlen ändern sich nur
+dort, wo sie bisher falsch waren oder fehlten.
+
+- **Umbuchung ohne neue Summe (P1):** Eine Umbuchung zwischen zwei Konten oder ein umbenanntes Konto mitten in der
+  Liste ließ die alte GuV stehen, weil der Fingerabdruck nur Summen, ersten und letzten Wert verglich. Er liest jetzt
+  jeden Wert an seiner Stelle (`columnHash`).
+  Das kostet bei 60.000 Datenzeilen rund 60 bis 80 ms je Update, vorher meist unter 20 ms.
+- **Formeln mit leeren Konten (P2):** Bei `+` und `−` zählt ein leerer Summand als 0, wie in einer Zwischensumme. Ein
+  Konto, das nur im Februar gebucht ist, nahm bisher Januar und März aus dem EBIT: aus 630 wurde 230. Sind beide Seiten
+  leer, bleibt das Ergebnis leer. Kennzahlen, Divisionen und Bestände gelten nicht als 0, `1 − [Quote]` bleibt ohne
+  Quote leer.
+- **FY-Ausblick mit Spalten-Kategorie (P3):** Der Skalar zählt je Kategorie einmal und wird darüber summiert: DE 1.200
+  und AT 300 ergeben 1.500, bisher stand dort 1.200. Sind die Kategorien selbst Monate oder Jahre, zählt er weiter
+  einmal.
+- **% vom Umsatz mit Vorzeichen (P6):** EBIT −200 bei Umsatz 1.000 steht als −20 %, bisher 20 %. Gilt für klassische
+  Tabelle, Mega-Table und Sankey. Kostenzeilen mit Rechenvorzeichen −1 und Summen daraus zeigen weiter einen positiven
+  Anteil. Ohne Rechenvorzeichen folgt der Anteil dem gezeigten Vorzeichen (`shareOfBase`, `costSide`).
+- **Konto ohne Daten in Spalten-Kategorie, Slicer oder Markierung (P7):** Eine Formel liest es als leer statt
+  „unknown reference“. Das Visual merkt sich dafür die Konten früherer Auswahlen (`BuildOptions.knownRefs`). Namen, die
+  es nie gab, bleiben ein Fehler. Fehlt das Konto schon beim ersten Laden, kann das Visual das nicht unterscheiden.
+- **Klick auf eine Summe (P9):** Eine Kennzahl unter „Opex“ (Personal ÷ Umsatz) nahm den Umsatz mit in den
+  Seitenfilter. Gewählt werden nur noch die Zeilen, aus denen die Summe besteht; ein Klick auf die Kennzahl selbst wählt
+  weiter ihre Operanden.
+- Kontaktadresse im Paket ist jetzt die der Website.
+- `i18n-test.js` und `gen-stock.js --check` vergleichen ohne Zeilenenden und laufen damit auch unter Windows durch (T2).
+- Tests: fünf Blöcke in `engine-test.js`, `npm run test:fix` (14 Prüfungen im Browser, 11 davon gegen 1.12 rot), läuft
+  auf GitHub mit. DOM-Vergleich gegen 1.12: 11 von 180 Stufen anders, überall nur das Minus an negativen
+  Anteilen vom Umsatz (Finanzergebnis −16,8 → −1,0 %).
+
+Paket `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.13.0.0.pbiviz`, 260 578 Byte,
+SHA-256 `af6ab8c692698a67a15d353728f544f9f93de676c30aeee06c0564e8bf29c871`. Paketprüfung: `privileges` und `externalJS` leer, keine der zwölf
+Netzwerk- und Speicher-Funktionen im Bundle. In Power BI Desktop an einem Demo-Cockpit geprüft: lädt, gleiche
+Zahlen wie 1.12. Die Korrekturfälle selbst sind im Browser-Harness geprüft.
+
 ## 1.12.0.0 (2026-12-04): Hinweis ohne Rechenvorzeichen, Leerzustand für Leser
 
 UX-Review vom 03.12.2026, Auftrag F (PL-2), in Power BI Desktop abgenommen. Keine neue Eigenschaft, keine neue
