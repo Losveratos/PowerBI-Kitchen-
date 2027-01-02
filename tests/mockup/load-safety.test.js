@@ -286,6 +286,7 @@ function poison(s) {
 
       // Entf mit Fokus auf einem Knopf im Panel: Kachel bleibt; mit Fokus auf der Kachel: geleert
       await page.evaluate(id => MK.selectTile(id), id);
+      await page.evaluate(() => MK_SHELL.openRight('props'));   // Format ist seit 0.18 eingeklappt
       await page.focus('#tabEl'); await page.keyboard.press('Delete');
       S.ok(await page.evaluate(id => !!MK.findNode(id).node.visual, id), 'F: Entf mit Fokus im Panel leert die Kachel nicht');
       await page.focus(`#page .tile[data-leaf="${id}"]`); await page.keyboard.press('Delete');

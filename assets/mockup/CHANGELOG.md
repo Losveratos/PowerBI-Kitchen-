@@ -3,8 +3,21 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
-## Unveröffentlicht
+## v0.18.0 (02.01.2027)
 
+- **Ein- und ausklappen, in allen Ausgaben.** Modell, Vorlagen und Format liegen hinter schmalen Leisten (`shell.js`).
+  Rechts ist höchstens ein Bereich offen, „Nur Seite“ klappt alles ein und wieder aus, die Wahl bleibt gemerkt
+  (`mockupkitchen.shell.v1`). Nach dem Einlesen eines Projekts ist alles eingeklappt: Bei 1270 px Fensterbreite ist die
+  Seite dann rund 1050 px breit. Ein Klick auf eine Kachel öffnet Format. Die Kopfleiste ist eine Zeile, Selteneres steht
+  unter „Mehr“. Test: `tests/mockup/shell.test.js`.
+- **Claude-App: Claude, Projekt und Deploy in derselben Leiste wie Format** statt als eigene Spalte daneben.
+- **Claude-App: Deploy neu.** Statt „Spec & Deploy“ ein Knopf „Deploy“ mit Ziel, „Prüfen (ändert nichts)“ und Ausführen,
+  Fortschritt je Schritt und am Ende „Bericht öffnen“, „App öffnen“ oder „Im Ordner zeigen“. Felder, die dem Modell
+  fehlen, nennt die Prüfung einzeln, der Deploy legt sie nicht an. Export-Paket, Spec, Auftrag und dwg-Befehl stehen
+  unter „Erweitert“.
+- **Claude-App: neues Ziel „In mein Power-BI-Projekt“.** Schreibt neue Seiten direkt in die geöffnete PBIP, vorhandene
+  bleiben, fehlende Visuals (ChartKitchen, P&L Statement) werden eingetragen. Braucht dwg mit `dwg pbip plan` und
+  `pbip pages --register`; bei älterem dwg sagt die App, was zu tun ist.
 - **Deneb-Kacheln bleiben Charts.** Nach mehr als 240 gezeichneten Bildern (viele Größen, lange Sitzung) fiel das älteste
   aus dem Speicher und wurde nie neu gezeichnet: die Kachel zeigte dauerhaft die Skizze, auch nach Rückgängig und im
   PNG. Jetzt wird es beim nächsten Anzeigen neu gezeichnet. Test: `tests/mockup/deneb.test.js`.

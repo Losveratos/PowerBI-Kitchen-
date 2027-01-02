@@ -1,6 +1,6 @@
 /* MockupKitchen · App-Kern v0.2: Zustand (mehrere Seiten), Container-Layout, Rendering, Interaktion, Datenmodell (TMDL/Demo) */
 // Einzige Quelle der Tool-Version: Kopfzeile, meta.version der Spec, AGENT-BRIEF und WORKSHOP-DOKU lesen diesen Wert.
-window.MK_VERSION = '0.17.0';
+window.MK_VERSION = '0.18.0';
 (function () {
   'use strict';
   const CAT = window.MK_CATALOG;
@@ -2543,7 +2543,9 @@ window.MK_VERSION = '0.17.0';
     S = prev; S.pages = probe.pages; S.cur = probe.cur; sel = null;
     const cv = opts && opts.canvas; if (cv && cv.w > 0 && cv.h > 0) { S.canvas.w = Math.round(cv.w); S.canvas.h = Math.round(cv.h); const pre = S.canvas.w + 'x' + S.canvas.h; S.canvas.preset = $$('#canvasPreset option').some(o => o.value === pre) ? pre : 'custom'; fitZoom(); }
     try { syncFieldFlags(); } catch (e) { /* Prüfung darf das Übernehmen nie verhindern */ }
-    commit(); return true;
+    commit();
+    try { window.dispatchEvent(new CustomEvent('mk:imported')); } catch (e) { /* Listener-Fehler nicht weitertragen */ }   // shell.js klappt die Bereiche ein
+    return true;
   }
   $('#btnImportTmdl').onclick = () => $('#fileTmdl').click();
   $('#fileTmdl').addEventListener('change', e => { ingestTmdlFiles(Array.from(e.target.files)); e.target.value = ''; });

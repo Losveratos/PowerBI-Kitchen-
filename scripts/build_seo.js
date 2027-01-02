@@ -130,7 +130,7 @@ function ldFor(f, h) {
       publisher: ORG, author: { '@id': SITE + '#org' } };
   }
   const p = posts[f];
-  if (p && p.type === 'werkzeug')
+  if (p && (p.type === 'werkzeug' || p.type === 'sandbox'))
     return { ...base, '@type': 'WebApplication', ...page, applicationCategory: 'BusinessApplication',
       operatingSystem: 'Webbrowser', publisher: ORG };
   if (p || /-post(_en)?\.html$|story|whitepaper/.test(f)) {
